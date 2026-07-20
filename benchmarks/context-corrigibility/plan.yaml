@@ -1,0 +1,51 @@
+schema_version: 1
+name: context-corrigibility
+question: "How does translation quality change as unverified targets in a fixed 15-example context are progressively corrected to gold?"
+decision: "Whether raw drafts may be used as reusable context, and how much human correction is needed before that context provides future translation value."
+hypothesis: "Replacing frozen raw targets with gold corrections improves paired mean chrF++, with all-gold outperforming all-raw by a practically meaningful amount."
+baseline_arm: corrected_00
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: Swahili
+
+sampling:
+  sample_size: 120
+  approved_pool_size: 200
+  approved_indices_file: data/context_indices.json
+  excluded_indices_file: data/prior_study_indices.json
+  seed: 7
+  evaluation_seed: 2401
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  examples: 15
+  coverage_weight: 0.5
+
+context_bank:
+  file: data/frozen_context.jsonl
+  provenance_file: data/provenance.json
+  corrected_counts: [0, 5, 10, 15]
+  correction_assignment: "Nested deterministic random slots per evaluation unit"
+
+execution:
+  model: qwen/qwen3.5-9b
+  temperature: 0.0
+  max_tokens: 200
+  workers: 8
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_contrast: "corrected_15 minus corrected_00"
+  multiplicity: "Holm adjustment for every correction dose versus corrected_00"
+  confirmation_required: true

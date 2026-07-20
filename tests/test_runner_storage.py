@@ -1,14 +1,96 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from ebiblebench.models import Message, TrialSpec
+from ebiblebench.models import Completion, Message, TrialSpec
 from ebiblebench.providers import FunctionProvider
 from ebiblebench.runner import BenchmarkRunner
 from ebiblebench.storage import RunStore
 
 
 class RunnerStorageTests(unittest.TestCase):
+    @staticmethod
+    def _trial() -> TrialSpec:
+        return TrialSpec(
+            trial_id="baseline|0",
+            unit_id="0",
+            arm="baseline",
+            model="fake/model",
+            messages=(Message("user", "Translate:\nsource"),),
+            source_text="source",
+            reference_text="translation",
+            max_tokens=10,
+            metadata={"target_index": 0, "example_indices": []},
+        )
+
+    def test_untagged_translation_is_repaired_without_retry(self):
+        class Provider:
+            calls = 0
+
+            def complete(self, messages, *, model, temperature, max_tokens):
+                self.calls += 1
+                return Completion(
+                    text="translation",
+                    requested_model=model,
+                    actual_model=model,
+                    finish_reason="stop",
+                )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            store = RunStore.create(
+                temporary,
+                "format-test",
+                "c" * 64,
+                {
+                    "plan": {
+                        "name": "format-test",
+                        "primary_metric": "chrf",
+                        "execution": {"model": "fake/model"},
+                    }
+                },
+            )
+            provider = Provider()
+            result = BenchmarkRunner(provider, store, retries=4)._execute(self._trial())
+            self.assertEqual(provider.calls, 1)
+            self.assertEqual(result.translated_text, "translation")
+            self.assertTrue(result.format_repair_used)
+            self.assertFalse(result.format_contract_complete)
+
+    def test_exhausted_truncation_is_scored_as_empty(self):
+        class Provider:
+            def complete(self, messages, *, model, temperature, max_tokens):
+                return Completion(
+                    text="translation translation",
+                    requested_model=model,
+                    actual_model=model,
+                    completion_tokens=max_tokens,
+                    cost=0.01,
+                    finish_reason="length",
+                )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            store = RunStore.create(
+                temporary,
+                "truncation-test",
+                "d" * 64,
+                {
+                    "plan": {
+                        "name": "truncation-test",
+                        "primary_metric": "chrf",
+                        "execution": {"model": "fake/model"},
+                    }
+                },
+            )
+            with patch("ebiblebench.runner.time.sleep"):
+                result = BenchmarkRunner(Provider(), store, retries=2)._execute(
+                    self._trial()
+                )
+            self.assertEqual(result.translated_text, "")
+            self.assertIn("Truncated", result.completion.error)
+            self.assertEqual(result.completion.attempts, 2)
+            self.assertAlmostEqual(result.completion.cost, 0.02)
+
     def test_runner_scores_pairs_and_finishes_run(self):
         references = {"source one": "target one", "source two": "target two"}
 

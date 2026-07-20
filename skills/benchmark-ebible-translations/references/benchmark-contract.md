@@ -32,6 +32,12 @@ one-based. Define `approved_pool_size` explicitly rather than deriving it from
 the evaluation set. Set `history_length` to zero for isolated verses or a
 positive number for contiguous passage windows.
 
+For a replication that must reuse a frozen retrieval pool or exclude passages
+used by prior work, set `sampling.approved_indices_file` and/or
+`sampling.excluded_indices_file` to JSON integer lists relative to `plan.yaml`.
+The factory validates the indices, hashes both files into the manifest, and
+excludes their union from evaluation sampling.
+
 ## 3. Python builder API
 
 Export exactly:

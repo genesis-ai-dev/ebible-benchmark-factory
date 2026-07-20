@@ -9,5 +9,7 @@ then validate it before making model calls.
   examples plus immediate gold passage context.
 - `retrieval-strategies`: compare branching BM25, plain BM25, and a deterministic
   random negative control using identical passages and prompt structure.
+- `context-corrigibility`: measure how future translation changes as a fixed
+  bank of unverified draft examples is progressively corrected to gold.
 
 All corpus paths use `EBIBLE_CORPUS_DIR`; no corpus or API credential is bundled.

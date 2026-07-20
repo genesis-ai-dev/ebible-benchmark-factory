@@ -81,6 +81,7 @@ class Completion:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     cost: float | None = None
+    finish_reason: str = ""
     error: str = ""
     attempts: int = 1
 

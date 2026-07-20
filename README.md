@@ -139,6 +139,14 @@ objects directly while reusing `ExperimentContext` selections.
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
 
+## Executed research
+
+- [`context-corrigibility`](benchmarks/context-corrigibility) progressively
+  corrects a frozen bank of raw Qwen examples and measures downstream
+  translation on fresh held-out verses. Its first complete run and raw evidence
+  are preserved under
+  [`benchmark_results/context-corrigibility`](benchmark_results/context-corrigibility).
+
 ## Run artifacts
 
 Every run receives an immutable directory:

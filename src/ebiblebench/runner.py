@@ -43,6 +43,8 @@ class BenchmarkRunner:
         completion = Completion(text="", requested_model=trial.model)
         format_complete = False
         format_repair_used = False
+        billed_cost = 0.0
+        cost_observed = False
         for attempt in range(1, self.retries + 1):
             try:
                 completion = self.provider.complete(
@@ -52,13 +54,23 @@ class BenchmarkRunner:
                     max_tokens=trial.max_tokens,
                 )
                 completion.attempts = attempt
+                if completion.cost is not None:
+                    billed_cost += completion.cost
+                    cost_observed = True
                 if not completion.text.strip():
                     raise ValueError("Provider returned empty output")
                 format_complete = has_tagged_output(completion.text, trial.output_tag)
-                if trial.require_output_tag and not format_complete:
+                truncated = completion.finish_reason == "length" or (
+                    not completion.finish_reason
+                    and completion.completion_tokens >= trial.max_tokens
+                )
+                if truncated:
                     if attempt < self.retries:
                         time.sleep(min(8.0, 1.5 * 2 ** (attempt - 1)))
                         continue
+                    completion.error = "Truncated output after exhausting retries"
+                    break
+                if trial.require_output_tag and not format_complete:
                     format_repair_used = True
                 break
             except Exception as exc:
@@ -70,7 +82,10 @@ class BenchmarkRunner:
                 )
                 if attempt < self.retries:
                     time.sleep(min(8.0, 1.5 * 2 ** (attempt - 1)))
-        translated = parse_tagged_output(completion.text, trial.output_tag)
+        completion.cost = billed_cost if cost_observed else None
+        translated = (
+            "" if completion.error else parse_tagged_output(completion.text, trial.output_tag)
+        )
         if not translated and not completion.error:
             completion.error = "Empty parsed translation"
         metrics = self.scorer.sentence(translated, trial.reference_text)
@@ -128,6 +143,11 @@ class BenchmarkRunner:
                     not row.get("format_contract_complete", False) for row in arm_rows
                 ),
                 "format_repairs": sum(row.get("format_repair_used", False) for row in arm_rows),
+                "truncated_failures": sum(
+                    row["completion"].get("finish_reason") == "length"
+                    and bool(row["completion"].get("error"))
+                    for row in arm_rows
+                ),
                 "mean_sentence_chrf": float(np.mean([row["metrics"]["chrf"] for row in arm_rows])),
                 "mean_sentence_bleu": float(np.mean([row["metrics"]["bleu"] for row in arm_rows])),
                 "mean_sentence_ter": float(np.mean([row["metrics"]["ter"] for row in arm_rows])),
