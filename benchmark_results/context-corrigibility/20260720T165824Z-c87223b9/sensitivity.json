@@ -1,0 +1,223 @@
+{
+  "run_id": "20260720T165824Z-context-corrigibility-c87223b9",
+  "analysis_status": "post-hoc operational sensitivity",
+  "complete_case_effects_vs_raw": {
+    "corrected_05": {
+      "treatment": "corrected_05",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 118,
+      "mean_difference": 0.5903392553794867,
+      "sd_difference": 4.655946291842582,
+      "standard_error": 0.42861459785681005,
+      "ci_low": -0.2289346451494158,
+      "ci_high": 1.4336426406754492,
+      "bootstrap_two_sided_p": 0.16359182040897954,
+      "probability_mean_leq_zero": 0.08175,
+      "probability_within_practical_band": 0.99955,
+      "observed_mde_80pct_power": 1.200120873999068
+    },
+    "corrected_10": {
+      "treatment": "corrected_10",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 118,
+      "mean_difference": 0.9149687759361936,
+      "sd_difference": 6.624913740546463,
+      "standard_error": 0.6098727435312912,
+      "ci_low": -0.2591976401524896,
+      "ci_high": 2.106181079821574,
+      "bootstrap_two_sided_p": 0.13099345032748363,
+      "probability_mean_leq_zero": 0.06545,
+      "probability_within_practical_band": 0.9632,
+      "observed_mde_80pct_power": 1.7076436818876153
+    },
+    "corrected_15": {
+      "treatment": "corrected_15",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 117,
+      "mean_difference": 0.8780472756468941,
+      "sd_difference": 7.391099039607871,
+      "standard_error": 0.6833073479317647,
+      "ci_low": -0.4445054275747812,
+      "ci_high": 2.202952559715712,
+      "bootstrap_two_sided_p": 0.19649017549122544,
+      "probability_mean_leq_zero": 0.0982,
+      "probability_within_practical_band": 0.9516,
+      "observed_mde_80pct_power": 1.9132605742089412
+    }
+  },
+  "same_provider_effects_vs_raw": {
+    "corrected_05": {
+      "treatment": "corrected_05",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 47,
+      "mean_difference": 1.0363572793690117,
+      "sd_difference": 5.240546395224184,
+      "standard_error": 0.7644122553836976,
+      "ci_low": -0.4116089356612486,
+      "ci_high": 2.5562282339443616,
+      "bootstrap_two_sided_p": 0.16379181040947952,
+      "probability_mean_leq_zero": 0.08185,
+      "probability_within_practical_band": 0.895,
+      "observed_mde_80pct_power": 2.140354315074353
+    },
+    "corrected_10": {
+      "treatment": "corrected_10",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 38,
+      "mean_difference": 0.2870208707772623,
+      "sd_difference": 5.628920677879918,
+      "standard_error": 0.9131315117980157,
+      "ci_low": -1.4671948350723474,
+      "ci_high": 2.034189759196501,
+      "bootstrap_two_sided_p": 0.7564621768911555,
+      "probability_mean_leq_zero": 0.3782,
+      "probability_within_practical_band": 0.96725,
+      "observed_mde_80pct_power": 2.5567682330344437
+    },
+    "corrected_15": {
+      "treatment": "corrected_15",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 42,
+      "mean_difference": 3.1088451874048437,
+      "sd_difference": 7.936833504340296,
+      "standard_error": 1.224679997811077,
+      "ci_low": 0.7313519230903603,
+      "ci_high": 5.470303255969484,
+      "bootstrap_two_sided_p": 0.011099445027748612,
+      "probability_mean_leq_zero": 0.0055,
+      "probability_within_practical_band": 0.1804,
+      "observed_mde_80pct_power": 3.4291039938710153
+    }
+  },
+  "complete_same_provider_effects_vs_raw": {
+    "corrected_05": {
+      "treatment": "corrected_05",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 47,
+      "mean_difference": 1.0363572793690117,
+      "sd_difference": 5.240546395224184,
+      "standard_error": 0.7644122553836976,
+      "ci_low": -0.4116089356612486,
+      "ci_high": 2.5562282339443616,
+      "bootstrap_two_sided_p": 0.16379181040947952,
+      "probability_mean_leq_zero": 0.08185,
+      "probability_within_practical_band": 0.895,
+      "observed_mde_80pct_power": 2.140354315074353
+    },
+    "corrected_10": {
+      "treatment": "corrected_10",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 38,
+      "mean_difference": 0.2870208707772623,
+      "sd_difference": 5.628920677879918,
+      "standard_error": 0.9131315117980157,
+      "ci_low": -1.4671948350723474,
+      "ci_high": 2.034189759196501,
+      "bootstrap_two_sided_p": 0.7564621768911555,
+      "probability_mean_leq_zero": 0.3782,
+      "probability_within_practical_band": 0.96725,
+      "observed_mde_80pct_power": 2.5567682330344437
+    },
+    "corrected_15": {
+      "treatment": "corrected_15",
+      "baseline": "corrected_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 41,
+      "mean_difference": 2.6615721382696584,
+      "sd_difference": 7.480365619923234,
+      "standard_error": 1.1682368391656062,
+      "ci_low": 0.38029461395128306,
+      "ci_high": 4.878603776720714,
+      "bootstrap_two_sided_p": 0.02279886005699715,
+      "probability_mean_leq_zero": 0.01135,
+      "probability_within_practical_band": 0.2788,
+      "observed_mde_80pct_power": 3.2710631496636973
+    }
+  },
+  "provider_adjusted_effects_vs_raw": {
+    "corrected_05": {
+      "n": 120,
+      "adjusted_mean_difference": 0.9660790147197947,
+      "ci_low": 0.0540797312129688,
+      "ci_high": 1.9293590038933066,
+      "reference_provider": "Parasail",
+      "provider_coefficients": {
+        "SiliconFlow": -3.0278979885928647,
+        "Together": -2.4147871564543726,
+        "Venice": -2.438990018867708
+      },
+      "same_provider_n": 47
+    },
+    "corrected_10": {
+      "n": 120,
+      "adjusted_mean_difference": 0.8020113943177736,
+      "ci_low": -0.33235424186647944,
+      "ci_high": 1.921927767014005,
+      "reference_provider": "Parasail",
+      "provider_coefficients": {
+        "SiliconFlow": -2.283759543948987,
+        "Together": -3.555817409660358,
+        "Venice": -3.343896511996124
+      },
+      "same_provider_n": 38
+    },
+    "corrected_15": {
+      "n": 120,
+      "adjusted_mean_difference": 1.1481589688338218,
+      "ci_low": -0.27456797937360944,
+      "ci_high": 2.6269423374103655,
+      "reference_provider": "Parasail",
+      "provider_coefficients": {
+        "SiliconFlow": -13.876690596391018,
+        "Together": -11.855592224829678,
+        "Venice": -11.368150693184933
+      },
+      "same_provider_n": 42
+    }
+  },
+  "post_hoc_linear_dose_slope_chrf_per_five_corrections": {
+    "n": 120,
+    "mean_difference": 0.2412452165338719,
+    "sd_difference": 2.885197920583029,
+    "standard_error": 0.26338133066172065,
+    "ci_low": -0.28762655512688484,
+    "ci_high": 0.745312073088988,
+    "bootstrap_two_sided_p": 0.352082395880206,
+    "probability_mean_leq_zero": 0.176,
+    "probability_within_practical_band": 1.0,
+    "observed_mde_80pct_power": 0.7374677258528178
+  },
+  "operations": {
+    "rows": 480,
+    "failures": 4,
+    "format_contract_complete": 26,
+    "plain_text_repairs": 450,
+    "providers": {
+      "Venice": 211,
+      "SiliconFlow": 68,
+      "Parasail": 28,
+      "Together": 173
+    },
+    "actual_models": {
+      "qwen/qwen3.5-9b": 480
+    },
+    "reported_cost": 0.09139651
+  }
+}

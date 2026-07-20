@@ -135,9 +135,33 @@ objects directly while reusing `ExperimentContext` selections.
   gold passage pairs.
 - [`retrieval-strategies`](benchmarks/retrieval-strategies) compares branching
   BM25, plain BM25, and deterministic random retrieval.
+- [`context-cardinality`](benchmarks/context-cardinality) tests how translation
+  quality changes across nested, all-gold retrieved-example counts from 0 to 50.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
+
+## Executed research
+
+- [`context-corrigibility`](benchmarks/context-corrigibility) progressively
+  corrects a frozen bank of raw Qwen examples and measures downstream
+  translation on fresh held-out verses. Its first complete run and raw evidence
+  are preserved under
+  [`benchmark_results/context-corrigibility`](benchmark_results/context-corrigibility).
+- [`context-cardinality`](benchmarks/context-cardinality) measures the quality
+  and cost curve for 0 through 50 nested, all-gold retrieved examples. Its first
+  complete run and raw evidence are preserved under
+  [`benchmark_results/context-cardinality`](benchmark_results/context-cardinality).
+
+### Gold example-count curve
+
+![Mean chrF++ by number of retrieved gold examples](docs/context-cardinality-curve.svg)
+
+Ten examples captured 82% of the observed zero-to-50 quality gain with 21% of
+the 50-example prompt tokens. Fifty remained +2.03 chrF++ better than ten (95%
+CI `[+0.83, +3.16]`), so ten is the cost-efficient knee rather than a proven
+quality plateau. See the full
+[`context-cardinality` research contract](benchmarks/context-cardinality/research.md).
 
 ## Run artifacts
 

@@ -40,6 +40,38 @@ class FactoryExperimentTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 scaffold_benchmark("duplicate", temporary)
 
+    def test_fixed_approved_pool_and_evaluation_exclusions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            benchmark = scaffold_benchmark("fixed-pool", temporary)
+            (benchmark / "approved.json").write_text(
+                "[0, 1, 2, 3, 4]", encoding="utf-8"
+            )
+            (benchmark / "excluded.json").write_text(
+                "[5, 6, 7, 8, 9]", encoding="utf-8"
+            )
+            plan_path = benchmark / "plan.yaml"
+            text = plan_path.read_text(encoding="utf-8")
+            text = text.replace("sample_size: 100", "sample_size: 3")
+            text = text.replace("approved_pool_size: 619", "approved_pool_size: 5")
+            text = text.replace("eng-engULB.txt", "source.txt")
+            text = text.replace("swh-swhulb.txt", "target.txt")
+            text = text.replace(
+                "seed: 7",
+                "seed: 7\n  approved_indices_file: approved.json\n  excluded_indices_file: excluded.json",
+            )
+            plan_path.write_text(text, encoding="utf-8")
+
+            with patch.dict(os.environ, {"EBIBLE_CORPUS_DIR": str(FIXTURES)}):
+                _, context, _ = load_experiment(benchmark)
+
+            self.assertEqual(context.approved_pool, frozenset(range(5)))
+            self.assertTrue(
+                set(range(10)).isdisjoint(unit.target_index for unit in context.units)
+            )
+            self.assertEqual(
+                set(context.selection_files), {"approved_indices", "excluded_indices"}
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

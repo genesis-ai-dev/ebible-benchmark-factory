@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
@@ -49,11 +51,35 @@ class ExperimentContext:
             )
         self.corpus = CorpusPair.load(source, target, references)
         sampling = plan.data["sampling"]
-        self.approved_pool = sample_approved_pool(
-            self.corpus,
-            int(sampling["approved_pool_size"]),
-            int(sampling["seed"]),
-        )
+        self.selection_files: dict[str, dict[str, str]] = {}
+        approved_file = sampling.get("approved_indices_file")
+        if approved_file:
+            approved_path = plan.resolve_path(str(approved_file))
+            self.approved_pool = frozenset(
+                self._load_fixed_indices(approved_path, "approved pool")
+            )
+            expected_size = int(sampling["approved_pool_size"])
+            if len(self.approved_pool) != expected_size:
+                raise ValueError(
+                    f"Fixed approved pool has {len(self.approved_pool)} indices; "
+                    f"plan declares {expected_size}"
+                )
+            self.selection_files["approved_indices"] = self._file_identity(approved_path)
+        else:
+            self.approved_pool = sample_approved_pool(
+                self.corpus,
+                int(sampling["approved_pool_size"]),
+                int(sampling["seed"]),
+            )
+        extra_excluded: frozenset[int] = frozenset()
+        excluded_file = sampling.get("excluded_indices_file")
+        if excluded_file:
+            excluded_path = plan.resolve_path(str(excluded_file))
+            extra_excluded = frozenset(
+                self._load_fixed_indices(excluded_path, "evaluation exclusion")
+            )
+            self.selection_files["excluded_indices"] = self._file_identity(excluded_path)
+        self.evaluation_exclusions = self.approved_pool | extra_excluded
         history_length = int(sampling.get("history_length", 0))
         sample_size = int(sampling["sample_size"])
         minimum_words = int(sampling.get("minimum_source_words", 4))
@@ -68,7 +94,7 @@ class ExperimentContext:
                 sample_size,
                 history_length,
                 int(sampling.get("window_seed", sampling["seed"] + 1)),
-                excluded_indices=self.approved_pool,
+                excluded_indices=self.evaluation_exclusions,
                 minimum_source_words=minimum_words,
                 require_same_chapter=True,
             )
@@ -85,7 +111,7 @@ class ExperimentContext:
                 self.corpus,
                 sample_size,
                 int(sampling.get("evaluation_seed", sampling["seed"] + 1)),
-                excluded_indices=self.approved_pool,
+                excluded_indices=self.evaluation_exclusions,
                 minimum_source_words=minimum_words,
             )
             self.units = tuple(
@@ -129,6 +155,8 @@ class ExperimentContext:
                 **self.corpus.hashes(),
             },
             "approved_pool_indices": sorted(self.approved_pool),
+            "evaluation_excluded_indices": sorted(self.evaluation_exclusions),
+            "selection_files": self.selection_files,
             "evaluation_units": [
                 {
                     "unit_id": unit.unit_id,
@@ -137,6 +165,30 @@ class ExperimentContext:
                 }
                 for unit in self.units
             ],
+        }
+
+    def _load_fixed_indices(self, path: Path, label: str) -> tuple[int, ...]:
+        if not path.exists():
+            raise FileNotFoundError(f"Fixed {label} file is missing: {path}")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(payload, dict):
+            payload = payload.get("indices")
+        if not isinstance(payload, list) or not all(
+            isinstance(index, int) and not isinstance(index, bool) for index in payload
+        ):
+            raise ValueError(f"Fixed {label} file must contain a JSON integer list")
+        if len(payload) != len(set(payload)):
+            raise ValueError(f"Fixed {label} file contains duplicate indices")
+        invalid = sorted(set(payload).difference(self.corpus.valid_index_set))
+        if invalid:
+            raise ValueError(f"Fixed {label} contains invalid corpus indices: {invalid[:5]}")
+        return tuple(payload)
+
+    @staticmethod
+    def _file_identity(path: Path) -> dict[str, str]:
+        return {
+            "path": str(path),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         }
 
 

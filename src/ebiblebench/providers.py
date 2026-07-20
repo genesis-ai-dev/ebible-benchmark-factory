@@ -86,6 +86,7 @@ class OpenRouterProvider:
             prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
             completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
             cost=float(cost) if cost is not None else None,
+            finish_reason=str(response.choices[0].finish_reason or ""),
         )
 
 
