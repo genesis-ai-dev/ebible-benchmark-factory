@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title description">
-  <title id="title">Translation quality by number of retrieved gold examples for Qwen and Claude</title>
-  <desc id="description">On the same 50 English-to-Swahili verses, Qwen rises from 38.92 chrF++ without examples to 51.30 with fifty. Claude Sonnet 4.6 with reasoning disabled rises from 56.75 to 60.66. Both improve, but Claude starts higher and gains less from added examples.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" role="img" aria-labelledby="title description">
+  <title id="title">Translation quality by number of retrieved gold examples for Qwen, Sonnet, and Fable</title>
+  <desc id="description">Exploratory matched comparison on the same 25 English-to-Swahili verses. Mean chrF++ rises from 38.05 to 50.28 for Qwen, 54.76 to 59.51 for Claude Sonnet 4.6, and 57.82 to 62.62 for Claude Fable 5. Confidence intervals are omitted from the chart; the small Fable sample cannot establish an optimal example count.</desc>
   <style>
     .background { fill: #ffffff; }
     .axis, .grid { stroke: #d0d7de; }
@@ -12,38 +12,45 @@
     .tick { font-size: 13px; }
     .annotation { font-size: 14px; }
     .secondary { fill: #57606a; }
-    .qwen-curve, .claude-curve { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .qwen-curve, .sonnet-curve, .fable-curve { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
     .qwen-curve { stroke: #0969da; }
-    .claude-curve { stroke: #d97706; }
-    .qwen-point, .claude-point { fill: #ffffff; stroke-width: 3; }
+    .sonnet-curve { stroke: #d97706; }
+    .fable-curve { stroke: #8250df; }
+    .qwen-point, .sonnet-point, .fable-point { fill: #ffffff; stroke-width: 3; }
     .qwen-point { stroke: #0969da; }
-    .claude-point { stroke: #d97706; }
+    .sonnet-point { stroke: #d97706; }
+    .fable-point { stroke: #8250df; }
     .qwen-focus { fill: #0969da; stroke: #ffffff; stroke-width: 3; }
-    .claude-focus { fill: #d97706; stroke: #ffffff; stroke-width: 3; }
+    .sonnet-focus { fill: #d97706; stroke: #ffffff; stroke-width: 3; }
+    .fable-focus { fill: #8250df; stroke: #ffffff; stroke-width: 3; }
     @media (prefers-color-scheme: dark) {
       .background { fill: #0d1117; }
       .axis, .grid { stroke: #30363d; }
       .label, .tick, .annotation { fill: #f0f6fc; }
       .secondary { fill: #8c959f; }
       .qwen-curve { stroke: #58a6ff; }
-      .claude-curve { stroke: #f59e0b; }
+      .sonnet-curve { stroke: #f59e0b; }
+      .fable-curve { stroke: #bc8cff; }
       .qwen-point { fill: #0d1117; stroke: #58a6ff; }
-      .claude-point { fill: #0d1117; stroke: #f59e0b; }
+      .sonnet-point { fill: #0d1117; stroke: #f59e0b; }
+      .fable-point { fill: #0d1117; stroke: #bc8cff; }
       .qwen-focus { fill: #58a6ff; stroke: #0d1117; }
-      .claude-focus { fill: #f59e0b; stroke: #0d1117; }
+      .sonnet-focus { fill: #f59e0b; stroke: #0d1117; }
+      .fable-focus { fill: #bc8cff; stroke: #0d1117; }
     }
   </style>
 
-  <rect class="background" width="960" height="520" rx="10" />
-  <text class="label title" x="92" y="34">Gold-example gains differ by model on the same 50 verses</text>
+  <rect class="background" width="960" height="550" rx="10" />
+  <text class="label title" x="92" y="34">Gold-example curves on the same 25 verses</text>
 
   <g aria-hidden="true">
     <line class="grid" x1="92" y1="410" x2="900" y2="410" />
-    <line class="grid" x1="92" y1="351.67" x2="900" y2="351.67" />
-    <line class="grid" x1="92" y1="293.33" x2="900" y2="293.33" />
-    <line class="grid" x1="92" y1="235" x2="900" y2="235" />
-    <line class="grid" x1="92" y1="176.67" x2="900" y2="176.67" />
-    <line class="grid" x1="92" y1="118.33" x2="900" y2="118.33" />
+    <line class="grid" x1="92" y1="356.15" x2="900" y2="356.15" />
+    <line class="grid" x1="92" y1="302.31" x2="900" y2="302.31" />
+    <line class="grid" x1="92" y1="248.46" x2="900" y2="248.46" />
+    <line class="grid" x1="92" y1="194.62" x2="900" y2="194.62" />
+    <line class="grid" x1="92" y1="140.77" x2="900" y2="140.77" />
+    <line class="grid" x1="92" y1="86.92" x2="900" y2="86.92" />
     <line class="grid" x1="92" y1="60" x2="900" y2="60" />
   </g>
 
@@ -52,12 +59,13 @@
 
   <g class="tick" text-anchor="end" aria-hidden="true">
     <text x="78" y="415">38</text>
-    <text x="78" y="356.67">42</text>
-    <text x="78" y="298.33">46</text>
-    <text x="78" y="240">50</text>
-    <text x="78" y="181.67">54</text>
-    <text x="78" y="123.33">58</text>
-    <text x="78" y="65">62</text>
+    <text x="78" y="361.15">42</text>
+    <text x="78" y="307.31">46</text>
+    <text x="78" y="253.46">50</text>
+    <text x="78" y="199.62">54</text>
+    <text x="78" y="145.77">58</text>
+    <text x="78" y="91.92">62</text>
+    <text x="78" y="65">64</text>
   </g>
 
   <g class="tick" text-anchor="middle" aria-hidden="true">
@@ -75,33 +83,45 @@
   <text class="label" x="496" y="486" text-anchor="middle">Retrieved gold examples</text>
   <text class="label" transform="translate(24 235) rotate(-90)" text-anchor="middle">Mean chrF++</text>
 
-  <path class="qwen-curve" d="M 92 396.53 L 108.16 340.38 L 124.32 322.10 L 172.8 284.16 L 253.6 270.93 L 334.4 260.01 L 415.2 234.48 L 576.8 229.99 L 900 216.02" />
-  <path class="claude-curve" d="M 92 136.55 L 108.16 133.98 L 124.32 118.61 L 172.8 106.47 L 253.6 100.11 L 334.4 89.46 L 415.2 83.47 L 576.8 78.39 L 900 79.56" />
+  <path class="qwen-curve" d="M 92 409.28 L 108.16 369.48 L 124.32 337.46 L 172.8 316.06 L 253.6 292.76 L 334.4 266.98 L 415.2 253.22 L 576.8 252.11 L 900 244.67" />
+  <path class="sonnet-curve" d="M 92 184.43 L 108.16 187.26 L 124.32 156.86 L 172.8 137.22 L 253.6 138.37 L 334.4 127.00 L 415.2 125.13 L 576.8 115.96 L 900 120.51" />
+  <path class="fable-curve" d="M 92 143.22 L 108.16 113.86 L 124.32 93.80 L 172.8 111.55 L 253.6 102.02 L 334.4 93.72 L 415.2 96.79 L 576.8 88.53 L 900 78.60" />
 
   <g aria-hidden="true">
-    <circle class="qwen-point" cx="92" cy="396.53" r="5" />
-    <circle class="qwen-point" cx="108.16" cy="340.38" r="5" />
-    <circle class="qwen-point" cx="124.32" cy="322.10" r="5" />
-    <circle class="qwen-point" cx="172.8" cy="284.16" r="5" />
-    <circle class="qwen-focus" cx="253.6" cy="270.93" r="7" />
-    <circle class="qwen-point" cx="334.4" cy="260.01" r="5" />
-    <circle class="qwen-point" cx="415.2" cy="234.48" r="5" />
-    <circle class="qwen-point" cx="576.8" cy="229.99" r="5" />
-    <circle class="qwen-focus" cx="900" cy="216.02" r="7" />
+    <circle class="qwen-point" cx="92" cy="409.28" r="5" />
+    <circle class="qwen-point" cx="108.16" cy="369.48" r="5" />
+    <circle class="qwen-point" cx="124.32" cy="337.46" r="5" />
+    <circle class="qwen-point" cx="172.8" cy="316.06" r="5" />
+    <circle class="qwen-focus" cx="253.6" cy="292.76" r="7" />
+    <circle class="qwen-point" cx="334.4" cy="266.98" r="5" />
+    <circle class="qwen-point" cx="415.2" cy="253.22" r="5" />
+    <circle class="qwen-point" cx="576.8" cy="252.11" r="5" />
+    <circle class="qwen-focus" cx="900" cy="244.67" r="7" />
 
-    <circle class="claude-point" cx="92" cy="136.55" r="5" />
-    <circle class="claude-point" cx="108.16" cy="133.98" r="5" />
-    <circle class="claude-point" cx="124.32" cy="118.61" r="5" />
-    <circle class="claude-point" cx="172.8" cy="106.47" r="5" />
-    <circle class="claude-focus" cx="253.6" cy="100.11" r="7" />
-    <circle class="claude-point" cx="334.4" cy="89.46" r="5" />
-    <circle class="claude-point" cx="415.2" cy="83.47" r="5" />
-    <circle class="claude-point" cx="576.8" cy="78.39" r="5" />
-    <circle class="claude-focus" cx="900" cy="79.56" r="7" />
+    <circle class="sonnet-point" cx="92" cy="184.43" r="5" />
+    <circle class="sonnet-point" cx="108.16" cy="187.26" r="5" />
+    <circle class="sonnet-point" cx="124.32" cy="156.86" r="5" />
+    <circle class="sonnet-point" cx="172.8" cy="137.22" r="5" />
+    <circle class="sonnet-focus" cx="253.6" cy="138.37" r="7" />
+    <circle class="sonnet-point" cx="334.4" cy="127.00" r="5" />
+    <circle class="sonnet-point" cx="415.2" cy="125.13" r="5" />
+    <circle class="sonnet-point" cx="576.8" cy="115.96" r="5" />
+    <circle class="sonnet-focus" cx="900" cy="120.51" r="7" />
+
+    <circle class="fable-point" cx="92" cy="143.22" r="5" />
+    <circle class="fable-point" cx="108.16" cy="113.86" r="5" />
+    <circle class="fable-point" cx="124.32" cy="93.80" r="5" />
+    <circle class="fable-point" cx="172.8" cy="111.55" r="5" />
+    <circle class="fable-focus" cx="253.6" cy="102.02" r="7" />
+    <circle class="fable-point" cx="334.4" cy="93.72" r="5" />
+    <circle class="fable-point" cx="415.2" cy="96.79" r="5" />
+    <circle class="fable-point" cx="576.8" cy="88.53" r="5" />
+    <circle class="fable-focus" cx="900" cy="78.60" r="7" />
   </g>
 
-  <text class="annotation" x="884" y="67" text-anchor="end">Claude Sonnet 4.6 · 60.66</text>
-  <text class="annotation secondary" x="884" y="91" text-anchor="end">Reasoning off · 0 → 10: +2.50</text>
-  <text class="annotation" x="884" y="204" text-anchor="end">Qwen 3.5 9B · 51.30</text>
-  <text class="annotation secondary" x="884" y="229" text-anchor="end">Matched subset · 0 → 10: +8.61</text>
+  <text class="annotation" x="884" y="68" text-anchor="end">Fable 5 · 62.62 (exploratory)</text>
+  <text class="annotation" x="884" y="109" text-anchor="end">Sonnet 4.6 · 59.51</text>
+  <text class="annotation" x="884" y="233" text-anchor="end">Qwen 3.5 9B · 50.28</text>
+
+  <text class="annotation secondary" x="496" y="526" text-anchor="middle">Matched n=25 per arm · Fable is intentionally low-power · confidence intervals omitted</text>
 </svg>

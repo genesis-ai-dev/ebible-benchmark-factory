@@ -65,10 +65,7 @@ class BenchmarkRunner:
                     and completion.completion_tokens >= trial.max_tokens
                 )
                 if truncated:
-                    if attempt < self.retries:
-                        time.sleep(min(8.0, 1.5 * 2 ** (attempt - 1)))
-                        continue
-                    completion.error = "Truncated output after exhausting retries"
+                    completion.error = "Truncated output at completion limit"
                     break
                 if trial.require_output_tag and not format_complete:
                     format_repair_used = True
@@ -80,6 +77,17 @@ class BenchmarkRunner:
                     error=f"{type(exc).__name__}: {exc}",
                     attempts=attempt,
                 )
+                status_code = getattr(exc, "status_code", None)
+                if status_code is None:
+                    response = getattr(exc, "response", None)
+                    status_code = getattr(response, "status_code", None)
+                permanent_client_error = (
+                    isinstance(status_code, int)
+                    and 400 <= status_code < 500
+                    and status_code not in {408, 409, 429}
+                )
+                if permanent_client_error:
+                    break
                 if attempt < self.retries:
                     time.sleep(min(8.0, 1.5 * 2 ** (attempt - 1)))
         completion.cost = billed_cost if cost_observed else None

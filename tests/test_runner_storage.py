@@ -69,9 +69,12 @@ class RunnerStorageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             OpenRouterProvider.reasoning_config("automatic")
 
-    def test_exhausted_truncation_is_scored_as_empty(self):
+    def test_truncation_is_scored_as_empty_without_costly_retry(self):
         class Provider:
+            calls = 0
+
             def complete(self, messages, *, model, temperature, max_tokens):
+                self.calls += 1
                 return Completion(
                     text="translation translation",
                     requested_model=model,
@@ -94,14 +97,47 @@ class RunnerStorageTests(unittest.TestCase):
                     }
                 },
             )
-            with patch("ebiblebench.runner.time.sleep"):
-                result = BenchmarkRunner(Provider(), store, retries=2)._execute(
-                    self._trial()
-                )
+            provider = Provider()
+            result = BenchmarkRunner(provider, store, retries=4)._execute(self._trial())
             self.assertEqual(result.translated_text, "")
             self.assertIn("Truncated", result.completion.error)
-            self.assertEqual(result.completion.attempts, 2)
-            self.assertAlmostEqual(result.completion.cost, 0.02)
+            self.assertEqual(provider.calls, 1)
+            self.assertEqual(result.completion.attempts, 1)
+            self.assertAlmostEqual(result.completion.cost, 0.01)
+
+    def test_permanent_client_error_is_not_retried(self):
+        class PermissionDenied(Exception):
+            status_code = 403
+
+        class Provider:
+            calls = 0
+
+            def complete(self, messages, *, model, temperature, max_tokens):
+                self.calls += 1
+                raise PermissionDenied("weekly key limit exceeded")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            store = RunStore.create(
+                temporary,
+                "client-error-test",
+                "e" * 64,
+                {
+                    "plan": {
+                        "name": "client-error-test",
+                        "primary_metric": "chrf",
+                        "execution": {"model": "fake/model"},
+                    }
+                },
+            )
+            provider = Provider()
+            with patch("ebiblebench.runner.time.sleep") as sleep:
+                result = BenchmarkRunner(provider, store, retries=4)._execute(
+                    self._trial()
+                )
+            self.assertEqual(provider.calls, 1)
+            sleep.assert_not_called()
+            self.assertEqual(result.completion.attempts, 1)
+            self.assertIn("PermissionDenied", result.completion.error)
 
     def test_runner_scores_pairs_and_finishes_run(self):
         references = {"source one": "target one", "source two": "target two"}

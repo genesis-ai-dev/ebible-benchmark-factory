@@ -50,7 +50,7 @@ def main() -> None:
                 "units": len({trial.unit_id for trial in planned.values()}),
                 "identical_prompt_hashes": len(planned),
                 "only_planned_treatment": (
-                    "requested model, reasoning disabled, and max completion cap"
+                    "requested model, runtime reasoning setting, and max completion cap"
                 ),
             },
             indent=2,

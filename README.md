@@ -161,20 +161,28 @@ claims until executed on a frozen target language, model, and held-out set.
   matched subset of 50 targets. Its smoke test, full run, and comparison are
   preserved under
   [`benchmark_results/context-cardinality-claude`](benchmark_results/context-cardinality-claude).
+- [`context-cardinality-fable`](benchmarks/context-cardinality-fable) adds an
+  exploratory 25-target replication with Claude Fable 5 at its lowest supported
+  reasoning effort. Its execution attempts, clean run, and matched comparison
+  are preserved under
+  [`benchmark_results/context-cardinality-fable`](benchmark_results/context-cardinality-fable).
 
 ### Gold example-count curve
 
-![Mean chrF++ by number of retrieved gold examples for Qwen and Claude](docs/context-cardinality-curve.svg)
+![Mean chrF++ by number of retrieved gold examples for Qwen, Sonnet, and Fable](docs/context-cardinality-curve.svg)
 
-The lines compare the exact same 50 verses and prompt hashes. Claude started
-much higher and received a smaller increment from context: 10 gold examples
-improved Claude by +2.50 chrF++ (95% CI `[+0.73, +4.33]`) versus +8.61 for Qwen
-on the matched subset. Claude still gained another +1.41 from 10 to 50
-`[+0.06, +3.05]`, while 30 was the first smaller arm to meet the preregistered
-one-point non-inferiority rule against 50. The original 150-verse Qwen result
-remains the more precise Qwen estimate. See the full
+For a fair visual comparison, all three lines are recomputed on the exact 25
+Fable targets and prompt hashes. Fable's 10-versus-zero point estimate was
++3.06 chrF++, but its deliberately small interval was wide
+`[-1.44, +7.26]`; only the accumulated 50-versus-zero contrast clearly resolved
+benefit after the planned multiplicity correction, at +4.80
+`[+2.04, +7.65]`. No smaller Fable count met the predeclared non-inferiority
+rule against 50. Treat this as an exploratory model comparison, not a precise
+ranking or cardinality optimum. The original 150-verse Qwen and 50-verse Sonnet
+analyses remain their more precise within-model estimates. See the full
 [`Qwen`](benchmarks/context-cardinality/research.md) and
-[`Claude`](benchmarks/context-cardinality-claude/research.md) research records.
+[`Sonnet`](benchmarks/context-cardinality-claude/research.md) and
+[`Fable`](benchmarks/context-cardinality-fable/research.md) research records.
 
 ## Run artifacts
 

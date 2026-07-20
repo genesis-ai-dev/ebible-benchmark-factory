@@ -1,0 +1,799 @@
+{
+  "baseline_arm": "gold_00",
+  "primary_metric": "chrf",
+  "conditions": {
+    "gold_00": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 57.81807719392268,
+      "mean_sentence_bleu": 31.42967542707496,
+      "mean_sentence_ter": 52.98210168311644,
+      "mean_word_edits": 12.32,
+      "mean_capped_word_edits": 12.32,
+      "corpus_metrics": {
+        "chrf": 57.082826437631226,
+        "bleu": 33.17537384343565,
+        "ter": 52.899824253075565
+      },
+      "mean_prompt_tokens": 181.72,
+      "mean_completion_tokens": 92.0,
+      "mean_reasoning_tokens": 5.28,
+      "total_reported_cost": 0.16043,
+      "provider_counts": {
+        "Google": 23,
+        "Anthropic": 2
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_01": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 59.999256698148564,
+      "mean_sentence_bleu": 36.809742157249104,
+      "mean_sentence_ter": 48.960630888513066,
+      "mean_word_edits": 11.2,
+      "mean_capped_word_edits": 11.2,
+      "corpus_metrics": {
+        "chrf": 60.13335614353791,
+        "bleu": 38.513319355627935,
+        "ter": 47.97891036906854
+      },
+      "mean_prompt_tokens": 323.04,
+      "mean_completion_tokens": 85.48,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.18761,
+      "provider_counts": {
+        "Google": 25
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_02": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 61.489441306515,
+      "mean_sentence_bleu": 36.77854118424997,
+      "mean_sentence_ter": 45.55440820383771,
+      "mean_word_edits": 10.56,
+      "mean_capped_word_edits": 10.56,
+      "corpus_metrics": {
+        "chrf": 61.476696133765216,
+        "bleu": 38.580831656342355,
+        "ter": 45.342706502636204
+      },
+      "mean_prompt_tokens": 456.56,
+      "mean_completion_tokens": 85.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.22039,
+      "provider_counts": {
+        "Google": 25
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_05": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 60.17089945916714,
+      "mean_sentence_bleu": 33.34165720124417,
+      "mean_sentence_ter": 48.36129726143834,
+      "mean_word_edits": 11.12,
+      "mean_capped_word_edits": 11.12,
+      "corpus_metrics": {
+        "chrf": 60.912094546435135,
+        "bleu": 36.289268327760986,
+        "ter": 47.27592267135325
+      },
+      "mean_prompt_tokens": 851.16,
+      "mean_completion_tokens": 86.6,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.32104,
+      "provider_counts": {
+        "Google": 25
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_10": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 60.87818510459375,
+      "mean_sentence_bleu": 34.646711567979054,
+      "mean_sentence_ter": 46.68831499592452,
+      "mean_word_edits": 10.8,
+      "mean_capped_word_edits": 10.8,
+      "corpus_metrics": {
+        "chrf": 61.330388999813955,
+        "bleu": 37.35122624667361,
+        "ter": 46.22144112478031
+      },
+      "mean_prompt_tokens": 1425.08,
+      "mean_completion_tokens": 85.6,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.46327,
+      "provider_counts": {
+        "Google": 24,
+        "Anthropic": 1
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_15": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 61.49501007189957,
+      "mean_sentence_bleu": 35.31149111564157,
+      "mean_sentence_ter": 44.49709266098054,
+      "mean_word_edits": 10.44,
+      "mean_capped_word_edits": 10.44,
+      "corpus_metrics": {
+        "chrf": 61.42697433792047,
+        "bleu": 37.344720678290976,
+        "ter": 44.991212653778554
+      },
+      "mean_prompt_tokens": 2051.56,
+      "mean_completion_tokens": 85.08,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.61924,
+      "provider_counts": {
+        "Google": 23,
+        "Anthropic": 2
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_20": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 61.267103668256986,
+      "mean_sentence_bleu": 35.893196440198075,
+      "mean_sentence_ter": 44.59889596726368,
+      "mean_word_edits": 10.64,
+      "mean_capped_word_edits": 10.64,
+      "corpus_metrics": {
+        "chrf": 60.82632622915875,
+        "bleu": 36.96254111965033,
+        "ter": 45.69420035149385
+      },
+      "mean_prompt_tokens": 2672.44,
+      "mean_completion_tokens": 85.28,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.77471,
+      "provider_counts": {
+        "Google": 24,
+        "Anthropic": 1
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_30": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 61.880348643117024,
+      "mean_sentence_bleu": 35.93564134029927,
+      "mean_sentence_ter": 44.20652587162034,
+      "mean_word_edits": 10.56,
+      "mean_capped_word_edits": 10.56,
+      "corpus_metrics": {
+        "chrf": 61.42655263210142,
+        "bleu": 37.44055228317943,
+        "ter": 44.991212653778554
+      },
+      "mean_prompt_tokens": 4058.96,
+      "mean_completion_tokens": 85.32,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 1.1213899999999999,
+      "provider_counts": {
+        "Google": 24,
+        "Anthropic": 1
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    },
+    "gold_50": {
+      "count": 25,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 62.61825361826833,
+      "mean_sentence_bleu": 36.42944712464384,
+      "mean_sentence_ter": 44.501743204910845,
+      "mean_word_edits": 10.64,
+      "mean_capped_word_edits": 10.64,
+      "corpus_metrics": {
+        "chrf": 61.79060444569412,
+        "bleu": 37.53708225093938,
+        "ter": 45.342706502636204
+      },
+      "mean_prompt_tokens": 6841.56,
+      "mean_completion_tokens": 85.88,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 1.81774,
+      "provider_counts": {
+        "Google": 25
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 25
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "gold_01": {
+      "chrf": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 2.181179504225888,
+        "sd_difference": 9.702725363817395,
+        "standard_error": 1.940545072763479,
+        "ci_low": -1.70406944659563,
+        "ci_high": 5.789444247431207,
+        "bootstrap_two_sided_p": 0.25548722563871806,
+        "probability_mean_leq_zero": 0.1277,
+        "probability_within_practical_band": 0.212,
+        "observed_mde_80pct_power": 5.433526203737741,
+        "holm_adjusted_p": 0.5399730013499325
+      },
+      "bleu": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 5.380066730174141,
+        "sd_difference": 9.67845664290435,
+        "standard_error": 1.9356913285808701,
+        "ci_low": 1.8239458419805124,
+        "ci_high": 9.269437843232337,
+        "bootstrap_two_sided_p": 0.00199990000499975,
+        "probability_mean_leq_zero": 0.00095,
+        "probability_within_practical_band": 0.0068,
+        "observed_mde_80pct_power": 5.4199357200264355
+      },
+      "ter": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -4.021470794603375,
+        "sd_difference": 11.875739021644058,
+        "standard_error": 2.3751478043288117,
+        "ci_low": -8.4184013615339,
+        "ci_high": 0.6719010293348621,
+        "bootstrap_two_sided_p": 0.09059547022648867,
+        "probability_mean_leq_zero": 0.95475,
+        "probability_within_practical_band": 0.07815,
+        "observed_mde_80pct_power": 6.650413852120673
+      },
+      "capped_word_edits": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.12,
+        "sd_difference": 2.4886408606573456,
+        "standard_error": 0.49772817213146914,
+        "ci_low": -2.08,
+        "ci_high": -0.16,
+        "bootstrap_two_sided_p": 0.024098795060246987,
+        "probability_mean_leq_zero": 0.9904,
+        "probability_within_practical_band": 0.3922,
+        "observed_mde_80pct_power": 1.3936388819681134
+      }
+    },
+    "gold_02": {
+      "chrf": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 3.671364112592327,
+        "sd_difference": 8.70778855616576,
+        "standard_error": 1.741557711233152,
+        "ci_low": 0.3894958457737872,
+        "ci_high": 7.090472619734069,
+        "bootstrap_two_sided_p": 0.027798610069496524,
+        "probability_mean_leq_zero": 0.01385,
+        "probability_within_practical_band": 0.05385,
+        "observed_mde_80pct_power": 4.8763615914528256,
+        "holm_adjusted_p": 0.19459027048647567
+      },
+      "bleu": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 5.3488657571750045,
+        "sd_difference": 13.627290123158748,
+        "standard_error": 2.7254580246317497,
+        "ci_low": 0.1154070382941451,
+        "ci_high": 10.596624900902807,
+        "bootstrap_two_sided_p": 0.045797710114494274,
+        "probability_mean_leq_zero": 0.02285,
+        "probability_within_practical_band": 0.04005,
+        "observed_mde_80pct_power": 7.631282468968898
+      },
+      "ter": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -7.427693479278745,
+        "sd_difference": 16.613825856075003,
+        "standard_error": 3.322765171215001,
+        "ci_low": -14.054375537509408,
+        "ci_high": -1.3219049155509968,
+        "bootstrap_two_sided_p": 0.015799210039498024,
+        "probability_mean_leq_zero": 0.99215,
+        "probability_within_practical_band": 0.01655,
+        "observed_mde_80pct_power": 9.303742479402
+      },
+      "capped_word_edits": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.76,
+        "sd_difference": 3.2822756333576457,
+        "standard_error": 0.6564551266715292,
+        "ci_low": -3.12,
+        "ci_high": -0.6,
+        "bootstrap_two_sided_p": 0.00119994000299985,
+        "probability_mean_leq_zero": 0.99975,
+        "probability_within_practical_band": 0.1093,
+        "observed_mde_80pct_power": 1.8380743546802816
+      }
+    },
+    "gold_05": {
+      "chrf": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 2.352822265244464,
+        "sd_difference": 11.206455330297224,
+        "standard_error": 2.241291066059445,
+        "ci_low": -1.9891861044988615,
+        "ci_high": 6.603724010362656,
+        "bootstrap_two_sided_p": 0.2844857757112144,
+        "probability_mean_leq_zero": 0.1422,
+        "probability_within_practical_band": 0.2014,
+        "observed_mde_80pct_power": 6.275614984966445,
+        "holm_adjusted_p": 0.5399730013499325
+      },
+      "bleu": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 1.9119817741692071,
+        "sd_difference": 19.033233682659766,
+        "standard_error": 3.8066467365319534,
+        "ci_low": -5.878887308097411,
+        "ci_high": 8.745712470532764,
+        "bootstrap_two_sided_p": 0.5927703614819259,
+        "probability_mean_leq_zero": 0.29635,
+        "probability_within_practical_band": 0.1762,
+        "observed_mde_80pct_power": 10.658610862289468
+      },
+      "ter": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -4.620804421678112,
+        "sd_difference": 19.993230706881,
+        "standard_error": 3.9986461413762,
+        "ci_low": -12.247880955842554,
+        "ci_high": 3.1986268738755106,
+        "bootstrap_two_sided_p": 0.23938803059847008,
+        "probability_mean_leq_zero": 0.88035,
+        "probability_within_practical_band": 0.10135,
+        "observed_mde_80pct_power": 11.19620919585336
+      },
+      "capped_word_edits": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.2,
+        "sd_difference": 3.476108935769035,
+        "standard_error": 0.695221787153807,
+        "ci_low": -2.56,
+        "ci_high": 0.12,
+        "bootstrap_two_sided_p": 0.08039598020098995,
+        "probability_mean_leq_zero": 0.96565,
+        "probability_within_practical_band": 0.38025,
+        "observed_mde_80pct_power": 1.9466210040306595
+      }
+    },
+    "gold_10": {
+      "chrf": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 3.060107910671084,
+        "sd_difference": 11.330289758372356,
+        "standard_error": 2.266057951674471,
+        "ci_low": -1.4397405948473434,
+        "ci_high": 7.26003568397596,
+        "bootstrap_two_sided_p": 0.1791910404479776,
+        "probability_mean_leq_zero": 0.08955,
+        "probability_within_practical_band": 0.14075,
+        "observed_mde_80pct_power": 6.344962264688519,
+        "holm_adjusted_p": 0.5399730013499325
+      },
+      "bleu": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 3.2170361409040855,
+        "sd_difference": 18.25642345244448,
+        "standard_error": 3.651284690488896,
+        "ci_low": -4.2336613192262265,
+        "ci_high": 9.890538344991706,
+        "bootstrap_two_sided_p": 0.35928203589820507,
+        "probability_mean_leq_zero": 0.1796,
+        "probability_within_practical_band": 0.137,
+        "observed_mde_80pct_power": 10.223597133368909
+      },
+      "ter": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -6.2937866871919335,
+        "sd_difference": 17.793100279474434,
+        "standard_error": 3.558620055894887,
+        "ci_low": -13.35915035374955,
+        "ci_high": 0.1904590355651717,
+        "bootstrap_two_sided_p": 0.056597170141492924,
+        "probability_mean_leq_zero": 0.97175,
+        "probability_within_practical_band": 0.0441,
+        "observed_mde_80pct_power": 9.964136156505683
+      },
+      "capped_word_edits": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.52,
+        "sd_difference": 3.2547401329957717,
+        "standard_error": 0.6509480265991543,
+        "ci_low": -2.8,
+        "ci_high": -0.32,
+        "bootstrap_two_sided_p": 0.013899305034748262,
+        "probability_mean_leq_zero": 0.99415,
+        "probability_within_practical_band": 0.19855,
+        "observed_mde_80pct_power": 1.8226544744776318
+      }
+    },
+    "gold_15": {
+      "chrf": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 3.6769328779768977,
+        "sd_difference": 12.407321512325112,
+        "standard_error": 2.4814643024650223,
+        "ci_low": -1.0458379003138416,
+        "ci_high": 8.417081971603473,
+        "bootstrap_two_sided_p": 0.12769361531923404,
+        "probability_mean_leq_zero": 0.0638,
+        "probability_within_practical_band": 0.1073,
+        "observed_mde_80pct_power": 6.948100046902061,
+        "holm_adjusted_p": 0.5399730013499325
+      },
+      "bleu": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 3.881815688566613,
+        "sd_difference": 18.814259960660795,
+        "standard_error": 3.762851992132159,
+        "ci_low": -3.776118526584023,
+        "ci_high": 10.666977778147116,
+        "bootstrap_two_sided_p": 0.29218539073046346,
+        "probability_mean_leq_zero": 0.14605,
+        "probability_within_practical_band": 0.11655,
+        "observed_mde_80pct_power": 10.535985577970045
+      },
+      "ter": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -8.485009022135909,
+        "sd_difference": 19.300165318616116,
+        "standard_error": 3.860033063723223,
+        "ci_low": -16.160269848733343,
+        "ci_high": -1.334713902040019,
+        "bootstrap_two_sided_p": 0.01929903504824759,
+        "probability_mean_leq_zero": 0.9904,
+        "probability_within_practical_band": 0.01565,
+        "observed_mde_80pct_power": 10.808092578425024
+      },
+      "capped_word_edits": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.88,
+        "sd_difference": 3.257299494980466,
+        "standard_error": 0.6514598989960932,
+        "ci_low": -3.2,
+        "ci_high": -0.68,
+        "bootstrap_two_sided_p": 0.00119994000299985,
+        "probability_mean_leq_zero": 0.9996,
+        "probability_within_practical_band": 0.0737,
+        "observed_mde_80pct_power": 1.824087717189061
+      }
+    },
+    "gold_20": {
+      "chrf": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 3.449026474334317,
+        "sd_difference": 10.586026909570752,
+        "standard_error": 2.1172053819141503,
+        "ci_low": -0.8034200838620471,
+        "ci_high": 7.238687560873858,
+        "bootstrap_two_sided_p": 0.1079946002699865,
+        "probability_mean_leq_zero": 0.05395,
+        "probability_within_practical_band": 0.1003,
+        "observed_mde_80pct_power": 5.92817506935962,
+        "holm_adjusted_p": 0.5399730013499325
+      },
+      "bleu": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 4.463521013123117,
+        "sd_difference": 16.271024118055678,
+        "standard_error": 3.2542048236111354,
+        "ci_low": -2.4230964782493145,
+        "ci_high": 10.227788895968343,
+        "bootstrap_two_sided_p": 0.1814909254537273,
+        "probability_mean_leq_zero": 0.0907,
+        "probability_within_practical_band": 0.09035,
+        "observed_mde_80pct_power": 9.111773506111179
+      },
+      "ter": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -8.383205715852775,
+        "sd_difference": 17.454728333073845,
+        "standard_error": 3.490945666614769,
+        "ci_low": -15.300781211356638,
+        "ci_high": -1.9598937728937922,
+        "bootstrap_two_sided_p": 0.008999550022498875,
+        "probability_mean_leq_zero": 0.99555,
+        "probability_within_practical_band": 0.01035,
+        "observed_mde_80pct_power": 9.774647866521352
+      },
+      "capped_word_edits": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.68,
+        "sd_difference": 2.8971250116854352,
+        "standard_error": 0.579425002337087,
+        "ci_low": -2.84,
+        "ci_high": -0.6,
+        "bootstrap_two_sided_p": 0.0020998950052497373,
+        "probability_mean_leq_zero": 0.9994,
+        "probability_within_practical_band": 0.10835,
+        "observed_mde_80pct_power": 1.6223900065438435
+      }
+    },
+    "gold_30": {
+      "chrf": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 4.06227144919435,
+        "sd_difference": 10.503768693682156,
+        "standard_error": 2.1007537387364312,
+        "ci_low": -0.26541859310541316,
+        "ci_high": 7.8724092200472295,
+        "bootstrap_two_sided_p": 0.06379681015949203,
+        "probability_mean_leq_zero": 0.03185,
+        "probability_within_practical_band": 0.0653,
+        "observed_mde_80pct_power": 5.882110468462007,
+        "holm_adjusted_p": 0.3827808609569522
+      },
+      "bleu": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 4.505965913224305,
+        "sd_difference": 14.795311431253092,
+        "standard_error": 2.959062286250618,
+        "ci_low": -1.870126011045306,
+        "ci_high": 9.400972816693287,
+        "bootstrap_two_sided_p": 0.14139293035348233,
+        "probability_mean_leq_zero": 0.07065,
+        "probability_within_practical_band": 0.0758,
+        "observed_mde_80pct_power": 8.28537440150173
+      },
+      "ter": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -8.775575811496115,
+        "sd_difference": 16.252303012289364,
+        "standard_error": 3.250460602457873,
+        "ci_low": -15.212710908793923,
+        "ci_high": -2.7119403746159105,
+        "bootstrap_two_sided_p": 0.005699715014249288,
+        "probability_mean_leq_zero": 0.9972,
+        "probability_within_practical_band": 0.0053,
+        "observed_mde_80pct_power": 9.101289686882044
+      },
+      "capped_word_edits": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.76,
+        "sd_difference": 2.947880594596735,
+        "standard_error": 0.589576118919347,
+        "ci_low": -2.92,
+        "ci_high": -0.68,
+        "bootstrap_two_sided_p": 0.0014999250037498126,
+        "probability_mean_leq_zero": 0.9994,
+        "probability_within_practical_band": 0.0838,
+        "observed_mde_80pct_power": 1.6508131329741715
+      }
+    },
+    "gold_50": {
+      "chrf": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 4.8001764243456515,
+        "sd_difference": 7.212334353716785,
+        "standard_error": 1.442466870743357,
+        "ci_low": 2.0410127728393035,
+        "ci_high": 7.651428405111592,
+        "bootstrap_two_sided_p": 0.0006999650017499125,
+        "probability_mean_leq_zero": 0.0003,
+        "probability_within_practical_band": 0.00365,
+        "observed_mde_80pct_power": 4.038907238081399,
+        "holm_adjusted_p": 0.0055997200139993
+      },
+      "bleu": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": 4.999771697568878,
+        "sd_difference": 9.724556163744843,
+        "standard_error": 1.9449112327489686,
+        "ci_low": 1.3682796556605508,
+        "ci_high": 8.785516098597919,
+        "bootstrap_two_sided_p": 0.008299585020748963,
+        "probability_mean_leq_zero": 0.0041,
+        "probability_within_practical_band": 0.0156,
+        "observed_mde_80pct_power": 5.445751451697111
+      },
+      "ter": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -8.480358478205604,
+        "sd_difference": 14.527068828794624,
+        "standard_error": 2.905413765758925,
+        "ci_low": -14.32194345558213,
+        "ci_high": -3.1962551052977104,
+        "bootstrap_two_sided_p": 0.0012999350032498376,
+        "probability_mean_leq_zero": 0.9994,
+        "probability_within_practical_band": 0.00225,
+        "observed_mde_80pct_power": 8.13515854412499
+      },
+      "capped_word_edits": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 25,
+        "mean_difference": -1.68,
+        "sd_difference": 2.8971250116854352,
+        "standard_error": 0.579425002337087,
+        "ci_low": -2.84,
+        "ci_high": -0.64,
+        "bootstrap_two_sided_p": 0.0010999450027498626,
+        "probability_mean_leq_zero": 0.9997,
+        "probability_within_practical_band": 0.1037,
+        "observed_mde_80pct_power": 1.6223900065438435
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

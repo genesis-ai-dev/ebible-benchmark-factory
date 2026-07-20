@@ -1,0 +1,794 @@
+{
+  "baseline_arm": "gold_00",
+  "primary_metric": "chrf",
+  "conditions": {
+    "gold_00": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_01": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_02": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_05": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_10": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_15": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_20": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_30": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    },
+    "gold_50": {
+      "count": 5,
+      "failures": 5,
+      "format_contract_failures": 5,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 27.0,
+      "mean_capped_word_edits": 27.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 5
+      },
+      "actual_model_counts": {
+        "": 5
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "gold_01": {
+      "chrf": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_01",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_02": {
+      "chrf": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_02",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_05": {
+      "chrf": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_05",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_10": {
+      "chrf": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_10",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_15": {
+      "chrf": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_15",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_20": {
+      "chrf": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_20",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_30": {
+      "chrf": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_30",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    },
+    "gold_50": {
+      "chrf": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0,
+        "holm_adjusted_p": 1.0
+      },
+      "bleu": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "ter": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      },
+      "capped_word_edits": {
+        "treatment": "gold_50",
+        "baseline": "gold_00",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 5,
+        "mean_difference": 0.0,
+        "sd_difference": 0.0,
+        "standard_error": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_two_sided_p": 1.0,
+        "probability_mean_leq_zero": 1.0,
+        "probability_within_practical_band": 1.0,
+        "observed_mde_80pct_power": 0.0
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}
