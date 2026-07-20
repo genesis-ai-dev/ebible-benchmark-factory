@@ -1,0 +1,40 @@
+schema_version: 1
+name: retrieval-strategies
+question: "Does branching BM25 improve downstream translation over plain BM25 or random approved examples?"
+decision: "Which retrieval strategy should supply globally relevant approved examples."
+hypothesis: "Branching BM25 improves paired mean chrF++ over both alternatives."
+baseline_arm: branching
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: Swahili
+
+sampling:
+  sample_size: 100
+  approved_pool_size: 619
+  seed: 7
+  window_seed: 211
+  history_length: 5
+  minimum_source_words: 4
+
+retrieval:
+  examples: 10
+  coverage_weight: 0.5
+
+execution:
+  model: qwen/qwen3.5-9b
+  temperature: 0.0
+  max_tokens: 500
+  workers: 8
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  confirmation_required: true

@@ -1,0 +1,41 @@
+schema_version: 1
+name: prompt-ab
+question: "Does an explicit source-grounding instruction improve translation quality?"
+decision: "Whether to include the extra grounding instruction in production prompts."
+hypothesis: "The grounding instruction improves paired mean chrF++."
+baseline_arm: standard
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: Swahili
+
+sampling:
+  sample_size: 100
+  approved_pool_size: 619
+  seed: 7
+  evaluation_seed: 211
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  examples: 10
+  coverage_weight: 0.5
+
+execution:
+  model: qwen/qwen3.5-9b
+  temperature: 0.0
+  max_tokens: 500
+  workers: 8
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  confirmation_required: true

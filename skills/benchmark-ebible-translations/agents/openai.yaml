@@ -1,0 +1,4 @@
+interface:
+  display_name: "eBible Benchmark Factory"
+  short_description: "Design and run rigorous translation benchmarks"
+  default_prompt: "Use $benchmark-ebible-translations to design and run a paired benchmark for my translation idea."

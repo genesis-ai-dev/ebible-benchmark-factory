@@ -1,0 +1,191 @@
+"""Command-line interface for creating, validating, running, and finding benchmarks."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import sys
+from pathlib import Path
+
+from . import __version__
+from .corpus import CorpusPair
+from .experiment import load_experiment, validate_trials
+from .factory import scaffold_benchmark
+from .providers import OpenRouterProvider
+from .runner import BenchmarkRunner
+from .storage import ResultRegistry, RunStore
+
+
+def _print_validation(report: dict) -> None:
+    print(
+        f"Validated {report['trial_count']} trials across "
+        f"{report['unit_count']} units and {len(report['arms'])} arms"
+    )
+    print("Arms: " + ", ".join(report["arms"]))
+    for warning in report["warnings"]:
+        print(f"WARNING: {warning}")
+    for error in report["errors"]:
+        print(f"ERROR: {error}")
+
+
+def command_new(args) -> int:
+    path = scaffold_benchmark(args.name, args.destination, question=args.question)
+    print(path)
+    return 0
+
+
+def command_validate(args) -> int:
+    _, context, trials = load_experiment(args.benchmark)
+    report = validate_trials(context, trials)
+    _print_validation(report)
+    return 2 if report["errors"] else 0
+
+
+def _trial_signature(trials, plan_signature: str, smoke: int | None) -> str:
+    payload = {
+        "plan_signature": plan_signature,
+        "smoke": smoke,
+        "trials": [trial.to_dict() for trial in trials],
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def command_run(args) -> int:
+    if not args.yes:
+        print("Refusing paid model calls without --yes. Run validate first and obtain cost approval.")
+        return 2
+    plan, context, trials = load_experiment(args.benchmark)
+    validation = validate_trials(context, trials)
+    _print_validation(validation)
+    if validation["errors"]:
+        return 2
+    if args.smoke:
+        units = sorted({trial.unit_id for trial in trials})[: args.smoke]
+        trials = [trial for trial in trials if trial.unit_id in units]
+        print(f"Smoke run: {len(units)} paired units, {len(trials)} calls")
+    execution = plan.data["execution"]
+    signature = _trial_signature(trials, plan.signature, args.smoke)
+    if args.resume:
+        store = RunStore.open(args.resume)
+        if store.manifest.get("trial_signature") != signature:
+            raise ValueError("Resume run does not match the current plan and prompts")
+    else:
+        manifest = {
+            **context.manifest_fragment(),
+            "trial_signature": signature,
+            "benchmark_module": str(Path(args.benchmark).expanduser().resolve()),
+            "factory_version": __version__,
+            "python_version": platform.python_version(),
+            "validation": validation,
+            "smoke_units": args.smoke,
+        }
+        store = RunStore.create(args.results_root, str(plan.data["name"]), signature, manifest)
+    provider = OpenRouterProvider(
+        provider_sort=args.provider_sort,
+        reasoning_enabled=args.reasoning,
+    )
+    runner = BenchmarkRunner(
+        provider,
+        store,
+        workers=args.workers or int(execution.get("workers", 8)),
+        retries=int(execution.get("retries", 4)),
+        bootstrap_samples=int(plan.data.get("inference", {}).get("bootstrap_samples", 20_000)),
+        practical_margin=float(
+            plan.data.get("practical_effect", plan.data.get("practical_effect_chrf", 2.0))
+        ),
+    )
+    rows = runner.run(trials, seed=int(plan.data["sampling"]["seed"]))
+    summary = runner.summarize(
+        rows,
+        baseline_arm=str(plan.data["baseline_arm"]),
+        primary_metric=str(plan.data["primary_metric"]),
+        seed=int(plan.data["sampling"]["seed"]),
+    )
+    report = runner.report(summary, str(plan.data["question"]), str(plan.data["decision"]))
+    store.finish(summary, report)
+    print(f"Run complete: {store.run_dir}")
+    return 0
+
+
+def command_runs(args) -> int:
+    rows = ResultRegistry(Path(args.results_root).expanduser().resolve()).list(args.limit)
+    if not rows:
+        print("No registered runs")
+        return 0
+    for row in rows:
+        print(
+            f"{row['created_at']}  {row['status']:<8}  {row['benchmark_name']:<28} "
+            f"{row['model'] or '':<28} {row['path']}"
+        )
+    return 0
+
+
+def command_inspect_corpus(args) -> int:
+    corpus = CorpusPair.load(args.source, args.target, args.vrefs)
+    print(
+        json.dumps(
+            {
+                "source": str(corpus.source_path),
+                "target": str(corpus.target_path),
+                "line_count": corpus.line_count,
+                "valid_pair_count": corpus.valid_pair_count,
+                **corpus.hashes(),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ebiblebench", description="eBible benchmark factory")
+    parser.add_argument("--version", action="version", version=__version__)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    new = commands.add_parser("new", help="scaffold a benchmark")
+    new.add_argument("name")
+    new.add_argument("--destination", type=Path, default=Path("benchmarks"))
+    new.add_argument("--question")
+    new.set_defaults(function=command_new)
+
+    validate = commands.add_parser("validate", help="build and audit all planned trials")
+    validate.add_argument("benchmark", type=Path)
+    validate.set_defaults(function=command_validate)
+
+    run = commands.add_parser("run", help="execute a validated benchmark")
+    run.add_argument("benchmark", type=Path)
+    run.add_argument("--results-root", type=Path, default=Path("runs"))
+    run.add_argument("--resume", type=Path)
+    run.add_argument("--smoke", type=int)
+    run.add_argument("--workers", type=int)
+    run.add_argument("--provider-sort", default="throughput")
+    run.add_argument("--reasoning", action="store_true")
+    run.add_argument("--yes", action="store_true", help="confirm paid model calls")
+    run.set_defaults(function=command_run)
+
+    runs = commands.add_parser("runs", help="list stored runs")
+    runs.add_argument("--results-root", type=Path, default=Path("runs"))
+    runs.add_argument("--limit", type=int, default=50)
+    runs.set_defaults(function=command_runs)
+
+    inspect = commands.add_parser("inspect-corpus", help="validate an aligned corpus pair")
+    inspect.add_argument("source", type=Path)
+    inspect.add_argument("target", type=Path)
+    inspect.add_argument("--vrefs", type=Path)
+    inspect.set_defaults(function=command_inspect_corpus)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    try:
+        raise SystemExit(args.function(args))
+    except (ValueError, FileNotFoundError, FileExistsError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+
+
+if __name__ == "__main__":
+    main()

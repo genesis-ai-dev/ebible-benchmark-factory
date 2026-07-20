@@ -1,0 +1,226 @@
+"""Load benchmark modules and construct deterministic experiment context."""
+
+from __future__ import annotations
+
+import importlib.util
+from dataclasses import dataclass
+from pathlib import Path
+from types import ModuleType
+from typing import Callable, Iterable, Sequence
+
+from .corpus import CorpusPair
+from .models import TrialSpec
+from .plan import ResearchPlan
+from .prompts import flatten_messages
+from .retrieval import BM25Retriever, BranchingBM25, RandomRetriever, SearchResult
+from .sampling import (
+    PassageWindow,
+    sample_approved_pool,
+    sample_evaluation_indices,
+    sample_passage_windows,
+)
+
+
+@dataclass(frozen=True)
+class EvaluationUnit:
+    unit_number: int
+    target_index: int
+    history_indices: tuple[int, ...] = ()
+
+    @property
+    def unit_id(self) -> str:
+        return f"line-{self.target_index + 1:05d}"
+
+
+class ExperimentContext:
+    def __init__(self, plan: ResearchPlan):
+        self.plan = plan
+        source = plan.corpus_path("source_file")
+        target = plan.corpus_path("target_file")
+        references = plan.corpus_path("verse_reference_file")
+        assert source is not None and target is not None
+        missing = [str(path) for path in (source, target) if not path.exists()]
+        if references is not None and not references.exists():
+            missing.append(str(references))
+        if missing:
+            raise FileNotFoundError(
+                "Corpus files are missing. Set EBIBLE_CORPUS_DIR or edit the plan:\n"
+                + "\n".join(missing)
+            )
+        self.corpus = CorpusPair.load(source, target, references)
+        sampling = plan.data["sampling"]
+        self.approved_pool = sample_approved_pool(
+            self.corpus,
+            int(sampling["approved_pool_size"]),
+            int(sampling["seed"]),
+        )
+        history_length = int(sampling.get("history_length", 0))
+        sample_size = int(sampling["sample_size"])
+        minimum_words = int(sampling.get("minimum_source_words", 4))
+        if history_length:
+            if references is None:
+                raise ValueError(
+                    "Passage-context sampling requires corpus.verse_reference_file "
+                    "to prevent cross-chapter windows"
+                )
+            windows = sample_passage_windows(
+                self.corpus,
+                sample_size,
+                history_length,
+                int(sampling.get("window_seed", sampling["seed"] + 1)),
+                excluded_indices=self.approved_pool,
+                minimum_source_words=minimum_words,
+                require_same_chapter=True,
+            )
+            self.units = tuple(
+                EvaluationUnit(
+                    unit_number=window.unit_number,
+                    target_index=window.target_index,
+                    history_indices=window.history_indices,
+                )
+                for window in windows
+            )
+        else:
+            indices = sample_evaluation_indices(
+                self.corpus,
+                sample_size,
+                int(sampling.get("evaluation_seed", sampling["seed"] + 1)),
+                excluded_indices=self.approved_pool,
+                minimum_source_words=minimum_words,
+            )
+            self.units = tuple(
+                EvaluationUnit(number, index) for number, index in enumerate(indices)
+            )
+        self._retrievers = {
+            "branching": BranchingBM25(
+                self.corpus,
+                coverage_weight=float(plan.data.get("retrieval", {}).get("coverage_weight", 0.5)),
+            ),
+            "bm25": BM25Retriever(self.corpus),
+            "random": RandomRetriever(self.corpus, seed=int(sampling["seed"])),
+        }
+
+    def retriever(self, name: str = "branching"):
+        try:
+            return self._retrievers[name]
+        except KeyError as exc:
+            raise ValueError(f"Unknown retriever {name!r}; choose {sorted(self._retrievers)}") from exc
+
+    def retrieve(
+        self, unit: EvaluationUnit, count: int, strategy: str = "branching"
+    ) -> list[SearchResult]:
+        if count == 0:
+            return []
+        return self.retriever(strategy).search_by_index(
+            unit.target_index,
+            count,
+            allowed_indices=self.approved_pool,
+        )
+
+    def manifest_fragment(self) -> dict:
+        return {
+            "plan": self.plan.to_dict(),
+            "plan_signature": self.plan.signature,
+            "corpus": {
+                "source_file": str(self.corpus.source_path),
+                "target_file": str(self.corpus.target_path),
+                "line_count": self.corpus.line_count,
+                "valid_pair_count": self.corpus.valid_pair_count,
+                **self.corpus.hashes(),
+            },
+            "approved_pool_indices": sorted(self.approved_pool),
+            "evaluation_units": [
+                {
+                    "unit_id": unit.unit_id,
+                    "target_index": unit.target_index,
+                    "history_indices": list(unit.history_indices),
+                }
+                for unit in self.units
+            ],
+        }
+
+
+def _load_module(path: Path) -> ModuleType:
+    spec = importlib.util.spec_from_file_location(
+        f"ebiblebench_generated_{path.parent.name.replace('-', '_')}", path
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load benchmark module: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_experiment(
+    benchmark_path: str | Path,
+) -> tuple[ResearchPlan, ExperimentContext, list[TrialSpec]]:
+    path = Path(benchmark_path).expanduser().resolve()
+    if path.is_dir():
+        module_path = path / "benchmark.py"
+        plan_path = path / "plan.yaml"
+    else:
+        module_path = path
+        plan_path = path.parent / "plan.yaml"
+    plan = ResearchPlan.load(plan_path)
+    context = ExperimentContext(plan)
+    module = _load_module(module_path)
+    builder: Callable[[ExperimentContext], Sequence[TrialSpec]] | None = getattr(
+        module, "build_trials", None
+    )
+    if builder is None:
+        raise AttributeError(f"{module_path} must define build_trials(context)")
+    trials = list(builder(context))
+    return plan, context, trials
+
+
+def validate_trials(
+    context: ExperimentContext, trials: Iterable[TrialSpec]
+) -> dict[str, list[str] | int | dict]:
+    rows = list(trials)
+    errors: list[str] = []
+    warnings: list[str] = []
+    ids = [trial.trial_id for trial in rows]
+    if len(ids) != len(set(ids)):
+        errors.append("trial_id values are not unique")
+    arms = sorted({trial.arm for trial in rows})
+    if len(arms) < 2:
+        errors.append("A comparative benchmark needs at least two arms")
+    units_by_arm = {
+        arm: {trial.unit_id for trial in rows if trial.arm == arm} for arm in arms
+    }
+    if units_by_arm and len({frozenset(units) for units in units_by_arm.values()}) != 1:
+        errors.append("Arms do not contain identical paired unit IDs")
+    targets_by_unit: dict[str, tuple[str, str]] = {}
+    direct_reference_mentions = 0
+    for trial in rows:
+        prompt = flatten_messages(trial.messages)
+        if trial.source_text not in prompt:
+            errors.append(f"{trial.trial_id}: final source text is missing")
+        previous = targets_by_unit.setdefault(
+            trial.unit_id, (trial.source_text, trial.reference_text)
+        )
+        if previous != (trial.source_text, trial.reference_text):
+            errors.append(f"{trial.unit_id}: source/reference differs across arms")
+        target_index = trial.metadata.get("target_index")
+        example_indices = set(trial.metadata.get("example_indices", []))
+        if target_index in example_indices:
+            errors.append(f"{trial.trial_id}: evaluation line appears in retrieved examples")
+        if not example_indices.issubset(context.approved_pool):
+            errors.append(f"{trial.trial_id}: retrieved example outside approved pool")
+        if len(trial.reference_text) >= 12 and trial.reference_text in prompt:
+            direct_reference_mentions += 1
+    if direct_reference_mentions:
+        warnings.append(
+            f"{direct_reference_mentions} prompts contain text exactly equal to their reference; "
+            "inspect whether these are legitimate duplicate verses or leakage"
+        )
+    expected = len(context.units) * len(arms)
+    if len(rows) != expected:
+        errors.append(f"Expected {expected} paired trials, found {len(rows)}")
+    return {
+        "trial_count": len(rows),
+        "unit_count": len({trial.unit_id for trial in rows}),
+        "arms": arms,
+        "errors": errors,
+        "warnings": warnings,
+    }

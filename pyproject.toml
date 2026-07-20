@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ebible-benchmark-factory"
+version = "0.1.0"
+description = "A benchmark factory for eBible translation techniques and models"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "eBible Benchmark Factory contributors"}]
+dependencies = [
+  "numpy>=1.26",
+  "openai>=1.30",
+  "python-dotenv>=1.0",
+  "PyYAML>=6.0",
+  "sacrebleu>=2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.2"]
+
+[project.scripts]
+ebiblebench = "ebiblebench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
