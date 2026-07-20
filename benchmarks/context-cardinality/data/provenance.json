@@ -1,0 +1,26 @@
+{
+  "policy": "Use the shared 619-item legacy gold pool for retrieval. Exclude that pool plus every history, test, passage-window, and evaluation target used by the three named prior studies.",
+  "inputs": {
+    "draft_contamination": {
+      "file": "draft_contamination_eng-engULB_swh-swhulb_20260714_125743.json",
+      "sha256": "4e8bca9b592abb7a5e75a5e16e19c8f846302a3feb5c61103b6ba360240cab79"
+    },
+    "passage_context": {
+      "file": "passage_context_prompting_eng-engULB_swh-swhulb_20260714_150642.json",
+      "sha256": "a4f68e438deb64118009fb51d631752b680b88e58e56c4d58cf03a044d9451ca"
+    },
+    "corrigibility_manifest": {
+      "file": "manifest.json",
+      "sha256": "8fd03cdf5803aaf3980b82dec20a77d7b377a02964f4685fed3eccf00723dc99"
+    }
+  },
+  "component_counts": {
+    "approved_pool": 619,
+    "draft_history": 200,
+    "draft_tests": 120,
+    "passage_history": 500,
+    "passage_targets": 100,
+    "corrigibility_targets": 120,
+    "excluded_union": 1651
+  }
+}

@@ -1,5 +1,10 @@
 # Research contract: context corrigibility
 
+> Naming clarification: this experiment measures the value of correcting raw
+> example targets while holding the example count at 15. It does **not** test
+> context cardinality. The all-gold example-count curve is the separate
+> [`context-cardinality`](../context-cardinality) benchmark.
+
 ## Decision
 
 Should unverified machine drafts be admitted as reusable translation examples,

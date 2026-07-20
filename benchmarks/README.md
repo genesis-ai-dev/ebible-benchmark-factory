@@ -11,5 +11,7 @@ then validate it before making model calls.
   random negative control using identical passages and prompt structure.
 - `context-corrigibility`: measure how future translation changes as a fixed
   bank of unverified draft examples is progressively corrected to gold.
+- `context-cardinality`: measure the quality and prompt-cost curve for nested
+  sets of 0 through 50 retrieved examples whose source and target are all gold.
 
 All corpus paths use `EBIBLE_CORPUS_DIR`; no corpus or API credential is bundled.
