@@ -1,0 +1,206 @@
+schema_version: 1
+name: low-resource-panel
+question: "Across a diverse panel of underrepresented target languages, which inexpensive model translates best, and how much do ten retrieved gold examples help?"
+decision: "Choose a low-cost default model and decide whether production prompts should include ten approved examples for low-resource translation projects."
+hypothesis: "Ten approved examples improve every model on average, but the best model and size of the gain vary by language."
+baseline_arm: qwen_k00
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  # ExperimentContext bootstraps the shared indices from this first panel target.
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/bzd-bzdNTpo.txt"
+    - "${EBIBLE_CORPUS_DIR}/arl-arlNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/aai-aai.txt"
+    - "${EBIBLE_CORPUS_DIR}/dgr-dgrDOGNT.txt"
+
+languages:
+  source: English
+
+language_panel:
+  - code: usa
+    name: Usarufa
+    target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    glottocode: usar1243
+    family: Nuclear Trans New Guinea
+    macroarea: Papunesia
+    countries: [PG]
+    script: Latin
+  - code: mpj
+    name: Martu Wangka
+    target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    glottocode: mart1256
+    family: Pama-Nyungan
+    macroarea: Australia
+    countries: [AU]
+    script: Latin
+  - code: kgk
+    name: Kaiwá
+    target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    glottocode: kaiw1246
+    family: Tupian
+    macroarea: South America
+    countries: [AR, BR, PY]
+    script: Latin
+  - code: tzo
+    name: Tzotzil
+    target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    glottocode: tzot1259
+    family: Mayan
+    macroarea: North America
+    countries: [MX]
+    script: Latin
+  - code: bzd
+    name: Bribri
+    target_file: "${EBIBLE_CORPUS_DIR}/bzd-bzdNTpo.txt"
+    glottocode: brib1243
+    family: Chibchan
+    macroarea: North America
+    countries: [CR, PA]
+    script: Latin
+  - code: arl
+    name: Arabela
+    target_file: "${EBIBLE_CORPUS_DIR}/arl-arlNT.txt"
+    glottocode: arab1268
+    family: Zaparoan
+    macroarea: South America
+    countries: [PE]
+    script: Latin
+  - code: wbi
+    name: Vwanji
+    target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+    glottocode: vwan1235
+    family: Atlantic-Congo
+    macroarea: Africa
+    countries: [TZ]
+    script: Latin
+  - code: aii
+    name: Assyrian Neo-Aramaic
+    target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    glottocode: assy1241
+    family: Afro-Asiatic
+    macroarea: Eurasia
+    countries: [IQ, IR, SY, TR]
+    script: Syriac
+  - code: lif
+    name: Limbu
+    target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    glottocode: limb1266
+    family: Sino-Tibetan
+    macroarea: Eurasia
+    countries: [IN, NP]
+    script: Devanagari
+  - code: gaq
+    name: Gata'
+    target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    glottocode: gata1239
+    family: Austroasiatic
+    macroarea: Eurasia
+    countries: [IN]
+    script: Odia
+  - code: aai
+    name: Arifama-Miniafia
+    target_file: "${EBIBLE_CORPUS_DIR}/aai-aai.txt"
+    glottocode: arif1239
+    family: Austronesian
+    macroarea: Papunesia
+    countries: [PG]
+    script: Latin
+  - code: dgr
+    name: Dogrib
+    target_file: "${EBIBLE_CORPUS_DIR}/dgr-dgrDOGNT.txt"
+    glottocode: dogr1252
+    family: Athabaskan-Eyak-Tlingit
+    macroarea: North America
+    countries: [CA]
+    script: Latin
+
+models:
+  - key: qwen
+    label: Qwen 3.5 9B
+    id: qwen/qwen3.5-9b
+    prompt_usd_per_million: 0.10
+    completion_usd_per_million: 0.15
+  - key: gemma
+    label: Gemma 3 27B
+    id: google/gemma-3-27b-it
+    prompt_usd_per_million: 0.10
+    completion_usd_per_million: 0.30
+  - key: mistral
+    label: Mistral Small 3.2 24B
+    id: mistralai/mistral-small-3.2-24b-instruct
+    prompt_usd_per_million: 0.10
+    completion_usd_per_million: 0.30
+
+sampling:
+  # Twenty shared source verses are used in every language; 12 × 20 = 240 units.
+  sample_size: 20
+  approved_pool_size: 600
+  approved_indices_file: data/approved_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260720
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  counts: [0, 10]
+  max_examples: 10
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+execution:
+  # Required schema default; every trial explicitly selects one panel model.
+  model: qwen/qwen3.5-9b
+  reasoning_effort: none
+  temperature: 0.0
+  max_tokens: 256
+  workers: 8
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  top_level_sampling_unit: language
+  within_language_unit: held_out_verse
+  primary_condition: 10 approved examples
+  co_primary_family: all three pairwise model contrasts at 10 examples
+  secondary_family: within-model 10-example minus zero-example effects
+  method: hierarchical paired bootstrap over languages and then verses
+  multiplicity: Holm adjustment within the three primary model contrasts
+  practical_difference_chrf: 2.0
+  confirmation_required: true
+
+cost_control:
+  planned_languages: 12
+  planned_verses_per_language: 20
+  planned_models: 3
+  planned_example_counts: 2
+  planned_api_calls: 1440
+  planned_smoke_units: 12
+  planned_smoke_calls: 72
+  estimated_total_cost_usd: 0.15
+  conservative_stop_and_review_usd: 0.50
+  catalog_checked_on: 2026-07-20
+  catalog_url: https://openrouter.ai/api/v1/models
+  catalog_snapshot_sha256: 33b9aedb2e335afdb7db718bb2f9c6db6949fa050e85cdcbce0e3982b7df2338
+
+external_provenance:
+  glottolog_release: "Glottolog CLDF snapshot retrieved 2026-07-20"
+  glottolog_url: https://github.com/glottolog/glottolog-cldf/tree/master/cldf
+  glottolog_languages_sha256: 1a50a393bc81568b656f9522be18aa4f80f38e94309ba6c863d583234adfbb89
+  flores200_url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
+  flores200_readme_sha256: 74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc
+  panel_rule: "Every ISO code is absent from FLORES-200; maximize distinct language families, macroareas, and scripts without inspecting benchmark outcomes."

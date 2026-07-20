@@ -54,6 +54,13 @@ Corpus line count is not a training-resource measure. When claiming a language
 is low-resource, use external linguistic evidence and confirm that the tested
 model's natural baseline is actually weak.
 
+Match the claim's breadth before spending for depth. A result from one language
+pair can inform only that pair; it cannot establish what works for low-resource
+translation in general. For a cross-language claim, preregister a diverse panel
+using outcome-independent resource, family, region, and script criteria, and
+treat language—not verse—as the top-level sampling and inference unit. Repeat a
+single language only when the production decision is explicitly pair-specific.
+
 ## 4. Inference
 
 Choose one primary metric. For surface-form translation in this project, use

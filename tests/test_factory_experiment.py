@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from ebiblebench.experiment import load_experiment, validate_trials
 from ebiblebench.factory import scaffold_benchmark
+from ebiblebench.models import Message, TrialSpec
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -41,6 +42,34 @@ class FactoryExperimentTests(unittest.TestCase):
             scaffold_benchmark("duplicate", temporary)
             with self.assertRaises(FileExistsError):
                 scaffold_benchmark("duplicate", temporary)
+
+    def test_target_panel_files_are_validated_and_hashed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            benchmark = scaffold_benchmark("target-panel", temporary)
+            plan_path = benchmark / "plan.yaml"
+            text = plan_path.read_text(encoding="utf-8")
+            text = text.replace("sample_size: 100", "sample_size: 2")
+            text = text.replace("approved_pool_size: 619", "approved_pool_size: 5")
+            text = text.replace("eng-engULB.txt", "source.txt")
+            text = text.replace("swh-swhulb.txt", "target.txt")
+            text = text.replace(
+                '  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"',
+                '  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"\n'
+                "  target_files:\n"
+                '    - "${EBIBLE_CORPUS_DIR}/target.txt"\n'
+                '    - "${EBIBLE_CORPUS_DIR}/source.txt"',
+            )
+            plan_path.write_text(text, encoding="utf-8")
+
+            with patch.dict(os.environ, {"EBIBLE_CORPUS_DIR": str(FIXTURES)}):
+                _, context, _ = load_experiment(benchmark)
+
+            self.assertEqual(len(context.target_panel_files), 2)
+            identities = context.manifest_fragment()["corpus"][
+                "target_panel_files"
+            ]
+            self.assertEqual(len(identities), 2)
+            self.assertTrue(all(len(row["sha256"]) == 64 for row in identities))
 
     def test_fixed_approved_pool_and_evaluation_exclusions(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -107,6 +136,46 @@ class FactoryExperimentTests(unittest.TestCase):
                 set(context.selection_files),
                 {"approved_indices", "evaluation_indices"},
             )
+
+    def test_custom_builder_can_expand_each_context_unit_by_language(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            benchmark = scaffold_benchmark("language-panel", temporary)
+            plan_path = benchmark / "plan.yaml"
+            text = plan_path.read_text(encoding="utf-8")
+            text = text.replace("sample_size: 100", "sample_size: 2")
+            text = text.replace("approved_pool_size: 619", "approved_pool_size: 5")
+            text = text.replace("eng-engULB.txt", "source.txt")
+            text = text.replace("swh-swhulb.txt", "target.txt")
+            plan_path.write_text(text, encoding="utf-8")
+
+            with patch.dict(os.environ, {"EBIBLE_CORPUS_DIR": str(FIXTURES)}):
+                _, context, _ = load_experiment(benchmark)
+
+            rows = []
+            for language in ("aaa", "bbb"):
+                for unit in context.units:
+                    record = context.corpus.record(unit.target_index)
+                    unit_id = f"{language}|{unit.unit_id}"
+                    for arm in ("zero", "ten"):
+                        rows.append(
+                            TrialSpec(
+                                trial_id=f"{arm}|{unit_id}",
+                                unit_id=unit_id,
+                                arm=arm,
+                                model="test/model",
+                                messages=(
+                                    Message("user", f"Translate: {record.source}"),
+                                ),
+                                source_text=record.source,
+                                reference_text=record.target,
+                                metadata={"target_index": unit.target_index},
+                            )
+                        )
+
+            report = validate_trials(context, rows)
+            self.assertEqual(report["unit_count"], 4)
+            self.assertEqual(report["trial_count"], 8)
+            self.assertFalse(report["errors"])
 
 
 if __name__ == "__main__":

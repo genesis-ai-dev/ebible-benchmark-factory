@@ -16,6 +16,15 @@ benchmarks for questions such as:
 - Does a target representation, script transformation, or model change help a
   genuinely low-resource language?
 
+### Claim scope before benchmark depth
+
+A single language pair can justify only a pair-specific claim. Research meant
+to guide low-resource translation in general must preregister multiple
+outcome-independently selected languages, cover diverse families/regions/scripts,
+and treat language as the top-level inferential unit. Corpus verse count is not
+a proxy for language-resource level. This rule exists specifically to prevent a
+precise English → Swahili result from being mistaken for multilingual evidence.
+
 ## What the factory standardizes
 
 - aligned one-verse-per-line corpus loading and content hashes;
@@ -141,6 +150,10 @@ objects directly while reusing `ExperimentContext` selections.
   BM25, plain BM25, and deterministic random retrieval.
 - [`context-cardinality`](benchmarks/context-cardinality) tests how translation
   quality changes across nested, all-gold retrieved-example counts from 0 to 50.
+- [`low-resource-panel`](benchmarks/low-resource-panel) is a frozen but unrun
+  12-language × 3-model screen comparing zero versus ten approved examples. It
+  is the default pattern for inexpensive claims about underrepresented-language
+  translation across languages rather than one pair.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.

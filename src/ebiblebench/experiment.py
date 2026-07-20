@@ -10,7 +10,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Callable, Iterable, Sequence
 
-from .corpus import CorpusPair, normalize_text
+from .corpus import CorpusPair, file_sha256, normalize_text
 from .models import TrialSpec
 from .plan import ResearchPlan
 from .prompts import flatten_messages
@@ -50,6 +50,35 @@ class ExperimentContext:
                 + "\n".join(missing)
             )
         self.corpus = CorpusPair.load(source, target, references)
+        self.target_panel_files: list[dict[str, str | int]] = []
+        configured_targets = plan.data["corpus"].get("target_files", [])
+        if not isinstance(configured_targets, list):
+            raise ValueError("corpus.target_files must be a list when provided")
+        seen_target_paths: set[Path] = set()
+        for configured_target in configured_targets:
+            target_path = plan.resolve_path(str(configured_target))
+            if target_path in seen_target_paths:
+                raise ValueError(
+                    f"corpus.target_files contains a duplicate: {target_path}"
+                )
+            seen_target_paths.add(target_path)
+            if not target_path.exists():
+                raise FileNotFoundError(
+                    f"Corpus target-panel file is missing: {target_path}"
+                )
+            line_count = len(target_path.read_text(encoding="utf-8").splitlines())
+            if line_count != self.corpus.line_count:
+                raise ValueError(
+                    "Target-panel line count must match the source corpus: "
+                    f"{target_path} has {line_count}, expected {self.corpus.line_count}"
+                )
+            self.target_panel_files.append(
+                {
+                    "path": str(target_path.resolve()),
+                    "line_count": line_count,
+                    "sha256": file_sha256(target_path),
+                }
+            )
         sampling = plan.data["sampling"]
         self.selection_files: dict[str, dict[str, str]] = {}
         approved_file = sampling.get("approved_indices_file")
@@ -183,16 +212,19 @@ class ExperimentContext:
         )
 
     def manifest_fragment(self) -> dict:
+        corpus_fragment = {
+            "source_file": str(self.corpus.source_path),
+            "target_file": str(self.corpus.target_path),
+            "line_count": self.corpus.line_count,
+            "valid_pair_count": self.corpus.valid_pair_count,
+            **self.corpus.hashes(),
+        }
+        if self.target_panel_files:
+            corpus_fragment["target_panel_files"] = self.target_panel_files
         return {
             "plan": self.plan.to_dict(),
             "plan_signature": self.plan.signature,
-            "corpus": {
-                "source_file": str(self.corpus.source_path),
-                "target_file": str(self.corpus.target_path),
-                "line_count": self.corpus.line_count,
-                "valid_pair_count": self.corpus.valid_pair_count,
-                **self.corpus.hashes(),
-            },
+            "corpus": corpus_fragment,
             "approved_pool_indices": sorted(self.approved_pool),
             "evaluation_excluded_indices": sorted(self.evaluation_exclusions),
             "selection_files": self.selection_files,
@@ -305,7 +337,8 @@ def validate_trials(
             f"{direct_reference_mentions} prompts contain text exactly equal to their reference; "
             "inspect whether these are legitimate duplicate verses or leakage"
         )
-    expected = len(context.units) * len(arms)
+    paired_units = next(iter(units_by_arm.values()), set())
+    expected = len(paired_units) * len(arms)
     if len(rows) != expected:
         errors.append(f"Expected {expected} paired trials, found {len(rows)}")
     return {
