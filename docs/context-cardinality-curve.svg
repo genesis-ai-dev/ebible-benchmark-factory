@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title description">
+  <title id="title">Translation quality by number of retrieved gold examples</title>
+  <desc id="description">Mean chrF++ rises from 39.00 with no examples to 48.49 with ten and 50.51 with fifty. Most of the improvement occurs by ten examples.</desc>
+  <style>
+    .background { fill: #ffffff; }
+    .axis, .grid { stroke: #d0d7de; }
+    .grid { stroke-width: 1; }
+    .axis { stroke-width: 1.5; }
+    .label, .tick, .annotation { fill: #24292f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .title { font-size: 22px; font-weight: 600; }
+    .label { font-size: 15px; font-weight: 600; }
+    .tick { font-size: 13px; }
+    .annotation { font-size: 14px; }
+    .secondary { fill: #57606a; }
+    .curve { fill: none; stroke: #0969da; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .point { fill: #ffffff; stroke: #0969da; stroke-width: 3; }
+    .focus { fill: #0969da; stroke: #ffffff; stroke-width: 3; }
+    .guide { stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .gain { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0d1117; }
+      .axis, .grid { stroke: #30363d; }
+      .label, .tick, .annotation { fill: #f0f6fc; }
+      .secondary { fill: #8c959f; }
+      .curve { stroke: #58a6ff; }
+      .point { fill: #0d1117; stroke: #58a6ff; }
+      .focus { fill: #58a6ff; stroke: #0d1117; }
+      .guide { stroke: #6e7681; }
+      .gain { fill: #0c2d4a; stroke: #1f6feb; }
+    }
+  </style>
+
+  <rect class="background" width="960" height="520" rx="10" />
+  <text class="label title" x="92" y="34">Gold examples improve quality with diminishing returns</text>
+
+  <g aria-hidden="true">
+    <line class="grid" x1="92" y1="400" x2="900" y2="400" />
+    <line class="grid" x1="92" y1="351.43" x2="900" y2="351.43" />
+    <line class="grid" x1="92" y1="302.86" x2="900" y2="302.86" />
+    <line class="grid" x1="92" y1="254.29" x2="900" y2="254.29" />
+    <line class="grid" x1="92" y1="205.71" x2="900" y2="205.71" />
+    <line class="grid" x1="92" y1="157.14" x2="900" y2="157.14" />
+    <line class="grid" x1="92" y1="108.57" x2="900" y2="108.57" />
+    <line class="grid" x1="92" y1="60" x2="900" y2="60" />
+  </g>
+
+  <line class="axis" x1="92" y1="60" x2="92" y2="400" />
+  <line class="axis" x1="92" y1="400" x2="900" y2="400" />
+
+  <g class="tick" text-anchor="end" aria-hidden="true">
+    <text x="78" y="405">38</text>
+    <text x="78" y="356.43">40</text>
+    <text x="78" y="307.86">42</text>
+    <text x="78" y="259.29">44</text>
+    <text x="78" y="210.71">46</text>
+    <text x="78" y="162.14">48</text>
+    <text x="78" y="113.57">50</text>
+    <text x="78" y="65">52</text>
+  </g>
+
+  <g class="tick" text-anchor="middle" aria-hidden="true">
+    <text x="92" y="424">0</text>
+    <text x="108.16" y="446">1</text>
+    <text x="124.32" y="424">2</text>
+    <text x="172.8" y="424">5</text>
+    <text x="253.6" y="424">10</text>
+    <text x="334.4" y="424">15</text>
+    <text x="415.2" y="424">20</text>
+    <text x="576.8" y="424">30</text>
+    <text x="900" y="424">50</text>
+  </g>
+
+  <text class="label" x="496" y="472" text-anchor="middle">Retrieved gold examples</text>
+  <text class="label" transform="translate(24 230) rotate(-90)" text-anchor="middle">Mean chrF++</text>
+
+  <path class="curve" d="M 92 375.66 L 108.16 280.31 L 124.32 233.37 L 172.8 175.12 L 253.6 145.34 L 334.4 132.17 L 415.2 118.53 L 576.8 109.52 L 900 96.07" />
+
+  <g aria-hidden="true">
+    <circle class="point" cx="92" cy="375.66" r="5" />
+    <circle class="point" cx="108.16" cy="280.31" r="5" />
+    <circle class="point" cx="124.32" cy="233.37" r="5" />
+    <circle class="point" cx="172.8" cy="175.12" r="5" />
+    <circle class="focus" cx="253.6" cy="145.34" r="7" />
+    <circle class="point" cx="334.4" cy="132.17" r="5" />
+    <circle class="point" cx="415.2" cy="118.53" r="5" />
+    <circle class="point" cx="576.8" cy="109.52" r="5" />
+    <circle class="focus" cx="900" cy="96.07" r="7" />
+  </g>
+
+  <line class="guide" x1="253.6" y1="145.34" x2="253.6" y2="99" />
+  <text class="annotation" x="270" y="91">10 examples · 48.49 chrF++</text>
+  <text class="annotation secondary" x="270" y="112">Cost-efficient knee</text>
+
+  <line class="guide" x1="900" y1="96.07" x2="900" y2="67" />
+  <text class="annotation" x="884" y="62" text-anchor="end">50 examples · 50.51 chrF++</text>
+
+  <rect class="gain" x="480" y="166" width="330" height="58" rx="7" />
+  <text class="annotation" x="645" y="190" text-anchor="middle">10 → 50: +2.03 chrF++</text>
+  <text class="annotation secondary" x="645" y="212" text-anchor="middle">4.7× as many prompt tokens</text>
+</svg>

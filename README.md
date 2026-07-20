@@ -153,6 +153,16 @@ claims until executed on a frozen target language, model, and held-out set.
   complete run and raw evidence are preserved under
   [`benchmark_results/context-cardinality`](benchmark_results/context-cardinality).
 
+### Gold example-count curve
+
+![Mean chrF++ by number of retrieved gold examples](docs/context-cardinality-curve.svg)
+
+Ten examples captured 82% of the observed zero-to-50 quality gain with 21% of
+the 50-example prompt tokens. Fifty remained +2.03 chrF++ better than ten (95%
+CI `[+0.83, +3.16]`), so ten is the cost-efficient knee rather than a proven
+quality plateau. See the full
+[`context-cardinality` research contract](benchmarks/context-cardinality/research.md).
+
 ## Run artifacts
 
 Every run receives an immutable directory:
