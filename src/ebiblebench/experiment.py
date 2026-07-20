@@ -10,7 +10,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Callable, Iterable, Sequence
 
-from .corpus import CorpusPair
+from .corpus import CorpusPair, normalize_text
 from .models import TrialSpec
 from .plan import ResearchPlan
 from .prompts import flatten_messages
@@ -83,7 +83,46 @@ class ExperimentContext:
         history_length = int(sampling.get("history_length", 0))
         sample_size = int(sampling["sample_size"])
         minimum_words = int(sampling.get("minimum_source_words", 4))
-        if history_length:
+        evaluation_file = sampling.get("evaluation_indices_file")
+        if evaluation_file:
+            if history_length:
+                raise ValueError(
+                    "Fixed evaluation indices currently support isolated verses only"
+                )
+            evaluation_path = plan.resolve_path(str(evaluation_file))
+            indices = self._load_fixed_indices(
+                evaluation_path, "evaluation selection"
+            )
+            if len(indices) != sample_size:
+                raise ValueError(
+                    f"Fixed evaluation selection has {len(indices)} indices; "
+                    f"plan declares {sample_size}"
+                )
+            overlap = sorted(set(indices).intersection(self.evaluation_exclusions))
+            if overlap:
+                raise ValueError(
+                    "Fixed evaluation selection overlaps approved/excluded indices: "
+                    f"{overlap[:5]}"
+                )
+            too_short = [
+                index
+                for index in indices
+                if len(normalize_text(self.corpus.source_lines[index]).split())
+                < minimum_words
+            ]
+            if too_short:
+                raise ValueError(
+                    "Fixed evaluation selection contains source rows below the "
+                    f"minimum word count: {too_short[:5]}"
+                )
+            self.selection_files["evaluation_indices"] = self._file_identity(
+                evaluation_path
+            )
+            self.units = tuple(
+                EvaluationUnit(number, index)
+                for number, index in enumerate(indices)
+            )
+        elif history_length:
             if references is None:
                 raise ValueError(
                     "Passage-context sampling requires corpus.verse_reference_file "

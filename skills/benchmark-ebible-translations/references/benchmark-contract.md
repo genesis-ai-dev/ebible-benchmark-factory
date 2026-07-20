@@ -38,6 +38,11 @@ used by prior work, set `sampling.approved_indices_file` and/or
 The factory validates the indices, hashes both files into the manifest, and
 excludes their union from evaluation sampling.
 
+Set `sampling.evaluation_indices_file` for an isolated-verse replication that
+must reuse an exact frozen target set. Its count must equal `sample_size`, it
+must not overlap approved or excluded indices, and the file is hashed into the
+manifest.
+
 ## 3. Python builder API
 
 Export exactly:

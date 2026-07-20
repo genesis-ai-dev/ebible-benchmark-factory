@@ -21,6 +21,8 @@ class FactoryExperimentTests(unittest.TestCase):
             )
             plan = root / "plan.yaml"
             text = plan.read_text(encoding="utf-8")
+            self.assertIn("model: anthropic/claude-sonnet-4.6", text)
+            self.assertIn("reasoning_effort: none", text)
             text = text.replace("sample_size: 100", "sample_size: 4")
             text = text.replace("approved_pool_size: 619", "approved_pool_size: 8")
             text = text.replace("eng-engULB.txt", "source.txt")
@@ -70,6 +72,40 @@ class FactoryExperimentTests(unittest.TestCase):
             )
             self.assertEqual(
                 set(context.selection_files), {"approved_indices", "excluded_indices"}
+            )
+
+    def test_fixed_evaluation_selection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            benchmark = scaffold_benchmark("fixed-evaluation", temporary)
+            (benchmark / "approved.json").write_text(
+                "[0, 1, 2, 3, 4]", encoding="utf-8"
+            )
+            (benchmark / "evaluation.json").write_text(
+                "[10, 11, 12]", encoding="utf-8"
+            )
+            plan_path = benchmark / "plan.yaml"
+            text = plan_path.read_text(encoding="utf-8")
+            text = text.replace("sample_size: 100", "sample_size: 3")
+            text = text.replace("approved_pool_size: 619", "approved_pool_size: 5")
+            text = text.replace("eng-engULB.txt", "source.txt")
+            text = text.replace("swh-swhulb.txt", "target.txt")
+            text = text.replace(
+                "seed: 7",
+                "seed: 7\n  approved_indices_file: approved.json\n"
+                "  evaluation_indices_file: evaluation.json",
+            )
+            plan_path.write_text(text, encoding="utf-8")
+
+            with patch.dict(os.environ, {"EBIBLE_CORPUS_DIR": str(FIXTURES)}):
+                _, context, _ = load_experiment(benchmark)
+
+            self.assertEqual(
+                tuple(unit.target_index for unit in context.units),
+                (10, 11, 12),
+            )
+            self.assertEqual(
+                set(context.selection_files),
+                {"approved_indices", "evaluation_indices"},
             )
 
 

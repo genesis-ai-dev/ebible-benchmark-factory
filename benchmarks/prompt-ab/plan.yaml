@@ -30,7 +30,8 @@ retrieval:
   coverage_weight: 0.5
 
 execution:
-  model: qwen/qwen3.5-9b
+  model: anthropic/claude-sonnet-4.6
+  reasoning_effort: none
   temperature: 0.0
   max_tokens: 500
   workers: 8

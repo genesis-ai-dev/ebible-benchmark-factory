@@ -80,6 +80,7 @@ class Completion:
     provider: str = ""
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    reasoning_tokens: int = 0
     cost: float | None = None
     finish_reason: str = ""
     error: str = ""

@@ -43,10 +43,16 @@ def command_validate(args) -> int:
     return 2 if report["errors"] else 0
 
 
-def _trial_signature(trials, plan_signature: str, smoke: int | None) -> str:
+def _trial_signature(
+    trials,
+    plan_signature: str,
+    smoke: int | None,
+    runtime_config: dict,
+) -> str:
     payload = {
         "plan_signature": plan_signature,
         "smoke": smoke,
+        "runtime_config": runtime_config,
         "trials": [trial.to_dict() for trial in trials],
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
@@ -66,7 +72,18 @@ def command_run(args) -> int:
         trials = [trial for trial in trials if trial.unit_id in units]
         print(f"Smoke run: {len(units)} paired units, {len(trials)} calls")
     execution = plan.data["execution"]
-    signature = _trial_signature(trials, plan.signature, args.smoke)
+    reasoning_effort = args.reasoning_effort or (
+        "medium"
+        if args.reasoning
+        else str(execution.get("reasoning_effort", "none"))
+    )
+    runtime_config = {
+        "provider_sort": args.provider_sort,
+        "reasoning_effort": reasoning_effort,
+    }
+    signature = _trial_signature(
+        trials, plan.signature, args.smoke, runtime_config
+    )
     if args.resume:
         store = RunStore.open(args.resume)
         if store.manifest.get("trial_signature") != signature:
@@ -80,11 +97,12 @@ def command_run(args) -> int:
             "python_version": platform.python_version(),
             "validation": validation,
             "smoke_units": args.smoke,
+            "runtime_config": runtime_config,
         }
         store = RunStore.create(args.results_root, str(plan.data["name"]), signature, manifest)
     provider = OpenRouterProvider(
         provider_sort=args.provider_sort,
-        reasoning_enabled=args.reasoning,
+        reasoning_effort=reasoning_effort,
     )
     runner = BenchmarkRunner(
         provider,
@@ -161,7 +179,17 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--smoke", type=int)
     run.add_argument("--workers", type=int)
     run.add_argument("--provider-sort", default="throughput")
-    run.add_argument("--reasoning", action="store_true")
+    reasoning = run.add_mutually_exclusive_group()
+    reasoning.add_argument(
+        "--reasoning",
+        action="store_true",
+        help="enable medium reasoning (legacy shorthand)",
+    )
+    reasoning.add_argument(
+        "--reasoning-effort",
+        choices=("none", "minimal", "low", "medium", "high", "xhigh", "max"),
+        help="override execution.reasoning_effort; default is none",
+    )
     run.add_argument("--yes", action="store_true", help="confirm paid model calls")
     run.set_defaults(function=command_run)
 
