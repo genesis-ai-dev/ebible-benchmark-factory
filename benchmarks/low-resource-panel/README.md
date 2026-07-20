@@ -10,6 +10,8 @@ The full scientific contract and limitations are in
 
 ## Result
 
+![Model quality at ten examples and matched zero-, three-, and ten-example curves across eight low-resource languages](../../docs/low-resource-panel.svg)
+
 At ten examples, equal-language macro chrF++ was 38.10 for Fable, 29.55 for
 Sonnet, and 18.79 for Qwen. Fable led Sonnet by +8.54
 `[+2.94, +15.02]` chrF++ and Qwen by +19.30 `[+6.23, +33.66]`; both survived

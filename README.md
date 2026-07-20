@@ -23,7 +23,7 @@ to guide low-resource translation in general must preregister multiple
 outcome-independently selected languages, cover diverse families/regions/scripts,
 and treat language as the top-level inferential unit. Corpus verse count is not
 a proxy for language-resource level. This rule exists specifically to prevent a
-precise English → Swahili result from being mistaken for multilingual evidence.
+precise single-pair result from being mistaken for multilingual evidence.
 
 ## What the factory standardizes
 
@@ -188,22 +188,22 @@ claims until executed on a frozen target language, model, and held-out set.
   preserved under
   [`benchmark_results/low-resource-panel`](benchmark_results/low-resource-panel).
 
-### Gold example-count curve
+### Low-resource multilingual screen
 
-![Mean chrF++ by number of retrieved gold examples for Qwen, Sonnet, and Fable](docs/context-cardinality-curve.svg)
+![Model quality at ten examples and matched zero-, three-, and ten-example curves across eight low-resource languages](docs/low-resource-panel.svg)
 
-For a fair visual comparison, all three lines are recomputed on the exact 25
-Fable targets and prompt hashes. Fable's 10-versus-zero point estimate was
-+3.06 chrF++, but its deliberately small interval was wide
-`[-1.44, +7.26]`; only the accumulated 50-versus-zero contrast clearly resolved
-benefit after the planned multiplicity correction, at +4.80
-`[+2.04, +7.65]`. No smaller Fable count met the predeclared non-inferiority
-rule against 50. Treat this as an exploratory model comparison, not a precise
-ranking or cardinality optimum. The original 150-verse Qwen and 50-verse Sonnet
-analyses remain their more precise within-model estimates. See the full
-[`Qwen`](benchmarks/context-cardinality/research.md) and
-[`Sonnet`](benchmarks/context-cardinality-claude/research.md) and
-[`Fable`](benchmarks/context-cardinality-fable/research.md) research records.
+At ten gold examples, Fable averaged 38.10 chrF++, Sonnet 29.55, and Qwen
+18.79 across eight languages from eight families. Fable's paired lead over
+Sonnet was +8.54 `[+2.94, +15.02]`; its lead over Qwen was +19.30
+`[+6.23, +33.66]`. Both passed the predeclared multiplicity correction, and the
+ordering remained in a successful-output sensitivity analysis.
+
+For Fable, moving from zero to three examples improved chrF++ by +8.80
+`[+1.09, +15.52]`, while ten versus three was essentially flat at −0.17
+`[−10.83, +9.20]`. Three examples are the best-supported economical Fable
+setting in this screen, not a proven optimum. The complete design, model-specific
+curves, failures, and limitations are in the
+[`low-resource-panel` research record](benchmarks/low-resource-panel/research.md).
 
 ## Run artifacts
 

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title description">
+  <title id="title">Low-resource translation results across eight languages</title>
+  <desc id="description">Two-panel chart. At ten retrieved examples, Claude Fable 5 averaged 38.10 chrF++, Claude Sonnet 4.6 averaged 29.55, and Qwen 3.5 9B averaged 18.79. On matched anchor verses, Fable rose from 25.56 with zero examples to 34.35 with three and stayed nearly flat at 34.18 with ten. Sonnet rose from 6.96 to 23.11 to 27.58. Qwen rose from 6.41 to 16.93 and stayed nearly flat at 16.39.</desc>
+  <style>
+    .background { fill: #ffffff; }
+    .axis, .grid, .divider { stroke: #d0d7de; }
+    .grid { stroke-width: 1; }
+    .axis { stroke-width: 1.5; }
+    .divider { stroke-width: 1; }
+    .title, .subtitle, .panel-title, .label, .tick, .value, .note {
+      fill: #24292f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .title { font-size: 24px; font-weight: 600; }
+    .subtitle, .note { fill: #57606a; font-size: 13px; }
+    .panel-title { font-size: 17px; font-weight: 600; }
+    .label { font-size: 14px; font-weight: 600; }
+    .tick { fill: #57606a; font-size: 12px; }
+    .value { font-size: 14px; font-weight: 600; }
+    .fable-fill { fill: #8250df; }
+    .sonnet-fill { fill: #d97706; }
+    .qwen-fill { fill: #0969da; }
+    .fable-line, .sonnet-line, .qwen-line {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fable-line { stroke: #8250df; }
+    .sonnet-line { stroke: #d97706; }
+    .qwen-line { stroke: #0969da; }
+    .fable-point, .sonnet-point, .qwen-point { fill: #ffffff; stroke-width: 3; }
+    .fable-point { stroke: #8250df; }
+    .sonnet-point { stroke: #d97706; }
+    .qwen-point { stroke: #0969da; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0d1117; }
+      .axis, .grid, .divider { stroke: #30363d; }
+      .title, .panel-title, .label, .value { fill: #f0f6fc; }
+      .subtitle, .tick, .note { fill: #8c959f; }
+      .fable-fill { fill: #bc8cff; }
+      .sonnet-fill { fill: #f59e0b; }
+      .qwen-fill { fill: #58a6ff; }
+      .fable-line { stroke: #bc8cff; }
+      .sonnet-line { stroke: #f59e0b; }
+      .qwen-line { stroke: #58a6ff; }
+      .fable-point { fill: #0d1117; stroke: #bc8cff; }
+      .sonnet-point { fill: #0d1117; stroke: #f59e0b; }
+      .qwen-point { fill: #0d1117; stroke: #58a6ff; }
+    }
+  </style>
+
+  <rect class="background" width="1120" height="620" rx="10" />
+  <text class="title" x="64" y="42">Low-resource translation across 8 languages</text>
+  <text class="subtitle" x="64" y="66">8 families · 6 macroareas · equal-language-weighted intent-to-treat chrF++</text>
+  <line class="divider" x1="560" y1="96" x2="560" y2="526" />
+
+  <g aria-label="Ten-example model comparison">
+    <text class="panel-title" x="64" y="108">A · Model comparison at 10 examples</text>
+
+    <g aria-hidden="true">
+      <line class="grid" x1="132" y1="142" x2="132" y2="446" />
+      <line class="grid" x1="222" y1="142" x2="222" y2="446" />
+      <line class="grid" x1="312" y1="142" x2="312" y2="446" />
+      <line class="grid" x1="402" y1="142" x2="402" y2="446" />
+      <line class="grid" x1="492" y1="142" x2="492" y2="446" />
+    </g>
+
+    <text class="label" x="132" y="158">Claude Fable 5</text>
+    <rect class="fable-fill" x="132" y="170" width="342.9" height="42" rx="5" />
+    <text class="value" x="484" y="196">38.10</text>
+    <text class="note" x="132" y="229">2/24 unusable</text>
+
+    <text class="label" x="132" y="262">Claude Sonnet 4.6</text>
+    <rect class="sonnet-fill" x="132" y="274" width="266.0" height="42" rx="5" />
+    <text class="value" x="407" y="300">29.55</text>
+    <text class="note" x="132" y="333">3/24 unusable</text>
+
+    <text class="label" x="132" y="366">Qwen 3.5 9B</text>
+    <rect class="qwen-fill" x="132" y="378" width="169.1" height="42" rx="5" />
+    <text class="value" x="310" y="404">18.79</text>
+    <text class="note" x="132" y="437">7/24 unusable</text>
+
+    <line class="axis" x1="132" y1="446" x2="492" y2="446" />
+    <g class="tick" text-anchor="middle" aria-hidden="true">
+      <text x="132" y="466">0</text>
+      <text x="222" y="466">10</text>
+      <text x="312" y="466">20</text>
+      <text x="402" y="466">30</text>
+      <text x="492" y="466">40</text>
+    </g>
+    <text class="note" x="312" y="490" text-anchor="middle">Mean chrF++ · 3 verses per language</text>
+    <text class="note" x="312" y="514" text-anchor="middle">Fable − Sonnet: +8.54 [2.94, 15.02]</text>
+  </g>
+
+  <g aria-label="Matched example-count curves">
+    <text class="panel-title" x="600" y="108">B · Matched 0 / 3 / 10 example curve</text>
+
+    <g aria-hidden="true">
+      <line class="grid" x1="650" y1="420" x2="930" y2="420" />
+      <line class="grid" x1="650" y1="345" x2="930" y2="345" />
+      <line class="grid" x1="650" y1="270" x2="930" y2="270" />
+      <line class="grid" x1="650" y1="195" x2="930" y2="195" />
+      <line class="grid" x1="650" y1="120" x2="930" y2="120" />
+    </g>
+    <line class="axis" x1="650" y1="120" x2="650" y2="420" />
+    <line class="axis" x1="650" y1="420" x2="930" y2="420" />
+
+    <g class="tick" text-anchor="end" aria-hidden="true">
+      <text x="638" y="424">0</text>
+      <text x="638" y="349">10</text>
+      <text x="638" y="274">20</text>
+      <text x="638" y="199">30</text>
+      <text x="638" y="124">40</text>
+    </g>
+    <g class="tick" text-anchor="middle" aria-hidden="true">
+      <text x="650" y="446">0</text>
+      <text x="790" y="446">3</text>
+      <text x="930" y="446">10</text>
+    </g>
+    <text class="note" x="790" y="476" text-anchor="middle">Retrieved gold examples</text>
+    <text class="note" transform="translate(594 270) rotate(-90)" text-anchor="middle">Mean chrF++</text>
+
+    <path class="fable-line" d="M 650 228.34 L 790 162.36 L 930 163.67" />
+    <path class="sonnet-line" d="M 650 367.78 L 790 246.67 L 930 213.17" />
+    <path class="qwen-line" d="M 650 371.96 L 790 293.04 L 930 297.05" />
+
+    <g aria-hidden="true">
+      <circle class="fable-point" cx="650" cy="228.34" r="6" />
+      <circle class="fable-point" cx="790" cy="162.36" r="6" />
+      <circle class="fable-point" cx="930" cy="163.67" r="6" />
+      <circle class="sonnet-point" cx="650" cy="367.78" r="6" />
+      <circle class="sonnet-point" cx="790" cy="246.67" r="6" />
+      <circle class="sonnet-point" cx="930" cy="213.17" r="6" />
+      <circle class="qwen-point" cx="650" cy="371.96" r="6" />
+      <circle class="qwen-point" cx="790" cy="293.04" r="6" />
+      <circle class="qwen-point" cx="930" cy="297.05" r="6" />
+    </g>
+
+    <text class="value" x="946" y="168">Fable 34.18</text>
+    <text class="value" x="946" y="218">Sonnet 27.58</text>
+    <text class="value" x="946" y="302">Qwen 16.39</text>
+    <text class="note" x="790" y="504" text-anchor="middle">Fable 3→10: −0.17 [−10.83, 9.20]</text>
+  </g>
+
+  <text class="note" x="560" y="568" text-anchor="middle">Left: n=24/model · Right: one matched anchor per language, n=8/model/count</text>
+  <text class="note" x="560" y="590" text-anchor="middle">Unusable outputs score zero · curve confidence intervals omitted except the focal Fable contrast</text>
+</svg>
