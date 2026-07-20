@@ -112,6 +112,11 @@ def build_trials(context):
             for count in unit_counts:
                 role = "anchor" if is_anchor else "supplement"
                 condition_unit_id = f"{source_block_id}-{role}-k{count:02d}"
+                max_tokens = int(
+                    execution.get("non_latin_max_tokens", 768)
+                    if language["script"] != "Latin"
+                    else execution.get("max_tokens", 256)
+                )
                 messages = translation_messages(
                     corpus=corpus,
                     target_index=unit.target_index,
@@ -134,9 +139,7 @@ def build_trials(context):
                             reference_text=record.target,
                             line_number=record.line_number,
                             temperature=float(execution.get("temperature", 0.0)),
-                            max_tokens=int(
-                                model.get("max_tokens", execution.get("max_tokens", 256))
-                            ),
+                            max_tokens=int(model.get("max_tokens", max_tokens)),
                             reasoning_effort=str(model["reasoning_effort"]),
                             metadata={
                                 "target_index": unit.target_index,
@@ -163,6 +166,7 @@ def build_trials(context):
                                 "model_key": model["key"],
                                 "model_label": model["label"],
                                 "model_reasoning_effort": model["reasoning_effort"],
+                                "effective_max_tokens": max_tokens,
                                 "panel_resource_proxy": "absent from FLORES-200",
                             },
                         )

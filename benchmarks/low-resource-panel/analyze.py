@@ -140,7 +140,9 @@ def context_rows(rows: list[dict], model_key: str) -> list[dict]:
     return selected
 
 
-def macro_cell(rows: list[dict], model_key: str, count: int) -> dict:
+def macro_cell(
+    rows: list[dict], model_key: str, count: int, *, anchor_only: bool = False
+) -> dict:
     by_language: dict[str, list[float]] = defaultdict(list)
     prompt_tokens: list[int] = []
     completion_tokens: list[int] = []
@@ -152,6 +154,8 @@ def macro_cell(rows: list[dict], model_key: str, count: int) -> dict:
         if row["arm"] != model_key:
             continue
         if int(metadata["retrieved_example_count"]) != count:
+            continue
+        if anchor_only and not metadata["anchor_for_context_curve"]:
             continue
         language = metadata["language_code"]
         by_language[language].append(float(row["metrics"]["chrf"]))
@@ -186,7 +190,37 @@ def macro_cell(rows: list[dict], model_key: str, count: int) -> dict:
     }
 
 
+def successful_pair_rows(
+    rows: list[dict], treatment: str, baseline: str
+) -> list[dict]:
+    successful: dict[str, set[str]] = defaultdict(set)
+    for row in rows:
+        if row["arm"] in {treatment, baseline} and not row["completion"].get("error"):
+            successful[row["arm"]].add(row["unit_id"])
+    common = successful[treatment].intersection(successful[baseline])
+    return [
+        row
+        for row in rows
+        if row["arm"] in {treatment, baseline} and row["unit_id"] in common
+    ]
+
+
+def successful_context_rows(rows: list[dict]) -> list[dict]:
+    by_unit: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        by_unit[row["unit_id"]].append(row)
+    complete = {
+        unit
+        for unit, unit_rows in by_unit.items()
+        if len(unit_rows) == 3
+        and {row["arm"] for row in unit_rows} == {"k00", "k03", "k10"}
+        and all(not row["completion"].get("error") for row in unit_rows)
+    }
+    return [row for row in rows if row["unit_id"] in complete]
+
+
 def render_report(payload: dict) -> str:
+    labels = {model["key"]: model["label"] for model in payload["models"]}
     lines = [
         "# Low-resource multilingual panel result",
         "",
@@ -195,27 +229,59 @@ def render_report(payload: dict) -> str:
             "and every macro mean weights the eight panel languages equally."
         ),
         "",
-        "## Macro-average quality",
+        "## Primary model comparison at 10 examples",
         "",
-        "| Model | 0 examples | 3 examples | 10 examples | 10−0 (95% CI) |",
-        "|---|---:|---:|---:|---:|",
+        "| Model | Mean chrF++ | Failures | Reported cost |",
+        "|---|---:|---:|---:|",
     ]
     for model in payload["models"]:
         key = model["key"]
-        zero = payload["cells"][f"{key}_k00"]["macro_mean_chrf"]
-        three = payload["cells"][f"{key}_k03"]["macro_mean_chrf"]
-        ten = payload["cells"][f"{key}_k10"]["macro_mean_chrf"]
-        effect = payload["context_effects"][key]["ten_minus_zero"]
+        ten = payload["cells"][f"{key}_k10"]
         lines.append(
-            f"| {model['label']} | {zero:.2f} | {three:.2f} | {ten:.2f} | "
-            f"{effect['mean_difference']:+.2f} "
-            f"`[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]` |"
+            f"| {model['label']} | {ten['macro_mean_chrf']:.2f} | "
+            f"{ten['failures']}/{ten['verses']} | "
+            f"${ten['reported_cost_usd']:.4f} |"
         )
     lines.extend(
         [
             "",
-            "The 0/3/10 cells use one matched anchor verse per language; the "
-            "10-example column additionally uses two independent verses per language.",
+            "Each model receives the same three k=10 verses in every language.",
+            "",
+            "## Matched anchor context curve",
+            "",
+            (
+                "| Model | 0 examples chrF (failures) | 3 examples chrF "
+                "(failures) | 10 examples chrF (failures) | 3−0 (95% CI) | "
+                "10−3 (95% CI) |"
+            ),
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for model in payload["models"]:
+        key = model["key"]
+        zero = payload["anchor_cells"][f"{key}_k00"]
+        three = payload["anchor_cells"][f"{key}_k03"]
+        ten = payload["anchor_cells"][f"{key}_k10"]
+        three_effect = payload["context_effects"][key]["three_minus_zero"]
+        ten_effect = payload["context_effects"][key]["ten_minus_three"]
+        lines.append(
+            f"| {model['label']} | {zero['macro_mean_chrf']:.2f} "
+            f"({zero['failures']}/{zero['verses']}) | "
+            f"{three['macro_mean_chrf']:.2f} "
+            f"({three['failures']}/{three['verses']}) | "
+            f"{ten['macro_mean_chrf']:.2f} "
+            f"({ten['failures']}/{ten['verses']}) | "
+            f"{three_effect['mean_difference']:+.2f} "
+            f"`[{three_effect['ci_low']:+.2f}, {three_effect['ci_high']:+.2f}]` | "
+            f"{ten_effect['mean_difference']:+.2f} "
+            f"`[{ten_effect['ci_low']:+.2f}, {ten_effect['ci_high']:+.2f}]` |"
+        )
+    lines.extend(
+        [
+            "",
+            "Every value in this table uses the same one anchor verse per language. "
+            "The primary k=10 comparison above additionally uses two independent "
+            "verses per language.",
             "",
             "## Pairwise model effects at 10 examples",
             "",
@@ -224,11 +290,64 @@ def render_report(payload: dict) -> str:
         ]
     )
     for name, effect in payload["model_effects_at_10"].items():
+        left, right = name.split("_minus_")
         lines.append(
-            f"| {name} | {effect['mean_difference']:+.2f} "
+            f"| {labels[left]} − {labels[right]} | "
+            f"{effect['mean_difference']:+.2f} "
             f"`[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]` | "
             f"{effect['holm_adjusted_p']:.4f} |"
         )
+    lines.extend(
+        [
+            "",
+            "## Post-hoc successful-output sensitivity at 10 examples",
+            "",
+            "| Contrast | Successful pairs | chrF effect (95% CI) |",
+            "|---|---:|---:|",
+        ]
+    )
+    for name, effect in payload["successful_output_model_sensitivity"].items():
+        left, right = name.split("_minus_")
+        lines.append(
+            f"| {labels[left]} − {labels[right]} | {effect['paired_verses']} | "
+            f"{effect['mean_difference']:+.2f} "
+            f"`[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]` |"
+        )
+    lines.extend(
+        [
+            "",
+            (
+                "This post-hoc diagnostic excludes a verse if either model failed; "
+                "the primary intent-to-treat analysis above retains failures as zero."
+            ),
+            "",
+            "## Post-hoc successful-triplet context sensitivity",
+            "",
+            "| Model | Complete languages | 3−0 (95% CI) | 10−3 (95% CI) |",
+            "|---|---:|---:|---:|",
+        ]
+    )
+    for model in payload["models"]:
+        effects = payload["successful_triplet_context_sensitivity"][model["key"]]
+        three = effects["three_minus_zero"]
+        ten = effects["ten_minus_three"]
+        lines.append(
+            f"| {model['label']} | {three['languages']} | "
+            f"{three['mean_difference']:+.2f} "
+            f"`[{three['ci_low']:+.2f}, {three['ci_high']:+.2f}]` | "
+            f"{ten['mean_difference']:+.2f} "
+            f"`[{ten['ci_low']:+.2f}, {ten['ci_high']:+.2f}]` |"
+        )
+    lines.extend(
+        [
+            "",
+            (
+                "This diagnostic retains only languages with successful outputs at "
+                "all three counts. It is vulnerable to selection bias and does not "
+                "replace the intent-to-treat context curve."
+            ),
+        ]
+    )
     non_latin_codes = [
         language["code"]
         for language in payload["languages"]
@@ -296,8 +415,16 @@ def main() -> None:
     language_count = len(plan["language_panel"])
     if any(summary["languages"] != language_count for summary in cells.values()):
         raise ValueError("At least one model/count cell is missing a panel language")
+    anchor_cells = {
+        f"{model['key']}_k{count:02d}": macro_cell(
+            rows, model["key"], count, anchor_only=True
+        )
+        for model in models
+        for count in (0, 3, 10)
+    }
 
     context_effects = {}
+    successful_context_sensitivity = {}
     for model in models:
         key = model["key"]
         matched = context_rows(rows, key)
@@ -327,6 +454,33 @@ def main() -> None:
                 practical_margin=margin,
             ),
         }
+        successful_matched = successful_context_rows(matched)
+        successful_context_sensitivity[key] = {
+            "three_minus_zero": hierarchical_effect(
+                successful_matched,
+                "k03",
+                "k00",
+                samples=samples,
+                seed=stable_seed(seed, key, "successful-three-minus-zero"),
+                practical_margin=margin,
+            ),
+            "ten_minus_three": hierarchical_effect(
+                successful_matched,
+                "k10",
+                "k03",
+                samples=samples,
+                seed=stable_seed(seed, key, "successful-ten-minus-three"),
+                practical_margin=margin,
+            ),
+            "ten_minus_zero": hierarchical_effect(
+                successful_matched,
+                "k10",
+                "k00",
+                samples=samples,
+                seed=stable_seed(seed, key, "successful-ten-minus-zero"),
+                practical_margin=margin,
+            ),
+        }
 
     model_effects = {}
     ten_rows = rows_at_count(rows, 10)
@@ -348,6 +502,21 @@ def main() -> None:
     )
     for name, value in adjusted.items():
         model_effects[name]["holm_adjusted_p"] = value
+
+    successful_model_sensitivity = {}
+    for left, right in itertools.combinations(models, 2):
+        name = f"{left['key']}_minus_{right['key']}"
+        complete_rows = successful_pair_rows(
+            ten_rows, left["key"], right["key"]
+        )
+        successful_model_sensitivity[name] = hierarchical_effect(
+            complete_rows,
+            left["key"],
+            right["key"],
+            samples=samples,
+            seed=stable_seed(seed, name, "successful-models-at-10"),
+            practical_margin=margin,
+        )
 
     ranked = sorted(
         models,
@@ -386,6 +555,17 @@ def main() -> None:
             f"For {ranked[0]['label']}, ten examples resolved above both zero and "
             "three on the matched anchors."
         )
+    elif (
+        winning_context["three_minus_zero"]["ci_low"] > 0
+        and winning_context["ten_minus_three"]["ci_low"] <= 0
+        and winning_context["ten_minus_three"]["ci_high"] >= 0
+    ):
+        context_decision = (
+            f"For {ranked[0]['label']}, three examples resolved above zero, but ten "
+            "did not resolve above three. Three is the best-supported economical "
+            "setting in this screen; this design cannot establish equivalence or a "
+            "true optimum."
+        )
     else:
         context_decision = (
             "The 0/3/10 curve is directional only unless the matched anchor "
@@ -398,8 +578,11 @@ def main() -> None:
         "models": models,
         "languages": list(plan["language_panel"]),
         "cells": cells,
+        "anchor_cells": anchor_cells,
         "context_effects": context_effects,
+        "successful_triplet_context_sensitivity": successful_context_sensitivity,
         "model_effects_at_10": model_effects,
+        "successful_output_model_sensitivity": successful_model_sensitivity,
         "model_decision": model_decision,
         "context_decision": context_decision,
         "execution": {

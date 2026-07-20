@@ -143,6 +143,7 @@ execution:
   reasoning_effort: none
   temperature: 0.0
   max_tokens: 256
+  non_latin_max_tokens: 768
   workers: 3
   retries: 4
 
@@ -166,10 +167,10 @@ cost_control:
   planned_smoke_units: 3
   planned_smoke_calls: 9
   planned_calls_including_smoke: 129
-  estimated_full_cost_usd: 0.80
+  estimated_full_cost_usd: 1.25
   conservative_stop_and_review_usd: 2.00
-  estimate_basis: "Observed token use in the stored Fable, Sonnet, and Qwen cardinality runs, scaled to 8 k0, 8 k3, and 24 k10 calls per model."
-  catalog_checked_on: 2026-07-20
+  estimate_basis: "Stored cardinality token use plus the first Assyrian smoke, which showed substantially higher non-Latin tokenization and required a 768-token operational cap."
+  catalog_checked_on: "2026-07-20"
   catalog_url: https://openrouter.ai/api/v1/models
   catalog_snapshot_sha256: 33b9aedb2e335afdb7db718bb2f9c6db6949fa050e85cdcbce0e3982b7df2338
 

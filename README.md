@@ -150,7 +150,7 @@ objects directly while reusing `ExperimentContext` selections.
   BM25, plain BM25, and deterministic random retrieval.
 - [`context-cardinality`](benchmarks/context-cardinality) tests how translation
   quality changes across nested, all-gold retrieved-example counts from 0 to 50.
-- [`low-resource-panel`](benchmarks/low-resource-panel) is a frozen but unrun
+- [`low-resource-panel`](benchmarks/low-resource-panel) is a completed
   8-language screen of Claude Fable 5, Claude Sonnet 4.6, and Qwen 3.5 9B. It
   uses 120 analyzed calls: three ten-example verses per language plus one
   matched 0/3/10 anchor. It is the default pattern for budgeted claims about
@@ -180,6 +180,13 @@ claims until executed on a frozen target language, model, and held-out set.
   reasoning effort. Its execution attempts, clean run, and matched comparison
   are preserved under
   [`benchmark_results/context-cardinality-fable`](benchmark_results/context-cardinality-fable).
+- [`low-resource-panel`](benchmarks/low-resource-panel) compares Fable, Sonnet,
+  and Qwen across eight underrepresented languages while treating language as
+  the inferential unit. Fable was the resolved ten-example panel winner; for
+  Fable, three gold examples improved over zero but ten did not resolve above
+  three. Its smoke runs, 120-call full run, and language-clustered analysis are
+  preserved under
+  [`benchmark_results/low-resource-panel`](benchmark_results/low-resource-panel).
 
 ### Gold example-count curve
 

@@ -76,6 +76,39 @@ class MultilingualAnalysisTests(unittest.TestCase):
         self.assertEqual({row["arm"] for row in matched}, {"k00", "k03", "k10"})
         self.assertEqual({row["unit_id"] for row in matched}, {"aii-source-one"})
 
+    def test_macro_cell_returns_language_weighted_execution_summary(self):
+        rows = []
+        for language, chrf, error in (("aii", 10.0, ""), ("lif", 30.0, "length")):
+            rows.append(
+                {
+                    "arm": "fable",
+                    "metrics": {"chrf": chrf},
+                    "translated_text": "ܫܠܡܐ" if language == "aii" else "अनुवाद",
+                    "completion": {
+                        "prompt_tokens": 100,
+                        "completion_tokens": 20,
+                        "cost": 0.01,
+                        "error": error,
+                    },
+                    "metadata": {
+                        "language_code": language,
+                        "retrieved_example_count": 10,
+                        "anchor_for_context_curve": True,
+                        "target_script": (
+                            "Syriac" if language == "aii" else "Devanagari"
+                        ),
+                    },
+                }
+            )
+
+        summary = ANALYSIS.macro_cell(rows, "fable", 10, anchor_only=True)
+        self.assertEqual(summary["languages"], 2)
+        self.assertEqual(summary["verses"], 2)
+        self.assertEqual(summary["failures"], 1)
+        self.assertAlmostEqual(summary["macro_mean_chrf"], 20.0)
+        self.assertAlmostEqual(summary["reported_cost_usd"], 0.02)
+        self.assertEqual(summary["non_latin_script_compliance"]["aii"], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

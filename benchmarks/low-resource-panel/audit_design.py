@@ -81,6 +81,13 @@ def main() -> None:
             raise ValueError(f"Model arm mismatch in {trial.trial_id}")
         if trial.reasoning_effort != expected_reasoning[model]:
             raise ValueError(f"Reasoning-effort mismatch in {trial.trial_id}")
+        expected_max_tokens = (
+            int(plan["execution"]["non_latin_max_tokens"])
+            if metadata["target_script"] != "Latin"
+            else int(plan["execution"]["max_tokens"])
+        )
+        if trial.max_tokens != expected_max_tokens:
+            raise ValueError(f"Completion-cap mismatch in {trial.trial_id}")
         examples = tuple(int(index) for index in metadata["example_indices"])
         if len(examples) != count:
             raise ValueError(f"Example-count mismatch in {trial.trial_id}")
