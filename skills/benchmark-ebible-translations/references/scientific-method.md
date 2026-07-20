@@ -34,6 +34,15 @@ Use a factorial design when two interventions may interact. Use a stateful
 simulation when the question concerns project accumulation over time; a static
 prompt snapshot cannot answer a path-dependent question.
 
+When premium models impose a hard call budget, distinguish a screening design
+from a confirmation design. Preserve paired model calls on identical source
+units, spend language breadth before adding many verses to one language, and
+use a small matched anchor subset for a secondary prompt curve instead of
+crossing every unit with every setting. Randomizing a prompt setting across
+unrelated verses is unbiased, but matched anchors are usually more precise when
+ordinary verse difficulty is large. Preregister the asymmetric allocation and
+do not describe a 100–150-call screen as a precise universal ranking.
+
 Change one conceptual variable per A/B arm. Preserve prompt labels and ordering
 when labels or order are not the treatment.
 

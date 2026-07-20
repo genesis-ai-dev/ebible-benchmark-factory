@@ -40,6 +40,7 @@ class TrialSpec:
     require_output_tag: bool = True
     temperature: float = 0.0
     max_tokens: int = 500
+    reasoning_effort: str | None = None
     metadata: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -53,6 +54,17 @@ class TrialSpec:
             raise ValueError("Source and reference text are required")
         if self.max_tokens < 1:
             raise ValueError("max_tokens must be positive")
+        if self.reasoning_effort not in {
+            None,
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+        }:
+            raise ValueError(f"Unsupported reasoning effort: {self.reasoning_effort}")
 
     @property
     def prompt_hash(self) -> str:

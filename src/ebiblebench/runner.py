@@ -52,6 +52,7 @@ class BenchmarkRunner:
                     model=trial.model,
                     temperature=trial.temperature,
                     max_tokens=trial.max_tokens,
+                    reasoning_effort=trial.reasoning_effort,
                 )
                 completion.attempts = attempt
                 if completion.cost is not None:

@@ -71,6 +71,11 @@ def build_trials(context) -> list[TrialSpec]:
 Each `TrialSpec` must provide a unique `trial_id`, shared `unit_id`, arm, model,
 messages, final source, held-out reference, parser tag, and metadata.
 
+Set `TrialSpec.reasoning_effort` when a mixed-model benchmark needs different
+minimum reasoning policies per model. A trial-level value overrides the run's
+`execution.reasoning_effort` without changing the setting for other concurrent
+calls. Record the intended policy in benchmark metadata as well.
+
 ## 4. Standard builder
 
 Prefer `build_translation_trials` for ordinary prompt, context, model, and

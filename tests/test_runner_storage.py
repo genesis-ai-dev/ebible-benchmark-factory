@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 import tempfile
 import unittest
@@ -28,7 +29,15 @@ class RunnerStorageTests(unittest.TestCase):
         class Provider:
             calls = 0
 
-            def complete(self, messages, *, model, temperature, max_tokens):
+            def complete(
+                self,
+                messages,
+                *,
+                model,
+                temperature,
+                max_tokens,
+                reasoning_effort=None,
+            ):
                 self.calls += 1
                 return Completion(
                     text="translation",
@@ -69,11 +78,58 @@ class RunnerStorageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             OpenRouterProvider.reasoning_config("automatic")
 
+    def test_runner_passes_trial_reasoning_override(self):
+        class Provider:
+            seen_effort = None
+
+            def complete(
+                self,
+                messages,
+                *,
+                model,
+                temperature,
+                max_tokens,
+                reasoning_effort=None,
+            ):
+                self.seen_effort = reasoning_effort
+                return Completion(
+                    text="translation",
+                    requested_model=model,
+                    actual_model=model,
+                    finish_reason="stop",
+                )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            store = RunStore.create(
+                temporary,
+                "reasoning-test",
+                "f" * 64,
+                {
+                    "plan": {
+                        "name": "reasoning-test",
+                        "primary_metric": "chrf",
+                        "execution": {"model": "fake/model"},
+                    }
+                },
+            )
+            provider = Provider()
+            trial = replace(self._trial(), reasoning_effort="low")
+            BenchmarkRunner(provider, store, retries=1)._execute(trial)
+            self.assertEqual(provider.seen_effort, "low")
+
     def test_truncation_is_scored_as_empty_without_costly_retry(self):
         class Provider:
             calls = 0
 
-            def complete(self, messages, *, model, temperature, max_tokens):
+            def complete(
+                self,
+                messages,
+                *,
+                model,
+                temperature,
+                max_tokens,
+                reasoning_effort=None,
+            ):
                 self.calls += 1
                 return Completion(
                     text="translation translation",
@@ -112,7 +168,15 @@ class RunnerStorageTests(unittest.TestCase):
         class Provider:
             calls = 0
 
-            def complete(self, messages, *, model, temperature, max_tokens):
+            def complete(
+                self,
+                messages,
+                *,
+                model,
+                temperature,
+                max_tokens,
+                reasoning_effort=None,
+            ):
                 self.calls += 1
                 raise PermissionDenied("weekly key limit exceeded")
 

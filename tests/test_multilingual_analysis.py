@@ -57,6 +57,25 @@ class MultilingualAnalysisTests(unittest.TestCase):
         self.assertFalse(ANALYSIS.uses_expected_script("translation", "Odia"))
         self.assertIsNone(ANALYSIS.uses_expected_script("translation", "Latin"))
 
+    def test_context_rows_pair_counts_on_the_source_block(self):
+        rows = []
+        for count in (0, 3, 10):
+            rows.append(
+                {
+                    "arm": "fable",
+                    "unit_id": f"condition-k{count:02d}",
+                    "metadata": {
+                        "language_code": "aii",
+                        "retrieved_example_count": count,
+                        "anchor_for_context_curve": True,
+                        "source_block_id": "aii-source-one",
+                    },
+                }
+            )
+        matched = ANALYSIS.context_rows(rows, "fable")
+        self.assertEqual({row["arm"] for row in matched}, {"k00", "k03", "k10"})
+        self.assertEqual({row["unit_id"] for row in matched}, {"aii-source-one"})
+
 
 if __name__ == "__main__":
     unittest.main()

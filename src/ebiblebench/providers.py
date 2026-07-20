@@ -16,6 +16,7 @@ class CompletionProvider(Protocol):
         model: str,
         temperature: float,
         max_tokens: int,
+        reasoning_effort: str | None = None,
     ) -> Completion: ...
 
 
@@ -78,7 +79,9 @@ class OpenRouterProvider:
         model: str,
         temperature: float,
         max_tokens: int,
+        reasoning_effort: str | None = None,
     ) -> Completion:
+        effective_reasoning_effort = reasoning_effort or self.reasoning_effort
         response = self.client.chat.completions.create(
             model=model,
             messages=[{"role": message.role, "content": message.content} for message in messages],
@@ -86,7 +89,7 @@ class OpenRouterProvider:
             max_tokens=max_tokens,
             extra_body={
                 "provider": {"sort": self.provider_sort},
-                "reasoning": self.reasoning_config(self.reasoning_effort),
+                "reasoning": self.reasoning_config(effective_reasoning_effort),
             },
         )
         text = (response.choices[0].message.content or "").strip()
@@ -135,6 +138,7 @@ class FunctionProvider:
         model: str,
         temperature: float,
         max_tokens: int,
+        reasoning_effort: str | None = None,
     ) -> Completion:
         text = self.function(messages, model=model)
         return Completion(

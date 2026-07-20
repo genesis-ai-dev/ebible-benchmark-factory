@@ -1,35 +1,57 @@
 schema_version: 1
 name: low-resource-panel
-question: "Across a diverse panel of underrepresented target languages, which inexpensive model translates best, and how much do ten retrieved gold examples help?"
-decision: "Choose a low-cost default model and decide whether production prompts should include ten approved examples for low-resource translation projects."
-hypothesis: "Ten approved examples improve every model on average, but the best model and size of the gain vary by language."
-baseline_arm: qwen_k00
+question: "Across a diverse panel of underrepresented target languages, how do Claude Fable 5, Claude Sonnet 4.6, and Qwen 3.5 9B compare at ten approved examples, and what directional 0/3/10 context curve does each show?"
+decision: "Choose which model to advance for low-resource translation and whether the 0/3/10 example curve warrants a larger confirmation run."
+hypothesis: "Fable and Sonnet outperform the small Qwen baseline at ten examples, while retrieved gold examples help all three models but with language-dependent gains."
+baseline_arm: qwen
 primary_metric: chrf
 practical_effect_chrf: 2.0
 
 corpus:
   source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
-  # ExperimentContext bootstraps the shared indices from this first panel target.
-  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  # ExperimentContext bootstraps selection from the first panel target.
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
   verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
   target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
     - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
     - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
     - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
     - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
-    - "${EBIBLE_CORPUS_DIR}/bzd-bzdNTpo.txt"
-    - "${EBIBLE_CORPUS_DIR}/arl-arlNT.txt"
     - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
-    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
-    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
-    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
-    - "${EBIBLE_CORPUS_DIR}/aai-aai.txt"
-    - "${EBIBLE_CORPUS_DIR}/dgr-dgrDOGNT.txt"
 
 languages:
   source: English
 
+# Outcome-blind subset of the original 12-language panel. It preserves all six
+# macroareas and all four tested scripts while spending one family per language.
 language_panel:
+  - code: aii
+    name: Assyrian Neo-Aramaic
+    target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    glottocode: assy1241
+    family: Afro-Asiatic
+    macroarea: Eurasia
+    countries: [IQ, IR, SY, TR]
+    script: Syriac
+  - code: lif
+    name: Limbu
+    target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    glottocode: limb1266
+    family: Sino-Tibetan
+    macroarea: Eurasia
+    countries: [IN, NP]
+    script: Devanagari
+  - code: gaq
+    name: Gata'
+    target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    glottocode: gata1239
+    family: Austroasiatic
+    macroarea: Eurasia
+    countries: [IN]
+    script: Odia
   - code: usa
     name: Usarufa
     target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
@@ -62,22 +84,6 @@ language_panel:
     macroarea: North America
     countries: [MX]
     script: Latin
-  - code: bzd
-    name: Bribri
-    target_file: "${EBIBLE_CORPUS_DIR}/bzd-bzdNTpo.txt"
-    glottocode: brib1243
-    family: Chibchan
-    macroarea: North America
-    countries: [CR, PA]
-    script: Latin
-  - code: arl
-    name: Arabela
-    target_file: "${EBIBLE_CORPUS_DIR}/arl-arlNT.txt"
-    glottocode: arab1268
-    family: Zaparoan
-    macroarea: South America
-    countries: [PE]
-    script: Latin
   - code: wbi
     name: Vwanji
     target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
@@ -86,67 +92,34 @@ language_panel:
     macroarea: Africa
     countries: [TZ]
     script: Latin
-  - code: aii
-    name: Assyrian Neo-Aramaic
-    target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
-    glottocode: assy1241
-    family: Afro-Asiatic
-    macroarea: Eurasia
-    countries: [IQ, IR, SY, TR]
-    script: Syriac
-  - code: lif
-    name: Limbu
-    target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
-    glottocode: limb1266
-    family: Sino-Tibetan
-    macroarea: Eurasia
-    countries: [IN, NP]
-    script: Devanagari
-  - code: gaq
-    name: Gata'
-    target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
-    glottocode: gata1239
-    family: Austroasiatic
-    macroarea: Eurasia
-    countries: [IN]
-    script: Odia
-  - code: aai
-    name: Arifama-Miniafia
-    target_file: "${EBIBLE_CORPUS_DIR}/aai-aai.txt"
-    glottocode: arif1239
-    family: Austronesian
-    macroarea: Papunesia
-    countries: [PG]
-    script: Latin
-  - code: dgr
-    name: Dogrib
-    target_file: "${EBIBLE_CORPUS_DIR}/dgr-dgrDOGNT.txt"
-    glottocode: dogr1252
-    family: Athabaskan-Eyak-Tlingit
-    macroarea: North America
-    countries: [CA]
-    script: Latin
 
 models:
+  - key: fable
+    label: Claude Fable 5
+    id: anthropic/claude-fable-5
+    reasoning_effort: low
+    prompt_usd_per_million: 10.0
+    completion_usd_per_million: 50.0
+  - key: sonnet
+    label: Claude Sonnet 4.6
+    id: anthropic/claude-sonnet-4.6
+    reasoning_effort: none
+    prompt_usd_per_million: 3.0
+    completion_usd_per_million: 15.0
   - key: qwen
     label: Qwen 3.5 9B
     id: qwen/qwen3.5-9b
+    reasoning_effort: none
     prompt_usd_per_million: 0.10
     completion_usd_per_million: 0.15
-  - key: gemma
-    label: Gemma 3 27B
-    id: google/gemma-3-27b-it
-    prompt_usd_per_million: 0.10
-    completion_usd_per_million: 0.30
-  - key: mistral
-    label: Mistral Small 3.2 24B
-    id: mistralai/mistral-small-3.2-24b-instruct
-    prompt_usd_per_million: 0.10
-    completion_usd_per_million: 0.30
 
 sampling:
-  # Twenty shared source verses are used in every language; 12 × 20 = 240 units.
-  sample_size: 20
+  # Three independently selected verses per language; the first is the matched
+  # 0/3/10 anchor and all three are evaluated at the production-oriented k=10.
+  sample_size: 24
+  languages: 8
+  verses_per_language: 3
+  anchor_verses_per_language: 1
   approved_pool_size: 600
   approved_indices_file: data/approved_indices.json
   evaluation_indices_file: data/evaluation_indices.json
@@ -156,19 +129,21 @@ sampling:
 
 retrieval:
   strategy: branching
-  counts: [0, 10]
+  counts: [0, 3, 10]
   max_examples: 10
   max_restarts: 10
   coverage_weight: 0.5
+  nesting: "The three-example arm is the exact prefix of the same top-ten retrieval used by the ten-example arm."
   example_quality: approved_gold
 
 execution:
-  # Required schema default; every trial explicitly selects one panel model.
+  # Required default. Each trial overrides this with the model's frozen minimum:
+  # Fable=low; Sonnet=none; Qwen=none.
   model: qwen/qwen3.5-9b
   reasoning_effort: none
   temperature: 0.0
   max_tokens: 256
-  workers: 8
+  workers: 3
   retries: 4
 
 inference:
@@ -177,22 +152,23 @@ inference:
   within_language_unit: held_out_verse
   primary_condition: 10 approved examples
   co_primary_family: all three pairwise model contrasts at 10 examples
-  secondary_family: within-model 10-example minus zero-example effects
+  secondary_family: within-model matched 3-minus-0, 10-minus-3, and 10-minus-0 anchor contrasts
   method: hierarchical paired bootstrap over languages and then verses
   multiplicity: Holm adjustment within the three primary model contrasts
   practical_difference_chrf: 2.0
   confirmation_required: true
 
 cost_control:
-  planned_languages: 12
-  planned_verses_per_language: 20
+  planned_languages: 8
+  planned_verses_per_language: 3
   planned_models: 3
-  planned_example_counts: 2
-  planned_api_calls: 1440
-  planned_smoke_units: 12
-  planned_smoke_calls: 72
-  estimated_total_cost_usd: 0.15
-  conservative_stop_and_review_usd: 0.50
+  planned_api_calls: 120
+  planned_smoke_units: 3
+  planned_smoke_calls: 9
+  planned_calls_including_smoke: 129
+  estimated_full_cost_usd: 0.80
+  conservative_stop_and_review_usd: 2.00
+  estimate_basis: "Observed token use in the stored Fable, Sonnet, and Qwen cardinality runs, scaled to 8 k0, 8 k3, and 24 k10 calls per model."
   catalog_checked_on: 2026-07-20
   catalog_url: https://openrouter.ai/api/v1/models
   catalog_snapshot_sha256: 33b9aedb2e335afdb7db718bb2f9c6db6949fa050e85cdcbce0e3982b7df2338
@@ -203,4 +179,4 @@ external_provenance:
   glottolog_languages_sha256: 1a50a393bc81568b656f9522be18aa4f80f38e94309ba6c863d583234adfbb89
   flores200_url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
   flores200_readme_sha256: 74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc
-  panel_rule: "Every ISO code is absent from FLORES-200; maximize distinct language families, macroareas, and scripts without inspecting benchmark outcomes."
+  panel_rule: "Every ISO code is absent from FLORES-200; preserve six macroareas and four scripts without inspecting benchmark outcomes."

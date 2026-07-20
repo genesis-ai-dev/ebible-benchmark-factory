@@ -74,7 +74,10 @@ def main() -> None:
     selected_groups = unique_source_groups[:required]
     representatives = [min(by_normalized_source[group]) for group in selected_groups]
     approved = sorted(representatives[:approved_size])
-    evaluation = sorted(representatives[approved_size:])
+    # Preserve the seeded shuffled order: build_trials assigns consecutive
+    # chunks to panel languages, so sorting here would confound language with
+    # canonical Bible position.
+    evaluation = representatives[approved_size:]
 
     write_json(benchmark / "data" / "approved_indices.json", approved)
     write_json(benchmark / "data" / "evaluation_indices.json", evaluation)
@@ -96,13 +99,22 @@ def main() -> None:
                 "target_sha256": file_sha256(corpus.target_path),
             }
         )
+    verses_per_language = int(data["sampling"]["verses_per_language"])
+    evaluation_assignment = {
+        language["code"]: evaluation[
+            number * verses_per_language : (number + 1) * verses_per_language
+        ]
+        for number, language in enumerate(data["language_panel"])
+    }
     provenance = {
         "selection_status": "frozen before any panel model calls",
         "selection_policy": (
             "Intersect all panel corpora, require at least four normalized English "
             "words, group exact normalized English duplicates, deterministically "
             "shuffle groups, assign 600 group representatives to the approved pool, "
-            "then assign 20 disjoint representatives to evaluation."
+            "then assign 24 disjoint representatives in shuffled order as three "
+            "independent verses per panel language. The first verse for each "
+            "language is the matched 0/3/10 anchor."
         ),
         "selection_seed": int(data["sampling"]["seed"]),
         "source_file": str(source.resolve()),
@@ -111,6 +123,7 @@ def main() -> None:
         "unique_common_source_group_count": len(unique_source_groups),
         "approved_count": len(approved),
         "evaluation_count": len(evaluation),
+        "evaluation_assignment": evaluation_assignment,
         "approved_sha256": file_sha256(
             benchmark / "data" / "approved_indices.json"
         ),

@@ -1,4 +1,4 @@
-# Research contract: low-resource multilingual model panel
+# Research contract: budgeted low-resource model screen
 
 ## Why this benchmark exists
 
@@ -9,117 +9,143 @@ more precisely would spend more while leaving the central generalization gap
 untouched.
 
 An older `EBibleBenchmarks/benchmarks/multi-language` script did cover many
-targets, but it does not settle this decision either. It labeled resource level
-by the number of nonempty Bible verses, randomly sampled translation files
-rather than a documented language panel, used only a 10-shot condition, used a
-process-randomized Python hash for verse selection, and could silently omit
-failed calls. Its stored results are useful exploratory history, not evidence
-for the claim preregistered here.
+targets, but it labeled resource level by the number of nonempty Bible verses,
+randomly sampled translation files rather than a documented language panel,
+used only a 10-shot condition, used a process-randomized Python hash for verse
+selection, and could silently omit failed calls. Its stored results are useful
+exploratory history, not evidence for the claim preregistered here.
 
-## Decision
+The first draft of this replacement benchmark was also badly matched to the
+decision: it proposed 1,440 calls across three extremely inexpensive small
+models. That would have bought precision on an uninteresting model panel. This
+revision instead spends at most 129 calls including smoke on Claude Fable 5,
+Claude Sonnet 4.6, and Qwen 3.5 9B as the inexpensive baseline.
 
-Choose a low-cost default model for starting an underrepresented-language
-translation project, and decide whether its production prompt should retrieve
-ten approved examples. Do not choose a universal model if the ranking varies
-materially by language or the language-clustered intervals remain unresolved.
+## Decision and claim boundary
 
-## Claim boundary and language panel
+Choose which of Fable, Sonnet, or Qwen should advance to a larger low-resource
+translation evaluation, and determine whether the direction of the 0/3/10 gold
+example curve justifies a focused confirmation run. This is a screening design:
+it can identify large, consistent differences but cannot prove a close model
+ranking or a small cardinality optimum.
 
-The panel has 12 target languages from 12 Glottolog families, six macroareas,
-and four scripts. Every ISO 639-3 code is absent from the official FLORES-200
-language inventory. Selection was based on external coverage, linguistic
-diversity, available aligned eBible text, and shared-index feasibility—not on
-the candidate models' translation scores.
+The panel has eight target languages from eight Glottolog families, six
+macroareas, and four scripts. Every ISO 639-3 code is absent from the official
+FLORES-200 language inventory. This is an outcome-blind subset of the originally
+frozen 12-language panel: it keeps every macroarea and script while using one
+family per language.
 
 Absence from FLORES-200 is a reproducible underrepresentation proxy, not a
-complete measurement of training data. The zero-example arm therefore tests the
-second half of the definition: whether the selected models actually have weak
-natural baselines. A language with a strong baseline remains in the analysis;
-it is evidence against our assumption, not a row to remove.
+complete measurement of training data. The zero-example anchor tests the second
+half of the assumption: whether each selected model actually has a weak natural
+baseline. A language with a strong baseline remains in the analysis.
 
 | ISO | Language | Family | Macroarea | Tested script |
 |---|---|---|---|---|
+| aii | Assyrian Neo-Aramaic | Afro-Asiatic | Eurasia | Syriac |
+| lif | Limbu | Sino-Tibetan | Eurasia | Devanagari |
+| gaq | Gata' | Austroasiatic | Eurasia | Odia |
 | usa | Usarufa | Nuclear Trans New Guinea | Papunesia | Latin |
 | mpj | Martu Wangka | Pama-Nyungan | Australia | Latin |
 | kgk | Kaiwá | Tupian | South America | Latin |
 | tzo | Tzotzil | Mayan | North America | Latin |
-| bzd | Bribri | Chibchan | North America | Latin |
-| arl | Arabela | Zaparoan | South America | Latin |
 | wbi | Vwanji | Atlantic-Congo | Africa | Latin |
-| aii | Assyrian Neo-Aramaic | Afro-Asiatic | Eurasia | Syriac |
-| lif | Limbu | Sino-Tibetan | Eurasia | Devanagari |
-| gaq | Gata' | Austroasiatic | Eurasia | Odia |
-| aai | Arifama-Miniafia | Austronesian | Papunesia | Latin |
-| dgr | Dogrib | Athabaskan-Eyak-Tlingit | North America | Latin |
 
-The source is English ULB. The target corpus is the named eBible edition, so the
+The source is English ULB. The target corpus is the named eBible edition, so a
 result concerns that written variety and orthography rather than every dialect
-or script associated with the ISO code.
+or script associated with its ISO code.
 
-## Model and prompt panel
+## Model and reasoning panel
 
-Three inexpensive open-weight model families are frozen at exact OpenRouter
-slugs:
+The exact OpenRouter slugs are:
 
-- `qwen/qwen3.5-9b`
-- `google/gemma-3-27b-it`
-- `mistralai/mistral-small-3.2-24b-instruct`
+- `anthropic/claude-fable-5`, reasoning effort `low` because Fable rejects off;
+- `anthropic/claude-sonnet-4.6`, reasoning disabled;
+- `qwen/qwen3.5-9b`, reasoning disabled and treated as the cheap baseline.
 
-The OpenRouter catalog on 2026-07-20 listed all three at $0.10 per million input
-tokens; Qwen output was $0.15 per million and Gemma/Mistral output was $0.30 per
-million. Reasoning is disabled, temperature is zero, and the completion cap is
-256 tokens.
+The catalog snapshot on 2026-07-20 listed Fable at $10/M input and $50/M
+output tokens, Sonnet at $3/M and $15/M, and Qwen at $0.10/M and $0.15/M.
+Temperature is zero and the completion cap is 256 tokens. Requested effort is
+stored on every trial, so Fable's required reasoning does not silently turn on
+reasoning for the other models.
 
-Each model receives exactly two conditions:
+## Budgeted allocation
 
-- `k00`: the final English verse and no examples;
-- `k10`: the same final verse plus the same ten branching-BM25 retrieved gold
-  source/target examples.
+Each language receives three independently selected held-out source verses.
+Every model translates all three with ten retrieved approved examples. The first
+verse for each language is also translated by every model with zero and three
+examples. The three-example prompt is an exact prefix of the same top-ten
+retrieval.
 
-No arm goes beyond ten examples. Prompts are identical across models within a
-language, example count, and held-out verse.
+This creates:
+
+- 8 languages × 3 verses × 3 models at `k=10` = 72 calls;
+- 8 matched anchor verses × 2 extra counts × 3 models = 48 calls;
+- 120 analyzed calls total;
+- one separate Assyrian anchor smoke across all counts and models = 9 calls;
+- 129 paid calls including smoke.
+
+The smoke is excluded from the full estimate. The Assyrian anchor comes first
+only so `--smoke 3` exercises a non-Latin target, all three context sizes, the
+three exact models, and Fable's required reasoning setting.
+
+### Why the example count is not randomized across unrelated verses
+
+Randomly assigning 0, 3, or 10 examples to many different verses would be
+unbiased, but under this small budget ordinary verse difficulty would add a lot
+of noise to the context comparison. The matched anchor design asks the same
+model to translate the same source at all three counts, directly isolating the
+prompt change. Call order is still randomized to distribute provider drift.
+
+The extra two `k=10` verses per language spend the remaining budget on the main
+production comparison: which model is strongest with the current maximum of ten
+approved examples. This asymmetric allocation is intentional and frozen before
+any panel calls.
 
 ## Sampling and leakage controls
 
-Twenty shared English verses are evaluated in all 12 languages. A separate pool
-of 600 verses is available to retrieval. Both sets come from the intersection
-of valid rows across all panel corpora. Exact normalized English duplicates are
-grouped before deterministic selection, so no held-out source is duplicated in
-the approved pool. The language panel, corpus hashes, pool, evaluation set, and
-selection algorithm are frozen under `data/` before any panel calls.
-
-The factorial design has 240 language×verse units, six arms, and 1,440 calls.
-The separate smoke uses the first shared verse in each language: 12 units and 72
-calls. Smoke rows are never pooled into the full estimate.
+The 24 held-out language–verse units are independently assigned rather than
+repeating three English verses in all languages. A separate pool of 600 verses
+is available to retrieval. Both sets come from the intersection of valid rows
+across all eight panel corpora. Exact normalized English duplicates are grouped
+before deterministic selection, so no held-out source is duplicated in the
+approved pool. Panel order, corpus hashes, evaluation assignment, retrieval
+pool, and seed are frozen under `data/`.
 
 ## Estimands and decision rules
 
 Sentence chrF++ is primary. Means weight each language equally regardless of
-Bible length. The primary family contains all three pairwise model differences
-at ten examples. For each contrast, first average paired verse differences
-within language, then estimate the equal-language mean with a hierarchical
-bootstrap that resamples languages and verses. Adjust the three primary
-p-values with Holm; report effect sizes and intervals regardless.
+Bible length.
 
-Secondary estimands are the 10-minus-0 example effect within each model, using
-the same language-clustered method. Two chrF points is the practical threshold.
-Report each language separately, plus failures, format repairs, actual model,
-provider, token use, cost, and non-Latin-script compliance diagnostics.
+The co-primary family contains all three pairwise model contrasts at ten
+examples. Each language contributes the mean of its three paired verse-level
+differences. Uncertainty uses a hierarchical bootstrap over languages and then
+verses, with Holm adjustment across the three contrasts. Two chrF points is the
+practical threshold.
 
-Claim a general panel winner only if the highest macro-average model has a
-positive interval against both alternatives. Otherwise report the ranking as
-descriptive and make no universal choice. Confirmation on a new, independently
-selected language panel is required before broad product policy.
+Secondary matched-anchor estimands are 3−0, 10−3, and 10−0 within each model.
+They use one paired source per language and are explicitly a directional screen.
+Report all intervals, the observed language-level minimum detectable effect,
+per-language scores, failures, format repairs, actual model, provider, token
+use, cost, and non-Latin-script compliance.
+
+Claim a panel model winner only if its lower interval is above zero against both
+alternatives and both Holm-adjusted p-values are below .05. Claim ten examples
+best for that model only if both 10−0 and 10−3 lower intervals are above zero.
+Otherwise report the question as unresolved. Confirmation on a new,
+independently selected language panel is required before broad product policy.
 
 ## Cost gate
 
-Existing prompt sizes and the frozen catalog rates imply roughly $0.15 for the
-full 1,440-call screen plus about one cent for smoke. Because tokenization can be
-larger for the non-Latin targets, stop and review if the smoke projects more
-than $0.50 for the full run, if any requested model is substituted, or if
-failures/truncations exceed 2%.
+Stored Fable, Sonnet, and Qwen cardinality runs provide observed prompt and
+completion token counts at zero and ten examples. Scaling those observations to
+8 zero-shot, 8 three-shot, and 24 ten-shot calls per model projects roughly
+$0.80 for the full screen; the nine-call smoke should add only a few cents.
+Non-Latin tokenization could be more expensive, so stop and review if smoke
+projects more than $2.00 for the full run, if any requested model is substituted,
+or if failures or truncations exceed 2%.
 
 ## Status
 
-Designed and frozen; not yet executed. Run offline validation and the 12-unit
-stratified smoke before requesting approval for the full paid run.
+Redesigned and frozen; not yet executed. Run offline validation and the
+nine-call Assyrian smoke before requesting approval for the 120-call full screen.

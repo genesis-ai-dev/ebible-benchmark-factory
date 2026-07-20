@@ -151,9 +151,10 @@ objects directly while reusing `ExperimentContext` selections.
 - [`context-cardinality`](benchmarks/context-cardinality) tests how translation
   quality changes across nested, all-gold retrieved-example counts from 0 to 50.
 - [`low-resource-panel`](benchmarks/low-resource-panel) is a frozen but unrun
-  12-language × 3-model screen comparing zero versus ten approved examples. It
-  is the default pattern for inexpensive claims about underrepresented-language
-  translation across languages rather than one pair.
+  8-language screen of Claude Fable 5, Claude Sonnet 4.6, and Qwen 3.5 9B. It
+  uses 120 analyzed calls: three ten-example verses per language plus one
+  matched 0/3/10 anchor. It is the default pattern for budgeted claims about
+  underrepresented-language translation across languages rather than one pair.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.

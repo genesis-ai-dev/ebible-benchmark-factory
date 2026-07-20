@@ -114,7 +114,33 @@ def hierarchical_effect(
     }
 
 
-def macro_arm(rows: list[dict], arm: str) -> dict:
+def rows_at_count(rows: list[dict], count: int) -> list[dict]:
+    return [
+        row
+        for row in rows
+        if int(row["metadata"]["retrieved_example_count"]) == count
+    ]
+
+
+def context_rows(rows: list[dict], model_key: str) -> list[dict]:
+    """Re-key matched anchors so context counts become paired analysis arms."""
+    selected = []
+    for row in rows:
+        metadata = row["metadata"]
+        if row["arm"] != model_key or not metadata["anchor_for_context_curve"]:
+            continue
+        count = int(metadata["retrieved_example_count"])
+        selected.append(
+            {
+                **row,
+                "arm": f"k{count:02d}",
+                "unit_id": metadata["source_block_id"],
+            }
+        )
+    return selected
+
+
+def macro_cell(rows: list[dict], model_key: str, count: int) -> dict:
     by_language: dict[str, list[float]] = defaultdict(list)
     prompt_tokens: list[int] = []
     completion_tokens: list[int] = []
@@ -122,9 +148,12 @@ def macro_arm(rows: list[dict], arm: str) -> dict:
     failures = 0
     script_checks: dict[str, list[bool]] = defaultdict(list)
     for row in rows:
-        if row["arm"] != arm:
+        metadata = row["metadata"]
+        if row["arm"] != model_key:
             continue
-        language = row["metadata"]["language_code"]
+        if int(metadata["retrieved_example_count"]) != count:
+            continue
+        language = metadata["language_code"]
         by_language[language].append(float(row["metrics"]["chrf"]))
         completion = row["completion"]
         prompt_tokens.append(int(completion.get("prompt_tokens") or 0))
@@ -133,7 +162,7 @@ def macro_arm(rows: list[dict], arm: str) -> dict:
             costs.append(float(completion["cost"]))
         failures += int(bool(completion.get("error")))
         script_check = uses_expected_script(
-            row["translated_text"], row["metadata"]["target_script"]
+            row["translated_text"], metadata["target_script"]
         )
         if script_check is not None:
             script_checks[language].append(script_check)
@@ -162,28 +191,31 @@ def render_report(payload: dict) -> str:
         "# Low-resource multilingual panel result",
         "",
         (
-            "The inferential unit is the language. Means weight all panel "
-            "languages equally; intervals hierarchically resample languages and "
-            "held-out verses."
+            "This is a budgeted screen. The inferential unit is the language, "
+            "and every macro mean weights the eight panel languages equally."
         ),
         "",
         "## Macro-average quality",
         "",
-        "| Model | 0 examples | 10 examples | 10−0 effect (95% CI) |",
-        "|---|---:|---:|---:|",
+        "| Model | 0 examples | 3 examples | 10 examples | 10−0 (95% CI) |",
+        "|---|---:|---:|---:|---:|",
     ]
     for model in payload["models"]:
         key = model["key"]
-        zero = payload["arms"][f"{key}_k00"]["macro_mean_chrf"]
-        ten = payload["arms"][f"{key}_k10"]["macro_mean_chrf"]
-        effect = payload["context_effects"][key]
+        zero = payload["cells"][f"{key}_k00"]["macro_mean_chrf"]
+        three = payload["cells"][f"{key}_k03"]["macro_mean_chrf"]
+        ten = payload["cells"][f"{key}_k10"]["macro_mean_chrf"]
+        effect = payload["context_effects"][key]["ten_minus_zero"]
         lines.append(
-            f"| {model['label']} | {zero:.2f} | {ten:.2f} | "
+            f"| {model['label']} | {zero:.2f} | {three:.2f} | {ten:.2f} | "
             f"{effect['mean_difference']:+.2f} "
             f"`[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]` |"
         )
     lines.extend(
         [
+            "",
+            "The 0/3/10 cells use one matched anchor verse per language; the "
+            "10-example column additionally uses two independent verses per language.",
             "",
             "## Pairwise model effects at 10 examples",
             "",
@@ -212,7 +244,7 @@ def render_report(payload: dict) -> str:
         ]
     )
     for model in payload["models"]:
-        compliance = payload["arms"][f"{model['key']}_k10"][
+        compliance = payload["cells"][f"{model['key']}_k10"][
             "non_latin_script_compliance"
         ]
         values = [f"{100 * compliance.get(code, 0):.0f}%" for code in non_latin_codes]
@@ -222,7 +254,9 @@ def render_report(payload: dict) -> str:
             "",
             "## Decision status",
             "",
-            payload["decision"],
+            payload["model_decision"],
+            "",
+            payload["context_decision"],
             "",
             (
                 f"Reported API cost: ${payload['execution']['reported_cost_usd']:.4f}; "
@@ -231,10 +265,8 @@ def render_report(payload: dict) -> str:
             ),
             "",
             (
-                "This panel supports claims only about the selected underrepresented "
-                "languages and model versions. A high zero-shot score is reported as "
-                "evidence against the assumption that a particular panel language is "
-                "difficult for these models; it is never removed post hoc."
+                "This screen can identify large, consistent differences. Small or "
+                "language-dependent differences require a new confirmation panel."
             ),
             "",
         ]
@@ -256,34 +288,54 @@ def main() -> None:
     seed = int(plan["sampling"]["seed"])
     margin = float(plan["inference"]["practical_difference_chrf"])
 
-    expected_arms = [
-        f"{model['key']}_k{count:02d}"
+    cells = {
+        f"{model['key']}_k{count:02d}": macro_cell(rows, model["key"], count)
         for model in models
-        for count in (0, 10)
-    ]
-    arms = {arm: macro_arm(rows, arm) for arm in expected_arms}
-    if any(summary["languages"] != len(plan["language_panel"]) for summary in arms.values()):
-        raise ValueError("At least one arm is missing a panel language")
+        for count in (0, 3, 10)
+    }
+    language_count = len(plan["language_panel"])
+    if any(summary["languages"] != language_count for summary in cells.values()):
+        raise ValueError("At least one model/count cell is missing a panel language")
 
     context_effects = {}
     for model in models:
         key = model["key"]
-        context_effects[key] = hierarchical_effect(
-            rows,
-            f"{key}_k10",
-            f"{key}_k00",
-            samples=samples,
-            seed=stable_seed(seed, key, "context"),
-            practical_margin=margin,
-        )
+        matched = context_rows(rows, key)
+        context_effects[key] = {
+            "three_minus_zero": hierarchical_effect(
+                matched,
+                "k03",
+                "k00",
+                samples=samples,
+                seed=stable_seed(seed, key, "three-minus-zero"),
+                practical_margin=margin,
+            ),
+            "ten_minus_three": hierarchical_effect(
+                matched,
+                "k10",
+                "k03",
+                samples=samples,
+                seed=stable_seed(seed, key, "ten-minus-three"),
+                practical_margin=margin,
+            ),
+            "ten_minus_zero": hierarchical_effect(
+                matched,
+                "k10",
+                "k00",
+                samples=samples,
+                seed=stable_seed(seed, key, "ten-minus-zero"),
+                practical_margin=margin,
+            ),
+        }
 
     model_effects = {}
+    ten_rows = rows_at_count(rows, 10)
     for left, right in itertools.combinations(models, 2):
         name = f"{left['key']}_minus_{right['key']}"
         model_effects[name] = hierarchical_effect(
-            rows,
-            f"{left['key']}_k10",
-            f"{right['key']}_k10",
+            ten_rows,
+            left["key"],
+            right["key"],
             samples=samples,
             seed=stable_seed(seed, name, "models-at-10"),
             practical_margin=margin,
@@ -299,7 +351,7 @@ def main() -> None:
 
     ranked = sorted(
         models,
-        key=lambda model: arms[f"{model['key']}_k10"]["macro_mean_chrf"],
+        key=lambda model: cells[f"{model['key']}_k10"]["macro_mean_chrf"],
         reverse=True,
     )
     candidate = ranked[0]["key"]
@@ -315,26 +367,41 @@ def main() -> None:
             lower = -effect["ci_high"]
         decisive = decisive and lower > 0 and effect["holm_adjusted_p"] < 0.05
     if decisive:
-        decision = (
+        model_decision = (
             f"{ranked[0]['label']} is the resolved panel winner at 10 examples. "
-            "Check per-language effects and operational failures before promotion."
+            "Confirm on a new panel before making a universal model policy."
         )
     else:
-        decision = (
+        model_decision = (
             "No single model is a resolved general winner across the panel. Treat "
-            "the ranking as descriptive and use per-language results or a larger "
-            "confirmation panel for the production choice."
+            "the ranking as a screening result and inspect per-language effects."
+        )
+
+    winning_context = context_effects[candidate]
+    if (
+        winning_context["ten_minus_zero"]["ci_low"] > 0
+        and winning_context["ten_minus_three"]["ci_low"] > 0
+    ):
+        context_decision = (
+            f"For {ranked[0]['label']}, ten examples resolved above both zero and "
+            "three on the matched anchors."
+        )
+    else:
+        context_decision = (
+            "The 0/3/10 curve is directional only unless the matched anchor "
+            "intervals clearly separate; use a larger paired run to settle small gains."
         )
 
     payload = {
-        "analysis_status": "predeclared language-clustered panel analysis",
+        "analysis_status": "predeclared budgeted language-clustered panel screen",
         "run_id": manifest.get("run_id", run.name),
         "models": models,
         "languages": list(plan["language_panel"]),
-        "arms": arms,
+        "cells": cells,
         "context_effects": context_effects,
         "model_effects_at_10": model_effects,
-        "decision": decision,
+        "model_decision": model_decision,
+        "context_decision": context_decision,
         "execution": {
             "trials": len(rows),
             "failures": sum(bool(row["completion"].get("error")) for row in rows),

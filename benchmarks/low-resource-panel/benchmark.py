@@ -1,4 +1,4 @@
-"""Multilingual, multimodel low-resource translation panel."""
+"""Budgeted multilingual, multimodel low-resource translation screen."""
 
 from __future__ import annotations
 
@@ -49,11 +49,19 @@ def _load_panel(context):
 def build_trials(context):
     plan = context.plan.data
     counts = tuple(int(count) for count in plan["retrieval"]["counts"])
-    if counts != (0, 10):
-        raise ValueError("The frozen low-resource screen compares only 0 and 10 examples")
+    if counts != (0, 3, 10):
+        raise ValueError("The frozen screen compares exactly 0, 3, and 10 examples")
     models = list(plan["models"])
-    if len(models) != 3 or len({model["key"] for model in models}) != 3:
-        raise ValueError("The frozen model panel must contain three unique model keys")
+    if {model["key"] for model in models} != {"fable", "sonnet", "qwen"}:
+        raise ValueError("The frozen model panel must be Fable, Sonnet, and Qwen")
+
+    languages = _load_panel(context)
+    verses_per_language = int(plan["sampling"]["verses_per_language"])
+    expected_units = len(languages) * verses_per_language
+    if len(context.units) != expected_units:
+        raise ValueError(
+            f"Expected {expected_units} frozen source units; got {len(context.units)}"
+        )
 
     maximum = int(plan["retrieval"]["max_examples"])
     retriever = BranchingBM25(
@@ -61,32 +69,32 @@ def build_trials(context):
         coverage_weight=float(plan["retrieval"]["coverage_weight"]),
         max_restarts=int(plan["retrieval"]["max_restarts"]),
     )
-    languages = _load_panel(context)
     execution = plan["execution"]
     trials = []
 
-    for unit in context.units:
-        templates = retriever.search_by_index(
-            unit.target_index,
-            maximum,
-            allowed_indices=context.approved_pool,
-        )
-        if len(templates) != maximum:
-            raise ValueError(
-                f"Expected {maximum} examples for {unit.unit_id}; got {len(templates)}"
-            )
-        example_indices = [example.index for example in templates]
-        prefix_hash = hashlib.sha256(
-            json.dumps(example_indices, separators=(",", ":")).encode("utf-8")
-        ).hexdigest()
+    for language_number, (language, corpus, target_sha256) in enumerate(
+        languages, start=1
+    ):
+        start = (language_number - 1) * verses_per_language
+        assigned_units = context.units[start : start + verses_per_language]
+        code = str(language["code"])
 
-        for language, corpus, target_sha256 in languages:
-            code = str(language["code"])
-            record = corpus.record(unit.target_index)
-            unit_id = (
-                f"verse-{unit.unit_number + 1:02d}-{code}-"
-                f"line-{unit.target_index + 1:05d}"
+        for verse_slot, unit in enumerate(assigned_units, start=1):
+            templates = retriever.search_by_index(
+                unit.target_index,
+                maximum,
+                allowed_indices=context.approved_pool,
             )
+            if len(templates) != maximum:
+                raise ValueError(
+                    f"Expected {maximum} examples for {unit.unit_id}; "
+                    f"got {len(templates)}"
+                )
+            example_indices = [example.index for example in templates]
+            prefix_hash = hashlib.sha256(
+                json.dumps(example_indices, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            record = corpus.record(unit.target_index)
             localized_examples = [
                 replace(
                     example,
@@ -94,32 +102,42 @@ def build_trials(context):
                 )
                 for example in templates
             ]
+            source_block_id = (
+                f"lang-{language_number:02d}-{code}-verse-{verse_slot:02d}-"
+                f"line-{unit.target_index + 1:05d}"
+            )
+            is_anchor = verse_slot == 1
+            unit_counts = counts if is_anchor else (10,)
 
-            for model in models:
-                for count in counts:
-                    arm = f"{model['key']}_k{count:02d}"
-                    messages = translation_messages(
-                        corpus=corpus,
-                        target_index=unit.target_index,
-                        examples=localized_examples[:count],
-                        source_language="English",
-                        target_language=(
-                            f"{language['name']} (ISO {code}, "
-                            f"{language['script']} script)"
-                        ),
-                    )
+            for count in unit_counts:
+                role = "anchor" if is_anchor else "supplement"
+                condition_unit_id = f"{source_block_id}-{role}-k{count:02d}"
+                messages = translation_messages(
+                    corpus=corpus,
+                    target_index=unit.target_index,
+                    examples=localized_examples[:count],
+                    source_language="English",
+                    target_language=(
+                        f"{language['name']} (ISO {code}, "
+                        f"{language['script']} script)"
+                    ),
+                )
+                for model in models:
                     trials.append(
                         TrialSpec(
-                            trial_id=f"{arm}|{unit_id}",
-                            unit_id=unit_id,
-                            arm=arm,
+                            trial_id=f"{model['key']}|{condition_unit_id}",
+                            unit_id=condition_unit_id,
+                            arm=str(model["key"]),
                             model=str(model["id"]),
                             messages=messages,
                             source_text=record.source,
                             reference_text=record.target,
                             line_number=record.line_number,
                             temperature=float(execution.get("temperature", 0.0)),
-                            max_tokens=int(execution.get("max_tokens", 256)),
+                            max_tokens=int(
+                                model.get("max_tokens", execution.get("max_tokens", 256))
+                            ),
+                            reasoning_effort=str(model["reasoning_effort"]),
                             metadata={
                                 "target_index": unit.target_index,
                                 "verse_reference": record.verse_reference,
@@ -129,7 +147,12 @@ def build_trials(context):
                                 "retrieval_strategy": "branching",
                                 "retrieved_example_count": count,
                                 "retrieval_prefix_sha256": prefix_hash,
-                                "example_target_quality": "approved gold corpus reference",
+                                "example_target_quality": (
+                                    "approved gold corpus reference"
+                                ),
+                                "source_block_id": source_block_id,
+                                "anchor_for_context_curve": is_anchor,
+                                "verse_slot_within_language": verse_slot,
                                 "language_code": code,
                                 "language_name": language["name"],
                                 "language_family": language["family"],
@@ -139,6 +162,7 @@ def build_trials(context):
                                 "target_sha256": target_sha256,
                                 "model_key": model["key"],
                                 "model_label": model["label"],
+                                "model_reasoning_effort": model["reasoning_effort"],
                                 "panel_resource_proxy": "absent from FLORES-200",
                             },
                         )
