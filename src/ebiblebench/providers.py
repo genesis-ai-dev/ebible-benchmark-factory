@@ -32,6 +32,7 @@ class OpenRouterProvider:
         timeout: float = 120.0,
         provider_sort: str = "throughput",
         reasoning_enabled: bool = False,
+        reasoning_effort: str | None = None,
     ):
         try:
             from dotenv import load_dotenv
@@ -50,7 +51,25 @@ class OpenRouterProvider:
             timeout=timeout,
         )
         self.provider_sort = provider_sort
-        self.reasoning_enabled = reasoning_enabled
+        if reasoning_enabled and reasoning_effort is not None:
+            raise ValueError(
+                "Use reasoning_enabled or reasoning_effort, not both"
+            )
+        self.reasoning_effort = reasoning_effort or (
+            "medium" if reasoning_enabled else "none"
+        )
+        self.reasoning_config(self.reasoning_effort)
+
+    @staticmethod
+    def reasoning_config(effort: str) -> dict[str, str | bool]:
+        allowed = {"none", "minimal", "low", "medium", "high", "xhigh", "max"}
+        if effort not in allowed:
+            raise ValueError(
+                f"Unsupported reasoning effort {effort!r}; choose {sorted(allowed)}"
+            )
+        if effort == "none":
+            return {"enabled": False}
+        return {"effort": effort}
 
     def complete(
         self,
@@ -67,7 +86,7 @@ class OpenRouterProvider:
             max_tokens=max_tokens,
             extra_body={
                 "provider": {"sort": self.provider_sort},
-                "reasoning": {"enabled": self.reasoning_enabled},
+                "reasoning": self.reasoning_config(self.reasoning_effort),
             },
         )
         text = (response.choices[0].message.content or "").strip()
@@ -77,6 +96,18 @@ class OpenRouterProvider:
         cost = getattr(usage, "cost", None) if usage is not None else None
         if cost is None and isinstance(extra.get("usage"), dict):
             cost = extra["usage"].get("cost")
+        completion_details = (
+            getattr(usage, "completion_tokens_details", None)
+            if usage is not None
+            else None
+        )
+        reasoning_tokens = int(
+            getattr(completion_details, "reasoning_tokens", 0) or 0
+        )
+        if not reasoning_tokens and isinstance(extra.get("usage"), dict):
+            details = extra["usage"].get("completion_tokens_details") or {}
+            if isinstance(details, dict):
+                reasoning_tokens = int(details.get("reasoning_tokens") or 0)
         return Completion(
             text=text,
             response_id=getattr(response, "id", "") or "",
@@ -85,6 +116,7 @@ class OpenRouterProvider:
             provider=provider or "",
             prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
             completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
+            reasoning_tokens=reasoning_tokens,
             cost=float(cost) if cost is not None else None,
             finish_reason=str(response.choices[0].finish_reason or ""),
         )

@@ -88,6 +88,10 @@ ebiblebench runs
 ```
 
 `ebiblebench run` refuses paid calls without the explicit `--yes` flag.
+New benchmark scaffolds default to `anthropic/claude-sonnet-4.6` with reasoning
+explicitly disabled. Existing frozen plans retain the model that produced their
+stored evidence. Use `execution.reasoning_effort` or `--reasoning-effort` to opt
+into a different reasoning level.
 
 ## Create a benchmark
 
@@ -152,16 +156,25 @@ claims until executed on a frozen target language, model, and held-out set.
   and cost curve for 0 through 50 nested, all-gold retrieved examples. Its first
   complete run and raw evidence are preserved under
   [`benchmark_results/context-cardinality`](benchmark_results/context-cardinality).
+- [`context-cardinality-claude`](benchmarks/context-cardinality-claude) repeats
+  that curve with Claude Sonnet 4.6, reasoning disabled, on an outcome-blind
+  matched subset of 50 targets. Its smoke test, full run, and comparison are
+  preserved under
+  [`benchmark_results/context-cardinality-claude`](benchmark_results/context-cardinality-claude).
 
 ### Gold example-count curve
 
-![Mean chrF++ by number of retrieved gold examples](docs/context-cardinality-curve.svg)
+![Mean chrF++ by number of retrieved gold examples for Qwen and Claude](docs/context-cardinality-curve.svg)
 
-Ten examples captured 82% of the observed zero-to-50 quality gain with 21% of
-the 50-example prompt tokens. Fifty remained +2.03 chrF++ better than ten (95%
-CI `[+0.83, +3.16]`), so ten is the cost-efficient knee rather than a proven
-quality plateau. See the full
-[`context-cardinality` research contract](benchmarks/context-cardinality/research.md).
+The lines compare the exact same 50 verses and prompt hashes. Claude started
+much higher and received a smaller increment from context: 10 gold examples
+improved Claude by +2.50 chrF++ (95% CI `[+0.73, +4.33]`) versus +8.61 for Qwen
+on the matched subset. Claude still gained another +1.41 from 10 to 50
+`[+0.06, +3.05]`, while 30 was the first smaller arm to meet the preregistered
+one-point non-inferiority rule against 50. The original 150-verse Qwen result
+remains the more precise Qwen estimate. See the full
+[`Qwen`](benchmarks/context-cardinality/research.md) and
+[`Claude`](benchmarks/context-cardinality-claude/research.md) research records.
 
 ## Run artifacts
 

@@ -164,6 +164,14 @@ class BenchmarkRunner:
                 "mean_completion_tokens": float(
                     np.mean([row["completion"]["completion_tokens"] for row in arm_rows])
                 ),
+                "mean_reasoning_tokens": float(
+                    np.mean(
+                        [
+                            row["completion"].get("reasoning_tokens", 0)
+                            for row in arm_rows
+                        ]
+                    )
+                ),
                 "total_reported_cost": float(sum(costs)) if costs else None,
                 "provider_counts": dict(Counter(row["completion"]["provider"] for row in arm_rows)),
                 "actual_model_counts": dict(

@@ -1,0 +1,352 @@
+{
+  "analysis_status": "predeclared Claude curve; post-hoc matched comparison to stored Qwen rows",
+  "claude_run_id": "20260720T190952Z-context-cardinality-claude-cd3631ce",
+  "qwen_run_id": "20260720T182305Z-fe801c06",
+  "matched_units": 50,
+  "claude_curve": {
+    "gold_00": {
+      "n": 50,
+      "mean_chrf": 56.750985715901955,
+      "mean_prompt_tokens": 132.56
+    },
+    "gold_01": {
+      "n": 50,
+      "mean_chrf": 56.92731519051718,
+      "mean_prompt_tokens": 248.16
+    },
+    "gold_02": {
+      "n": 50,
+      "mean_chrf": 57.98099519116646,
+      "mean_prompt_tokens": 363.38
+    },
+    "gold_05": {
+      "n": 50,
+      "mean_chrf": 58.81341483918432,
+      "mean_prompt_tokens": 671.16
+    },
+    "gold_10": {
+      "n": 50,
+      "mean_chrf": 59.24936344020727,
+      "mean_prompt_tokens": 1120.14
+    },
+    "gold_15": {
+      "n": 50,
+      "mean_chrf": 59.979788086837125,
+      "mean_prompt_tokens": 1594.16
+    },
+    "gold_20": {
+      "n": 50,
+      "mean_chrf": 60.39060661140785,
+      "mean_prompt_tokens": 2075.18
+    },
+    "gold_30": {
+      "n": 50,
+      "mean_chrf": 60.73923371528977,
+      "mean_prompt_tokens": 3107.22
+    },
+    "gold_50": {
+      "n": 50,
+      "mean_chrf": 60.65895567442866,
+      "mean_prompt_tokens": 5198.4
+    }
+  },
+  "qwen_matched_curve": {
+    "gold_00": {
+      "n": 50,
+      "mean_chrf": 38.92334185840923,
+      "mean_prompt_tokens": 132.38
+    },
+    "gold_01": {
+      "n": 50,
+      "mean_chrf": 42.773791320036246,
+      "mean_prompt_tokens": 239.18
+    },
+    "gold_02": {
+      "n": 50,
+      "mean_chrf": 44.02731126461634,
+      "mean_prompt_tokens": 345.44
+    },
+    "gold_05": {
+      "n": 50,
+      "mean_chrf": 46.62899743545703,
+      "mean_prompt_tokens": 627.96
+    },
+    "gold_10": {
+      "n": 50,
+      "mean_chrf": 47.53641532693266,
+      "mean_prompt_tokens": 1044.74
+    },
+    "gold_15": {
+      "n": 50,
+      "mean_chrf": 48.28488001118714,
+      "mean_prompt_tokens": 1491.32
+    },
+    "gold_20": {
+      "n": 50,
+      "mean_chrf": 50.035361419402015,
+      "mean_prompt_tokens": 1940.12
+    },
+    "gold_30": {
+      "n": 50,
+      "mean_chrf": 50.343862194097035,
+      "mean_prompt_tokens": 2897.6
+    },
+    "gold_50": {
+      "n": 50,
+      "mean_chrf": 51.30151911764451,
+      "mean_prompt_tokens": 4834.84
+    }
+  },
+  "claude_effects_vs_zero": {
+    "gold_01": {
+      "treatment": "gold_01",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 0.17632947461522697,
+      "sd_difference": 5.699299514479968,
+      "standard_error": 0.8060026669403966,
+      "ci_low": -1.3984507444922327,
+      "ci_high": 1.7615908359244414,
+      "bootstrap_two_sided_p": 0.8307584620768962,
+      "probability_mean_leq_zero": 0.41535,
+      "probability_within_practical_band": 0.7796,
+      "observed_mde_80pct_power": 2.2568074674331102
+    },
+    "gold_02": {
+      "treatment": "gold_02",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 1.230009475264506,
+      "sd_difference": 7.048244689325501,
+      "standard_error": 0.9967723230568265,
+      "ci_low": -0.5783224620959728,
+      "ci_high": 3.2601046243100336,
+      "bootstrap_two_sided_p": 0.2031898405079746,
+      "probability_mean_leq_zero": 0.10155,
+      "probability_within_practical_band": 0.41645,
+      "observed_mde_80pct_power": 2.790962504559114
+    },
+    "gold_05": {
+      "treatment": "gold_05",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 2.062429123282365,
+      "sd_difference": 6.706458096877291,
+      "standard_error": 0.948436399609072,
+      "ci_low": 0.2521620379438302,
+      "ci_high": 3.9321972177708706,
+      "bootstrap_two_sided_p": 0.025098745062746862,
+      "probability_mean_leq_zero": 0.0125,
+      "probability_within_practical_band": 0.1219,
+      "observed_mde_80pct_power": 2.6556219189054016
+    },
+    "gold_10": {
+      "treatment": "gold_10",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 2.49837772430533,
+      "sd_difference": 6.551743293519463,
+      "standard_error": 0.9265564222882194,
+      "ci_low": 0.7288996609892305,
+      "ci_high": 4.333398124937434,
+      "bootstrap_two_sided_p": 0.0050997450127493625,
+      "probability_mean_leq_zero": 0.0025,
+      "probability_within_practical_band": 0.0495,
+      "observed_mde_80pct_power": 2.5943579824070144
+    },
+    "gold_15": {
+      "treatment": "gold_15",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 3.2288023709351803,
+      "sd_difference": 7.139356359334825,
+      "standard_error": 1.0096574589985914,
+      "ci_low": 1.295269171207259,
+      "ci_high": 5.225165833413135,
+      "bootstrap_two_sided_p": 0.0010999450027498626,
+      "probability_mean_leq_zero": 0.0005,
+      "probability_within_practical_band": 0.0107,
+      "observed_mde_80pct_power": 2.8270408851960553
+    },
+    "gold_20": {
+      "treatment": "gold_20",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 3.639620895505907,
+      "sd_difference": 7.341770289174749,
+      "standard_error": 1.038283111477877,
+      "ci_low": 1.6588539803314009,
+      "ci_high": 5.6997959948052666,
+      "bootstrap_two_sided_p": 0.00039998000099995,
+      "probability_mean_leq_zero": 0.00015,
+      "probability_within_practical_band": 0.00445,
+      "observed_mde_80pct_power": 2.9071927121380554
+    },
+    "gold_30": {
+      "treatment": "gold_30",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 3.988247999387824,
+      "sd_difference": 6.905292893420938,
+      "standard_error": 0.9765558862034441,
+      "ci_low": 2.13427557567189,
+      "ci_high": 5.919896805765957,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.00055,
+      "observed_mde_80pct_power": 2.7343564813696433
+    },
+    "gold_50": {
+      "treatment": "gold_50",
+      "baseline": "gold_00",
+      "metric": "chrf",
+      "estimand": "mean paired chrf difference, treatment minus baseline",
+      "n": 50,
+      "mean_difference": 3.9079699585267234,
+      "sd_difference": 7.085091472897714,
+      "standard_error": 1.0019832451625914,
+      "ci_low": 2.0426187676101963,
+      "ci_high": 5.931865701854181,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.00105,
+      "observed_mde_80pct_power": 2.805553086455256
+    }
+  },
+  "claude_minus_qwen_by_count": {
+    "gold_00": {
+      "n": 50,
+      "mean_difference": 17.827643857492713,
+      "sd_difference": 13.45047890596902,
+      "standard_error": 1.9021849689234616,
+      "ci_low": 14.269206335019089,
+      "ci_high": 21.636398509310837,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 5.326117912985692
+    },
+    "gold_01": {
+      "n": 50,
+      "mean_difference": 14.153523870480928,
+      "sd_difference": 10.737062591851465,
+      "standard_error": 1.5184499537445157,
+      "ci_low": 11.314233435881876,
+      "ci_high": 17.16409766055036,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 4.2516598704846436
+    },
+    "gold_02": {
+      "n": 50,
+      "mean_difference": 13.953683926550113,
+      "sd_difference": 9.701082200281242,
+      "standard_error": 1.3719402017333957,
+      "ci_low": 11.328948612487869,
+      "ci_high": 16.697796827709848,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 3.8414325648535077
+    },
+    "gold_05": {
+      "n": 50,
+      "mean_difference": 12.18441740372727,
+      "sd_difference": 9.37245076485349,
+      "standard_error": 1.3254646984329892,
+      "ci_low": 9.663216865934517,
+      "ci_high": 14.814609351841224,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 3.7113011556123694
+    },
+    "gold_10": {
+      "n": 50,
+      "mean_difference": 11.712948113274601,
+      "sd_difference": 10.656533219189853,
+      "standard_error": 1.5070613806457709,
+      "ci_low": 8.845804157036293,
+      "ci_high": 14.67279649732892,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 4.219771865808158
+    },
+    "gold_15": {
+      "n": 50,
+      "mean_difference": 11.69490807564998,
+      "sd_difference": 10.370282148511643,
+      "standard_error": 1.4665793660060764,
+      "ci_low": 8.895977508876435,
+      "ci_high": 14.579061255582051,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 4.106422224817014
+    },
+    "gold_20": {
+      "n": 50,
+      "mean_difference": 10.355245192005839,
+      "sd_difference": 9.289028618644133,
+      "standard_error": 1.313667025375835,
+      "ci_low": 7.770047504619079,
+      "ci_high": 12.939922408447211,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 3.6782676710523377
+    },
+    "gold_30": {
+      "n": 50,
+      "mean_difference": 10.39537152119274,
+      "sd_difference": 9.346283663105057,
+      "standard_error": 1.3217641114149261,
+      "ci_low": 7.8268252550769,
+      "ci_high": 12.999887293545605,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 3.700939511961793
+    },
+    "gold_50": {
+      "n": 50,
+      "mean_difference": 9.35743655678416,
+      "sd_difference": 10.355907498762885,
+      "standard_error": 1.4645464835431707,
+      "ci_low": 6.531380572808352,
+      "ci_high": 12.209492776920605,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_mde_80pct_power": 4.100730153920878
+    }
+  },
+  "ten_example_gain_difference_claude_minus_qwen": {
+    "n": 50,
+    "mean_difference": -6.114695744218114,
+    "sd_difference": 13.37758069490219,
+    "standard_error": 1.8918756050471168,
+    "ci_low": -9.936559981058775,
+    "ci_high": -2.5868227214528177,
+    "bootstrap_two_sided_p": 0.0010999450027498626,
+    "probability_mean_leq_zero": 0.9995,
+    "probability_within_practical_band": 0.0027,
+    "observed_mde_80pct_power": 5.297251694131927
+  }
+}

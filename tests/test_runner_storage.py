@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from ebiblebench.models import Completion, Message, TrialSpec
-from ebiblebench.providers import FunctionProvider
+from ebiblebench.providers import FunctionProvider, OpenRouterProvider
 from ebiblebench.runner import BenchmarkRunner
 from ebiblebench.storage import RunStore
 
@@ -56,6 +56,18 @@ class RunnerStorageTests(unittest.TestCase):
             self.assertEqual(result.translated_text, "translation")
             self.assertTrue(result.format_repair_used)
             self.assertFalse(result.format_contract_complete)
+
+    def test_reasoning_is_off_by_default_and_effort_is_explicit(self):
+        self.assertEqual(
+            OpenRouterProvider.reasoning_config("none"),
+            {"enabled": False},
+        )
+        self.assertEqual(
+            OpenRouterProvider.reasoning_config("low"),
+            {"effort": "low"},
+        )
+        with self.assertRaises(ValueError):
+            OpenRouterProvider.reasoning_config("automatic")
 
     def test_exhausted_truncation_is_scored_as_empty(self):
         class Provider:
