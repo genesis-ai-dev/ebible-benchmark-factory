@@ -14,3 +14,9 @@ python3 benchmarks/luna-gata-cycle-selection-diagnostic/analyze.py benchmark_res
 ```
 
 See `research.md` for the no-source-leakage contract and advancement rule.
+
+## Result
+
+The diagnostic failed: -0.74 forward chrF++ `[-2.78, +1.02]` versus random
+selection, 6/10 oracle matches, and it selected the known Holy-Spirit semantic
+regression after backtranslating that error as “evil spirit.” See `result.md`.

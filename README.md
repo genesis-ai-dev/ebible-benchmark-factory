@@ -256,6 +256,12 @@ claims until executed on a frozen target language, model, and held-out set.
   `[-4.82, +3.05]`, 5/10 wins, and a correct generic `spirit` signal induced a
   major unclean-to-Holy-Spirit error. This closes explicit automatically mined
   target hints while preserving the reusable aligner and raw evidence.
+- [`luna-gata-cycle-selection-diagnostic`](benchmarks/luna-gata-cycle-selection-diagnostic)
+  tested reference-free candidate selection through independent Gata'-to-English
+  backtranslation. It failed at -0.74 forward chrF++ `[-2.78, +1.02]` versus
+  random choice and selected the known Holy-Spirit regression because the
+  backtranslator normalized it to “evil spirit.” This rules out naive cycle
+  reconstruction as an adequacy check for these memorized Bible passages.
 
 ### Low-resource multilingual screen
 
