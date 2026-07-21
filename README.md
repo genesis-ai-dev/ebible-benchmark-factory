@@ -288,6 +288,10 @@ claims until executed on a frozen target language, model, and held-out set.
   intensity addition. A post-hoc moderate-expansion subgroup was consistent
   across the screen and confirmation, but it is explicitly not a claim until a
   fresh applicability-gated test succeeds.
+- [`luna-gata-moderate-pev-confirmation`](benchmarks/luna-gata-moderate-pev-confirmation)
+  supplied that fresh test and rejected the post-hoc gate: -0.86 chrF++
+  `[-2.58, +0.70]`, 11/24 wins, and TER 1.27 worse. This closes PEV length-band
+  search; the original 14-unit subgroup was a false positive.
 
 ### Low-resource multilingual screen
 

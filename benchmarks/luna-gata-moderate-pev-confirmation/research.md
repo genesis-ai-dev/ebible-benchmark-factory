@@ -28,3 +28,11 @@ manual review finds no major semantic regression or explanatory addition. All
 criteria are conjunctive. A pass still requires second-language replication.
 A failure ends the PEV threshold line; no new post-hoc ratio will be tested.
 Forty-eight calls are expected to cost $0.19, with a $0.30 ceiling.
+
+## Result
+
+All 48 calls succeeded for $0.202601. Gated PEV changed chrF++ by -0.86
+`[-2.58, +0.70]`, improved 11/24 units, and worsened TER by 1.27. Both arms had
+zero foreign-script units, and manual inspection did not reveal a credible
+quality gain hidden by the metrics. The gate is rejected and, as preregistered,
+the PEV threshold line ends here.

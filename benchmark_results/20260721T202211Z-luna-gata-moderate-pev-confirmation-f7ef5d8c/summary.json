@@ -1,0 +1,136 @@
+{
+  "baseline_arm": "gold_20",
+  "primary_metric": "chrf",
+  "conditions": {
+    "gold_20": {
+      "count": 24,
+      "failures": 0,
+      "format_contract_failures": 4,
+      "format_repairs": 4,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 33.16329529211162,
+      "mean_sentence_bleu": 5.137233345184222,
+      "mean_sentence_ter": 90.35008462369298,
+      "mean_word_edits": 80.41666666666667,
+      "mean_capped_word_edits": 80.0,
+      "corpus_metrics": {
+        "chrf": 31.837540775529718,
+        "bleu": 2.391794108835715,
+        "ter": 89.46322067594433
+      },
+      "mean_prompt_tokens": 3894.0416666666665,
+      "mean_completion_tokens": 146.54166666666666,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.1009654,
+      "provider_counts": {
+        "Azure": 24
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 24
+      }
+    },
+    "pev_paraphrase": {
+      "count": 24,
+      "failures": 0,
+      "format_contract_failures": 7,
+      "format_repairs": 7,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 32.307951085634635,
+      "mean_sentence_bleu": 5.083411450413486,
+      "mean_sentence_ter": 91.6181149316641,
+      "mean_word_edits": 82.45833333333333,
+      "mean_capped_word_edits": 82.08333333333333,
+      "corpus_metrics": {
+        "chrf": 31.452857203216585,
+        "bleu": 2.4271842441011633,
+        "ter": 89.86083499005964
+      },
+      "mean_prompt_tokens": 3998.3333333333335,
+      "mean_completion_tokens": 151.41666666666666,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.101636,
+      "provider_counts": {
+        "Azure": 24
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 24
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "pev_paraphrase": {
+      "chrf": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 24,
+        "mean_difference": -0.8553442064769943,
+        "sd_difference": 4.184677274250364,
+        "standard_error": 0.8541936716778448,
+        "ci_low": -2.5862378219922983,
+        "ci_high": 0.7080866816834179,
+        "bootstrap_two_sided_p": 0.3044847757612119,
+        "probability_mean_leq_zero": 0.8478,
+        "probability_within_practical_band": 0.5751,
+        "observed_mde_80pct_power": 2.391742280697965,
+        "holm_adjusted_p": 0.3044847757612119
+      },
+      "bleu": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 24,
+        "mean_difference": -0.0538218947707364,
+        "sd_difference": 2.3508829042153496,
+        "standard_error": 0.479871963363319,
+        "ci_low": -0.9907593203756709,
+        "ci_high": 0.8733152548755496,
+        "bootstrap_two_sided_p": 0.9110544472776361,
+        "probability_mean_leq_zero": 0.5445,
+        "probability_within_practical_band": 0.96185,
+        "observed_mde_80pct_power": 1.343641497417293
+      },
+      "ter": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 24,
+        "mean_difference": 1.2680303079710946,
+        "sd_difference": 10.789396188259952,
+        "standard_error": 2.202376274497223,
+        "ci_low": -2.793665902024254,
+        "ci_high": 5.600896143468923,
+        "bootstrap_two_sided_p": 0.5658717064146793,
+        "probability_mean_leq_zero": 0.2829,
+        "probability_within_practical_band": 0.31665,
+        "observed_mde_80pct_power": 6.166653568592223
+      },
+      "capped_word_edits": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 24,
+        "mean_difference": 2.0833333333333335,
+        "sd_difference": 6.25485318818892,
+        "standard_error": 1.2767665605902851,
+        "ci_low": -0.4177083333333324,
+        "ci_high": 4.5,
+        "bootstrap_two_sided_p": 0.1056947152642368,
+        "probability_mean_leq_zero": 0.0528,
+        "probability_within_practical_band": 0.1799,
+        "observed_mde_80pct_power": 3.574946369652798
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

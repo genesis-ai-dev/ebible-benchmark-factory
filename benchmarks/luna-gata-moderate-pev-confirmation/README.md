@@ -16,3 +16,9 @@ python3 benchmarks/luna-gata-moderate-pev-confirmation/analyze.py \
 
 See `research.md` for the frozen gate, multiplicity warning, and final decision
 rule.
+
+## Result
+
+The gate failed on its fresh sample: -0.86 chrF++ `[-2.58, +0.70]`, 11/24
+wins, and TER 1.27 worse. This ends the PEV threshold line. See `result.md` and
+the timestamped raw run.
