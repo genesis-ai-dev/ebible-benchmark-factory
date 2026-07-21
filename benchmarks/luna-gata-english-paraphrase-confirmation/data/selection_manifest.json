@@ -1,0 +1,259 @@
+{
+  "selection_status": "frozen before any PEV confirmation call",
+  "selection_seed": 20260818,
+  "policy": "Deterministic random genre-stratified Gata' confirmation sample, excluding approved and every prior or historical evaluation row and normalized source duplicate; require a nonempty aligned PEV row. No PEV content or Gata' target content is inspected.",
+  "allocation": {
+    "gospels": 8,
+    "acts": 7,
+    "pauline": 8,
+    "general_epistles": 7
+  },
+  "eligible_candidate_counts": {
+    "gospels": 1695,
+    "acts": 583,
+    "pauline": 1133,
+    "general_epistles": 177
+  },
+  "rows": [
+    {
+      "target_index": 24854,
+      "genre": "gospels",
+      "reference": "MRK 14:32",
+      "source_words": 18,
+      "source_text": "They came to the place called Gethsemane, and Jesus said to his disciples, “Sit here while I pray.”",
+      "pev_available": true
+    },
+    {
+      "target_index": 26894,
+      "genre": "gospels",
+      "reference": "JHN 19:1",
+      "source_words": 7,
+      "source_text": "Then Pilate took Jesus and whipped him.",
+      "pev_available": true
+    },
+    {
+      "target_index": 26727,
+      "genre": "gospels",
+      "reference": "JHN 13:29",
+      "source_words": 30,
+      "source_text": "Some thought that, since Judas had the moneybag, Jesus said to him, “Buy what we need to have for the festival,” or that he should give something to the poor.",
+      "pev_available": true
+    },
+    {
+      "target_index": 26437,
+      "genre": "gospels",
+      "reference": "JHN 7:41",
+      "source_words": 15,
+      "source_text": "Others said, “This is the Christ.” But some said, “Does the Christ come from Galilee?",
+      "pev_available": true
+    },
+    {
+      "target_index": 23249,
+      "genre": "gospels",
+      "reference": "MAT 2:12",
+      "source_words": 21,
+      "source_text": "God warned them in a dream not to return to Herod, so they departed to their own country by another way.",
+      "pev_available": true
+    },
+    {
+      "target_index": 23601,
+      "genre": "gospels",
+      "reference": "MAT 12:44",
+      "source_words": 25,
+      "source_text": "Then it says, 'I will return to my house from which I came.' Having returned, it finds that house swept out and put in order.",
+      "pev_available": true
+    },
+    {
+      "target_index": 23822,
+      "genre": "gospels",
+      "reference": "MAT 18:27",
+      "source_words": 19,
+      "source_text": "So the master of that servant, since he was moved with compassion, released him and forgave him the debt.",
+      "pev_available": true
+    },
+    {
+      "target_index": 23357,
+      "genre": "gospels",
+      "reference": "MAT 6:7",
+      "source_words": 25,
+      "source_text": "When you pray, do not make useless repetitions as the Gentiles do, for they think that they will be heard because of their many words.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27216,
+      "genre": "acts",
+      "reference": "ACT 7:32",
+      "source_words": 25,
+      "source_text": "'I am the God of your fathers, the God of Abraham, and of Isaac, and of Jacob.' Moses trembled and did not dare to look.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27272,
+      "genre": "acts",
+      "reference": "ACT 8:28",
+      "source_words": 14,
+      "source_text": "He was returning and sitting in his chariot, and was reading the prophet Isaiah.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27457,
+      "genre": "acts",
+      "reference": "ACT 13:27",
+      "source_words": 28,
+      "source_text": "For they who live in Jerusalem, and their rulers, did not recognize him, and they fulfilled sayings of the prophets that are read every Sabbath by condemning him.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27042,
+      "genre": "acts",
+      "reference": "ACT 2:25",
+      "source_words": 27,
+      "source_text": "For David says about him, 'I saw the Lord always before my face, for he is beside my right hand so that I should not be moved.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27842,
+      "genre": "acts",
+      "reference": "ACT 24:6",
+      "source_words": 11,
+      "source_text": "He even tried to desecrate the temple, so we arrested him.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27699,
+      "genre": "acts",
+      "reference": "ACT 20:6",
+      "source_words": 27,
+      "source_text": "We sailed away from Philippi after the days of unleavened bread, and in five days we came to them in Troas. There we stayed for seven days.",
+      "pev_available": true
+    },
+    {
+      "target_index": 27749,
+      "genre": "acts",
+      "reference": "ACT 21:18",
+      "source_words": 15,
+      "source_text": "The next day Paul went with us to James, and all the elders were present.",
+      "pev_available": true
+    },
+    {
+      "target_index": 29347,
+      "genre": "pauline",
+      "reference": "EPH 4:9",
+      "source_words": 19,
+      "source_text": "What is the meaning of “He ascended,” except that he also descended into the lower regions of the earth?",
+      "pev_available": true
+    },
+    {
+      "target_index": 29749,
+      "genre": "pauline",
+      "reference": "2TH 3:5",
+      "source_words": 17,
+      "source_text": "May the Lord direct your hearts to the love of God and to the endurance of Christ.",
+      "pev_available": true
+    },
+    {
+      "target_index": 29973,
+      "genre": "pauline",
+      "reference": "TIT 1:15",
+      "source_words": 30,
+      "source_text": "To those who are pure, all things are pure. But to those who are corrupt and unbelieving, nothing is pure, but both their minds and their consciences have been corrupted.",
+      "pev_available": true
+    },
+    {
+      "target_index": 29205,
+      "genre": "pauline",
+      "reference": "GAL 4:8",
+      "source_words": 28,
+      "source_text": "But at that time, when you did not know God, you were made to be slaves to those who are, by their natural powers, not gods at all.",
+      "pev_available": true
+    },
+    {
+      "target_index": 28742,
+      "genre": "pauline",
+      "reference": "1CO 13:10",
+      "source_words": 12,
+      "source_text": "But when the perfect comes, that which is incomplete will pass away.",
+      "pev_available": true
+    },
+    {
+      "target_index": 28786,
+      "genre": "pauline",
+      "reference": "1CO 15:1",
+      "source_words": 20,
+      "source_text": "Now I remind you, brothers, of the gospel I proclaimed to you, which you received and on which you stand.",
+      "pev_available": true
+    },
+    {
+      "target_index": 29629,
+      "genre": "pauline",
+      "reference": "1TH 1:3",
+      "source_words": 25,
+      "source_text": "We remember without ceasing before our God and Father your work of faith, labor of love, and steadfastness of hope in our Lord Jesus Christ.",
+      "pev_available": true
+    },
+    {
+      "target_index": 29611,
+      "genre": "pauline",
+      "reference": "COL 4:3",
+      "source_words": 28,
+      "source_text": "Pray together for us also, that God would open a door for the word, to speak the secret truth of Christ. Because of this, I am chained up.",
+      "pev_available": true
+    },
+    {
+      "target_index": 30339,
+      "genre": "general_epistles",
+      "reference": "JAS 1:7",
+      "source_words": 14,
+      "source_text": "For that person must not think that he will receive anything from the Lord.",
+      "pev_available": true
+    },
+    {
+      "target_index": 30464,
+      "genre": "general_epistles",
+      "reference": "1PE 1:24",
+      "source_words": 27,
+      "source_text": "For, “All flesh is like grass, and all its glory is like the wild flower of the grass. The grass dries up, and the flower falls off,",
+      "pev_available": true
+    },
+    {
+      "target_index": 30749,
+      "genre": "general_epistles",
+      "reference": "JUD 1:10",
+      "source_words": 25,
+      "source_text": "But these people slander whatever they do not understand, and what they do understand—what unreasoning animals know by instinct—these are what destroy them.",
+      "pev_available": true
+    },
+    {
+      "target_index": 30396,
+      "genre": "general_epistles",
+      "reference": "JAS 3:11",
+      "source_words": 13,
+      "source_text": "Does a spring pour out from its opening both sweet and bitter water?",
+      "pev_available": true
+    },
+    {
+      "target_index": 30466,
+      "genre": "general_epistles",
+      "reference": "1PE 2:1",
+      "source_words": 12,
+      "source_text": "Therefore put aside all evil, all deceit, hypocrisy, envy, and all slander.",
+      "pev_available": true
+    },
+    {
+      "target_index": 30344,
+      "genre": "general_epistles",
+      "reference": "JAS 1:12",
+      "source_words": 30,
+      "source_text": "Blessed is the man who endures testing. For after he has passed the test, he will receive the crown of life, which has been promised to those who love God.",
+      "pev_available": true
+    },
+    {
+      "target_index": 30369,
+      "genre": "general_epistles",
+      "reference": "JAS 2:10",
+      "source_words": 23,
+      "source_text": "For whoever obeys the whole law, except that he stumbles in just a single way, has become guilty of breaking the whole law.",
+      "pev_available": true
+    }
+  ]
+}
