@@ -29,3 +29,19 @@ worsening, and no additional major semantic regressions on manual review.
 This is a fresh single-language, applicability-gated mechanism confirmation,
 not a general low-resource claim. Twenty exact-Luna calls with reasoning off
 are expected to cost $0.07, with a $0.14 stop-and-review ceiling.
+
+## Result
+
+Run `20260721T194051Z-luna-gata-differential-lexicon-35685941` rejected the
+method. Gold 20 averaged 35.79 chrF++ and differential lexicon 34.93, a -0.86
+effect with 95% unit-bootstrap interval [-4.82, +3.05]. Only 5/10 units
+improved. TER moved favorably by 1.66 points, but its interval
+[-4.07, +7.47] was unresolved. All 20 exact-Luna calls succeeded and cost
+$0.082559.
+
+Manual review failed the safety criterion. Most clearly, the statistically
+valid generic `spirit` stem caused Luna to replace a correct `unclean spirit`
+baseline with `Holy Spirit` on `MRK 5:2`. Thus repeated matched association can
+solve provenance and reduce alignment noise while prompt exposure still
+creates harmful semantic anchoring. Explicit automatically induced target
+hints are closed pending a materially different safety mechanism.

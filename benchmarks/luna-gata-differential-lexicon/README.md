@@ -16,3 +16,9 @@ python3 benchmarks/luna-gata-differential-lexicon/analyze.py benchmark_results/<
 
 See `research.md` for the alignment mechanism, fresh selection, thresholds,
 and claim boundary.
+
+## Result
+
+The fresh method failed: -0.86 chrF++ `[-4.82, +3.05]`, 5/10 positive units,
+and a major unclean-to-Holy-Spirit semantic regression. The small +1.66 TER
+improvement was unresolved. See `result.md` for the complete decision.

@@ -249,6 +249,13 @@ claims until executed on a frozen target language, model, and held-out set.
   wrong word senses and context-bound morphology remained. Its induction and
   paired raw evidence are preserved under the corresponding timestamped
   `benchmark_results` directories.
+- [`luna-gata-differential-lexicon`](benchmarks/luna-gata-differential-lexicon)
+  implemented the stronger leave-one-focus-out idea with repeated WITH rows,
+  unique source-matched WITHOUT controls, Unicode-safe target association, and
+  ten fresh outcome-blind verses. It still failed: -0.86 chrF++
+  `[-4.82, +3.05]`, 5/10 wins, and a correct generic `spirit` signal induced a
+  major unclean-to-Holy-Spirit error. This closes explicit automatically mined
+  target hints while preserving the reusable aligner and raw evidence.
 
 ### Low-resource multilingual screen
 
