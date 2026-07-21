@@ -21,3 +21,10 @@ python3 benchmarks/fable-gata-source-judge-screen/analyze.py \
 ```
 
 See `research.md` for the frozen design, cost bound, and evidential disclaimer.
+
+## Result
+
+The final clean run completed 10/10 calls. Fable improved over an exchangeable
+candidate by only +0.27 chrF++ (`95% CI [-0.51, +1.08]`; 5/10 positive), so it
+fails the exploratory rule. It cost $0.76905 for judging alone and was −0.55
+versus always taking candidate one. See `result.md` for the full comparison.

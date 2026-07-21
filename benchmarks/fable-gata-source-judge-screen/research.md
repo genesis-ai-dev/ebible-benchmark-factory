@@ -56,3 +56,33 @@ resume when a trial cap changes, the final clean design regenerates all ten
 calls under a uniform 1,024-token ceiling and still permits only one attempt.
 This ceiling bounds occasional hidden reasoning but does not alter prompt
 content; every reconstructed prompt hash remains identical to the Luna parent.
+
+## Result
+
+The final uniform-cap run
+`20260721T185916Z-fable-gata-source-judge-screen-5328bfcc` completed all ten
+calls through Google with the exact requested model, normal stop reasons, and
+no format repairs. It used 72,710 Fable prompt tokens, 839 completion tokens
+(285 reported reasoning tokens), and cost $0.76905.
+
+Fable selected a mean 33.72 chrF++, versus 33.44 for an exchangeable random
+candidate: **+0.27**, unit-bootstrap CI `[-0.51, +1.08]`, with only 5/10
+positive units. It was −0.55 versus candidate one `[-1.50, +0.24]`, matched
+the oracle 2/10 times, MBR 1/10, and the longest candidate 3/10. It chose
+candidate numbers 1/2/3 four, one, and five times.
+
+Fable did recover +0.98 chrF on average over Luna's failed self-judge, driven
+mostly by Revelation 11:2 and 18:17, but made worse choices on John 11:13 and
+Acts 10:39 and tied Luna on five verses. The clean judge was 16.3 times the
+cost of Luna's $0.04716 judge while remaining below candidate one and far below
+the 34.97 oracle mean.
+
+**Decision:** the screen fails the frozen promising rule on effect size,
+interval, and positive-unit count. A stronger judge does not rescue this
+three-candidate method on Gata'. Do not run a fresh confirmatory replication.
+The next useful branch should change the information supplied to translation,
+not spend more on candidate adjudication.
+
+The two fully excluded Fable attempts cost $1.74054 and $0.76075. Total Fable
+judge research spend was therefore $3.27034; the clean deployable workflow
+cost remains $0.873437 including the one frozen candidate-generation stage.
