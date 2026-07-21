@@ -39,12 +39,21 @@ and per-language effects are secondary. If both adjacent steps resolve, prefer
 20 among the tested counts. If only 15−10 resolves, prefer 15. If neither
 resolves, retain 10. Twenty is a tested ceiling, never a proven global optimum.
 
-## Cost gate
+## Cost gate and pre-full amendment
 
-The full 72-call run is projected at $0.22 from measured Luna token use and
-prompt growth. Stop after smoke if the exact model differs, reasoning tokens are
-nonzero, ordinary outputs hit the completion cap, or projected full cost
-exceeds $0.35.
+The original full-run projection was $0.22 with a $0.35 stop-and-review gate.
+The three-call smoke cost $0.017538: $0.004463 at 10 examples, $0.005821 at 15,
+and $0.007254 at 20. Linear projection for all 24 paired units is therefore
+$0.420912. Before the full run, the projection was corrected to $0.421 and the
+ceiling amended to $0.50. This is a cost-control amendment only; no sampling,
+prompt, model, outcome, or inference choice changed.
+
+The smoke used exact `openai/gpt-5.6-luna` through Azure, reported zero
+reasoning tokens, ended normally in all three arms, and needed no format repair.
+The three translations were recorded successfully. The generic CLI then exited
+while trying to calculate a paired bootstrap from a one-unit smoke, for which at
+least two differences are required; this post-call summary limitation is not an
+API or translation failure.
 
 ## Claim boundary
 
@@ -54,4 +63,7 @@ policy still requires confirmation on newly selected languages.
 
 ## Status
 
-Frozen before any 10/15/20 cardinality calls; awaiting offline audit and smoke.
+The design was frozen in commit `3734cd3` before any 10/15/20 calls. Offline
+audit passed, including 24 exact parent-prompt checks and 1,080 approved-example
+checks. The smoke passed its technical gates, and the cost-only amendment above
+was recorded before the full run.

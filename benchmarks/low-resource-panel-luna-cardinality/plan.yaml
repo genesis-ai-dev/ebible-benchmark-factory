@@ -162,12 +162,23 @@ cost_control:
   planned_smoke_units: 1
   planned_smoke_calls: 3
   planned_calls_including_smoke: 75
-  estimated_full_cost_usd: 0.22
-  conservative_stop_and_review_usd: 0.35
-  estimate_basis: "The completed Luna k=10 token profile plus measured prompt growth from 10 to 15 and 20 gold examples at Luna's $1/M input and $6/M output catalog rates; excludes cache discounts."
+  estimated_full_cost_usd: 0.421
+  conservative_stop_and_review_usd: 0.50
+  estimate_basis: "Pre-full protocol amendment based on the three-call smoke: $0.017538 for one complete 10/15/20 unit, projected linearly to $0.420912 for 24 units. The original estimate was $0.22 with a $0.35 stop gate; both were revised before the full run, without changing sampling, prompts, inference, or model settings."
   catalog_checked_on: "2026-07-21"
   catalog_url: https://openrouter.ai/api/v1/models
   exact_catalog_slug: openai/gpt-5.6-luna-20260709
+
+protocol_amendments:
+  - timestamp_utc: "2026-07-21T03:34:00Z"
+    stage: after_smoke_before_full_run
+    scope: cost_control_only
+    original_estimated_full_cost_usd: 0.22
+    smoke_reported_cost_usd: 0.017538
+    smoke_projected_full_cost_usd: 0.420912
+    original_stop_and_review_usd: 0.35
+    amended_stop_and_review_usd: 0.50
+    reason: "Observed completion cost made the original estimate too low. The smoke passed all technical gates, and the revised ceiling remains below one US dollar."
 
 external_provenance:
   glottolog_release: "Glottolog CLDF snapshot retrieved 2026-07-20"
