@@ -1,0 +1,230 @@
+{
+  "baseline_arm": "gold_20",
+  "primary_metric": "chrf",
+  "conditions": {
+    "fbv_reference": {
+      "count": 10,
+      "failures": 0,
+      "format_contract_failures": 4,
+      "format_repairs": 4,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 30.920916373107723,
+      "mean_sentence_bleu": 5.347324991599974,
+      "mean_sentence_ter": 91.21648819017241,
+      "mean_word_edits": 67.2,
+      "mean_capped_word_edits": 66.1,
+      "corpus_metrics": {
+        "chrf": 31.00842980522977,
+        "bleu": 2.8768609503349807,
+        "ter": 89.08045977011494
+      },
+      "mean_prompt_tokens": 3897.4,
+      "mean_completion_tokens": 128.3,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.0441376,
+      "provider_counts": {
+        "Azure": 10
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 10
+      }
+    },
+    "gold_20": {
+      "count": 10,
+      "failures": 0,
+      "format_contract_failures": 4,
+      "format_repairs": 4,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 32.19276162276398,
+      "mean_sentence_bleu": 5.264662231228664,
+      "mean_sentence_ter": 95.10509227614492,
+      "mean_word_edits": 67.9,
+      "mean_capped_word_edits": 66.7,
+      "corpus_metrics": {
+        "chrf": 33.43951334713532,
+        "bleu": 3.316756705509059,
+        "ter": 91.37931034482759
+      },
+      "mean_prompt_tokens": 3821.6,
+      "mean_completion_tokens": 134.6,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.036154399999999996,
+      "provider_counts": {
+        "Azure": 10
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 10
+      }
+    },
+    "pev_paraphrase": {
+      "count": 10,
+      "failures": 0,
+      "format_contract_failures": 5,
+      "format_repairs": 5,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 34.914808576169506,
+      "mean_sentence_bleu": 6.214558738307671,
+      "mean_sentence_ter": 95.32927963849016,
+      "mean_word_edits": 69.6,
+      "mean_capped_word_edits": 67.6,
+      "corpus_metrics": {
+        "chrf": 36.014371711503415,
+        "bleu": 3.6524901266201315,
+        "ter": 89.65517241379311
+      },
+      "mean_prompt_tokens": 3925.6,
+      "mean_completion_tokens": 138.6,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.0330568,
+      "provider_counts": {
+        "Azure": 10
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 10
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "fbv_reference": {
+      "chrf": {
+        "treatment": "fbv_reference",
+        "baseline": "gold_20",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": -1.2718452496562538,
+        "sd_difference": 7.888260054533306,
+        "standard_error": 2.4944868548049275,
+        "ci_low": -5.749138292986397,
+        "ci_high": 3.454898411508702,
+        "bootstrap_two_sided_p": 0.5814709264536773,
+        "probability_mean_leq_zero": 0.7093,
+        "probability_within_practical_band": 0.2719,
+        "observed_mde_80pct_power": 6.984563193453796,
+        "holm_adjusted_p": 0.5814709264536773
+      },
+      "bleu": {
+        "treatment": "fbv_reference",
+        "baseline": "gold_20",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": 0.08266276037131037,
+        "sd_difference": 3.314464061065386,
+        "standard_error": 1.0481255655738033,
+        "ci_low": -1.807326945333577,
+        "ci_high": 2.0846630857939714,
+        "bootstrap_two_sided_p": 0.9461526923653817,
+        "probability_mean_leq_zero": 0.47305,
+        "probability_within_practical_band": 0.68575,
+        "observed_mde_80pct_power": 2.934751583606649
+      },
+      "ter": {
+        "treatment": "fbv_reference",
+        "baseline": "gold_20",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": -3.8886040859725055,
+        "sd_difference": 14.926369240863107,
+        "standard_error": 4.720132399780585,
+        "ci_low": -13.102400888585098,
+        "ci_high": 4.488356307435252,
+        "bootstrap_two_sided_p": 0.3814809259537023,
+        "probability_mean_leq_zero": 0.8093,
+        "probability_within_practical_band": 0.12655,
+        "observed_mde_80pct_power": 13.216370719385639
+      },
+      "capped_word_edits": {
+        "treatment": "fbv_reference",
+        "baseline": "gold_20",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": -0.6,
+        "sd_difference": 7.456540752922899,
+        "standard_error": 2.357965224510319,
+        "ci_low": -5.0,
+        "ci_high": 3.7,
+        "bootstrap_two_sided_p": 0.8290585470726464,
+        "probability_mean_leq_zero": 0.60395,
+        "probability_within_practical_band": 0.32355,
+        "observed_mde_80pct_power": 6.602302628628892
+      }
+    },
+    "pev_paraphrase": {
+      "chrf": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": 2.722046953405522,
+        "sd_difference": 6.797464880303259,
+        "standard_error": 2.1495471336762124,
+        "ci_low": -1.3841385138032825,
+        "ci_high": 6.547590764831401,
+        "bootstrap_two_sided_p": 0.1871906404679766,
+        "probability_mean_leq_zero": 0.09355,
+        "probability_within_practical_band": 0.15755,
+        "observed_mde_80pct_power": 6.018731974293393,
+        "holm_adjusted_p": 0.3743812809359532
+      },
+      "bleu": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": 0.949896507079006,
+        "sd_difference": 3.0001188110036683,
+        "standard_error": 0.948720869388782,
+        "ci_low": -0.7433424901544621,
+        "ci_high": 2.7640381879716904,
+        "bootstrap_two_sided_p": 0.29068546572671367,
+        "probability_mean_leq_zero": 0.1453,
+        "probability_within_practical_band": 0.51575,
+        "observed_mde_80pct_power": 2.656418434288589
+      },
+      "ter": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": 0.22418736234525766,
+        "sd_difference": 17.25608557638797,
+        "standard_error": 5.456853392016547,
+        "ci_low": -8.042027417027416,
+        "ci_high": 11.716412242728035,
+        "bootstrap_two_sided_p": 0.967551622418879,
+        "probability_mean_leq_zero": 0.51625,
+        "probability_within_practical_band": 0.1573,
+        "observed_mde_80pct_power": 15.27918949764633
+      },
+      "capped_word_edits": {
+        "treatment": "pev_paraphrase",
+        "baseline": "gold_20",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 10,
+        "mean_difference": 0.9,
+        "sd_difference": 8.633912464488185,
+        "standard_error": 2.7302828506300303,
+        "ci_low": -4.1,
+        "ci_high": 6.1,
+        "bootstrap_two_sided_p": 0.7653617319134043,
+        "probability_mean_leq_zero": 0.38265,
+        "probability_within_practical_band": 0.2716,
+        "observed_mde_80pct_power": 7.644791981764084
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

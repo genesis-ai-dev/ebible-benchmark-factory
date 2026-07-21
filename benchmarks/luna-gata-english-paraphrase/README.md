@@ -13,3 +13,10 @@ python3 benchmarks/luna-gata-english-paraphrase/analyze.py benchmark_results/<ru
 ```
 
 See `research.md` for the fresh split, scope limitation, and decision rule.
+
+## Result
+
+FBV failed at -1.27 chrF++ and 3/10 wins. PEV produced the first substantive
+non-example signal in the Gata' line: +2.72 `[-1.49, +6.44]`, 7/10 wins, and no
+copied explanation. It is not yet confirmed because TER worsened by 0.22 and
+the interval remains wide. See `result.md` and the timestamped raw run.

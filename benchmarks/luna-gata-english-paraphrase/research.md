@@ -25,3 +25,12 @@ no major semantic regression or explanation copied beyond the authoritative
 source. This is a fresh single-language screen; a pass requires outcome-blind
 multilingual confirmation. Thirty calls are expected to cost $0.12, with a
 $0.22 stop-and-review ceiling.
+
+## Result
+
+All 30 calls succeeded for $0.113349. FBV failed at -1.27 chrF++ with 3/10
+wins. PEV gained +2.72 `[-1.49, +6.44]` with 7/10 wins and no explanatory
+addition in manual review, but mean TER worsened by 0.22 and one output
+contained a stray Bengali character. PEV narrowly misses the composite frozen
+rule while clearing its practical chrF++ and win-count components. It advances
+to a larger fresh PEV-only confirmation; FBV does not.

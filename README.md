@@ -275,6 +275,13 @@ claims until executed on a frozen target language, model, and held-out set.
   neutral overall at -0.13 chrF++ `[-2.43, +2.64]` and improved only 4/12
   verses. Large localized gains and losses reject indiscriminate context and
   motivate, at most, an outcome-blind relevance-gated context test.
+- [`luna-gata-english-paraphrase`](benchmarks/luna-gata-english-paraphrase)
+  compared two human same-verse English aids on ten new Gata' verses. A
+  conservative FBV alternate failed at -1.27 chrF++ and 3/10 wins. An explicit
+  PEV paraphrase gained +2.72 `[-1.49, +6.44]` with 7/10 wins and did not copy
+  its explanatory additions, making it the first substantive non-example
+  candidate in the Gata' line. It remains unconfirmed because mean TER worsened
+  by 0.22, uncertainty is wide, and one output had a stray Bengali character.
 
 ### Low-resource multilingual screen
 
