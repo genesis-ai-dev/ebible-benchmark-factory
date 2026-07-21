@@ -16,3 +16,10 @@ python3 benchmarks/luna-usarufa-charlm-selection/analyze.py \
 
 See `research.md` for the exploratory evidence, fixed selector, negative Gata'
 control, and conjunctive confirmation rule.
+
+## Result
+
+The selector failed on the fresh sample: -0.29 chrF++
+`[-1.55, +0.87]`, 5/12 wins, and TER 4.11 worse. A post-hoc sensitivity check
+excluding one unusable `missing?` reference is nearly identical at -0.31
+chrF++. See `result.md` and the timestamped raw run.

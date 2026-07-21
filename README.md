@@ -234,6 +234,12 @@ claims until executed on a frozen target language, model, and held-out set.
   `[-1.87, +3.03]`, improved 5/10, and included a misleading metric gain. It is
   therefore not confirmed. See
   [`luna-usarufa-grammar-guide-confirmation`](benchmarks/luna-usarufa-grammar-guide-confirmation).
+- [`luna-usarufa-charlm-selection`](benchmarks/luna-usarufa-charlm-selection)
+  tested a target-only character 5-gram selector after a strong exploratory
+  Usarufa result. It failed on twelve fresh candidate trios: -0.29 chrF++
+  `[-1.55, +0.87]`, 5/12 wins, and TER 4.11 worse. Excluding one post-hoc
+  discovered `missing?` reference leaves the conclusion unchanged at -0.31.
+  Target-form conformity is not a reliable source-adequacy selector here.
 - [`luna-gata-masked-contrast`](benchmarks/luna-gata-masked-contrast) tested
   source-only-selected WITH/WITHOUT evidence against both 20 ordinary gold
   examples and an equal-row-count 26-example control. It failed: masked

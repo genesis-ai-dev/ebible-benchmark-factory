@@ -1,0 +1,526 @@
+{
+  "status": "complete",
+  "run_id": "20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc",
+  "language": "Usarufa",
+  "selector_training_rows": 600,
+  "gold_used_for_selection": false,
+  "paired_units": 12,
+  "candidate_calls": 36,
+  "failures": 0,
+  "mean_candidate_chrf_by_draw": [
+    20.45590883397721,
+    22.046016708709615,
+    22.823013105401106
+  ],
+  "expected_single_draw_mean_chrf": 21.774979549362644,
+  "selected_mean_chrf": 21.48773545019159,
+  "selected_minus_expected_chrf": -0.2872440991710541,
+  "selected_minus_expected_chrf_ci": [
+    -1.5538847898391903,
+    0.8745313171175301
+  ],
+  "positive_units": 5,
+  "expected_single_draw_mean_ter": 117.08275615439358,
+  "selected_mean_ter": 121.19765285883709,
+  "mean_ter_improvement": -4.114896704443491,
+  "ter_improvement_ci": [
+    -12.92121263543962,
+    2.8876821464083737
+  ],
+  "longest_matches": 5,
+  "oracle_matches": 3,
+  "selected_candidate_counts": {
+    "1": 4,
+    "2": 6,
+    "3": 2
+  },
+  "selected_foreign_script_units": 0,
+  "selected_units_with_token_repeated_four_times": 1,
+  "placeholder_reference_units": [
+    "REV 13:3"
+  ],
+  "posthoc_sensitivity_excluding_placeholder_reference": {
+    "units": 11,
+    "selected_minus_expected_chrf": -0.309426854794318,
+    "selected_minus_expected_chrf_ci": [
+      -1.6919068932469594,
+      0.9409986985896666
+    ],
+    "positive_units": 5,
+    "mean_ter_improvement": -4.488978223029263,
+    "longest_matches": 4
+  },
+  "total_reported_cost": 0.0796638,
+  "cost_multiplier_vs_one_draw": 3.0,
+  "passes_numeric_rule": false,
+  "units": [
+    {
+      "unit_id": "line-23390",
+      "verse_reference": "MAT 7:5",
+      "source_text": "You hypocrite! First take the log out of your own eye, and then you will see clearly to take out the piece of straw that is in your brother's eye.",
+      "reference_text": "kaayaq-tóyáúkáráq-wáyúkááo, áqnáabaq kenamáárîq túrapimma anó-qtataaqa wáimma paábaq matuwéro. anaaékaqa aanábógóní aúrapi wái-qtataaqa kanaaráq aónama aruté matuwaao.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "ááíqôna-wayukao! ánóqa keráwáqtí anón-otaa-qtataaqa mútûq-yaraa umá túrakaq yawááq uráiye. ánibo keráwáqá kanaaráq aónanoe. miráitata aanábógómá pááqyan-otaa-qtataaqa yaagetáraa umá wenaúrapi wáímanibo kémakatenoe.",
+        "íyá-qtataaq-wayúkáo! anó-otaa-qtataaqa min-keráwáqá anón-otaa-qtataaqa yaagetáraa umá wenaúrapi wáímanibo mó tégaraaro. ánibo ení aanábógómá pááqyamma otaa-qtátáárîq kéowaqa keráwáqá keráwáqtí aanábógóní pááqyan-otaa-qtataaqa kémakoq kanaaráq kéonaaro.",
+        "íyama-uráá-wáyúkáo! íbêqa keráwáqtí anón-otaa-qtataaqa mútûq-yaraa umá túrakaq yawááq uráiye. miráinaq keráwáqá anábógóní pááqyan-otaa-qtataaqa yaagetáraa umá wenaúrapi wáímanibo kémakateyo?"
+      ],
+      "candidate_chrf": [
+        30.471544856013743,
+        31.404767782503118,
+        28.002419910469463
+      ],
+      "candidate_ter": [
+        131.25,
+        143.75,
+        112.5
+      ],
+      "charlm_scores": [
+        -1.4041738382358548,
+        -1.6221803875540046,
+        -1.4918870312046912
+      ],
+      "selected_candidate": 1,
+      "selected_translation": "ááíqôna-wayukao! ánóqa keráwáqtí anón-otaa-qtataaqa mútûq-yaraa umá túrakaq yawááq uráiye. ánibo keráwáqá kanaaráq aónanoe. miráitata aanábógómá pááqyan-otaa-qtataaqa yaagetáraa umá wenaúrapi wáímanibo kémakatenoe.",
+      "selected_chrf": 30.471544856013743,
+      "expected_single_draw_chrf": 29.95957751632878,
+      "selected_minus_expected_chrf": 0.5119673396849649,
+      "selected_ter": 131.25,
+      "expected_single_draw_ter": 129.16666666666666,
+      "ter_improvement": -2.083333333333343,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 2,
+      "longest_candidate": 2,
+      "oracle_candidate": 2
+    },
+    {
+      "unit_id": "line-25510",
+      "verse_reference": "LUK 11:36",
+      "source_text": "If then your whole body is full of light, with no part of it in darkness, then your whole body will be like when a lamp shines its brightness on you.”",
+      "reference_text": "keráwáqtí máqte-tuyanamma tágama wáinana móra-aukapaq-turapimma íma kumayuqá auráinanama kanaaráq miráuma ókómá tirunóbáké kamá tágainikaa umá táganiye.” téna Îtuma tiráiye.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "miráimanibo keráwáqá aráákaq maéq tigae-yátáámmá ááíqtaba kumayuq íma íyéq, keráwáqá taíyátáqá mibáq téna máráíqa iyábáq umá kéumayíkáae.”",
+        "miráimanibo keráwáqá aráákaq maéq tiyáátâkogaraq tágama-yataaqa téta aúgemma wááéni-nomma kéumayaunao. móra tiyáátâkoma kumayuqá íma íyé. mirá umá keráwáqá téta aúgemma wááéni-nomma kéumayaunataaqa kumayuqá íma íyí-kanaaraqa máqtemma qára-mibáq umá tágama-yataaqa kéumayinae.”",
+        "mináímmá keráwáí áúgómá áaipoana tágama umá mibáq maéq íma kumayuq íyé. miráimanibo keráwáí áúgómá áaipoana tágama umá auráinana áaímmá keráwáqá tágayikainiye.”"
+      ],
+      "candidate_chrf": [
+        19.98261423544912,
+        28.727944676372623,
+        28.857875874848304
+      ],
+      "candidate_ter": [
+        100.0,
+        152.63157894736844,
+        100.0
+      ],
+      "charlm_scores": [
+        -2.0442262643042657,
+        -1.4540099697076685,
+        -1.909024575639537
+      ],
+      "selected_candidate": 2,
+      "selected_translation": "miráimanibo keráwáqá aráákaq maéq tiyáátâkogaraq tágama-yataaqa téta aúgemma wááéni-nomma kéumayaunao. móra tiyáátâkoma kumayuqá íma íyé. mirá umá keráwáqá téta aúgemma wááéni-nomma kéumayaunataaqa kumayuqá íma íyí-kanaaraqa máqtemma qára-mibáq umá tágama-yataaqa kéumayinae.”",
+      "selected_chrf": 28.727944676372623,
+      "expected_single_draw_chrf": 25.856144928890018,
+      "selected_minus_expected_chrf": 2.871799747482605,
+      "selected_ter": 152.63157894736844,
+      "expected_single_draw_ter": 117.54385964912281,
+      "ter_improvement": -35.08771929824563,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 2,
+      "longest_candidate": 2,
+      "oracle_candidate": 3
+    },
+    {
+      "unit_id": "line-25602",
+      "verse_reference": "LUK 13:15",
+      "source_text": "The Lord answered him and said, “Hypocrites! Does not each of you untie his ox or his donkey from the stall and lead it to drink on the Sabbath?",
+      "reference_text": "ánibo Îtuma yauwéqma min-nákómmá maará téna timá ámikaiye: “keráwáqá túyánámmá íma wái-kayukae. Tabaatiráqá keráwáqá maará-máyáímá kémayae. keráwáqtí purumaakaakóní naaúpaq uréq purumakaanábi oótiraa-kamma nommá naígáae téq yiwíqme kéoe.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "ánibo Uyátáraima yauwéqma timá yímikaiye: “kaayaq-tóyáúkáráq-wáyúkámá! keráwápíké móra-nakoma wení óqáa-maiqma móra-maiqnobaq makáitana Tabaatiráqá min-nákómá íyaq paábaq múte kéyabitimatuwaiyo?",
+        "Îtuma yauwéqma timá ámikaiye: “kaayaq-tóyáúkáráq-wáyúkámá! keráwápíké móra-nakoma wení óxíma oótiraa-kakoma móra-nakoma wení waayúkátíma waaká-kakoma anaaékaq wíráatima yabitíeta Tabaatiráqá nommá peránátaae téta kéoe?",
+        "ánibo Îtuma yauwéqma timá ámikaiye: “keráwáqá kaayaq-tóyáúkáráq-wáyúkámá mááe. Tabaatiráqá min-nákómá wení óqtaa kákómá awíráá-káyúkábíké óqtaa awígíyoq umáráa-nobáq yíyáa nóq yábiriko? owé. miráumma min-nákómá wení tipi-típímma óqtaa kákómá awíráá-káyúkábíké awígíyoq umáráa-nobáq yíyáa nóq yábiriko?"
+      ],
+      "candidate_chrf": [
+        26.754964414504034,
+        33.03261659206433,
+        36.33885221807401
+      ],
+      "candidate_ter": [
+        88.88888888888889,
+        81.48148148148148,
+        103.7037037037037
+      ],
+      "charlm_scores": [
+        -1.4267160957519298,
+        -1.6292676514867235,
+        -1.9054898932370044
+      ],
+      "selected_candidate": 1,
+      "selected_translation": "ánibo Uyátáraima yauwéqma timá yímikaiye: “kaayaq-tóyáúkáráq-wáyúkámá! keráwápíké móra-nakoma wení óqáa-maiqma móra-maiqnobaq makáitana Tabaatiráqá min-nákómá íyaq paábaq múte kéyabitimatuwaiyo?",
+      "selected_chrf": 26.754964414504034,
+      "expected_single_draw_chrf": 32.04214440821412,
+      "selected_minus_expected_chrf": -5.287179993710087,
+      "selected_ter": 88.88888888888889,
+      "expected_single_draw_ter": 91.35802469135803,
+      "ter_improvement": 2.4691358024691397,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 1,
+      "longest_candidate": 3,
+      "oracle_candidate": 3
+    },
+    {
+      "unit_id": "line-27200",
+      "verse_reference": "ACT 7:15",
+      "source_text": "So Jacob went down into Egypt, and he died, he and our fathers.",
+      "reference_text": "miráitana Yáakoboma mi-tínáábútáágáráq Íqtîbibaq kumáeta anaaékaqa mibáq pukurááne.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "miráitata Yákôbuma Íqíbítubaq uréna pukuráiye. wemá ketítaubikotaagaraq pukuráae.",
+        "miráitata Yákopima Íjibêta uráiye. anóama wemá ketítaubikotaagaraq pukurááe.",
+        "miráitata Yákópu Ijípaqa uréna pukuraiye, wemá ketítaubikotaagaraq pukuráae."
+      ],
+      "candidate_chrf": [
+        21.32441190597924,
+        21.624557850510886,
+        19.748240238744398
+      ],
+      "candidate_ter": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "charlm_scores": [
+        -1.9870083771622842,
+        -1.7927256505133444,
+        -2.1187479278948103
+      ],
+      "selected_candidate": 2,
+      "selected_translation": "miráitata Yákopima Íjibêta uráiye. anóama wemá ketítaubikotaagaraq pukurááe.",
+      "selected_chrf": 21.624557850510886,
+      "expected_single_draw_chrf": 20.89906999841151,
+      "selected_minus_expected_chrf": 0.725487852099377,
+      "selected_ter": 100.0,
+      "expected_single_draw_ter": 100.0,
+      "ter_improvement": 0.0,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 1,
+      "longest_candidate": 1,
+      "oracle_candidate": 2
+    },
+    {
+      "unit_id": "line-27340",
+      "verse_reference": "ACT 10:12",
+      "source_text": "In it were all kinds of four-footed animals and things that crawled on the earth, and birds of the sky.",
+      "reference_text": "miráitana mi-tábáráábégóní arupimmá máqtemma abááq-wáí-wáámmá iraakabayaanábi numagáráqá mipímmá ógikaiye.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "mináápí máqte-kanaaraqa áyáápí anón-náákáá káyukagaraq marabí-káyúkámá wagá-wagá umá yeráámaragaraq númámá mááe.",
+        "mó-bí máqte-uma yáátáá-írááí anó-márábí óyáae náayuwabi agáa-umá yáábá mááe. ánibo numagó mááe.",
+        "mináaqá máqte-marukê-típi-típi-annama kayaaqá káya-kayukámá mááe. ánibo máqte-qtataama marabí yááyáá umá íyóye. ánibo numagómá ánûqtuni únopake kéuwiye."
+      ],
+      "candidate_chrf": [
+        17.87336087947248,
+        17.062831774473626,
+        20.355323357490963
+      ],
+      "candidate_ter": [
+        122.22222222222223,
+        133.33333333333331,
+        177.77777777777777
+      ],
+      "charlm_scores": [
+        -2.3001403737099673,
+        -2.5638061034676523,
+        -1.812752146084846
+      ],
+      "selected_candidate": 3,
+      "selected_translation": "mináaqá máqte-marukê-típi-típi-annama kayaaqá káya-kayukámá mááe. ánibo máqte-qtataama marabí yááyáá umá íyóye. ánibo numagómá ánûqtuni únopake kéuwiye.",
+      "selected_chrf": 20.355323357490963,
+      "expected_single_draw_chrf": 18.43050533714569,
+      "selected_minus_expected_chrf": 1.924818020345274,
+      "selected_ter": 177.77777777777777,
+      "expected_single_draw_ter": 144.44444444444443,
+      "ter_improvement": -33.33333333333334,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 2,
+      "longest_candidate": 3,
+      "oracle_candidate": 3
+    },
+    {
+      "unit_id": "line-28575",
+      "verse_reference": "1CO 7:20",
+      "source_text": "Each one should remain in the calling he was in when God called him to believe.",
+      "reference_text": "miráitaq kemá móragaraq kétune. máqtemma keráwáqá mi táoqa uyátárai-nakoma tááyanimma máenawaatariq umá máero.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "kenamáárîq Áánûqtuma itáíq-itaiq timá aúyaqtikaraina-yataaqa wekáq yíwáqnaa í-wáyúkámá móra-iyakaq máaro.",
+        "móra-nakoma Áánûqtuma itáíq-itaiq kéowana kanaaráq min-yabíkái-kanaaqa kéiye.",
+        "móra-nakoma Áánûqtuma yaríkáitana itáíq-itaiq kéowana wemá mibáq yáyi-yataapi máena máaro."
+      ],
+      "candidate_chrf": [
+        18.6927503757117,
+        16.45732843903669,
+        21.303375058531977
+      ],
+      "candidate_ter": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "charlm_scores": [
+        -1.1896961627444953,
+        -0.9903801005174148,
+        -1.29656003355711
+      ],
+      "selected_candidate": 2,
+      "selected_translation": "móra-nakoma Áánûqtuma itáíq-itaiq kéowana kanaaráq min-yabíkái-kanaaqa kéiye.",
+      "selected_chrf": 16.45732843903669,
+      "expected_single_draw_chrf": 18.817817957760123,
+      "selected_minus_expected_chrf": -2.3604895187234334,
+      "selected_ter": 100.0,
+      "expected_single_draw_ter": 100.0,
+      "ter_improvement": 0.0,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 1,
+      "longest_candidate": 1,
+      "oracle_candidate": 3
+    },
+    {
+      "unit_id": "line-29501",
+      "verse_reference": "PHP 3:13",
+      "source_text": "Brothers, I do not think that I myself have yet grasped it. But there is one thing: I forget what is behind and strain for what is ahead.",
+      "reference_text": "ketíbâqawaayuo, “kemá áqa Îtuqtaba uyaatimá uyátáraune” téq íma kétune. ímibo maami-mórá-yátááqtábá maará kéune. minnâ tinnaépaq yukáuna-yataaqtabama kétiwikaq túbáq wái-qtataaqtaba mayánáae téq únnama",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "ketíbâqawaayuo, kemá ketí kawaa-urima íma téna óqáyá ááqí-kayuma móra-aimma kéune. ketí natúqááqá kémáqteq keráwáqá kemá min-íyápóꞌá min-áúkápáq móra-aimma kémaraq kéune.",
+        "ketíbâqawaayuo, kemá ketí kayúkáí íma maaminnáma mamaná akoaámma kéyama. mináyaba móra-aimma máráákao: pááq keráwáqtábá íma kakáá-kayuma mamá íma kémamanibora anaaékaq kéwipoaq aónai-kayuma tiráqtááqá kéyama.",
+        "ketíbâqawaayuo, kemmá íma kékááíye téna ketí umá timá-timune. mi-aimma móra-naqa: ketí iyápó-annabaq máráákaima íma ayáá-kéuna, anaaékaq néqáámá áqnáápaqa kémareq áqnáápaqa néqáámá kémareq kémareq kéuna."
+      ],
+      "candidate_chrf": [
+        23.97186368122123,
+        25.540830004038444,
+        24.594090491642508
+      ],
+      "candidate_ter": [
+        90.9090909090909,
+        104.54545454545455,
+        104.54545454545455
+      ],
+      "charlm_scores": [
+        -1.8558624995218667,
+        -1.946111908043112,
+        -2.001356158352482
+      ],
+      "selected_candidate": 1,
+      "selected_translation": "ketíbâqawaayuo, kemá ketí kawaa-urima íma téna óqáyá ááqí-kayuma móra-aimma kéune. ketí natúqááqá kémáqteq keráwáqá kemá min-íyápóꞌá min-áúkápáq móra-aimma kémaraq kéune.",
+      "selected_chrf": 23.97186368122123,
+      "expected_single_draw_chrf": 24.702261392300727,
+      "selected_minus_expected_chrf": -0.7303977110794975,
+      "selected_ter": 90.9090909090909,
+      "expected_single_draw_ter": 100.0,
+      "ter_improvement": 9.090909090909093,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 2,
+      "longest_candidate": 2,
+      "oracle_candidate": 2
+    },
+    {
+      "unit_id": "line-29828",
+      "verse_reference": "1TI 4:14",
+      "source_text": "Do not neglect the gift that is in you, which was given to you through prophecy, with the laying on of the hands of the elders.",
+      "reference_text": "Áánûqtuma móra-yataaqa emmá ení mayaíyábámá ámikaiye. Áánûqtuni amuné-wáyúkámá yemá tiráámma Îtuni waayúkama móra-iyakaq maréta máe-yuti kawáá-wáyúkámá iyáánapo emmá ánekukaa-tupaama matáane. miráuraipoaa mi ámîkai-qtataaqnapo emá mayaí mayaao.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "keqtáá yíkááqá máimma yínêqmarâra. Áánûqtuni amuné-áímmá tiráiniq anó-kayukati ayáámma yínêkuyeta keqtáá timíkiye.",
+        "ketê íyákáá yíkáa-yutaama íma tinaaéma umáyíkáaro. Áánûqtuni amuné-áímmá tirááti-matukaraq anó-kayukati ayáámma yínêkuyeta ketê yíkáa-yutaama timikaiye.",
+        "kerí iráraa-yutaama íma tinaaéma umáyíkáaro. mi-yutaaqa Áánûqtuni amuné-áíkoni keráwáqá yímikaiye. anó-kayukate kerí ayáámma yínêkuyeta timikaiye."
+      ],
+      "candidate_chrf": [
+        17.494937111837714,
+        22.247916004423292,
+        21.205390107666965
+      ],
+      "candidate_ter": [
+        96.15384615384616,
+        96.15384615384616,
+        96.15384615384616
+      ],
+      "charlm_scores": [
+        -1.848266826623013,
+        -1.4568508579010264,
+        -1.649315721313378
+      ],
+      "selected_candidate": 2,
+      "selected_translation": "ketê íyákáá yíkáa-yutaama íma tinaaéma umáyíkáaro. Áánûqtuni amuné-áímmá tirááti-matukaraq anó-kayukati ayáámma yínêkuyeta ketê yíkáa-yutaama timikaiye.",
+      "selected_chrf": 22.247916004423292,
+      "expected_single_draw_chrf": 20.316081074642657,
+      "selected_minus_expected_chrf": 1.931834929780635,
+      "selected_ter": 96.15384615384616,
+      "expected_single_draw_ter": 96.15384615384615,
+      "ter_improvement": -1.4210854715202004e-14,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 2,
+      "longest_candidate": 2,
+      "oracle_candidate": 2
+    },
+    {
+      "unit_id": "line-30573",
+      "verse_reference": "2PE 2:6",
+      "source_text": "God also reduced the cities of Sodom and Gomorrah to ashes and condemned them to destruction, as an example of what is to happen to the ungodly.",
+      "reference_text": "anó-maruqa Tótômabakaraq Komóraabakaraqa Áánûqtuma iranápó yawarápatukaine. waayúkati táí-aaiqtababoana wemá mirá-uraine. mirámô uráimma táí-aaimma tarôq o-káyúkáráqá nóinawabi abarokáq ínîqtaba awaaméqá wáena kéyiraatiye.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "Áánûqtuma Tótóma-marukaq Kómóra-marukaq agáutuweta irabí agatúwáánikaa umá agatuwánóe. ánibo yemá yíkááyá maamináyatabama Áánûqtuma yemá yawítígino-wayukama mamíráákaq urárîq umá tirááyóq ámuraiye. maamináyatama Áánûqtuni timáyíkarai-aimma íma yabíqîno-kayukama náayuwabi mirá íníqtabá qáámáita íyáaro.",
+        "Áánûqtuma Tótómá-marukagaraq Komórá-marukagaraq agatúwáánikaa umá agátuwena yemmá yawítígino-marupaqa ítamaq káubikaiye. miráinaqtaa Áánûqtuni amuné íma irái-kayukama yemmá tirá-qátáámá pááq íyábáé téta yiráátinena umá mááe.",
+        "Áánûqtuma Tótoma-maruq Gomórra-maruqá máqte-qtataama irabí agatúwáánikaa umá agatuwánóiye. Áánûqtuma yemá yawítígino-wayukama ínoqtabama yemá yawítígino-marupaq wínoe. miráitana wemá ámînaq pááq íyábáé-kayukayabá yewíkáiye."
+      ],
+      "candidate_chrf": [
+        24.69335418785613,
+        23.943294362557445,
+        23.91498601065058
+      ],
+      "candidate_ter": [
+        138.0952380952381,
+        109.52380952380953,
+        100.0
+      ],
+      "charlm_scores": [
+        -1.7384002038561546,
+        -1.6774599723132693,
+        -1.7196877743429229
+      ],
+      "selected_candidate": 2,
+      "selected_translation": "Áánûqtuma Tótómá-marukagaraq Komórá-marukagaraq agatúwáánikaa umá agátuwena yemmá yawítígino-marupaqa ítamaq káubikaiye. miráinaqtaa Áánûqtuni amuné íma irái-kayukama yemmá tirá-qátáámá pááq íyábáé téta yiráátinena umá mááe.",
+      "selected_chrf": 23.943294362557445,
+      "expected_single_draw_chrf": 24.18387818702139,
+      "selected_minus_expected_chrf": -0.24058382446394333,
+      "selected_ter": 109.52380952380953,
+      "expected_single_draw_ter": 115.87301587301589,
+      "ter_improvement": 6.349206349206355,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 2,
+      "longest_candidate": 1,
+      "oracle_candidate": 1
+    },
+    {
+      "unit_id": "line-30658",
+      "verse_reference": "1JN 3:12",
+      "source_text": "We should not be like Cain, who was from the evil one and murdered his brother. Why did he kill him? Because his works were evil and his brother's righteous.",
+      "reference_text": "ketáá íma Kááinaraa umá mánatae. anómma Táí-nakoni iyápómá wenábâkomma ikákaimma nôraq itanawáq wemmá ikákaiyo? minnâ wení mayaígómá táígoni itana ábâkoni mayaígómá íráqôniq itanabóana ikákaiye.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "ketáámá Káínima mirá-uraima íma mániqtaae. wemá táí-yatákáá-Áánûqtunááma min-áwáyóq-nákómá kétamaiye. wenanaaé máqena pukukááiye. nóraq máqena pukukááiye? weni káqo-kayukayaba táí-aimma urááimanibo wenanaaé kúmiq-yataariq umá mániye.",
+        "ketáámá Káínima mirá íma maiyaaqtaae. wemá táí-nakomma mináátaaine. wení anaaé wáráa-nakomma mi-urááqá yáána pukuráiye. nóraq pukuráiye? aboáé wení káqo-kayukayaba táí-aimma urááe. miráitana wení anaaé wáráa-nakomma kúmiq-yataariq umá máiníye.",
+        "ketáámá Kááinima miráuraimanibáqa íma miráurai. wemá táí-wayukuni marákáráitana wení anaaé wáráa-nakoma máqena pukáraiye. nóra wemá wení anaaé wáráa-nakoma máqena pukáraiye? wení káqo-kayukayabá táí-aimma máqe-uraimanibo wení anaaé wáráa-nakomá kúmiq-yataariq urááe."
+      ],
+      "candidate_chrf": [
+        23.701126278466678,
+        25.95722705526155,
+        24.56175828476982
+      ],
+      "candidate_ter": [
+        100.0,
+        108.33333333333333,
+        112.5
+      ],
+      "charlm_scores": [
+        -1.8130944408967098,
+        -1.6858381440159624,
+        -1.6137104988828466
+      ],
+      "selected_candidate": 3,
+      "selected_translation": "ketáámá Kááinima miráuraimanibáqa íma miráurai. wemá táí-wayukuni marákáráitana wení anaaé wáráa-nakoma máqena pukáraiye. nóra wemá wení anaaé wáráa-nakoma máqena pukáraiye? wení káqo-kayukayabá táí-aimma máqe-uraimanibo wení anaaé wáráa-nakomá kúmiq-yataariq urááe.",
+      "selected_chrf": 24.56175828476982,
+      "expected_single_draw_chrf": 24.74003720616602,
+      "selected_minus_expected_chrf": -0.17827892139619905,
+      "selected_ter": 112.5,
+      "expected_single_draw_ter": 106.94444444444444,
+      "ter_improvement": -5.555555555555557,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 4,
+      "longest_candidate": 3,
+      "oracle_candidate": 2
+    },
+    {
+      "unit_id": "line-30874",
+      "verse_reference": "REV 6:13",
+      "source_text": "The stars in the heavens fell to the earth, just as a fig tree drops its unripe fruit when shaken by a stormy wind.",
+      "reference_text": "ánibo aabayákákémá wiyóqá yaráqmena marabí kuturáama miráuma kaben arammá ábu íkaraitana uwáágoma yoqmá arari umátúwáinikaa umá arammá marabí kuturááe.",
+      "placeholder_reference": false,
+      "candidate_translations": [
+        "wíyóqá aítaukonimma marabáq yaaq iráráimma aakaqá uréire kéeta kopaakáá-qtámá aónaraawana mútûqa aayákagurena ánûpake aayákaguraitana",
+        "min-nákómá wíyômma aítaukoni aménáápáqá marabí yúwáitana móraiq umá ina-yágó íma eqá káyubiye.",
+        "móra-inimma wíyômma makái-kayukama márábí kuméta mirá-uraiye. wíyóqá iramá anómá yaruwáitana móraiq umá ina-yágó íma eqá káyubiye. mirá umá min-ina-yágómá nánú-inaamá unókómá agáutuwáá-umá kumínoe."
+      ],
+      "candidate_chrf": [
+        18.52547584694248,
+        16.751827241126367,
+        22.696198603581834
+      ],
+      "candidate_ter": [
+        100.0,
+        94.73684210526315,
+        115.78947368421053
+      ],
+      "charlm_scores": [
+        -1.6981066043571962,
+        -1.4384180777122095,
+        -1.8760348048916806
+      ],
+      "selected_candidate": 2,
+      "selected_translation": "min-nákómá wíyômma aítaukoni aménáápáqá marabí yúwáitana móraiq umá ina-yágó íma eqá káyubiye.",
+      "selected_chrf": 16.751827241126367,
+      "expected_single_draw_chrf": 19.32450056388356,
+      "selected_minus_expected_chrf": -2.5726733227571934,
+      "selected_ter": 94.73684210526315,
+      "expected_single_draw_ter": 103.50877192982456,
+      "ter_improvement": 8.771929824561411,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 1,
+      "longest_candidate": 3,
+      "oracle_candidate": 3
+    },
+    {
+      "unit_id": "line-30980",
+      "verse_reference": "REV 13:3",
+      "source_text": "One of the beast's heads appeared to have been killed, but its fatal wound was healed. The whole earth marveled as they followed the beast.",
+      "reference_text": "missing?",
+      "placeholder_reference": true,
+      "candidate_translations": [
+        "ábááq-wámmá móra-naqa pukáa umá káonaiye. miráimanibo min-ábááq-wákoni pukáa-wáígómá ayúwana kanaaráq uráiye. maa-márábí-káyúkama máqte yemá min-ábááq-wákómá anaaé wakááwana netuq-áúyánámmá ítátuwena ánaáwaae.",
+        "ábááq-wákóní aneqá puyówana kéitaiyaq umá káonaitana min-puyó-yákááma kanaaráq ayúwáiye. miráitana maa-márábí-káyúkama min-ábááq-wámmá anaaékaq kéwena máqte-maruqa netuq-áúyánámmá ítátuwe kénaae.",
+        "min-ábááq-wákóní móra-naqa pukáá-uráiye kéitana, aní yíkamani aúyánámmá ayúwáiye. maa-márábí-káyukama maamin-ábááqá anaaé wakáitana iyánáaq kéono."
+      ],
+      "candidate_chrf": [
+        1.9845022342719936,
+        1.80105872214699,
+        2.297647108342453
+      ],
+      "candidate_ter": [
+        200.0,
+        200.0,
+        200.0
+      ],
+      "charlm_scores": [
+        -1.4338304535464965,
+        -1.4928097583088222,
+        -1.7905339194159575
+      ],
+      "selected_candidate": 1,
+      "selected_translation": "ábááq-wámmá móra-naqa pukáa umá káonaiye. miráimanibo min-ábááq-wákoni pukáa-wáígómá ayúwana kanaaráq uráiye. maa-márábí-káyúkama máqte yemá min-ábááq-wákómá anaaé wakááwana netuq-áúyánámmá ítátuwena ánaáwaae.",
+      "selected_chrf": 1.9845022342719936,
+      "expected_single_draw_chrf": 2.0277360215871454,
+      "selected_minus_expected_chrf": -0.04323378731515182,
+      "selected_ter": 200.0,
+      "expected_single_draw_ter": 200.0,
+      "ter_improvement": 0.0,
+      "selected_foreign_script": false,
+      "selected_max_token_repetition": 1,
+      "longest_candidate": 1,
+      "oracle_candidate": 3
+    }
+  ]
+}

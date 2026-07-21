@@ -34,3 +34,20 @@ finds no major semantic or repetition regression. All criteria are
 conjunctive. Thirty-six calls are expected to cost $0.09, with a $0.16
 stop-and-review ceiling. A failure closes this selector as currently defined;
 no post-hoc n-gram-order tuning follows.
+
+## Result
+
+All 36 exact-Luna calls succeeded for $0.079664. The target-only selector
+scored -0.29 chrF++ relative to the expected single draw, with interval
+`[-1.55, +0.87]`, only 5/12 positive units, and TER 4.11 worse. It selected the
+longest candidate 5/12 times, remained script-pure, and selected one output
+with a token repeated four times. It therefore fails both the numeric and
+manual safeguards.
+
+The run exposed a corpus-quality issue independent of the selector:
+Revelation 13:3 has the literal Usarufa reference `missing?`. The predeclared
+intent-to-treat result retains the unit. A transparent post-hoc sensitivity
+analysis excluding it remains negative at -0.31 chrF++ `[-1.69, +0.94]`,
+5/11 wins, and TER 4.49 worse, so the flaw cannot change the decision. The
+frozen character-5-gram selector is rejected; no order or smoothing search is
+performed.

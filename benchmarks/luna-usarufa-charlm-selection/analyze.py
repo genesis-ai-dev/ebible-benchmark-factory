@@ -32,6 +32,12 @@ def _foreign_letter(text: str) -> bool:
     )
 
 
+def _placeholder_reference(text: str) -> bool:
+    """Recognize the literal missing-data marker found in this corpus."""
+
+    return text.casefold().strip().startswith("missing?")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("run_dir", type=Path)
@@ -82,6 +88,9 @@ def main() -> None:
                 "verse_reference": candidates[0]["metadata"]["verse_reference"],
                 "source_text": candidates[0]["source_text"],
                 "reference_text": candidates[0]["reference_text"],
+                "placeholder_reference": _placeholder_reference(
+                    candidates[0]["reference_text"]
+                ),
                 "candidate_translations": hypotheses,
                 "candidate_chrf": chrf.tolist(),
                 "candidate_ter": ter.tolist(),
@@ -106,6 +115,11 @@ def main() -> None:
     longest_matches = sum(
         unit["selected_candidate"] == unit["longest_candidate"] for unit in units
     )
+    usable_units = [unit for unit in units if not unit["placeholder_reference"]]
+    usable_effects = np.asarray(
+        [unit["selected_minus_expected_chrf"] for unit in usable_units]
+    )
+    usable_ter = np.asarray([unit["ter_improvement"] for unit in usable_units])
     result = {
         "status": "complete",
         "run_id": run_dir.name,
@@ -141,6 +155,22 @@ def main() -> None:
         "selected_units_with_token_repeated_four_times": sum(
             unit["selected_max_token_repetition"] >= 4 for unit in units
         ),
+        "placeholder_reference_units": [
+            unit["verse_reference"] for unit in units if unit["placeholder_reference"]
+        ],
+        "posthoc_sensitivity_excluding_placeholder_reference": {
+            "units": len(usable_units),
+            "selected_minus_expected_chrf": float(usable_effects.mean()),
+            "selected_minus_expected_chrf_ci": list(
+                _interval(usable_effects, 20260826)
+            ),
+            "positive_units": int((usable_effects > 0).sum()),
+            "mean_ter_improvement": float(usable_ter.mean()),
+            "longest_matches": sum(
+                unit["selected_candidate"] == unit["longest_candidate"]
+                for unit in usable_units
+            ),
+        },
         "total_reported_cost": float(sum(row["completion"]["cost"] or 0 for row in rows)),
         "cost_multiplier_vs_one_draw": 3.0,
         "passes_numeric_rule": bool(
