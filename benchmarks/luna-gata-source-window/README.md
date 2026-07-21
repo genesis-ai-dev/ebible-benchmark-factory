@@ -15,3 +15,9 @@ python3 benchmarks/luna-gata-source-window/analyze.py benchmark_results/<run-id>
 ```
 
 See `research.md` for the frozen split and decision rule.
+
+## Result
+
+The fixed source window failed: -0.13 mean chrF++ `[-2.43, +2.64]`, only 4/12
+wins, and no resolved TER effect. No neighboring verse was accidentally
+translated. See `result.md` and the timestamped raw run.

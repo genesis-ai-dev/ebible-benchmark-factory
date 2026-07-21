@@ -26,3 +26,11 @@ review finds no major semantic regression or accidental translation of context.
 This is a fresh single-language screen; a pass still requires outcome-blind
 multilingual confirmation. Twenty-four calls are expected to cost $0.10, with
 a $0.18 stop-and-review ceiling.
+
+## Result
+
+All 24 calls succeeded for $0.092832. The English window changed mean chrF++
+by -0.13 `[-2.43, +2.64]`, improved only 4/12 verses, and changed TER by an
+unresolved -0.93 (lower is better). No output translated the neighboring
+verses, but the context caused inconsistent lexical and syntactic drift. The
+fixed window fails the frozen rule; see `result.md` for manual interpretation.

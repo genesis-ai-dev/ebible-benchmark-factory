@@ -269,6 +269,12 @@ claims until executed on a frozen target language, model, and held-out set.
   -0.33 `[-1.75, +1.09]` with 4/10 wins. Manual review found mild same-script
   anchoring and a cross-edition line-boundary mismatch, so raw bridge context is
   rejected rather than promoted as a semantic aid.
+- [`luna-gata-source-window`](benchmarks/luna-gata-source-window) replaced the
+  bridge with three preceding and three following English source verses. The
+  production-safe window did not leak neighboring translations, but it was
+  neutral overall at -0.13 chrF++ `[-2.43, +2.64]` and improved only 4/12
+  verses. Large localized gains and losses reject indiscriminate context and
+  motivate, at most, an outcome-blind relevance-gated context test.
 
 ### Low-resource multilingual screen
 
