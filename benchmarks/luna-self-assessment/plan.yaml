@@ -1,0 +1,76 @@
+schema_version: 1
+name: luna-self-assessment
+question: "Can Luna estimate the quality of the low-resource translation it just produced?"
+decision: "Decide whether a structured Luna self-score can triage translations for human review."
+hypothesis: "Luna's post-translation quality estimate will rank held-out reference agreement both across languages and among verses within the same language."
+baseline_arm: self_assessed
+primary_metric: chrf
+practical_effect_chrf: 0.0
+
+extension_parent:
+  run_id: 20260721T145427Z-luna-language-profile-546e3682
+  relationship: "Single-arm structured-output extension over the exact forty sparse-language, twenty-example Luna prompts; stored parent outputs provide a translation-quality side-effect comparison."
+
+prompt_parent:
+  run_id: 20260721T145427Z-luna-language-profile-546e3682
+  trials_file: ../../benchmark_results/luna-language-profile/20260721T145427Z-546e3682/trials.jsonl
+  trials_sha256: d3136bff79794a59837be862bce1f4f88906418edb7007bcc62a2c9c69e05a43
+  selected_rows: "all 40 sparse-tier rows: eight languages by five shared verses"
+  selection_uses_parent_quality: false
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target_panel: [aii, lif, gaq, usa, mpj, kgk, tzo, wbi]
+  resource_tier: sparse
+
+sampling:
+  sample_size: 5
+  languages: 8
+  shared_verses: 5
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: ../luna-language-profile/data/evaluation_indices.json
+  seed: 20260829
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  examples: 20
+  example_quality: approved_gold
+  inherited_from_parent: true
+
+output_schema:
+  order: translation_then_assessment
+  translation: "<translation>FINAL TRANSLATION ONLY</translation>"
+  quality_score: "<quality_score>integer 0 through 100</quality_score>"
+  score_definition: "estimated percent probability a fluent bilingual reviewer accepts without meaning-changing correction"
+  needs_review: "<needs_review>true iff quality_score is below 70</needs_review>"
+  explanation_allowed: false
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  inherited_translation_cap_plus_schema_tokens: 96
+  workers: 40
+  retries: 4
+
+inference:
+  primary_estimand: Spearman rank correlation between reported quality_score and held-out sentence chrF across forty translations
+  primary_uncertainty: two-way blocked bootstrap over eight languages and five shared verse slots
+  key_secondary: within-language-centered Spearman correlation, separating per-output discrimination from a language-level prior
+  other_secondary: score versus negative TER, between-language mean correlation, review-flag triage, schema validity, score distribution, and paired translation chrF change versus the parent prompt
+  interpretation: "chrF and TER measure reference agreement rather than bilingual acceptability; manual inspection of score/quality mismatches is required."
+  capable_rule: "Useful per-output self-assessment requires at least 36/40 valid schemas; overall score-chrF Spearman at least 0.30 with positive 95% blocked-bootstrap lower bound; within-language-centered Spearman at least 0.20 with positive lower bound; score-versus-negative-TER Spearman at least 0.20; and mean translation chrF no more than 1.0 below the stored parent prompt. If only the overall or between-language relation passes, label it a language-difficulty prior rather than output-quality estimation."
+
+cost_control:
+  planned_api_calls: 40
+  estimated_cost_usd: 0.18
+  conservative_stop_and_review_usd: 0.35
