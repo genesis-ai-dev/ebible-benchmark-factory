@@ -119,6 +119,10 @@ def main() -> None:
         "gold_used_for_selection": False,
         "units": len(units),
         "expected_single_draw_mean_chrf": float(np.mean([unit["expected_single_draw_chrf"] for unit in units])),
+        "mean_candidate_chrf_by_draw": [
+            float(np.mean([unit["candidate_chrf"][index] for unit in units]))
+            for index in range(3)
+        ],
         "judge_selected_mean_chrf": float(np.mean([unit["selected_chrf"] for unit in units])),
         "judge_minus_expected_single_draw": float(effects.mean()),
         "judge_minus_expected_single_draw_ci": list(_interval(effects, 20260803)),
@@ -128,6 +132,27 @@ def main() -> None:
         "oracle_matches": sum(unit["selected_candidate"] == unit["oracle_candidate"] for unit in units),
         "mbr_matches": sum(unit["selected_candidate"] == unit["mbr_candidate"] for unit in units),
         "longest_matches": sum(unit["selected_candidate"] == unit["longest_candidate"] for unit in units),
+        "oracle_mean_chrf": float(
+            np.mean(
+                [max(unit["candidate_chrf"]) for unit in units]
+            )
+        ),
+        "mbr_selected_mean_chrf": float(
+            np.mean(
+                [
+                    unit["candidate_chrf"][unit["mbr_candidate"] - 1]
+                    for unit in units
+                ]
+            )
+        ),
+        "longest_selected_mean_chrf": float(
+            np.mean(
+                [
+                    unit["candidate_chrf"][unit["longest_candidate"] - 1]
+                    for unit in units
+                ]
+            )
+        ),
         "selected_candidate_counts": dict(Counter(unit["selected_candidate"] for unit in units)),
         "candidate_generation_reported_cost": float(parent["reported_cost_usd"]),
         "judge_reported_cost": judge_cost,

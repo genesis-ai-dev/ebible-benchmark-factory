@@ -15,3 +15,11 @@ PYTHONPATH=src python benchmarks/luna-gata-source-judge-confirmation/analyze.py 
 
 The candidate file, one format recovery, label schedule, rubric, and decision
 rule are frozen before judge calls and before any candidate gold inspection.
+
+## Result
+
+Luna self-adjudication failed to generalize to Gata': −0.70 chrF++ versus the
+expected single draw (CI `[-1.79, +0.11]`), only 3/10 positive units, and −1.53
+`[-2.86, −0.40]` versus candidate one. It matched the oracle only once. The ten
+judge calls cost $0.047162; the full candidate-plus-judge workflow cost
+$0.151549.

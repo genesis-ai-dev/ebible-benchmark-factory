@@ -31,4 +31,27 @@ regression. Candidate-one, MBR, longest, oracle, and cost are diagnostics.
 
 ## Result
 
-Pending. Judge choices will be evaluated only after all ten calls complete.
+All ten judge calls succeeded. Only after their choices were frozen were the
+candidate scores computed, including the mechanically recovered candidate.
+The expected single-draw mean was 33.44 chrF++, while the judge-selected mean
+was 32.74: **−0.70**, with unit-bootstrap CI `[-1.79, +0.11]` and only 3 of 10
+positive units. Against candidate one, the judge was −1.53
+`[-2.86, −0.40]`. It selected the gold-best candidate just once.
+
+The failure is not the old length pathology: judge choices matched the longest
+candidate only 2/10 times, and candidate numbers were selected 3, 3, and 4
+times under the near-balanced label schedule. Instead, exact Luna could not
+reliably assess adequacy among very similar Gata' candidates. The largest loss,
+Revelation 11:2 (−4.95 versus the candidate mean), selected a form with much
+lower reference agreement than both alternatives. Romans 11:9, Revelation
+18:17, and John 11:13 also selected below-mean candidates.
+
+The ten judge calls cost $0.047162; combined with candidate generation, the
+workflow cost $0.151549. The frozen confirmation rule fails on effect size,
+interval, positive-unit count, and manual/diagnostic confidence.
+
+**Decision:** source-grounded self-adjudication is not a confirmed
+cross-language improvement. The Usarufa screen was language-specific. A
+bounded remaining hypothesis is that a stronger model can adjudicate the same
+frozen candidate sets even when Luna cannot; the exact same prompt and schedule
+can be screened with Fable without regenerating candidates.
