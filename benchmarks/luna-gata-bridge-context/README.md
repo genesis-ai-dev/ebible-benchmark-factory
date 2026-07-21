@@ -13,3 +13,9 @@ python3 benchmarks/luna-gata-bridge-context/analyze.py benchmark_results/<run-id
 ```
 
 See `research.md` for the bridge rationale, fresh split, and decision rule.
+
+## Result
+
+The bridge strategy failed. Odia reduced mean chrF++ by 3.26 points and Hindi
+was effectively neutral at -0.33; neither improved enough units to pass. See
+`result.md` and the timestamped raw run for the complete evidence.

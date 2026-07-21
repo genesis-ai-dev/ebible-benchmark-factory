@@ -229,11 +229,11 @@ claims until executed on a frozen target language, model, and held-out set.
   masked-context complete-form concordance, source semantic scaffolds,
   second-pass review, coverage gating, cross-aligner HMM filtering, and a
   corpus-induced grammar guide. The lexical/scaffold/review policies failed to
-  generalize. The conservative reusable grammar guide is the first promising
-  non-example-only direction: +1.78 chrF on 10 fresh verses and 8/10 improved,
-  but against a stored rather than contemporaneous baseline, so a paired rerun
-  is required. See
-  [`luna-usarufa-grammar-guide`](benchmarks/luna-usarufa-grammar-guide).
+  generalize. A grammar-guide screen initially gained +1.78 chrF++, but its
+  preregistered contemporaneous confirmation gained only +0.41
+  `[-1.87, +3.03]`, improved 5/10, and included a misleading metric gain. It is
+  therefore not confirmed. See
+  [`luna-usarufa-grammar-guide-confirmation`](benchmarks/luna-usarufa-grammar-guide-confirmation).
 - [`luna-gata-masked-contrast`](benchmarks/luna-gata-masked-contrast) tested
   source-only-selected WITH/WITHOUT evidence against both 20 ordinary gold
   examples and an equal-row-count 26-example control. It failed: masked
@@ -262,6 +262,13 @@ claims until executed on a frozen target language, model, and held-out set.
   random choice and selected the known Holy-Spirit regression because the
   backtranslator normalized it to “evil spirit.” This rules out naive cycle
   reconstruction as an adequacy check for these memorized Bible passages.
+- [`luna-gata-bridge-context`](benchmarks/luna-gata-bridge-context) tested an
+  independent same-verse Odia or Hindi translation alongside the final English
+  source on ten fresh Gata' verses. Same-script Odia context was actively
+  harmful at -3.26 chrF++ `[-6.34, -0.49]` with 2/10 wins; Hindi was neutral at
+  -0.33 `[-1.75, +1.09]` with 4/10 wins. Manual review found mild same-script
+  anchoring and a cross-edition line-boundary mismatch, so raw bridge context is
+  rejected rather than promoted as a semantic aid.
 
 ### Low-resource multilingual screen
 
