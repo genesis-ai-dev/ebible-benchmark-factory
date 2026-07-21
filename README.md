@@ -166,6 +166,9 @@ objects directly while reusing `ExperimentContext` selections.
 - [`low-resource-panel-luna-cardinality`](benchmarks/low-resource-panel-luna-cardinality)
   tests Luna contemporaneously at 10, 15, and 20 nested gold examples on the
   same 24 multilingual evaluation verses.
+- [`luna-language-profile`](benchmarks/luna-language-profile) profiles exact
+  GPT-5.6 Luna at 20 gold examples across 20 languages, 13 families, six
+  macroareas, and ten scripts using five shared held-out source verses.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -216,6 +219,12 @@ claims until executed on a frozen target language, model, and held-out set.
   the frozen conservative policy retains ten pending confirmation. Its smoke,
   72-call full run, and language-clustered analysis are preserved under
   [`benchmark_results/low-resource-panel-luna-cardinality`](benchmark_results/low-resource-panel-luna-cardinality).
+- [`luna-language-profile`](benchmarks/luna-language-profile) stress-tests Luna
+  at 20 examples across 20 new and retained languages stratified by a frozen
+  written-resource proxy. All 100 translations were usable and correctly
+  scripted. Its raw calls, language-aware analysis, and limitations are
+  preserved under
+  [`benchmark_results/luna-language-profile`](benchmark_results/luna-language-profile).
 
 ### Low-resource multilingual screen
 
@@ -255,6 +264,25 @@ the quality-first candidate for a fresh-language confirmation. Twenty nearly
 doubled mean prompt tokens (3,035 vs 1,557), but cost only $0.0234 more than ten
 for the 24 calls in this run. The exact result and claim boundary are in the
 [`cardinality research record`](benchmarks/low-resource-panel-luna-cardinality/research.md).
+
+### Luna across 20 languages
+
+![GPT-5.6 Luna reference agreement across 20 languages grouped by a frozen written-resource proxy](docs/luna-language-profile.svg)
+
+With 20 gold examples, Luna produced 100/100 usable translations across 20
+languages, with no wrong-script outputs, truncations, source copies, or
+reasoning tokens. Equal-language mean chrF++ was 47.79
+`[39.62, 56.75]`. Sparse written-resource languages averaged 34.19, compared
+with 57.92 for moderate and 55.79 for broad-resource languages; the tier
+pattern is descriptive, not a measure of model training exposure.
+
+No language crossed the frozen failure thresholds. Mandarin had the lowest
+reference agreement at 20.11, but all five outputs were fluent, faithful
+paraphrases on manual inspection, showing why chrF is not directly comparable
+across language/reference styles. Kaiwá, Usarufa, and Martu Wangka were the
+other low-score screens worth deeper human review. The run cost $0.2727. The
+complete design, per-language results, and claim boundary are in the
+[`Luna language-profile research record`](benchmarks/luna-language-profile/research.md).
 
 ## Run artifacts
 

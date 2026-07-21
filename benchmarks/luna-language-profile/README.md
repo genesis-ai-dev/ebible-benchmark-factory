@@ -48,3 +48,21 @@ script diagnostics, and predeclared operational and quality-watch flags.
 
 Read [`research.md`](research.md) for the complete frozen design, resource
 proxy, inference, cost gate, and claim boundary.
+
+## Completed result
+
+The 100-call profile completed with 100 usable, correctly scripted
+translations and no reasoning tokens. The equal-language mean was 47.79 chrF++
+`[39.62, 56.75]`; sparse, moderate, and broad written-resource proxy means were
+34.19, 57.92, and 55.79 respectively. The full run cost $0.272725.
+
+No language triggered the frozen operational-failure or quality-watch rule.
+The lowest reference-agreement means were Mandarin Chinese (20.11), Kaiwá
+(21.83), Usarufa (23.72), and Martu Wangka (25.21). Mandarin's five outputs
+were semantically faithful on manual inspection despite low surface overlap,
+which illustrates why five-verse chrF is a screen rather than a definitive
+language ranking. Wrapper markup was locally repaired on nine otherwise usable
+outputs, concentrated in Martu Wangka and Kaiwá.
+
+The immutable smoke, full evidence, custom analysis, and report are under
+[`benchmark_results/luna-language-profile`](../../benchmark_results/luna-language-profile).

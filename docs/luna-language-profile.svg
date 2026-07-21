@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1015" role="img" aria-labelledby="title description">
+  <title id="title">GPT-5.6 Luna translation profile across 20 languages</title>
+  <desc id="description">Five held-out verse chrF scores and the mean for each of 20 languages, grouped by a frozen written-resource proxy. Overall mean is 47.8. Sparse tier mean is 34.2, moderate is 57.9, and broad is 55.8. All 100 calls were usable and used the expected script.</desc>
+  <style>
+    .background { fill: #ffffff; }
+    .title, .subtitle, .tier-title, .tier-summary, .language, .code, .score, .tick, .note { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f; }
+    .title { font-size: 25px; font-weight: 500; }
+    .subtitle, .tier-summary, .code, .tick, .note { font-size: 13px; fill: #57606a; }
+    .tier-title { font-size: 17px; font-weight: 500; }
+    .language { font-size: 14px; }
+    .score { font-size: 12px; font-weight: 500; }
+    .grid { stroke: #d8dee4; stroke-width: 1; }
+    .row-guide { stroke: #eaeef2; stroke-width: 1; }
+    .divider { stroke: #d0d7de; stroke-width: 1; }
+    .verse { opacity: .52; }
+    .mean { stroke-width: 1.5; }
+    .sparse .verse, .sparse .mean { fill: #8250df; stroke: #8250df; }
+    .moderate .verse, .moderate .mean { fill: #1a7f37; stroke: #1a7f37; }
+    .broad .verse, .broad .mean { fill: #bf8700; stroke: #bf8700; }
+    .legend-dot { opacity: .55; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0d1117; }
+      .title, .tier-title, .language, .score { fill: #f0f6fc; }
+      .subtitle, .tier-summary, .code, .tick, .note { fill: #8c959f; }
+      .grid { stroke: #30363d; }
+      .row-guide, .divider { stroke: #21262d; }
+      .sparse .verse, .sparse .mean { fill: #d2a8ff; stroke: #d2a8ff; }
+      .moderate .verse, .moderate .mean { fill: #3fb950; stroke: #3fb950; }
+      .broad .verse, .broad .mean { fill: #d29922; stroke: #d29922; }
+    }
+  </style>
+  <rect class="background" width="1200" height="1015" rx="10"/>
+  <text class="title" x="58" y="42">How broadly can Luna translate with 20 gold examples?</text>
+  <text class="subtitle" x="58" y="69">20 languages · 5 shared held-out verses each · diamonds are language means · circles are individual verses · chrF++ measures reference agreement</text>
+  <g><line class="grid" x1="300" y1="104" x2="300" y2="920"/><text class="tick" x="300" y="96" text-anchor="middle">0</text></g>
+<g><line class="grid" x1="460" y1="104" x2="460" y2="920"/><text class="tick" x="460" y="96" text-anchor="middle">20</text></g>
+<g><line class="grid" x1="620" y1="104" x2="620" y2="920"/><text class="tick" x="620" y="96" text-anchor="middle">40</text></g>
+<g><line class="grid" x1="780" y1="104" x2="780" y2="920"/><text class="tick" x="780" y="96" text-anchor="middle">60</text></g>
+<g><line class="grid" x1="940" y1="104" x2="940" y2="920"/><text class="tick" x="940" y="96" text-anchor="middle">80</text></g>
+<g><line class="grid" x1="1100" y1="104" x2="1100" y2="920"/><text class="tick" x="1100" y="96" text-anchor="middle">100</text></g>
+  <g class="tier-header sparse"><text class="tier-title" x="58" y="130">Sparse written-resource proxy</text><text class="tier-summary" x="1100" y="130" text-anchor="end">mean 34.2 · 95% CI 24.6–45.2</text></g>
+  <g class="tier-header moderate"><text class="tier-title" x="58" y="460">Moderate written-resource proxy</text><text class="tier-summary" x="1100" y="460" text-anchor="end">mean 57.9 · 95% CI 47.1–68.4</text></g>
+  <g class="tier-header broad"><text class="tier-title" x="58" y="722">Broad written-resource proxy</text><text class="tier-summary" x="1100" y="722" text-anchor="end">mean 55.8 · 95% CI 38.8–72.1</text></g>
+  <g class="language-row sparse" role="group" aria-label="Assyrian Neo-Aramaic (aii), mean chrF 54.7, verse scores 52.5, 50.9, 36.0, 76.7, 57.3">
+  <text class="language" x="58" y="169">Assyrian Neo-Aramaic</text>
+  <text class="code" x="270" y="169" text-anchor="end">aii</text>
+  <line class="row-guide" x1="300" y1="164" x2="1100" y2="164"/>
+  <circle class="verse" cx="720.1" cy="157.0" r="4"/>
+  <circle class="verse" cx="706.9" cy="160.5" r="4"/>
+  <circle class="verse" cx="587.7" cy="164.0" r="4"/>
+  <circle class="verse" cx="913.7" cy="167.5" r="4"/>
+  <circle class="verse" cx="758.6" cy="171.0" r="4"/>
+  <path class="mean" d="M 737.4 157 L 744.4 164 L 737.4 171 L 730.4 164 Z"/>
+  <text class="score" x="749.4" y="169">54.7</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Gata&apos; (gaq), mean chrF 38.3, verse scores 28.2, 33.2, 31.9, 56.5, 41.8">
+  <text class="language" x="58" y="203">Gata&apos;</text>
+  <text class="code" x="270" y="203" text-anchor="end">gaq</text>
+  <line class="row-guide" x1="300" y1="198" x2="1100" y2="198"/>
+  <circle class="verse" cx="525.9" cy="191.0" r="4"/>
+  <circle class="verse" cx="565.4" cy="194.5" r="4"/>
+  <circle class="verse" cx="555.1" cy="198.0" r="4"/>
+  <circle class="verse" cx="751.8" cy="201.5" r="4"/>
+  <circle class="verse" cx="634.3" cy="205.0" r="4"/>
+  <path class="mean" d="M 606.5 191 L 613.5 198 L 606.5 205 L 599.5 198 Z"/>
+  <text class="score" x="618.5" y="203">38.3</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Vwanji (wbi), mean chrF 37.3, verse scores 36.9, 32.3, 32.1, 46.0, 39.1">
+  <text class="language" x="58" y="237">Vwanji</text>
+  <text class="code" x="270" y="237" text-anchor="end">wbi</text>
+  <line class="row-guide" x1="300" y1="232" x2="1100" y2="232"/>
+  <circle class="verse" cx="595.0" cy="225.0" r="4"/>
+  <circle class="verse" cx="558.6" cy="228.5" r="4"/>
+  <circle class="verse" cx="556.5" cy="232.0" r="4"/>
+  <circle class="verse" cx="668.3" cy="235.5" r="4"/>
+  <circle class="verse" cx="613.0" cy="239.0" r="4"/>
+  <path class="mean" d="M 598.3 225 L 605.3 232 L 598.3 239 L 591.3 232 Z"/>
+  <text class="score" x="610.3" y="237">37.3</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Limbu (lif), mean chrF 36.2, verse scores 28.4, 29.4, 24.5, 57.0, 41.9">
+  <text class="language" x="58" y="271">Limbu</text>
+  <text class="code" x="270" y="271" text-anchor="end">lif</text>
+  <line class="row-guide" x1="300" y1="266" x2="1100" y2="266"/>
+  <circle class="verse" cx="527.2" cy="259.0" r="4"/>
+  <circle class="verse" cx="535.1" cy="262.5" r="4"/>
+  <circle class="verse" cx="496.1" cy="266.0" r="4"/>
+  <circle class="verse" cx="755.9" cy="269.5" r="4"/>
+  <circle class="verse" cx="635.5" cy="273.0" r="4"/>
+  <path class="mean" d="M 590.0 259 L 597.0 266 L 590.0 273 L 583.0 266 Z"/>
+  <text class="score" x="602.0" y="271">36.2</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Tzotzil (tzo), mean chrF 36.2, verse scores 33.8, 34.5, 17.7, 54.4, 40.8">
+  <text class="language" x="58" y="305">Tzotzil</text>
+  <text class="code" x="270" y="305" text-anchor="end">tzo</text>
+  <line class="row-guide" x1="300" y1="300" x2="1100" y2="300"/>
+  <circle class="verse" cx="570.6" cy="293.0" r="4"/>
+  <circle class="verse" cx="576.1" cy="296.5" r="4"/>
+  <circle class="verse" cx="441.3" cy="300.0" r="4"/>
+  <circle class="verse" cx="735.0" cy="303.5" r="4"/>
+  <circle class="verse" cx="626.5" cy="307.0" r="4"/>
+  <path class="mean" d="M 589.9 293 L 596.9 300 L 589.9 307 L 582.9 300 Z"/>
+  <text class="score" x="601.9" y="305">36.2</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Martu Wangka (mpj), mean chrF 25.2, verse scores 25.7, 25.7, 7.9, 38.7, 28.1">
+  <text class="language" x="58" y="339">Martu Wangka</text>
+  <text class="code" x="270" y="339" text-anchor="end">mpj</text>
+  <line class="row-guide" x1="300" y1="334" x2="1100" y2="334"/>
+  <circle class="verse" cx="505.2" cy="327.0" r="4"/>
+  <circle class="verse" cx="505.8" cy="330.5" r="4"/>
+  <circle class="verse" cx="363.1" cy="334.0" r="4"/>
+  <circle class="verse" cx="609.9" cy="337.5" r="4"/>
+  <circle class="verse" cx="524.5" cy="341.0" r="4"/>
+  <path class="mean" d="M 501.7 327 L 508.7 334 L 501.7 341 L 494.7 334 Z"/>
+  <text class="score" x="513.7" y="339">25.2</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Usarufa (usa), mean chrF 23.7, verse scores 18.6, 31.6, 18.7, 30.1, 19.6">
+  <text class="language" x="58" y="373">Usarufa</text>
+  <text class="code" x="270" y="373" text-anchor="end">usa</text>
+  <line class="row-guide" x1="300" y1="368" x2="1100" y2="368"/>
+  <circle class="verse" cx="448.4" cy="361.0" r="4"/>
+  <circle class="verse" cx="552.9" cy="364.5" r="4"/>
+  <circle class="verse" cx="449.6" cy="368.0" r="4"/>
+  <circle class="verse" cx="541.1" cy="371.5" r="4"/>
+  <circle class="verse" cx="456.9" cy="375.0" r="4"/>
+  <path class="mean" d="M 489.8 361 L 496.8 368 L 489.8 375 L 482.8 368 Z"/>
+  <text class="score" x="501.8" y="373">23.7</text>
+</g>
+  <g class="language-row sparse" role="group" aria-label="Kaiwá (kgk), mean chrF 21.8, verse scores 24.2, 27.9, 7.0, 23.8, 26.2">
+  <text class="language" x="58" y="407">Kaiwá</text>
+  <text class="code" x="270" y="407" text-anchor="end">kgk</text>
+  <line class="row-guide" x1="300" y1="402" x2="1100" y2="402"/>
+  <circle class="verse" cx="493.3" cy="395.0" r="4"/>
+  <circle class="verse" cx="523.4" cy="398.5" r="4"/>
+  <circle class="verse" cx="356.2" cy="402.0" r="4"/>
+  <circle class="verse" cx="490.5" cy="405.5" r="4"/>
+  <circle class="verse" cx="509.9" cy="409.0" r="4"/>
+  <path class="mean" d="M 474.7 395 L 481.7 402 L 474.7 409 L 467.7 402 Z"/>
+  <text class="score" x="486.7" y="407">21.8</text>
+</g>
+  <g class="language-row moderate" role="group" aria-label="Tamil (tam), mean chrF 66.0, verse scores 73.6, 46.3, 70.0, 73.4, 66.6">
+  <text class="language" x="58" y="499">Tamil</text>
+  <text class="code" x="270" y="499" text-anchor="end">tam</text>
+  <line class="row-guide" x1="300" y1="494" x2="1100" y2="494"/>
+  <circle class="verse" cx="888.7" cy="487.0" r="4"/>
+  <circle class="verse" cx="670.7" cy="490.5" r="4"/>
+  <circle class="verse" cx="859.7" cy="494.0" r="4"/>
+  <circle class="verse" cx="886.9" cy="497.5" r="4"/>
+  <circle class="verse" cx="833.1" cy="501.0" r="4"/>
+  <path class="mean" d="M 827.8 487 L 834.8 494 L 827.8 501 L 820.8 494 Z"/>
+  <text class="score" x="839.8" y="499">66.0</text>
+</g>
+  <g class="language-row moderate" role="group" aria-label="Swahili (swh), mean chrF 63.3, verse scores 58.6, 55.0, 49.9, 82.0, 70.8">
+  <text class="language" x="58" y="533">Swahili</text>
+  <text class="code" x="270" y="533" text-anchor="end">swh</text>
+  <line class="row-guide" x1="300" y1="528" x2="1100" y2="528"/>
+  <circle class="verse" cx="768.4" cy="521.0" r="4"/>
+  <circle class="verse" cx="740.1" cy="524.5" r="4"/>
+  <circle class="verse" cx="699.2" cy="528.0" r="4"/>
+  <circle class="verse" cx="956.4" cy="531.5" r="4"/>
+  <circle class="verse" cx="866.3" cy="535.0" r="4"/>
+  <path class="mean" d="M 806.1 521 L 813.1 528 L 806.1 535 L 799.1 528 Z"/>
+  <text class="score" x="818.1" y="533">63.3</text>
+</g>
+  <g class="language-row moderate" role="group" aria-label="Haitian Creole (hat), mean chrF 58.7, verse scores 47.4, 63.4, 54.6, 55.8, 72.1">
+  <text class="language" x="58" y="567">Haitian Creole</text>
+  <text class="code" x="270" y="567" text-anchor="end">hat</text>
+  <line class="row-guide" x1="300" y1="562" x2="1100" y2="562"/>
+  <circle class="verse" cx="679.1" cy="555.0" r="4"/>
+  <circle class="verse" cx="807.1" cy="558.5" r="4"/>
+  <circle class="verse" cx="737.1" cy="562.0" r="4"/>
+  <circle class="verse" cx="746.5" cy="565.5" r="4"/>
+  <circle class="verse" cx="876.4" cy="569.0" r="4"/>
+  <path class="mean" d="M 769.2 555 L 776.2 562 L 769.2 569 L 762.2 562 Z"/>
+  <text class="score" x="781.2" y="567">58.7</text>
+</g>
+  <g class="language-row moderate" role="group" aria-label="Nepali (npi), mean chrF 54.7, verse scores 55.1, 40.3, 42.3, 83.0, 53.0">
+  <text class="language" x="58" y="601">Nepali</text>
+  <text class="code" x="270" y="601" text-anchor="end">npi</text>
+  <line class="row-guide" x1="300" y1="596" x2="1100" y2="596"/>
+  <circle class="verse" cx="740.5" cy="589.0" r="4"/>
+  <circle class="verse" cx="622.7" cy="592.5" r="4"/>
+  <circle class="verse" cx="638.0" cy="596.0" r="4"/>
+  <circle class="verse" cx="964.1" cy="599.5" r="4"/>
+  <circle class="verse" cx="723.9" cy="603.0" r="4"/>
+  <path class="mean" d="M 737.8 589 L 744.8 596 L 737.8 603 L 730.8 596 Z"/>
+  <text class="score" x="749.8" y="601">54.7</text>
+</g>
+  <g class="language-row moderate" role="group" aria-label="Bengali (ben), mean chrF 53.7, verse scores 58.3, 32.3, 52.5, 72.6, 53.0">
+  <text class="language" x="58" y="635">Bengali</text>
+  <text class="code" x="270" y="635" text-anchor="end">ben</text>
+  <line class="row-guide" x1="300" y1="630" x2="1100" y2="630"/>
+  <circle class="verse" cx="766.1" cy="623.0" r="4"/>
+  <circle class="verse" cx="558.6" cy="626.5" r="4"/>
+  <circle class="verse" cx="720.1" cy="630.0" r="4"/>
+  <circle class="verse" cx="880.7" cy="633.5" r="4"/>
+  <circle class="verse" cx="724.0" cy="637.0" r="4"/>
+  <path class="mean" d="M 729.9 623 L 736.9 630 L 729.9 637 L 722.9 630 Z"/>
+  <text class="score" x="741.9" y="635">53.7</text>
+</g>
+  <g class="language-row moderate" role="group" aria-label="Hausa (hau), mean chrF 51.2, verse scores 34.0, 43.4, 25.2, 82.1, 71.1">
+  <text class="language" x="58" y="669">Hausa</text>
+  <text class="code" x="270" y="669" text-anchor="end">hau</text>
+  <line class="row-guide" x1="300" y1="664" x2="1100" y2="664"/>
+  <circle class="verse" cx="572.3" cy="657.0" r="4"/>
+  <circle class="verse" cx="647.3" cy="660.5" r="4"/>
+  <circle class="verse" cx="502.0" cy="664.0" r="4"/>
+  <circle class="verse" cx="956.6" cy="667.5" r="4"/>
+  <circle class="verse" cx="869.1" cy="671.0" r="4"/>
+  <path class="mean" d="M 709.5 657 L 716.5 664 L 709.5 671 L 702.5 664 Z"/>
+  <text class="score" x="721.5" y="669">51.2</text>
+</g>
+  <g class="language-row broad" role="group" aria-label="Russian (rus), mean chrF 77.9, verse scores 49.4, 73.3, 88.6, 82.7, 95.5">
+  <text class="language" x="58" y="761">Russian</text>
+  <text class="code" x="270" y="761" text-anchor="end">rus</text>
+  <line class="row-guide" x1="300" y1="756" x2="1100" y2="756"/>
+  <circle class="verse" cx="695.0" cy="749.0" r="4"/>
+  <circle class="verse" cx="886.4" cy="752.5" r="4"/>
+  <circle class="verse" cx="1009.1" cy="756.0" r="4"/>
+  <circle class="verse" cx="961.8" cy="759.5" r="4"/>
+  <circle class="verse" cx="1063.6" cy="763.0" r="4"/>
+  <path class="mean" d="M 923.2 749 L 930.2 756 L 923.2 763 L 916.2 756 Z"/>
+  <text class="score" x="935.2" y="761">77.9</text>
+</g>
+  <g class="language-row broad" role="group" aria-label="French (fra), mean chrF 72.7, verse scores 75.9, 51.4, 68.4, 81.9, 86.1">
+  <text class="language" x="58" y="795">French</text>
+  <text class="code" x="270" y="795" text-anchor="end">fra</text>
+  <line class="row-guide" x1="300" y1="790" x2="1100" y2="790"/>
+  <circle class="verse" cx="906.9" cy="783.0" r="4"/>
+  <circle class="verse" cx="711.2" cy="786.5" r="4"/>
+  <circle class="verse" cx="847.2" cy="790.0" r="4"/>
+  <circle class="verse" cx="954.9" cy="793.5" r="4"/>
+  <circle class="verse" cx="988.4" cy="797.0" r="4"/>
+  <path class="mean" d="M 881.7 783 L 888.7 790 L 881.7 797 L 874.7 790 Z"/>
+  <text class="score" x="893.7" y="795">72.7</text>
+</g>
+  <g class="language-row broad" role="group" aria-label="Indonesian (ind), mean chrF 61.2, verse scores 53.5, 57.2, 60.3, 65.6, 69.2">
+  <text class="language" x="58" y="829">Indonesian</text>
+  <text class="code" x="270" y="829" text-anchor="end">ind</text>
+  <line class="row-guide" x1="300" y1="824" x2="1100" y2="824"/>
+  <circle class="verse" cx="727.9" cy="817.0" r="4"/>
+  <circle class="verse" cx="757.8" cy="820.5" r="4"/>
+  <circle class="verse" cx="782.1" cy="824.0" r="4"/>
+  <circle class="verse" cx="825.1" cy="827.5" r="4"/>
+  <circle class="verse" cx="853.6" cy="831.0" r="4"/>
+  <path class="mean" d="M 789.3 817 L 796.3 824 L 789.3 831 L 782.3 824 Z"/>
+  <text class="score" x="801.3" y="829">61.2</text>
+</g>
+  <g class="language-row broad" role="group" aria-label="Japanese (jpn), mean chrF 52.2, verse scores 40.7, 28.1, 100.0, 54.8, 37.2">
+  <text class="language" x="58" y="863">Japanese</text>
+  <text class="code" x="270" y="863" text-anchor="end">jpn</text>
+  <line class="row-guide" x1="300" y1="858" x2="1100" y2="858"/>
+  <circle class="verse" cx="625.4" cy="851.0" r="4"/>
+  <circle class="verse" cx="524.9" cy="854.5" r="4"/>
+  <circle class="verse" cx="1100.0" cy="858.0" r="4"/>
+  <circle class="verse" cx="738.1" cy="861.5" r="4"/>
+  <circle class="verse" cx="597.8" cy="865.0" r="4"/>
+  <path class="mean" d="M 717.2 851 L 724.2 858 L 717.2 865 L 710.2 858 Z"/>
+  <text class="score" x="729.2" y="863">52.2</text>
+</g>
+  <g class="language-row broad" role="group" aria-label="Modern Standard Arabic (arb), mean chrF 50.7, verse scores 57.1, 43.8, 38.7, 62.3, 51.5">
+  <text class="language" x="58" y="897">Modern Standard Arabic</text>
+  <text class="code" x="270" y="897" text-anchor="end">arb</text>
+  <line class="row-guide" x1="300" y1="892" x2="1100" y2="892"/>
+  <circle class="verse" cx="757.0" cy="885.0" r="4"/>
+  <circle class="verse" cx="650.4" cy="888.5" r="4"/>
+  <circle class="verse" cx="609.8" cy="892.0" r="4"/>
+  <circle class="verse" cx="798.8" cy="895.5" r="4"/>
+  <circle class="verse" cx="712.0" cy="899.0" r="4"/>
+  <path class="mean" d="M 705.6 885 L 712.6 892 L 705.6 899 L 698.6 892 Z"/>
+  <text class="score" x="717.6" y="897">50.7</text>
+</g>
+  <g class="language-row broad" role="group" aria-label="Mandarin Chinese (cmn), mean chrF 20.1, verse scores 27.8, 12.3, 15.0, 20.9, 24.5">
+  <text class="language" x="58" y="931">Mandarin Chinese</text>
+  <text class="code" x="270" y="931" text-anchor="end">cmn</text>
+  <line class="row-guide" x1="300" y1="926" x2="1100" y2="926"/>
+  <circle class="verse" cx="522.4" cy="919.0" r="4"/>
+  <circle class="verse" cx="398.6" cy="922.5" r="4"/>
+  <circle class="verse" cx="419.7" cy="926.0" r="4"/>
+  <circle class="verse" cx="467.4" cy="929.5" r="4"/>
+  <circle class="verse" cx="496.3" cy="933.0" r="4"/>
+  <path class="mean" d="M 460.9 919 L 467.9 926 L 460.9 933 L 453.9 926 Z"/>
+  <text class="score" x="472.9" y="931">20.1</text>
+</g>
+  <line class="divider" x1="58" y1="936" x2="1142" y2="936"/>
+  <text class="note" x="58" y="967">100 / 100 usable</text>
+  <text class="note" x="230" y="967">0 wrong-script outputs</text>
+  <text class="note" x="460" y="967">0 reasoning-token calls</text>
+  <text class="note" x="690" y="967">9 wrapper repairs</text>
+  <text class="note" x="900" y="967">$0.2727 total cost</text>
+  <text class="note" x="58" y="994">Tier is a Wikipedia/FLORES written-resource proxy, not model training exposure. Five verses screen for failures; they do not establish precise language rankings.</text>
+</svg>

@@ -1,0 +1,754 @@
+{
+  "analysis_status": "predeclared Luna descriptive capability profile",
+  "run_id": "20260721T145427Z-luna-language-profile-546e3682",
+  "shared_verse_references": [
+    [
+      1,
+      "MAT 24:41"
+    ],
+    [
+      2,
+      "ACT 5:37"
+    ],
+    [
+      3,
+      "1CO 3:21"
+    ],
+    [
+      4,
+      "1JN 5:11"
+    ],
+    [
+      5,
+      "REV 20:10"
+    ]
+  ],
+  "profile_estimates": {
+    "estimand": "equal-language mean sentence chrF with a blocked hierarchical bootstrap over languages within resource tier and shared verse slots",
+    "overall": {
+      "languages": 20,
+      "mean_chrf": 47.79024833885004,
+      "ci_low": 39.62360783644416,
+      "ci_high": 56.74982183090154
+    },
+    "tiers": {
+      "sparse": {
+        "languages": 8,
+        "mean_chrf": 34.19019730903621,
+        "ci_low": 24.63159266211302,
+        "ci_high": 45.24220791399605
+      },
+      "moderate": {
+        "languages": 6,
+        "mean_chrf": 57.92342569229732,
+        "ci_low": 47.06290567820313,
+        "ci_high": 68.41706173321533
+      },
+      "broad": {
+        "languages": 6,
+        "mean_chrf": 55.79047235848787,
+        "ci_low": 38.8218764934576,
+        "ci_high": 72.08636318629486
+      }
+    },
+    "exploratory_tier_contrasts": {
+      "broad_minus_sparse": {
+        "mean_difference": 21.60027504945166,
+        "ci_low": 1.9140244956210881,
+        "ci_high": 40.7136155529187,
+        "probability_leq_zero": 0.01605
+      },
+      "broad_minus_moderate": {
+        "mean_difference": -2.1329533338094535,
+        "ci_low": -20.621560097519314,
+        "ci_high": 15.352846628162807,
+        "probability_leq_zero": 0.59135
+      },
+      "moderate_minus_sparse": {
+        "mean_difference": 23.733228383261114,
+        "ci_low": 13.657770649650377,
+        "ci_high": 33.77862390702051,
+        "probability_leq_zero": 0.0
+      }
+    }
+  },
+  "languages": [
+    {
+      "code": "aii",
+      "name": "Assyrian Neo-Aramaic",
+      "tier": "sparse",
+      "family": "Afro-Asiatic",
+      "macroarea": "Eurasia",
+      "script": "Syriac",
+      "wikipedia_articles": 0,
+      "mean_chrf": 54.67522627858764,
+      "ci_low": 43.54115648167071,
+      "ci_high": 67.0360351063544,
+      "verse_chrf": [
+        52.51484902462094,
+        50.86611718775631,
+        35.95629701534088,
+        76.71682582751004,
+        57.32204233771
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 5337.2,
+      "reported_cost_usd": 0.033814,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "gaq",
+      "name": "Gata'",
+      "tier": "sparse",
+      "family": "Austroasiatic",
+      "macroarea": "Eurasia",
+      "script": "Odia",
+      "wikipedia_articles": 0,
+      "mean_chrf": 38.31157049922972,
+      "ci_low": 30.686086615126317,
+      "ci_high": 47.88627660895394,
+      "verse_chrf": [
+        28.236178838549243,
+        33.17118607041757,
+        31.893444664057764,
+        56.46908064154824,
+        41.78796228157575
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 1,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 3899.2,
+      "reported_cost_usd": 0.024398,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "wbi",
+      "name": "Vwanji",
+      "tier": "sparse",
+      "family": "Atlantic-Congo",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "wikipedia_articles": 0,
+      "mean_chrf": 37.283983076589735,
+      "ci_low": 33.12787820560463,
+      "ci_high": 41.91055407152097,
+      "verse_chrf": [
+        36.877281582095364,
+        32.32229833444357,
+        32.05875638852032,
+        46.03444647263594,
+        39.12713260525346
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1862.2,
+      "reported_cost_usd": 0.01151875,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "lif",
+      "name": "Limbu",
+      "tier": "sparse",
+      "family": "Sino-Tibetan",
+      "macroarea": "Eurasia",
+      "script": "Devanagari",
+      "wikipedia_articles": 0,
+      "mean_chrf": 36.24483786802402,
+      "ci_low": 27.04271992695991,
+      "ci_high": 47.95602933442876,
+      "verse_chrf": [
+        28.396287783312747,
+        29.391716928081852,
+        24.5146535700461,
+        56.984446503894404,
+        41.937084554785
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 3601.4,
+      "reported_cost_usd": 0.021661,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "tzo",
+      "name": "Tzotzil",
+      "tier": "sparse",
+      "family": "Mayan",
+      "macroarea": "North America",
+      "script": "Latin",
+      "wikipedia_articles": 0,
+      "mean_chrf": 36.241327741956994,
+      "ci_low": 25.529744783830076,
+      "ci_high": 46.295630729286934,
+      "verse_chrf": [
+        33.830140576823396,
+        34.51408090838978,
+        17.667071752414497,
+        54.37797738707383,
+        40.817368085083466
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 2685.2,
+      "reported_cost_usd": 0.016018,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "mpj",
+      "name": "Martu Wangka",
+      "tier": "sparse",
+      "family": "Pama-Nyungan",
+      "macroarea": "Australia",
+      "script": "Latin",
+      "wikipedia_articles": 0,
+      "mean_chrf": 25.210084134809897,
+      "ci_low": 15.471136882923537,
+      "ci_high": 33.51715006981199,
+      "verse_chrf": [
+        25.653749186375403,
+        25.719932761372466,
+        7.88127631785568,
+        38.7373561337707,
+        28.058106274675236
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 4,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 2661.6,
+      "reported_cost_usd": 0.014976,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "usa",
+      "name": "Usarufa",
+      "tier": "sparse",
+      "family": "Nuclear Trans New Guinea",
+      "macroarea": "Papunesia",
+      "script": "Latin",
+      "wikipedia_articles": 0,
+      "mean_chrf": 23.722354632149514,
+      "ci_low": 18.821856616815072,
+      "ci_high": 28.732551901974585,
+      "verse_chrf": [
+        18.550715652268195,
+        31.608312370474838,
+        18.696464519991427,
+        30.141357878456997,
+        19.614922739556118
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 2549.4,
+      "reported_cost_usd": 0.015068999999999999,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "kgk",
+      "name": "Kaiwá",
+      "tier": "sparse",
+      "family": "Tupian",
+      "macroarea": "South America",
+      "script": "Latin",
+      "wikipedia_articles": 0,
+      "mean_chrf": 21.83219424094213,
+      "ci_low": 14.225694755485364,
+      "ci_high": 26.572576092501162,
+      "verse_chrf": [
+        24.160789294647603,
+        27.926722780618146,
+        7.027507323990953,
+        23.81191238498203,
+        26.234039420471916
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 4,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 2765.0,
+      "reported_cost_usd": 0.015595,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "tam",
+      "name": "Tamil",
+      "tier": "moderate",
+      "family": "Dravidian",
+      "macroarea": "Eurasia",
+      "script": "Tamil",
+      "wikipedia_articles": 187770,
+      "mean_chrf": 65.9779278178846,
+      "ci_low": 55.80230729173917,
+      "ci_high": 72.77435161698244,
+      "verse_chrf": [
+        73.58753167161328,
+        46.334544125128005,
+        69.95965920936995,
+        73.36851776615785,
+        66.63938631715399
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1839.6,
+      "reported_cost_usd": 0.011004,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "swh",
+      "name": "Swahili",
+      "tier": "moderate",
+      "family": "Atlantic-Congo",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "wikipedia_articles": 121174,
+      "mean_chrf": 63.25861236591051,
+      "ci_low": 53.67324660986394,
+      "ci_high": 74.38831132778914,
+      "verse_chrf": [
+        58.554356790170395,
+        55.011917306582724,
+        49.89402082299194,
+        82.04843621127777,
+        70.7843306985297
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1558.4,
+      "reported_cost_usd": 0.009202,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "hat",
+      "name": "Haitian Creole",
+      "tier": "moderate",
+      "family": "Creole",
+      "macroarea": "North America",
+      "script": "Latin",
+      "wikipedia_articles": 72024,
+      "mean_chrf": 58.65317834222465,
+      "ci_low": 51.9685404070285,
+      "ci_high": 65.55659064311564,
+      "verse_chrf": [
+        47.3815813120231,
+        63.385492121698505,
+        54.63396220553026,
+        55.81161500003582,
+        72.05324107183553
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1575.6,
+      "reported_cost_usd": 0.00924,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "npi",
+      "name": "Nepali",
+      "tier": "moderate",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Devanagari",
+      "wikipedia_articles": 29941,
+      "mean_chrf": 54.73090278048873,
+      "ci_low": 43.63455056889775,
+      "ci_high": 68.8901778167788,
+      "verse_chrf": [
+        55.05710601779734,
+        40.34222701598822,
+        42.25030329389045,
+        83.01718535003614,
+        52.98769222473144
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1770.6,
+      "reported_cost_usd": 0.010461,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "ben",
+      "name": "Bengali",
+      "tier": "moderate",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Bengali",
+      "wikipedia_articles": 189434,
+      "mean_chrf": 53.73717634535901,
+      "ci_low": 41.550557555319116,
+      "ci_high": 64.65365344746603,
+      "verse_chrf": [
+        58.25887873877898,
+        32.326385059235726,
+        52.51475386010942,
+        72.5838246542749,
+        53.002039414395995
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1620.2,
+      "reported_cost_usd": 0.009517,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "hau",
+      "name": "Hausa",
+      "tier": "moderate",
+      "family": "Afro-Asiatic",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "wikipedia_articles": 106441,
+      "mean_chrf": 51.182756501916444,
+      "ci_low": 32.39653667252288,
+      "ci_high": 70.27920066379636,
+      "verse_chrf": [
+        34.034691483133955,
+        43.417038918176424,
+        25.248130739085024,
+        82.0736952333305,
+        71.14022613585631
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1561.8,
+      "reported_cost_usd": 0.009171,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "rus",
+      "name": "Russian",
+      "tier": "broad",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Cyrillic",
+      "wikipedia_articles": 2110524,
+      "mean_chrf": 77.90013826588752,
+      "ci_low": 62.71604846255856,
+      "ci_high": 90.18308166564992,
+      "verse_chrf": [
+        49.37909742155707,
+        73.30315223172533,
+        88.6437198322789,
+        82.7214750240608,
+        95.4532468198155
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1478.6,
+      "reported_cost_usd": 0.008593,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "fra",
+      "name": "French",
+      "tier": "broad",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Latin",
+      "wikipedia_articles": 2770465,
+      "mean_chrf": 72.7156628834522,
+      "ci_low": 61.18626710006022,
+      "ci_high": 82.34008282481743,
+      "verse_chrf": [
+        75.86804859485164,
+        51.398412770199265,
+        68.39567028759231,
+        81.86445466978186,
+        86.0517280948359
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1513.8,
+      "reported_cost_usd": 0.008817,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "ind",
+      "name": "Indonesian",
+      "tier": "broad",
+      "family": "Austronesian",
+      "macroarea": "Papunesia",
+      "script": "Latin",
+      "wikipedia_articles": 786114,
+      "mean_chrf": 61.16166313792422,
+      "ci_low": 56.33668021644563,
+      "ci_high": 66.09103385111376,
+      "verse_chrf": [
+        53.48647168605453,
+        57.22244867672103,
+        60.26556035667704,
+        65.6343921658289,
+        69.19944280433963
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1540.0,
+      "reported_cost_usd": 0.00899,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "jpn",
+      "name": "Japanese",
+      "tier": "broad",
+      "family": "Japonic",
+      "macroarea": "Eurasia",
+      "script": "Japanese",
+      "wikipedia_articles": 1347046,
+      "mean_chrf": 52.156215282691996,
+      "ci_low": 34.27341001535827,
+      "ci_high": 76.5756399099311,
+      "verse_chrf": [
+        40.67299834282991,
+        28.11714734600614,
+        100.0,
+        54.76105220364933,
+        37.229878520974594
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1798.0,
+      "reported_cost_usd": 0.01052,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "arb",
+      "name": "Modern Standard Arabic",
+      "tier": "broad",
+      "family": "Afro-Asiatic",
+      "macroarea": "Eurasia",
+      "script": "Arabic",
+      "wikipedia_articles": 1325159,
+      "mean_chrf": 50.69966147071419,
+      "ci_low": 43.309364081135826,
+      "ci_high": 58.08995886029254,
+      "verse_chrf": [
+        57.12735417943264,
+        43.80171711406717,
+        38.721901701227665,
+        62.34775158375398,
+        51.49958277508948
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 2553.4,
+      "reported_cost_usd": 0.015515,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    },
+    {
+      "code": "cmn",
+      "name": "Mandarin Chinese",
+      "tier": "broad",
+      "family": "Sino-Tibetan",
+      "macroarea": "Eurasia",
+      "script": "Han (Simplified)",
+      "wikipedia_articles": 1544931,
+      "mean_chrf": 20.109493110257027,
+      "ci_low": 15.099730614856512,
+      "ci_high": 25.119255605657543,
+      "verse_chrf": [
+        27.801121871861433,
+        12.32771936250248,
+        14.959025816796132,
+        20.92516271568534,
+        24.53443578443975
+      ],
+      "failures": 0,
+      "wrong_script": 0,
+      "operational_issues": 0,
+      "operational_issue_rate_wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "format_repairs": 0,
+      "source_copies": 0,
+      "repetition_flags": 0,
+      "mean_prompt_tokens": 1502.2,
+      "reported_cost_usd": 0.008645,
+      "operational_failure_flag": false,
+      "quality_watch_flag": false
+    }
+  ],
+  "execution": {
+    "trials": 100,
+    "failures": 0,
+    "format_repairs": 9,
+    "exact_model_calls": 100,
+    "calls_with_reasoning_tokens": 0,
+    "provider_counts": {
+      "Azure": 99,
+      "OpenAI": 1
+    },
+    "finish_reason_counts": {
+      "stop": 97,
+      "content_filter": 3
+    },
+    "reported_cost_usd": 0.27272475,
+    "mean_prompt_tokens": 2283.67
+  }
+}

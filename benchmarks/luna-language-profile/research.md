@@ -111,3 +111,48 @@ passed for all 100 trials, including 2,000 localized approved examples, exact
 shared retrieval indices, historical-source exclusion, model settings,
 completion caps, and smoke composition. Results are appended only after
 immutable execution.
+
+## Results (added after execution)
+
+The immutable full run is
+`benchmark_results/luna-language-profile/20260721T145427Z-546e3682` (run ID
+`20260721T145427Z-luna-language-profile-546e3682`, trials SHA-256
+`d3136bff79794a59837be862bce1f4f88906418edb7007bcc62a2c9c69e05a43`).
+It completed on 2026-07-21 with 100/100 usable translations. Every call used
+exact `openai/gpt-5.6-luna`; 99 routed through Azure and one through OpenAI.
+All reported zero reasoning tokens. There were no empty, truncated,
+wrong-script, source-copy, or repetition failures.
+
+The equal-language mean was 47.79 chrF++ `[39.62, 56.75]`. By the frozen
+written-resource proxy, sparse languages averaged 34.19 `[24.63, 45.24]`,
+moderate languages 57.92 `[47.06, 68.42]`, and broad languages 55.79
+`[38.82, 72.09]`. Exploratory broad-minus-sparse was +21.60
+`[+1.91, +40.71]`, and moderate-minus-sparse was +23.73
+`[+13.66, +33.78]`. Broad-minus-moderate was unresolved at −2.13
+`[−20.62, +15.35]`. These are descriptive associations, not effects of
+resource availability or training exposure.
+
+No language met the predeclared operational-failure or quality-watch rule.
+Russian (77.90), French (72.72), and Tamil (65.98) had the highest reference
+agreement. Mandarin Chinese (20.11), Kaiwá (21.83), Usarufa (23.72), and Martu
+Wangka (25.21) had the lowest. Four of five Martu Wangka outputs and four of
+five Kaiwá outputs omitted the requested XML wrapper, as did one Gata' output;
+all nine were parsed locally and remained valid translations. Three complete
+translations carried a provider `content_filter` finish label and were scored
+normally.
+
+A post-hoc manual inspection of all five Mandarin outputs found faithful,
+fluent paraphrases of the English sources despite low character overlap with
+the single references. For example, the Acts 5:37 output and reference express
+the same events using substantially different Chinese wording. Mandarin is
+therefore a clear warning that cross-language chrF++ can diagnose reference
+agreement, not language competence by itself; it is not evidence of a Luna
+translation failure.
+
+The full run cost $0.272725, below the projection and ceiling, with a mean of
+2,284 prompt tokens per call. The practical decision is to advance Luna as an
+operationally robust candidate across this panel, while requiring human review
+and a larger fresh set before making language-specific quality claims. The next
+useful confirmation is a deeper human-rated sample for the apparent low-score
+languages, especially Mandarin, Kaiwá, Usarufa, and Martu Wangka, rather than a
+larger indiscriminate model run.
