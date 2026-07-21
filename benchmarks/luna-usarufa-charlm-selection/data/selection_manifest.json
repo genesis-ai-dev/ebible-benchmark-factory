@@ -1,0 +1,105 @@
+{
+  "selection_status": "frozen before any confirmation candidate call",
+  "selection_seed": 20260825,
+  "policy": "Deterministic random NT-stratified Usarufa sample, excluding the approved pool, every prior or historical evaluation row, and normalized source duplicates; selection reads no held-out target.",
+  "allocation": {
+    "gospels": 3,
+    "acts": 2,
+    "pauline": 3,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "eligible_candidate_counts": {
+    "gospels": 3049,
+    "acts": 713,
+    "pauline": 1616,
+    "general_epistles": 557,
+    "revelation": 244
+  },
+  "rows": [
+    {
+      "target_index": 25509,
+      "genre": "gospels",
+      "reference": "LUK 11:36",
+      "source_words": 31,
+      "source_text": "If then your whole body is full of light, with no part of it in darkness, then your whole body will be like when a lamp shines its brightness on you.”"
+    },
+    {
+      "target_index": 23389,
+      "genre": "gospels",
+      "reference": "MAT 7:5",
+      "source_words": 30,
+      "source_text": "You hypocrite! First take the log out of your own eye, and then you will see clearly to take out the piece of straw that is in your brother's eye."
+    },
+    {
+      "target_index": 25601,
+      "genre": "gospels",
+      "reference": "LUK 13:15",
+      "source_words": 29,
+      "source_text": "The Lord answered him and said, “Hypocrites! Does not each of you untie his ox or his donkey from the stall and lead it to drink on the Sabbath?"
+    },
+    {
+      "target_index": 27339,
+      "genre": "acts",
+      "reference": "ACT 10:12",
+      "source_words": 20,
+      "source_text": "In it were all kinds of four-footed animals and things that crawled on the earth, and birds of the sky."
+    },
+    {
+      "target_index": 27199,
+      "genre": "acts",
+      "reference": "ACT 7:15",
+      "source_words": 13,
+      "source_text": "So Jacob went down into Egypt, and he died, he and our fathers."
+    },
+    {
+      "target_index": 29827,
+      "genre": "pauline",
+      "reference": "1TI 4:14",
+      "source_words": 26,
+      "source_text": "Do not neglect the gift that is in you, which was given to you through prophecy, with the laying on of the hands of the elders."
+    },
+    {
+      "target_index": 29500,
+      "genre": "pauline",
+      "reference": "PHP 3:13",
+      "source_words": 28,
+      "source_text": "Brothers, I do not think that I myself have yet grasped it. But there is one thing: I forget what is behind and strain for what is ahead."
+    },
+    {
+      "target_index": 28574,
+      "genre": "pauline",
+      "reference": "1CO 7:20",
+      "source_words": 16,
+      "source_text": "Each one should remain in the calling he was in when God called him to believe."
+    },
+    {
+      "target_index": 30657,
+      "genre": "general_epistles",
+      "reference": "1JN 3:12",
+      "source_words": 30,
+      "source_text": "We should not be like Cain, who was from the evil one and murdered his brother. Why did he kill him? Because his works were evil and his brother's righteous."
+    },
+    {
+      "target_index": 30572,
+      "genre": "general_epistles",
+      "reference": "2PE 2:6",
+      "source_words": 27,
+      "source_text": "God also reduced the cities of Sodom and Gomorrah to ashes and condemned them to destruction, as an example of what is to happen to the ungodly."
+    },
+    {
+      "target_index": 30873,
+      "genre": "revelation",
+      "reference": "REV 6:13",
+      "source_words": 24,
+      "source_text": "The stars in the heavens fell to the earth, just as a fig tree drops its unripe fruit when shaken by a stormy wind."
+    },
+    {
+      "target_index": 30979,
+      "genre": "revelation",
+      "reference": "REV 13:3",
+      "source_words": 25,
+      "source_text": "One of the beast's heads appeared to have been killed, but its fatal wound was healed. The whole earth marveled as they followed the beast."
+    }
+  ]
+}

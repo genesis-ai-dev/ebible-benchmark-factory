@@ -1,0 +1,91 @@
+schema_version: 1
+name: luna-usarufa-charlm-selection
+question: "Can an approved-target character language model select better Luna translations on fresh Usarufa verses?"
+decision: "Decide whether target-corpus fluency selection is a confirmed quality aid beyond adding examples."
+hypothesis: "A character model learned from approved translations can prefer drafts whose orthography and local sequences better match Usarufa without favoring length or seeing the held-out reference."
+baseline_arm: candidate_1
+primary_metric: chrf
+practical_effect_chrf: 0.75
+
+development_history:
+  discovery: "Post-hoc screen on twelve existing Usarufa candidate trios: +1.28 chrF versus an expected single draw, 95% bootstrap interval [+0.91, +1.74], 12/12 positive units, TER 2.48 better, and 3/12 longest matches."
+  negative_control: "The identical selector scored -0.29 chrF on ten existing Gata' trios, so the algorithm is language-agnostic but evidence is not assumed to generalize."
+  multiplicity: "The discovery candidate outcomes existed before the selector was proposed. Only this exact order-5, alpha-0.1 selector advances; no alternate n-gram order or smoothing value was outcome-tuned."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Usarufa (ISO usa, Latin script)"
+  family: Trans-New Guinea
+  resource_tier: sparse
+
+sampling:
+  sample_size: 12
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260825
+  history_length: 0
+  minimum_source_words: 6
+  maximum_source_words: 35
+  allocation: 3_gospels_2_acts_3_pauline_2_general_2_revelation
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+selection:
+  training_text: 600_approved_target_translations_only
+  order: 5
+  alpha: 0.1
+  normalization: Unicode_NFC_casefold_collapsed_whitespace
+  score: mean_additive_smoothed_log_probability
+  tie_break: earliest_candidate
+  source_used: false
+  held_out_reference_used: false
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: bd306f203d1accd59692bad61156beedd03ad2dab986f04fbd481391f6c35fe5
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: b8f25c3b901955aaa7a39b9428cacd62ab960252bc609baed1116575d00cb829
+  provenance:
+    file: data/provenance.json
+    sha256: 5b65f91390962a2971341dd57d90ee0a1211f3cd8a93c6d7474170b207912ae3
+  selection_implementation:
+    file: ../../src/ebiblebench/selection.py
+    sha256: e653f4685fa3f2e8aae68a965e9bd1748b8dd8beff1f359160c8eede561fb8c3
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  workers: 36
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: selector-selected sentence chrF minus within-unit mean chrF of three exchangeable candidates
+  secondary_estimands: TER, positive units, longest matches, oracle matches, script purity, repetition, and cost
+  interpretation: "Fresh single-language confirmation of a post-hoc discovery; even a pass does not override the negative Gata' screen."
+  confirmation_rule: "Confirm for Usarufa only if the selector gains at least +0.75 mean chrF, its 95% unit-bootstrap interval is entirely positive, at least 8/12 units improve, mean TER does not worsen, it selects the longest candidate at most 6/12 times, no selected output has a foreign-script letter, and manual review finds no major semantic or repetition regression."
+
+cost_control:
+  planned_api_calls: 36
+  estimated_cost_usd: 0.09
+  conservative_stop_and_review_usd: 0.16
+  production_cost_multiplier_vs_one_draw: 3.0
