@@ -1,0 +1,79 @@
+schema_version: 1
+name: luna-gata-attested-glossary
+question: "Does a compact machine-attested contrast glossary improve Luna's Gata' translations beyond the same 20 gold examples alone?"
+decision: "Decide whether compact corpus-induced terminology deserves a fresh cross-language confirmation."
+hypothesis: "Distilling frozen contrast pairs into short attested forms preserves useful terminology evidence without the noise of six complete rows."
+baseline_arm: gold_20_fresh
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_parent:
+  failed_translation_run_id: 20260721T191503Z-luna-gata-masked-contrast-ed73dcda
+  induction_run_id: 20260721T192156Z-luna-gata-contrast-glossary-induction-76084efc
+  relationship: "Post-hoc refinement on the same ten development verses; all prior outcomes were inspected."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: ../luna-gata-masked-contrast/data/evaluation_indices.json
+  seed: 20260808
+  history_length: 0
+  minimum_source_words: 6
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+glossary:
+  accepted_entries: 28
+  model_skips: 2
+  source_pairs_per_unit: 3
+  target_pair_rows_in_translation_prompt: 0
+  treatment_difference: "compact English-focus to attested-Gata'-span section only"
+  instruction: "Fallible hints; use only for matching sense and adapt grammar or ignore when needed."
+
+frozen_inputs:
+  attested_glossary:
+    file: ../luna-gata-contrast-glossary-induction/data/attested_glossary.json
+    sha256: 7ff26d1ee1d09809c428e9ff057cbf2711a24da2bccf3a7372b6d7c5382ce7d8
+  induction_trials:
+    file: ../../benchmark_results/20260721T192156Z-luna-gata-contrast-glossary-induction-76084efc/trials.jsonl
+    sha256: 1c0bfdc7cdfa00fbdf9d1f5ce845c54e66d783471329fc431288bcc474431c7a
+  evidence_manifest:
+    file: ../luna-gata-masked-contrast/data/evidence_manifest.json
+    sha256: daa23c432e0b6cd69f896086731455a703513a425b001451fa49df8081081ee4
+  evaluation_indices:
+    file: ../luna-gata-masked-contrast/data/evaluation_indices.json
+    sha256: b8624763d7e3392427d3c0e8d1220cc28387eddc6b7d71c49c57dd16c8f1ca08
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 20
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: paired sentence chrF difference, compact attested glossary minus contemporaneous gold 20
+  secondary_estimands: TER, positive units, prompt tokens, call cost, term use, manual adequacy
+  interpretation: "Exploratory post-hoc same-unit mechanism screen; a positive result requires fresh outcome-blind cross-language confirmation."
+  promising_rule: "Promising if the glossary exceeds fresh gold 20 by at least +1.0 mean chrF, improves at least 7 of 10 units, does not worsen mean TER, and manual review finds no more major semantic regressions than baseline."
+
+cost_control:
+  planned_api_calls: 20
+  induction_cost_usd: 0.018763
+  estimated_translation_cost_usd: 0.11
+  estimated_total_workflow_cost_usd: 0.13
+  conservative_stop_and_review_usd: 0.22

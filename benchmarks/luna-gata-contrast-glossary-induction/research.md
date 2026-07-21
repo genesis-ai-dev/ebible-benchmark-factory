@@ -24,3 +24,13 @@ separate paired translation comparison.
 
 Ten exact-Luna calls use reasoning off and temperature omitted. They are
 expected to cost about $0.05 with a $0.10 stop-and-review ceiling.
+
+## Result
+
+Run `20260721T192156Z-luna-gata-contrast-glossary-induction-76084efc`
+completed all ten calls for $0.018763. Luna proposed 28 forms and skipped two;
+all 28 passed the frozen compact literal-span filter, and all were also absent
+from their paired negative target as a diagnostic. The artifact was frozen at
+SHA-256 `7ff26d1ee1d09809c428e9ff057cbf2711a24da2bccf3a7372b6d7c5382ce7d8`
+before any glossary-assisted translation call. These counts measure artifact
+provenance, not semantic correctness or translation quality.

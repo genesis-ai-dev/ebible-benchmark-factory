@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "glossary_induction",
+  "primary_metric": "chrf",
+  "conditions": {
+    "glossary_induction": {
+      "count": 10,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 6.0122064135147895,
+      "mean_sentence_bleu": 0.7559797548877548,
+      "mean_sentence_ter": 97.52417690514191,
+      "mean_word_edits": 129.7,
+      "mean_capped_word_edits": 129.7,
+      "corpus_metrics": {
+        "chrf": 5.903472319189742,
+        "bleu": 0.1686420042560023,
+        "ter": 97.68339768339769
+      },
+      "mean_prompt_tokens": 1550.5,
+      "mean_completion_tokens": 54.3,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.018763,
+      "provider_counts": {
+        "Azure": 10
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 10
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

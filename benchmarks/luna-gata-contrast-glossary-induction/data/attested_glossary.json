@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "method": "model_proposed_machine_attested_contiguous_contrast_glossary",
+  "induction_run_id": "20260721T192156Z-luna-gata-contrast-glossary-induction-76084efc",
+  "induction_trials_sha256": "1c0bfdc7cdfa00fbdf9d1f5ce845c54e66d783471329fc431288bcc474431c7a",
+  "evidence_manifest_sha256": "daa23c432e0b6cd69f896086731455a703513a425b001451fa49df8081081ee4",
+  "evaluation_target_used_for_induction_or_filtering": false,
+  "limits": {
+    "maximum_words": 8,
+    "maximum_characters": 80
+  },
+  "counts": {
+    "units": 10,
+    "proposals": 30,
+    "accepted": 28,
+    "model_skips": 2,
+    "machine_rejections": 0
+  },
+  "rows": [
+    {
+      "target_index": 23405,
+      "unit_id": "line-23406",
+      "verse_reference": "MAT 7:21",
+      "source_text": "Not everyone who says to me, 'Lord, Lord,' will enter into the kingdom of heaven, but only those who do the will of my Father who is in heaven.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "father",
+          "positive_index": 26757,
+          "negative_index": 31128,
+          "proposed_form": "ଆବା",
+          "accepted_form": "ଆବା",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "says",
+          "positive_index": 28662,
+          "negative_index": 29456,
+          "proposed_form": "ବାସଙ୍ଗ୍ଏ",
+          "accepted_form": "ବାସଙ୍ଗ୍ଏ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "kingdom of heaven",
+          "positive_index": 23844,
+          "negative_index": 29684,
+          "proposed_form": "କିତଂ ରାଇଜ୍",
+          "accepted_form": "କିତଂ ରାଇଜ୍",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 26163,
+      "unit_id": "line-26164",
+      "verse_reference": "JHN 1:51",
+      "source_text": "Then he said, “Truly, truly, I say to you, you will see the heavens opened, and the angels of God ascending and descending upon the Son of Man.”",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "truly truly",
+          "positive_index": 26814,
+          "negative_index": 31128,
+          "proposed_form": "ସତ୍ ବାସଙ୍ଗ୍‍ଣ୍ଡିଙ୍ଗ୍‍କେ",
+          "accepted_form": "ସତ୍ ବାସଙ୍ଗ୍‍ଣ୍ଡିଙ୍ଗ୍‍କେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "truly i say",
+          "positive_index": 23508,
+          "negative_index": 24186,
+          "proposed_form": "ସତ୍ ବାସଙ୍ଗ୍‌ ଣ୍ଡିଙ୍ଗ୍",
+          "accepted_form": "ସତ୍ ବାସଙ୍ଗ୍‌ ଣ୍ଡିଙ୍ଗ୍",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "angels",
+          "positive_index": 24117,
+          "negative_index": 24110,
+          "proposed_form": "ଦୁତ୍‍ଇଂ",
+          "accepted_form": "ଦୁତ୍‍ଇଂ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 27072,
+      "unit_id": "line-27073",
+      "verse_reference": "ACT 3:8",
+      "source_text": "Leaping up, the lame man stood and began to walk; and he entered with Peter and John into the temple, walking, leaping, and praising God.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "peter and john",
+          "positive_index": 27108,
+          "negative_index": 27375,
+          "proposed_form": "ପିତର୍‍ ଆରି ଯହନ୍‍କେ",
+          "accepted_form": "ପିତର୍‍ ଆରି ଯହନ୍‍କେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "entered",
+          "positive_index": 26902,
+          "negative_index": 27836,
+          "proposed_form": "ବିତ୍ରେ ଗାଚେ",
+          "accepted_form": "ବିତ୍ରେ ଗାଚେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "began",
+          "positive_index": 24482,
+          "negative_index": 30943,
+          "proposed_form": null,
+          "accepted_form": null,
+          "status": "model_skip",
+          "accepted_form_absent_from_negative": null
+        }
+      ]
+    },
+    {
+      "target_index": 27735,
+      "unit_id": "line-27736",
+      "verse_reference": "ACT 21:4",
+      "source_text": "After we found the disciples, we stayed there seven days. Through the Spirit they kept urging Paul not to go to Jerusalem.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "spirit",
+          "positive_index": 29490,
+          "negative_index": 29684,
+          "proposed_form": "ଆତ୍ମାନେ",
+          "accepted_form": "ଆତ୍ମାନେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "jerusalem",
+          "positive_index": 24689,
+          "negative_index": 23879,
+          "proposed_form": "ଯିରୂଶାଲାମ୍‌ନ୍ନିଆ",
+          "accepted_form": "ଯିରୂଶାଲାମ୍‌ନ୍ନିଆ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "kept",
+          "positive_index": 27410,
+          "negative_index": 26122,
+          "proposed_form": "ଲେଃକେଲା",
+          "accepted_form": "ଲେଃକେଲା",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 28388,
+      "unit_id": "line-28389",
+      "verse_reference": "ROM 15:18",
+      "source_text": "For I will not dare to speak of anything except what Christ has accomplished through me for the obedience of the Gentiles. These are things done by word and action,",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "gentiles",
+          "positive_index": 24689,
+          "negative_index": 31128,
+          "proposed_form": "ଅଣଜିଉଦିଇଂନେ",
+          "accepted_form": "ଅଣଜିଉଦିଇଂନେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "word",
+          "positive_index": 29684,
+          "negative_index": 29490,
+          "proposed_form": "ସିକ୍ୟା",
+          "accepted_form": "ସିକ୍ୟା",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "speak",
+          "positive_index": 27108,
+          "negative_index": 27375,
+          "proposed_form": "ସାମୁଆଁ",
+          "accepted_form": "ସାମୁଆଁ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 28743,
+      "unit_id": "line-28744",
+      "verse_reference": "1CO 13:11",
+      "source_text": "When I was a child, I spoke like a child, I thought like a child, I reasoned like a child. When I became an adult, I put away childish things.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "became",
+          "positive_index": 28629,
+          "negative_index": 29732,
+          "proposed_form": "ଡିଙ୍ଗ୍‌ମ୍ୱକେ",
+          "accepted_form": "ଡିଙ୍ଗ୍‌ମ୍ୱକେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "away",
+          "positive_index": 31046,
+          "negative_index": 30977,
+          "proposed_form": "ୱା ଡୁଂୱେକେ",
+          "accepted_form": "ୱା ଡୁଂୱେକେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "put",
+          "positive_index": 26523,
+          "negative_index": 26216,
+          "proposed_form": "ବିକେ",
+          "accepted_form": "ବିକେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 30607,
+      "unit_id": "line-30608",
+      "verse_reference": "1JN 1:1",
+      "source_text": "That which was from the beginning—which we have heard, which we have seen with our eyes, which we have looked at, and our hands have touched—it is about the Word of life.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "beginning",
+          "positive_index": 30717,
+          "negative_index": 30619,
+          "proposed_form": null,
+          "accepted_form": null,
+          "status": "model_skip",
+          "accepted_form_absent_from_negative": null
+        },
+        {
+          "number": 2,
+          "focus": "touched",
+          "positive_index": 24462,
+          "negative_index": 29490,
+          "proposed_form": "ଲିଗ୍‌କେ",
+          "accepted_form": "ଲିଗ୍‌କେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "life",
+          "positive_index": 26317,
+          "negative_index": 26839,
+          "proposed_form": "ଜିବନ୍‌",
+          "accepted_form": "ଜିବନ୍‌",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 30708,
+      "unit_id": "line-30709",
+      "verse_reference": "1JN 5:18",
+      "source_text": "We know that whoever is born from God does not sin. But the one who was born from God keeps him safe, and the evil one cannot harm him.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "sin",
+          "positive_index": 30613,
+          "negative_index": 26461,
+          "proposed_form": "ପାପ୍‌ବାନ୍‌",
+          "accepted_form": "ପାପ୍‌ବାନ୍‌",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "keeps",
+          "positive_index": 23321,
+          "negative_index": 30773,
+          "proposed_form": "ପାଲନ୍",
+          "accepted_form": "ପାଲନ୍",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "evil",
+          "positive_index": 29127,
+          "negative_index": 29743,
+          "proposed_form": "ଦର୍ତନିବାନ୍‌",
+          "accepted_form": "ଦର୍ତନିବାନ୍‌",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 30995,
+      "unit_id": "line-30996",
+      "verse_reference": "REV 14:1",
+      "source_text": "I looked and saw the Lamb standing on Mount Zion. With him were 144,000 who had his name and his Father's name written on their foreheads.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "lamb",
+          "positive_index": 30869,
+          "negative_index": 30773,
+          "proposed_form": "ମେଣ୍ଡାତୁର୍ତ୍ୟାରେ",
+          "accepted_form": "ମେଣ୍ଡାତୁର୍ତ୍ୟାରେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "written",
+          "positive_index": 26664,
+          "negative_index": 27000,
+          "proposed_form": "ଗୁଆର୍‍ ବଗେ",
+          "accepted_form": "ଗୁଆର୍‍ ବଗେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "looked",
+          "positive_index": 24934,
+          "negative_index": 24302,
+          "proposed_form": "କିକେଡିଙ୍କେ",
+          "accepted_form": "କିକେଡିଙ୍କେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    },
+    {
+      "target_index": 30997,
+      "unit_id": "line-30998",
+      "verse_reference": "REV 14:3",
+      "source_text": "They sang a new song before the throne and before the four living creatures and the elders. No one could learn the song except for the 144,000 who had been bought from the earth.",
+      "entries": [
+        {
+          "number": 1,
+          "focus": "throne",
+          "positive_index": 23858,
+          "negative_index": 31135,
+          "proposed_form": "ସିଂଆସନ",
+          "accepted_form": "ସିଂଆସନ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 2,
+          "focus": "earth",
+          "positive_index": 30875,
+          "negative_index": 31161,
+          "proposed_form": "ଦର୍‌ତନି",
+          "accepted_form": "ଦର୍‌ତନି",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        },
+        {
+          "number": 3,
+          "focus": "living",
+          "positive_index": 26382,
+          "negative_index": 26369,
+          "proposed_form": "ମ୍ୱ୍ରକ୍ନେ",
+          "accepted_form": "ମ୍ୱ୍ରକ୍ନେ",
+          "status": "accepted",
+          "accepted_form_absent_from_negative": true
+        }
+      ]
+    }
+  ]
+}

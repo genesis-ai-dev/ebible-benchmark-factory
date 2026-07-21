@@ -15,3 +15,7 @@ python3 -m ebiblebench.cli run benchmarks/luna-gata-contrast-glossary-induction 
 
 Do not interpret the generic translation metrics for this stage. See
 `research.md` for the frozen artifact contract.
+
+The complete stage produced 28 attested entries and two skips for $0.018763.
+See `result.md`; downstream quality is tested separately rather than inferred
+from these artifact counts.
