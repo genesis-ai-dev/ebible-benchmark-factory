@@ -1,0 +1,85 @@
+schema_version: 1
+name: luna-gata-source-judge-confirmation-candidates
+question: "Can exact-prompt Luna candidate diversity support an outcome-blind source-grounded selection confirmation in Gata'?"
+decision: "Generate the frozen candidate sets for a different-language confirmation without inspecting gold outcomes before adjudication."
+hypothesis: "Three stochastic translations will contain meaningful adequacy variation that a source-grounded judge can exploit."
+baseline_arm: candidate_1
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Gata' (ISO gaq, Odia script)"
+  family: Austroasiatic
+  resource_tier: sparse
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260802
+  history_length: 0
+  minimum_source_words: 6
+  maximum_source_words: 35
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+candidate_generation:
+  candidates_per_unit: 3
+  prompts_within_unit: byte_identical
+  intended_adjudication: frozen_source_grounded_balanced_choice_prompt
+  candidate_gold_outcomes_must_not_be_inspected_before_judge_freeze: true
+
+frozen_inputs:
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: ed9e77abf804f18ef59d541276e5e9db49f3b6d090aa06e84bbb8a3ccbbfcd20
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: 294463f4ee85baccee0f84fb700e19cdfa73fcc1ec5462b704f93406f74ed4d8
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  preexisting_evaluation_indices:
+    - file: ../context-cardinality-claude/data/evaluation_indices.json
+      sha256: 16660d73545d6190cb11d72355cd10204843bae193d5fbda6961bedc7bbfbf44
+    - file: ../context-cardinality-fable/data/evaluation_indices.json
+      sha256: 407bda5278fac34580f4bf1079f0e8678e6279ca9dc55d5dc818b1e88f749e47
+    - file: ../low-resource-panel/data/evaluation_indices.json
+      sha256: 1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0
+    - file: ../luna-language-profile/data/evaluation_indices.json
+      sha256: a524559e3c00295e26360d343665aaca8b64318f3ce0fd261a79a0655e9fce72
+    - file: ../luna-usarufa-coverage-gated-aids/data/evaluation_indices.json
+      sha256: f4c09eb022ec546a2bfff3d8f000712aee701170c1310e4ea9bfa53eb9d27d8b
+    - file: ../luna-usarufa-mbr-confirmation/data/evaluation_indices.json
+      sha256: 2b10a9bb8b0a5e12670419e5a8bac211e6f1daf49523ba9ff37c2dd5c7071cdc
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 20
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: deferred until frozen judge choices; judge-selected chrF minus within-unit mean of three candidates
+  interpretation: stage one of an outcome-blind different-language confirmation
+
+cost_control:
+  planned_api_calls: 30
+  estimated_candidate_cost_usd: 0.16
+  conservative_stop_and_review_usd: 0.25

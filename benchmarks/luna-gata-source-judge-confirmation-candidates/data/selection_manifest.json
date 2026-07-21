@@ -1,0 +1,84 @@
+{
+  "selection_status": "frozen before any Gata' candidate call",
+  "selection_seed": 20260801,
+  "policy": "Source-only deterministic stratified sample from valid Gata' rows; exclude the 600 approved indices, every evaluation_indices.json present in the repository at freeze time, and normalized source duplicates of any excluded row; require 6-35 English lexical tokens.",
+  "allocation": {
+    "gospels": 2,
+    "acts": 2,
+    "pauline": 2,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "rows": [
+    {
+      "target_index": 26604,
+      "genre": "gospels",
+      "reference": "JHN 11:13",
+      "source_words": 19,
+      "source_text": "Now Jesus had spoken of his death, but they thought that he was speaking about the sleep of resting."
+    },
+    {
+      "target_index": 25803,
+      "genre": "gospels",
+      "reference": "LUK 19:4",
+      "source_words": 26,
+      "source_text": "So he ran on ahead of the people and climbed up into a sycamore tree to see him, because Jesus was about to pass that way."
+    },
+    {
+      "target_index": 27366,
+      "genre": "acts",
+      "reference": "ACT 10:39",
+      "source_words": 28,
+      "source_text": "We are witnesses of all the things Jesus did, both in the country of the Jews and in Jerusalem. They killed him by hanging him on a tree,"
+    },
+    {
+      "target_index": 27065,
+      "genre": "acts",
+      "reference": "ACT 3:1",
+      "source_words": 18,
+      "source_text": "Now Peter and John were going up into the temple at the hour of prayer, the ninth hour."
+    },
+    {
+      "target_index": 28285,
+      "genre": "pauline",
+      "reference": "ROM 11:9",
+      "source_words": 20,
+      "source_text": "Then David says, “Let their table become a net and a trap, a stumbling block and a retribution for them."
+    },
+    {
+      "target_index": 28190,
+      "genre": "pauline",
+      "reference": "ROM 8:7",
+      "source_words": 25,
+      "source_text": "The mind set on the flesh is hostile toward God, for it is not subject to God's law, nor is it able to do so."
+    },
+    {
+      "target_index": 30276,
+      "genre": "general_epistles",
+      "reference": "HEB 11:38",
+      "source_words": 25,
+      "source_text": "The world was not worthy of them. They were always wandering about in the deserts and mountains, and in caves and holes in the ground."
+    },
+    {
+      "target_index": 30680,
+      "genre": "general_epistles",
+      "reference": "1JN 4:11",
+      "source_words": 12,
+      "source_text": "Beloved, if God so loved us, we also should love one another."
+    },
+    {
+      "target_index": 30941,
+      "genre": "revelation",
+      "reference": "REV 11:2",
+      "source_words": 27,
+      "source_text": "But do not measure the courtyard outside the temple, for it has been given over to the Gentiles. They will trample the holy city for forty-two months."
+    },
+    {
+      "target_index": 31078,
+      "genre": "revelation",
+      "reference": "REV 18:17",
+      "source_words": 31,
+      "source_text": "In a single hour all that wealth has been wasted.” Every ship's captain, every seafaring man, sailors, and all whose living is made from the sea, stood off at a distance."
+    }
+  ]
+}
