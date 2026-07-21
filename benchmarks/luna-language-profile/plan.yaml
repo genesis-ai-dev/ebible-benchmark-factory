@@ -1,0 +1,130 @@
+schema_version: 1
+name: luna-language-profile
+question: "How capable is GPT-5.6 Luna with 20 approved examples across languages spanning sparse, moderate, and broad written-resource tiers, and which languages show operational or quality failures?"
+decision: "Decide whether Luna with 20 retrieved gold examples is robust enough across resource tiers to advance, and identify language/script conditions requiring targeted follow-up."
+hypothesis: "Luna will remain operationally reliable across the panel, while reference agreement will increase from sparse to broad written-resource tiers and vary substantially by language."
+baseline_arm: luna56
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+extension_parent:
+  run_id: 20260721T033503Z-low-resource-panel-luna-cardinality-8ab373e9
+  trials_file: ../../benchmark_results/low-resource-panel-luna-cardinality/20260721T033503Z-8ab373e9/trials.jsonl
+  trials_sha256: 11455246d05878edd142cee209ada5cc1bf41eb620cb99d68f04142476e4e11d
+  relationship: "New-language descriptive profile using the exact Luna k=20 model, reasoning, prompt, retrieval, and completion-cap policy. No parent outcomes enter target selection."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/ben-benirv.txt"
+    - "${EBIBLE_CORPUS_DIR}/jpn-jpn1965.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/tam-tam2017.txt"
+    - "${EBIBLE_CORPUS_DIR}/arb-arbnav.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/npi-npiulb.txt"
+    - "${EBIBLE_CORPUS_DIR}/cmn-cmnfeb.txt"
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt"
+    - "${EBIBLE_CORPUS_DIR}/ind-indayt.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/hau-hauulb.txt"
+    - "${EBIBLE_CORPUS_DIR}/fra-frasbl.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/hat-hatbsa.txt"
+    - "${EBIBLE_CORPUS_DIR}/rus-russyn.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+languages:
+  source: English
+
+# Panel order is interleaved so --smoke 3 covers sparse/moderate/broad tiers
+# and Syriac/Bengali/Japanese scripts on the same held-out source.
+language_panel:
+  - {code: aii, name: Assyrian Neo-Aramaic, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt", glottocode: assy1241, family: Afro-Asiatic, macroarea: Eurasia, script: Syriac, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: ben, name: Bengali, target_file: "${EBIBLE_CORPUS_DIR}/ben-benirv.txt", glottocode: beng1280, family: Indo-European, macroarea: Eurasia, script: Bengali, resource_tier: moderate, wikipedia_project: bn, wikipedia_articles: 189434, flores200_code: ben_Beng}
+  - {code: jpn, name: Japanese, target_file: "${EBIBLE_CORPUS_DIR}/jpn-jpn1965.txt", glottocode: nucl1643, family: Japonic, macroarea: Eurasia, script: Japanese, resource_tier: broad, wikipedia_project: ja, wikipedia_articles: 1347046, flores200_code: jpn_Jpan}
+  - {code: lif, name: Limbu, target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt", glottocode: limb1266, family: Sino-Tibetan, macroarea: Eurasia, script: Devanagari, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: tam, name: Tamil, target_file: "${EBIBLE_CORPUS_DIR}/tam-tam2017.txt", glottocode: tami1289, family: Dravidian, macroarea: Eurasia, script: Tamil, resource_tier: moderate, wikipedia_project: ta, wikipedia_articles: 187770, flores200_code: tam_Taml}
+  - {code: arb, name: Modern Standard Arabic, target_file: "${EBIBLE_CORPUS_DIR}/arb-arbnav.txt", glottocode: stan1318, family: Afro-Asiatic, macroarea: Eurasia, script: Arabic, resource_tier: broad, wikipedia_project: ar, wikipedia_articles: 1325159, flores200_code: arb_Arab}
+  - {code: gaq, name: Gata', target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt", glottocode: gata1239, family: Austroasiatic, macroarea: Eurasia, script: Odia, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: npi, name: Nepali, target_file: "${EBIBLE_CORPUS_DIR}/npi-npiulb.txt", glottocode: nepa1254, family: Indo-European, macroarea: Eurasia, script: Devanagari, resource_tier: moderate, wikipedia_project: ne, wikipedia_articles: 29941, flores200_code: npi_Deva}
+  - {code: cmn, name: Mandarin Chinese, target_file: "${EBIBLE_CORPUS_DIR}/cmn-cmnfeb.txt", glottocode: mand1415, family: Sino-Tibetan, macroarea: Eurasia, script: Han (Simplified), resource_tier: broad, wikipedia_project: zh, wikipedia_articles: 1544931, flores200_code: zho_Hans}
+  - {code: usa, name: Usarufa, target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt", glottocode: usar1243, family: Nuclear Trans New Guinea, macroarea: Papunesia, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: swh, name: Swahili, target_file: "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt", glottocode: swah1253, family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: moderate, wikipedia_project: sw, wikipedia_articles: 121174, flores200_code: swh_Latn}
+  - {code: ind, name: Indonesian, target_file: "${EBIBLE_CORPUS_DIR}/ind-indayt.txt", glottocode: indo1316, family: Austronesian, macroarea: Papunesia, script: Latin, resource_tier: broad, wikipedia_project: id, wikipedia_articles: 786114, flores200_code: ind_Latn}
+  - {code: mpj, name: Martu Wangka, target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt", glottocode: mart1256, family: Pama-Nyungan, macroarea: Australia, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: hau, name: Hausa, target_file: "${EBIBLE_CORPUS_DIR}/hau-hauulb.txt", glottocode: haus1257, family: Afro-Asiatic, macroarea: Africa, script: Latin, resource_tier: moderate, wikipedia_project: ha, wikipedia_articles: 106441, flores200_code: hau_Latn}
+  - {code: fra, name: French, target_file: "${EBIBLE_CORPUS_DIR}/fra-frasbl.txt", glottocode: stan1290, family: Indo-European, macroarea: Eurasia, script: Latin, resource_tier: broad, wikipedia_project: fr, wikipedia_articles: 2770465, flores200_code: fra_Latn}
+  - {code: kgk, name: Kaiwá, target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt", glottocode: kaiw1246, family: Tupian, macroarea: South America, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: hat, name: Haitian Creole, target_file: "${EBIBLE_CORPUS_DIR}/hat-hatbsa.txt", glottocode: hait1244, family: Creole, macroarea: North America, script: Latin, resource_tier: moderate, wikipedia_project: ht, wikipedia_articles: 72024, flores200_code: hat_Latn}
+  - {code: rus, name: Russian, target_file: "${EBIBLE_CORPUS_DIR}/rus-russyn.txt", glottocode: russ1263, family: Indo-European, macroarea: Eurasia, script: Cyrillic, resource_tier: broad, wikipedia_project: ru, wikipedia_articles: 2110524, flores200_code: rus_Cyrl}
+  - {code: tzo, name: Tzotzil, target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt", glottocode: tzot1259, family: Mayan, macroarea: North America, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: wbi, name: Vwanji, target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt", glottocode: vwan1235, family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+
+sampling:
+  # Five shared source verses are cross-producted with all 20 languages.
+  sample_size: 5
+  languages: 20
+  shared_verses: 5
+  approved_pool_size: 600
+  approved_indices_file: data/approved_indices.json
+  excluded_indices_file: data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260721
+  history_length: 0
+  minimum_source_words: 4
+  genre_strata: [gospels, acts, pauline, general_epistles, revelation]
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  non_latin_max_tokens: 768
+  workers: 12
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: equal-language-weighted mean sentence chrF at 20 examples across the 20-language panel
+  tier_estimands: equal-language-weighted mean chrF within sparse, moderate, and broad written-resource tiers
+  exploratory_contrasts: broad-minus-sparse, broad-minus-moderate, and moderate-minus-sparse tier differences
+  method: blocked hierarchical bootstrap resampling languages within tier and shared verse slots
+  language_profile: per-language mean and verse distribution; descriptive screening rather than a precise rank
+  operational_failure_flag: at least 2 of 5 unusable, truncated, empty, or wrong-script outputs
+  quality_watch_flag: mean chrF below 20; descriptive only because reference style and morphology differ
+  confirmation_required: true
+
+cost_control:
+  planned_languages: 20
+  planned_shared_verses: 5
+  planned_api_calls: 100
+  planned_smoke_calls: 3
+  planned_calls_including_smoke: 103
+  estimated_full_cost_usd: 0.35
+  conservative_stop_and_review_usd: 0.65
+  estimate_basis: "Stored Luna k=20 mean cost was $0.003181/call; allowance covers additional high-tokenization scripts and five shared verses across 20 languages."
+  catalog_checked_on: "2026-07-21"
+  prompt_usd_per_million: 1.0
+  completion_usd_per_million: 6.0
+  exact_catalog_slug: openai/gpt-5.6-luna-20260709
+
+external_provenance:
+  resource_proxy_file: data/resource_proxy.json
+  flores200_url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
+  wikimedia_siteinfo_documentation: https://www.mediawiki.org/wiki/API:Siteinfo
+  wikimedia_sitematrix_url: https://meta.wikimedia.org/w/api.php?action=sitematrix&format=json&smlimit=max
+  tier_rule: "Sparse: no dedicated Wikipedia edition in the official site matrix and absent from FLORES-200. Moderate: 25,000-250,000 Wikipedia content pages and present in FLORES-200. Broad: at least 750,000 content pages and present in FLORES-200. This is a written-resource proxy, not model training exposure."

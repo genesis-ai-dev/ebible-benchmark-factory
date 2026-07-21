@@ -1,0 +1,311 @@
+{
+  "selection_status": "frozen before any luna-language-profile calls",
+  "selection_policy": "Intersect all 20 target corpora, require at least four normalized English words, group exact normalized English duplicates, exclude all historical evaluation/exclusion groups, select one deterministic shared verse from each of five frozen New Testament genre strata, then select 600 disjoint approved-example group representatives.",
+  "selection_seed": 20260721,
+  "source_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+  "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+  "common_valid_index_count": 4998,
+  "eligible_unique_source_group_count": 4703,
+  "genre_candidate_counts": {
+    "gospels": 2238,
+    "acts": 854,
+    "pauline": 914,
+    "general_epistles": 366,
+    "revelation": 331
+  },
+  "evaluation_count": 5,
+  "evaluation_indices_in_genre_order": [
+    24066,
+    27164,
+    28498,
+    30701,
+    31116
+  ],
+  "evaluation_references_in_genre_order": [
+    "MAT 24:41",
+    "ACT 5:37",
+    "1CO 3:21",
+    "1JN 5:11",
+    "REV 20:10"
+  ],
+  "shared_across_all_languages": true,
+  "approved_count": 600,
+  "raw_historical_index_count": 1724,
+  "historical_common_group_exclusion_count": 283,
+  "historical_selection_files": [
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/context-cardinality/data/excluded_indices.json",
+      "sha256": "1423b2e11407982d62000d559ade711b4b5095cff7caaa7eaeb8144b9148614d"
+    },
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/context-cardinality-claude/data/evaluation_indices.json",
+      "sha256": "16660d73545d6190cb11d72355cd10204843bae193d5fbda6961bedc7bbfbf44"
+    },
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/context-cardinality-fable/data/evaluation_indices.json",
+      "sha256": "407bda5278fac34580f4bf1079f0e8678e6279ca9dc55d5dc818b1e88f749e47"
+    },
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/low-resource-panel/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/low-resource-panel-frontier/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/low-resource-panel-luna/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/private/tmp/ebible-factory-luna-profile/benchmarks/low-resource-panel-luna-cardinality/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    }
+  ],
+  "approved_sha256": "f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82",
+  "evaluation_sha256": "a524559e3c00295e26360d343665aaca8b64318f3ce0fd261a79a0655e9fce72",
+  "historical_exclusions_sha256": "fb430278486b0e4f6dbf2d5b49bdf05a580fab899724807de52ed82d6c5fde21",
+  "resource_proxy_sha256": "6cfa6f0815ed8124c3245f9341966130a1daefe64a6dba77a98c4ca07120c494",
+  "corpora": [
+    {
+      "code": "aii",
+      "name": "Assyrian Neo-Aramaic",
+      "resource_tier": "sparse",
+      "family": "Afro-Asiatic",
+      "macroarea": "Eurasia",
+      "script": "Syriac",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/aii-aii.txt",
+      "line_count": 41899,
+      "valid_pair_count": 10402,
+      "target_sha256": "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97"
+    },
+    {
+      "code": "ben",
+      "name": "Bengali",
+      "resource_tier": "moderate",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Bengali",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/ben-benirv.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30948,
+      "target_sha256": "98036046fe7580d1d0f1cb3f22b78fcf8d7d3c6115f50c4534169e8db67406b9"
+    },
+    {
+      "code": "jpn",
+      "name": "Japanese",
+      "resource_tier": "broad",
+      "family": "Japonic",
+      "macroarea": "Eurasia",
+      "script": "Japanese",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/jpn-jpn1965.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7922,
+      "target_sha256": "cd3d943012af14428239a38a990506006f3f7baa4bd0be616a7807523d36f189"
+    },
+    {
+      "code": "lif",
+      "name": "Limbu",
+      "resource_tier": "sparse",
+      "family": "Sino-Tibetan",
+      "macroarea": "Eurasia",
+      "script": "Devanagari",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/lif-lifNT2.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7861,
+      "target_sha256": "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf"
+    },
+    {
+      "code": "tam",
+      "name": "Tamil",
+      "resource_tier": "moderate",
+      "family": "Dravidian",
+      "macroarea": "Eurasia",
+      "script": "Tamil",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tam-tam2017.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30951,
+      "target_sha256": "e180532c30b50a63768522f80cd47b00c398ac7f8da1b6b65986e8a25f571fbb"
+    },
+    {
+      "code": "arb",
+      "name": "Modern Standard Arabic",
+      "resource_tier": "broad",
+      "family": "Afro-Asiatic",
+      "macroarea": "Eurasia",
+      "script": "Arabic",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/arb-arbnav.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30950,
+      "target_sha256": "6a0dbc7c641eadd64a48dd6013dd45a427838bb99d48d48e1e3024c3bb894829"
+    },
+    {
+      "code": "gaq",
+      "name": "Gata'",
+      "resource_tier": "sparse",
+      "family": "Austroasiatic",
+      "macroarea": "Eurasia",
+      "script": "Odia",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gaq-gaq.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7941,
+      "target_sha256": "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa"
+    },
+    {
+      "code": "npi",
+      "name": "Nepali",
+      "resource_tier": "moderate",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Devanagari",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/npi-npiulb.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30950,
+      "target_sha256": "f0bccec95c763a19eaad676edd403bc1f9766d770c9f0cec83ab1ed1fc27711e"
+    },
+    {
+      "code": "cmn",
+      "name": "Mandarin Chinese",
+      "resource_tier": "broad",
+      "family": "Sino-Tibetan",
+      "macroarea": "Eurasia",
+      "script": "Han (Simplified)",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/cmn-cmnfeb.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7940,
+      "target_sha256": "f4d76e69fe548ca9bd5e79a6029a9c7577472b3b32a822cccb7ffed974909535"
+    },
+    {
+      "code": "usa",
+      "name": "Usarufa",
+      "resource_tier": "sparse",
+      "family": "Nuclear Trans New Guinea",
+      "macroarea": "Papunesia",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/usa-usa.txt",
+      "line_count": 41899,
+      "valid_pair_count": 8135,
+      "target_sha256": "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb"
+    },
+    {
+      "code": "swh",
+      "name": "Swahili",
+      "resource_tier": "moderate",
+      "family": "Atlantic-Congo",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/swh-swhulb.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30951,
+      "target_sha256": "ed7081a31297f703d198ee06c03f5883c6d7ddbdd7ace1cb43a2361c6d3c3c9f"
+    },
+    {
+      "code": "ind",
+      "name": "Indonesian",
+      "resource_tier": "broad",
+      "family": "Austronesian",
+      "macroarea": "Papunesia",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/ind-indayt.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30950,
+      "target_sha256": "454f52003e27b8f20c24ce4aa6fb1bb2f58c27891ad3bdaf4647e2cd6de2d54f"
+    },
+    {
+      "code": "mpj",
+      "name": "Martu Wangka",
+      "resource_tier": "sparse",
+      "family": "Pama-Nyungan",
+      "macroarea": "Australia",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/mpj-mpj.txt",
+      "line_count": 41899,
+      "valid_pair_count": 5252,
+      "target_sha256": "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a"
+    },
+    {
+      "code": "hau",
+      "name": "Hausa",
+      "resource_tier": "moderate",
+      "family": "Afro-Asiatic",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/hau-hauulb.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7941,
+      "target_sha256": "a890cc7483cbd8689ae09370b77d24d6d3fad79a3354420d1520e58d11e3f2ee"
+    },
+    {
+      "code": "fra",
+      "name": "French",
+      "resource_tier": "broad",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/fra-frasbl.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30947,
+      "target_sha256": "7e5f122d78563987986c9f19626898d6339c99870c214c548d61e62542b8a3d6"
+    },
+    {
+      "code": "kgk",
+      "name": "Kaiwá",
+      "resource_tier": "sparse",
+      "family": "Tupian",
+      "macroarea": "South America",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/kgk-kgkNT.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7652,
+      "target_sha256": "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70"
+    },
+    {
+      "code": "hat",
+      "name": "Haitian Creole",
+      "resource_tier": "moderate",
+      "family": "Creole",
+      "macroarea": "North America",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/hat-hatbsa.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30951,
+      "target_sha256": "182172fd057c7e7dab2360ff7ee21f3ccddb9b7deaa30c29c470113f9453e49e"
+    },
+    {
+      "code": "rus",
+      "name": "Russian",
+      "resource_tier": "broad",
+      "family": "Indo-European",
+      "macroarea": "Eurasia",
+      "script": "Cyrillic",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/rus-russyn.txt",
+      "line_count": 41899,
+      "valid_pair_count": 30186,
+      "target_sha256": "dd02d5b60536a3fadf28d0331b1b817f3a10c6af869c790991ed3c36dea798cf"
+    },
+    {
+      "code": "tzo",
+      "name": "Tzotzil",
+      "resource_tier": "sparse",
+      "family": "Mayan",
+      "macroarea": "North America",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tzo-tzoZNT.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7789,
+      "target_sha256": "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0"
+    },
+    {
+      "code": "wbi",
+      "name": "Vwanji",
+      "resource_tier": "sparse",
+      "family": "Atlantic-Congo",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/wbi-wbi.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7931,
+      "target_sha256": "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+    }
+  ]
+}

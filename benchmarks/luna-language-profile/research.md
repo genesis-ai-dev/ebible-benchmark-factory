@@ -1,0 +1,102 @@
+# Research contract: GPT-5.6 Luna language capability profile
+
+## Decision
+
+Determine whether GPT-5.6 Luna with 20 branching-retrieved, approved gold
+examples is operationally robust enough across a deliberately varied language
+panel to merit broader translation trials. Identify language or script
+conditions that need targeted follow-up. This is a capability profile, not
+another example-count experiment.
+
+## Frozen design
+
+Run the exact model `openai/gpt-5.6-luna` with reasoning disabled and
+temperature omitted. Every call receives 20 approved gold examples. This count
+is fixed because the preceding Luna cardinality experiment found a positive
+20-minus-10 secondary effect; it is the quality-first setting worth profiling
+on new languages.
+
+The panel contains 20 languages, 13 families, all six Glottolog macroareas, and
+10 scripts:
+
+| Written-resource proxy | Languages |
+|---|---|
+| Sparse (8) | Assyrian Neo-Aramaic, Limbu, Gata', Usarufa, Martu Wangka, Kaiwá, Tzotzil, Vwanji |
+| Moderate (6) | Bengali, Tamil, Nepali, Swahili, Hausa, Haitian Creole |
+| Broad (6) | Japanese, Modern Standard Arabic, Mandarin Chinese, Indonesian, French, Russian |
+
+The tier is frozen without inspecting outcomes. “Sparse” means no dedicated
+Wikipedia edition in the official Wikimedia site matrix and absence from
+FLORES-200. “Moderate” means presence in FLORES-200 and 25,000–250,000
+Wikipedia content pages. “Broad” means presence in FLORES-200 and at least
+750,000 content pages. This is a transparent written-resource proxy, not a
+measurement of Luna's training exposure.
+
+Five held-out English source verses are shared across all 20 languages, one
+from each frozen New Testament stratum:
+
+| Slot | Stratum | Reference |
+|---:|---|---|
+| 1 | Gospels | Matthew 24:41 |
+| 2 | Acts | Acts 5:37 |
+| 3 | Pauline epistles | 1 Corinthians 3:21 |
+| 4 | General epistles | 1 John 5:11 |
+| 5 | Revelation | Revelation 20:10 |
+
+This cross-product yields exactly 100 full-run calls. The five sources and a
+600-verse approved retrieval pool were deterministically selected from indices
+valid in all 20 corpora after excluding normalized source groups used in prior
+benchmarks. Retrieval is performed once per English source, and those same 20
+example indices are localized into each target corpus. The call order is
+randomized and execution uses 12 workers.
+
+The separate three-call smoke covers Assyrian Neo-Aramaic, Bengali, and
+Japanese on the same source verse, thereby checking one language from each
+tier and three non-Latin scripts before the full run.
+
+## Outcomes and inference frozen before calls
+
+The primary descriptive estimand is the equal-language mean sentence chrF++
+across the 20-language panel. Tier means receive equal weight per language.
+Uncertainty uses a blocked hierarchical bootstrap that resamples languages
+within tier and the five shared source slots. Broad-minus-sparse,
+broad-minus-moderate, and moderate-minus-sparse contrasts are exploratory and
+descriptive; they are not causal effects of language resources.
+
+Each language receives a five-verse mean, verse distribution, and
+verse-bootstrap interval. These are screens, not precise rankings. A language
+is operationally flagged if at least two of five calls are unusable, truncated,
+empty, or in the wrong script. Mean chrF++ below 20 is a predeclared descriptive
+quality-watch flag. Failures remain in the intent-to-treat analysis as empty
+translations.
+
+Execution reporting includes actual model, provider, reasoning tokens, finish
+reason, prompt tokens, format repair, output script, source copying,
+repetition, and reported API cost.
+
+## Cost gate
+
+The preceding Luna k=20 cell averaged about $0.003181 per call. The full run is
+projected at $0.35, with a conservative stop-and-review ceiling of $0.65 to
+allow for higher tokenization in some scripts. The smoke is three additional
+calls. The full run proceeds only if the smoke uses the exact model, reports no
+reasoning tokens, produces usable in-script translations without truncation,
+and projects below the ceiling.
+
+## Claim boundary
+
+Five Bible verses per language can reveal gross operational or quality
+failures and give a useful capability map, but cannot establish an exact
+language ranking. Bible text may be memorized by the model. A single eBible
+reference per language also differs in age, orthography, literalness, and
+edition quality. Cross-language chrF++ is affected by morphology and writing
+system as well as translation quality. Therefore resource-tier associations
+are descriptive, and any apparent language-specific failure needs a larger,
+fresh confirmation set and preferably human review.
+
+## Status
+
+Frozen before API calls. Offline validation and the custom audit passed for all
+100 trials, including 2,000 localized approved examples, exact shared retrieval
+indices, historical-source exclusion, model settings, completion caps, and
+smoke composition. Results are appended only after immutable execution.
