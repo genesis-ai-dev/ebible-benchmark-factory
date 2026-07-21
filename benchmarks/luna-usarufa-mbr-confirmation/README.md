@@ -15,3 +15,11 @@ PYTHONPATH=src python benchmarks/luna-usarufa-mbr-confirmation/analyze.py \
 
 The selector and all split/provenance hashes are frozen before the 36 calls.
 See `research.md` for the preregistered decision rule.
+
+## Result
+
+The numeric effect replicated (+1.51 chrF++, CI `[+0.90, +2.21]`, 11/12
+positive), but the mechanism did not. MBR chose the longest candidate on 9/12
+units; a longest-output control produced +1.45, and the selected Revelation
+19:4 output was visibly repetitive. The manual safeguard therefore rejects
+the selector as a quality improvement. All calls succeeded and cost $0.082153.

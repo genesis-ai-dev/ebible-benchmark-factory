@@ -51,5 +51,31 @@ is affordable for the experiment, but quality gain per dollar must be reported.
 
 ## Result
 
-Pending. This research contract and executable design are committed before any
-candidate call.
+The contract and selector were frozen in commit `70a2ea2` before calls. All 36
+calls succeeded for $0.082153. Candidate-draw means were 25.75, 24.92, and
+26.09 chrF++; their within-unit expected-single-draw mean was 25.59. The
+frozen selector scored 27.10: **+1.51**, with unit-bootstrap CI
+`[+0.90, +2.21]` and 11 of 12 positive units. Against candidate one it was
++1.35 `[+0.07, +2.77]`. These values pass the numeric portions of the rule.
+
+The required mechanistic/manual safeguard fails, however. MBR selected the
+longest candidate on 9 of 12 units, and the longest-output control alone gained
++1.45 over the expected single draw—97% of MBR's measured +1.51. In discovery,
+the longest control had explained only +0.62 of MBR's +1.88. Oracle agreement
+also fell from 9 of 10 in discovery to 4 of 12 here.
+
+The failure is visible rather than merely statistical. For Revelation 19:4,
+MBR selected a 38-token candidate that repeats `ánibo` six times and contains
+obvious duplicated connective material; the extra surface overlap raises
+chrF++ but is not a credible quality improvement. The high-scoring Galatians
+3:11 selection also repeats the faith construction, and Hebrews 12:26 gains
+mostly through a longer rendering despite scoring slightly below candidate one
+against gold. These are exactly the pathologies the manual clause was intended
+to catch.
+
+**Decision:** the recall-weighted chrF-MBR mechanism is not confirmed, despite
+meeting its numerical rule. It should not be promoted as-is. The three-draw
+candidate pool remains useful evidence that selection could help, but a next
+selector must explicitly assess source adequacy and reject repetition rather
+than optimizing target overlap alone. A source-grounded adjudicator or
+round-trip adequacy score is the most direct follow-up.
