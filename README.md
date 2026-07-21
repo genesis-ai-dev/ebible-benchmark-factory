@@ -282,6 +282,12 @@ claims until executed on a frozen target language, model, and held-out set.
   its explanatory additions, making it the first substantive non-example
   candidate in the Gata' line. It remains unconfirmed because mean TER worsened
   by 0.22, uncertainty is wide, and one output had a stray Bengali character.
+- [`luna-gata-english-paraphrase-confirmation`](benchmarks/luna-gata-english-paraphrase-confirmation)
+  tested PEV on 30 new verses and rejected it as an always-on policy: -0.19
+  chrF++ `[-1.89, +1.45]`, 17/30 wins, TER 1.20 worse, and one PEV-cued
+  intensity addition. A post-hoc moderate-expansion subgroup was consistent
+  across the screen and confirmation, but it is explicitly not a claim until a
+  fresh applicability-gated test succeeds.
 
 ### Low-resource multilingual screen
 

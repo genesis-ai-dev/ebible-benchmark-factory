@@ -27,3 +27,16 @@ no major semantic regression or explanatory additions. All criteria are
 conjunctive. A Gata' pass still requires fresh second-language replication
 before any general low-resource recommendation. Sixty calls are expected to
 cost $0.21, with a $0.34 stop-and-review ceiling.
+
+## Result
+
+All 60 calls succeeded for $0.228774. PEV changed mean chrF++ by -0.19
+`[-1.89, +1.45]`, improved 17/30 units, and worsened TER by 1.20. Both arms had
+zero foreign-script units, but manual review found an explicit “a lot” addition
+on John 19:1 cued by PEV. The unconditional mechanism is rejected.
+
+A transparent post-hoc diagnostic found one coherent applicability hypothesis:
+PEV content-word expansions from 2× to under 3× gained +5.79 on 5 screen units
+and +2.57 on 9 units in this run, with 12/14 wins overall. Because this gate is
+outcome-discovered, it requires an entirely fresh preregistered confirmation
+and cannot rescue the failed result reported here.

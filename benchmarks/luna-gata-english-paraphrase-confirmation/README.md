@@ -14,3 +14,10 @@ python3 benchmarks/luna-gata-english-paraphrase-confirmation/analyze.py \
 ```
 
 See `research.md` for the frozen confirmation rule and scope limitation.
+
+## Result
+
+The unconditional PEV effect did not replicate: -0.19 chrF++
+`[-1.89, +1.45]`, 17/30 wins, and TER 1.20 worse. Manual review also found one
+PEV-cued intensity addition. See `result.md` for the rejected decision and the
+strictly post-hoc moderate-expansion gate proposed for one final fresh test.
