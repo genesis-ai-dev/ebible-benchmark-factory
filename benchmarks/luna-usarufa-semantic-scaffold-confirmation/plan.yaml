@@ -1,0 +1,73 @@
+schema_version: 1
+name: luna-usarufa-semantic-scaffold-confirmation
+question: "Does a frozen source-only semantic decomposition improve GPT-5.6 Luna on Usarufa without any target-side alignment hints?"
+decision: "Determine whether source clarification is a language-agnostic non-example aid worth fresh multilingual confirmation."
+hypothesis: "Explicitly resolving English roles, relations, scope, and idioms will reduce semantic errors while leaving target-language realization to the approved examples."
+baseline_arm: baseline
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+prompt_parent:
+  run_id: 20260721T182116Z-luna-usarufa-grammar-guide-confirmation-52d1c424
+  trials_file: ../../benchmark_results/20260721T182116Z-luna-usarufa-grammar-guide-confirmation-52d1c424/trials.jsonl
+  trials_sha256: b2e27fa7fb0a122529f1417a750e7b3b46fe73a47d4d5c14f88bd47e863ab2e4
+  relationship: "Both arms reuse the exact ten latest baseline prompts; the baseline is regenerated contemporaneously."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Usarufa (ISO usa, Latin script)"
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: ../luna-usarufa-coverage-gated-aids/data/evaluation_indices.json
+  seed: 20260724
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+semantic_scaffold:
+  method: source_only_explicit_semantic_decomposition
+  file: ../luna-usarufa-coverage-gated-aids/data/semantic_scaffolds.json
+  sha256: c39ba9dc27549ac87055760b7dbcd2ef605f3ba25eb8a84aac1a8e42be3b0331
+  generation_model: openai/gpt-5.6-luna
+  generation_reasoning_effort: none
+  frozen_before_prior_combined_aid_run: true
+  target_language_material_used: false
+  target_reference_used: false
+  query_specific_target_lexicon: false
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  workers: 20
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: paired mean sentence chrF difference, semantic scaffold minus contemporaneous baseline
+  secondary_estimands: win count, per-verse chrF, BLEU, TER, prompt tokens, cost, manual semantic inspection
+  interpretation: mechanism-isolation test on reused evaluation verses; requires a fresh-language confirmation if positive
+  advance_rule: "Advance to a fresh outcome-blind language if mean chrF is at least +2.0, or if the interval is entirely positive with at least 7 of 10 verse-level wins and no major new semantic failure."
+  failure_rule: "Do not modify the frozen scaffolds after seeing results; report a failed or ambiguous isolation test as such."
+
+cost_control:
+  completed_scaffold_generation_calls: 10
+  planned_api_calls: 20
+  estimated_translation_cost_usd: 0.06
+  conservative_stop_and_review_usd: 0.10
