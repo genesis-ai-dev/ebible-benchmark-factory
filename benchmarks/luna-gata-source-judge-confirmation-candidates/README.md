@@ -14,3 +14,7 @@ python -m ebiblebench.cli run \
 ```
 
 Do not inspect gold metrics before the stage-two judge prompts are frozen.
+
+All calls returned target text. One output put the translation before an empty
+tag pair; its deterministic, gold-blind recovery is frozen in
+`data/format_recovery.json` for the judge stage.

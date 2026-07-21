@@ -15,7 +15,17 @@ def parse_tagged_output(text: str, tag: str | None = "translation") -> str:
         return text.strip()
     match = re.search(rf"<{re.escape(tag)}>(.*?)</{re.escape(tag)}>", text, re.I | re.S)
     if match:
-        return match.group(1).strip()
+        tagged = match.group(1).strip()
+        if tagged:
+            return tagged
+        # Some providers occasionally emit the requested translation before an
+        # empty tag pair. Preserve that otherwise-valid outer text rather than
+        # turning the whole completion into an empty hypothesis.
+        outside = (text[: match.start()] + text[match.end() :]).strip()
+        if outside:
+            return re.sub(
+                rf"</?{re.escape(tag)}>", "", outside, flags=re.I
+            ).strip()
     return re.sub(rf"</?{re.escape(tag)}>", "", text, flags=re.I).strip()
 
 

@@ -1,0 +1,13 @@
+{
+  "status": "frozen before judge prompt construction or gold inspection",
+  "candidate_run_id": "20260721T184703Z-luna-gata-source-judge-confirmation-candidates-b237fa4e",
+  "candidate_trials_sha256": "8b712ef34dd00b899c20ad0c8ac639d304cb05376d6277bcdba6b4c77ad0b403",
+  "trial_id": "candidate_2|line-27367",
+  "unit_id": "line-27367",
+  "prompt_sha256": "667915e654a90b09ed7b0026c9fda8a4794dc92140a64de072dffb100d765acd",
+  "raw_output_sha256": "d5eaa89de4bec1371952bc03c6f38f8115cdd10c1b5dbe7bbea3148493a5e5bd",
+  "provider_error": "Empty parsed translation",
+  "recovery_rule": "If the requested tag pair exists but its body is empty and non-whitespace text exists outside it, remove the empty tag pair and use the remaining text.",
+  "gold_reference_consulted": false,
+  "recovered_translation": "ଜିଉଦିଇଂନେ ଦେସ୍‌ନ୍ନିଆ ଆରି ଯିରୁଶାଲାମ୍‌ନ୍ନିଆ ଜିସୁ ଡିଙ୍ଗ୍‌ବକ୍ନେ ସାପା ସାମୁଆଁନେ ନେ ସାକି ନେଲେକେ । ମେଇଂ ଜିସୁକେ ସ୍ଲା ଡାଗ୍ରା ଡେଗ୍‌ଗଃଚେ ଗୁଏଃବଆର୍‌କେ ।"
+}

@@ -21,3 +21,13 @@ The critical outcome-blind sequence is fixed:
 5. Only then evaluate choices against gold and inspect translations.
 
 No candidate result is interpreted at this stage.
+
+## Operational outcome before judge freeze
+
+All 30 calls returned target text. One Acts 10:39 completion placed its full
+translation immediately before an empty `<translation></translation>` pair,
+which the original parser scored as empty. Before inspecting any gold score,
+the generic parser was amended to recover non-whitespace outer text when the
+only requested tag body is empty. The raw output, prompt, trials file, recovery
+rule, and recovered text are frozen in `data/format_recovery.json`. No retry or
+candidate replacement is used.
