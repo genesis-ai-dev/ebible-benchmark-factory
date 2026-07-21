@@ -1,0 +1,51 @@
+schema_version: 1
+name: fable-usarufa-hard-cases
+question: "What does Fable produce on two Usarufa verses where three 20-example Luna drafts all struggled?"
+decision: "Qualitatively inspect whether the expensive model visibly escapes Luna's hard-case failure modes."
+hypothesis: "Fable may preserve more source content than Luna on difficult Usarufa verses even with the same twenty examples."
+baseline_arm: fable_20
+primary_metric: chrf
+practical_effect_chrf: 0.0
+
+claim_boundary:
+  selection: "Post-hoc Acts 10:12 and Revelation 6:13, chosen because Luna struggled and both have usable gold references."
+  inference: "Two deliberately selected cases cannot estimate average Fable quality or a causal model effect."
+
+prompt_parent:
+  run_id: 20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc
+  trials_file: ../../benchmark_results/20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc/trials.jsonl
+  trials_sha256: d459fe625a219b75744ca0e1cf8a1be2b4ada8ad109c89b9c3309c3cf6a2ae23
+  inherited_arm: candidate_1
+  prompts_are_byte_identical: true
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Usarufa (ISO usa, Latin script)"
+
+sampling:
+  sample_size: 2
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260828
+  history_length: 0
+  minimum_source_words: 6
+
+execution:
+  model: anthropic/claude-fable-5
+  reasoning_effort: low
+  temperature: null
+  max_tokens: 512
+  workers: 2
+  retries: 1
+
+cost_control:
+  planned_api_calls: 2
+  estimated_cost_usd: 0.08
+  conservative_stop_and_review_usd: 0.16
