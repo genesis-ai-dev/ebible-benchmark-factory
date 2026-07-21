@@ -62,3 +62,23 @@ such as “his Son” into the distinct “Son of Man” construction. The conte
 subword method and thresholds above were frozen in response. No Usarufa mapping
 was manually added, removed, or corrected, and no translation outcome had been
 generated or inspected when this amendment was made.
+
+## Results (added after execution)
+
+The immutable run is
+`benchmark_results/20260721T160241Z-luna-usarufa-alignment-pilot-e4763bd7`.
+All ten calls completed on exact `openai/gpt-5.6-luna` with zero reasoning
+tokens. Fresh baseline averaged 27.63 sentence chrF++ and alignment hints
+averaged 25.79. The paired effect was −1.84 `[−4.18, +0.18]`; total reported
+cost was $0.0301.
+
+Manual inspection found a real but unsafe mechanism: the Revelation treatment
+restored several missing content terms, yet Luna copied the incomplete aligned
+stem `abááq-w` as if it were a complete word. Matthew received no hint because
+the approved pool contained insufficient evidence, and its identical prompts
+varied by −2.53 chrF across calls. Both fresh 1 John outputs were semantically
+strong despite a −6.34 lexical treatment difference.
+
+Decision: reject bare target-substring injection. Preserve alignment as a
+candidate internal retrieval signal, but any follow-up must surface only full
+attested target forms in their complete approved example contexts.
