@@ -34,5 +34,29 @@ are permitted in response to these ten outcomes.
 
 ## Result
 
-Pending. This document and the executable design are committed before any
-confirmation call is made.
+The design was frozen in commit `8a2dd0c` before calls. All 20 calls succeeded
+for $0.059195. The contemporaneous baseline averaged 27.04 sentence chrF++ and
+the grammar-guide arm averaged 27.46: a paired change of **+0.41**, with 95%
+bootstrap CI `[-1.87, +3.03]` and only 5 of 10 verse-level wins. The treatment
+added 487 prompt tokens on average. TER moved in the favorable direction by
+9.33 points, but its interval also crossed zero (`[-24.65, +0.80]`).
+
+This does not satisfy either frozen advance rule: the mean is below +2, the
+chrF interval is not entirely positive, and the win count is below 7 of 10.
+The earlier screen's +1.78 effect therefore did not replicate. Descriptively
+averaging each verse's effect over the screen and confirmation gives +1.10
+chrF with a post-hoc verse-clustered interval of `[-0.23, +2.81]`; this is not
+a substitute for the preregistered confirmation.
+
+Manual source/reference inspection also cautions against treating individual
+chrF gains as semantic repairs. The largest measured gain, Hebrews 11:27
+(+9.30), does not preserve the reference's attested form for “Egypt” and is
+not evidence of a successful content translation. On Revelation 11:16, the
+treatment moves toward some reference surface forms but appears less reliable
+on the twenty-four-elders construction. Without a fluent human Usarufa judge,
+these are conservative error flags rather than authoritative adequacy scores.
+
+**Decision:** failed/ambiguous replication. Do not advance this frozen guide
+to another language and do not tune it on these outcomes. The next clean test
+should isolate source-only semantic decomposition, which was confounded with
+alignment/concordance evidence in the previous fresh coverage-gated run.

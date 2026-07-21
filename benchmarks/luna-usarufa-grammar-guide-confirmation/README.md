@@ -16,3 +16,10 @@ python -m ebiblebench.cli run \
 
 The design, guide hash, parent prompt hash, model settings, decision rule, and
 cost ceiling are frozen before calls. See `research.md` for the contract.
+
+## Result
+
+The guide did not replicate convincingly: baseline 27.04 versus guide 27.46
+sentence chrF++ (**+0.41**, 95% paired bootstrap CI `[-1.87, +3.03]`; 5/10
+wins). All calls succeeded and cost $0.059195 total. The frozen advance rule
+was not met, so this guide will not be tested on a second language.
