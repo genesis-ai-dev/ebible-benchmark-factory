@@ -169,6 +169,9 @@ objects directly while reusing `ExperimentContext` selections.
 - [`luna-language-profile`](benchmarks/luna-language-profile) profiles exact
   GPT-5.6 Luna at 20 gold examples across 20 languages, 13 families, six
   macroareas, and ten scripts using five shared held-out source verses.
+- [`luna-self-assessment`](benchmarks/luna-self-assessment) asks exact GPT-5.6
+  Luna to return a post-translation acceptance-probability score and review flag,
+  then separates broad cross-language triage from within-language discrimination.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -225,6 +228,12 @@ claims until executed on a frozen target language, model, and held-out set.
   scripted. Its raw calls, language-aware analysis, and limitations are
   preserved under
   [`benchmark_results/luna-language-profile`](benchmark_results/luna-language-profile).
+- [`luna-self-assessment`](benchmarks/luna-self-assessment) asks Luna for a
+  post-translation acceptance score and review flag on 40 sparse-language
+  outputs. Aggregate confidence predicted reference agreement, but the
+  language-centered interval crossed zero, so per-output calibration remains
+  unconfirmed. Its raw responses and blocked analysis are preserved under
+  [`benchmark_results/20260721T211432Z-luna-self-assessment-db6c270a`](benchmark_results/20260721T211432Z-luna-self-assessment-db6c270a).
 - The Usarufa structured-aid research line tested bare lexical hints,
   masked-context complete-form concordance, source semantic scaffolds,
   second-pass review, coverage gating, cross-aligner HMM filtering, and a
@@ -376,6 +385,25 @@ need bilingual human review. The original run cost $0.2727; offline rescoring
 made no new Luna calls. The complete design, per-language results, and claim
 boundary are in the
 [`Luna language-profile research record`](benchmarks/luna-language-profile/research.md).
+
+### Can Luna assess its own translations?
+
+![Luna self-assessment scores compared with held-out translation quality](docs/luna-self-assessment.svg)
+
+Across 40 calls in eight sparse-resource languages, Luna returned a valid
+self-assessment schema every time. Its 0–100 score correlated with held-out
+chrF++ at Spearman 0.62 `[0.12, 0.89]`; translations flagged for review averaged
+28.03 chrF++, compared with 40.52 when unflagged, and the flag caught 7/10
+bottom-quartile outputs.
+
+That is a useful broad triage signal, not yet a reliable per-translation
+quality estimate. After centering score and chrF++ within each language, the
+correlation was 0.36 `[-0.43, 0.79]`, so the preregistered rule did not pass.
+Some of the aggregate performance is Luna recognizing which languages are
+generally harder. The schema itself caused no measurable quality penalty
+(+1.33 chrF++, `[-0.74, +3.96]`). The exact contract, raw outputs, mismatch
+inspection, and follow-up recommendation are in the
+[`Luna self-assessment result`](benchmarks/luna-self-assessment/result.md).
 
 ## Run artifacts
 

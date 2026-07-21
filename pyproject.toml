@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "build>=1.2"]
+dev = ["pytest>=8", "build>=1.2", "matplotlib>=3.8"]
 
 [project.scripts]
 ebiblebench = "ebiblebench.cli:main"

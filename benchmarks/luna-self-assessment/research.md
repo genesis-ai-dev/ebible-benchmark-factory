@@ -32,3 +32,19 @@ Spearman at least 0.20, and no more than a 1.0 mean chrF++ loss from adding the
 schema. If only cross-language correlation succeeds, the result is a language
 difficulty prior—not evidence that Luna recognizes whether a particular
 translation is good.
+
+## Result
+
+The run completed all 40 calls with 40 valid schemas for $0.164836. Overall
+score-versus-chrF++ Spearman was 0.62 `[0.12, 0.89]`, while the required
+language-centered estimate was 0.36 `[-0.43, 0.79]`. Review flags caught 7/10
+bottom-quartile outputs; flagged translations averaged 28.03 chrF++ and
+unflagged translations averaged 40.52. The schema changed mean chrF++ by +1.33
+`[-0.74, +3.96]` relative to the frozen parent, excluding evidence of a large
+prompt penalty but not showing improvement.
+
+The composite rule therefore did not pass. The aggregate signal is useful for
+broad triage, but because the within-language interval crossed zero and mean
+language confidence itself correlated with mean quality, this run does not
+validate Luna's score as a calibrated per-output quality estimate. See
+[`result.md`](result.md) for the graph and manual mismatch review.
