@@ -1,0 +1,82 @@
+schema_version: 1
+name: luna-usarufa-alignment-pilot
+question: "Do corpus-only bidirectional IBM Model 1 lexical hints improve GPT-5.6 Luna on the five previously inspected Usarufa verses?"
+decision: "Decide whether lightweight language-resource-free alignment hints merit a larger multilingual confirmation benchmark."
+hypothesis: "High-confidence mutual lexical hints will reduce sense confusion and omissions relative to an otherwise identical 20-example prompt."
+baseline_arm: baseline
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+extension_parent:
+  run_id: 20260721T145427Z-luna-language-profile-546e3682
+  trials_file: ../../benchmark_results/luna-language-profile/20260721T145427Z-546e3682/trials.jsonl
+  trials_sha256: d3136bff79794a59837be862bce1f4f88906418edb7007bcc62a2c9c69e05a43
+  relationship: "Fresh paired rerun of the exact five Usarufa baseline prompts, changing only an automatically mined lexical-hint section."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Usarufa (ISO usa, Latin script)"
+
+sampling:
+  sample_size: 5
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: ../luna-language-profile/data/evaluation_indices.json
+  seed: 20260721
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+alignment:
+  method: hybrid_ibm1_contextual_subword_association
+  training_scope: frozen_600_pair_approved_pool_only
+  ibm_iterations: 8
+  ibm_minimum_forward_probability: 0.04
+  ibm_minimum_reverse_probability: 0.04
+  ibm_minimum_confidence: 0.25
+  ibm_maximum_source_document_fraction: 0.35
+  ibm_reverse_rank: 5
+  maximum_source_words: 3
+  minimum_target_characters: 4
+  maximum_target_characters: 12
+  max_source_terms: 8
+  max_targets_per_term: 1
+  minimum_cooccurrences: 2
+  minimum_source_coverage: 0.7
+  minimum_target_precision: 0.1
+  minimum_confidence: 0.35
+  minimum_subword_unigram_confidence: 0.9
+  source_content_filter: fixed_english_function_word_exclusion
+  source_phrase_filter: fixed_english_coordinator_exclusion
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  workers: 10
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: paired mean sentence chrF difference, IBM-1 hints minus fresh baseline
+  secondary_estimands: per-verse chrF differences, prompt tokens, reported cost, manual semantic inspection
+  interpretation: exploratory five-verse mechanism pilot; not a production policy estimate
+  confirmation_required: true
+
+cost_control:
+  planned_api_calls: 10
+  estimated_cost_usd: 0.03
+  conservative_stop_and_review_usd: 0.06
