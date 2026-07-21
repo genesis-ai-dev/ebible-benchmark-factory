@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -176,6 +177,29 @@ class FactoryExperimentTests(unittest.TestCase):
             self.assertEqual(report["unit_count"], 4)
             self.assertEqual(report["trial_count"], 8)
             self.assertFalse(report["errors"])
+
+    def test_frozen_extension_can_validate_one_new_arm(self):
+        context = SimpleNamespace(
+            approved_pool=frozenset(),
+            plan=SimpleNamespace(
+                data={"extension_parent": {"run_id": "immutable-parent"}}
+            ),
+        )
+        trial = TrialSpec(
+            trial_id="new-model|unit-1",
+            unit_id="unit-1",
+            arm="new-model",
+            model="provider/new-model",
+            messages=(Message("user", "Translate this source text."),),
+            source_text="this source text",
+            reference_text="target reference",
+            metadata={"target_index": 4, "example_indices": []},
+        )
+
+        report = validate_trials(context, [trial])
+
+        self.assertEqual(report["arms"], ["new-model"])
+        self.assertFalse(report["errors"])
 
 
 if __name__ == "__main__":

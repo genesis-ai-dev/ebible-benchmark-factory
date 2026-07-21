@@ -306,7 +306,8 @@ def validate_trials(
     if len(ids) != len(set(ids)):
         errors.append("trial_id values are not unique")
     arms = sorted({trial.arm for trial in rows})
-    if len(arms) < 2:
+    is_frozen_extension = bool(context.plan.data.get("extension_parent"))
+    if len(arms) < 2 and not is_frozen_extension:
         errors.append("A comparative benchmark needs at least two arms")
     units_by_arm = {
         arm: {trial.unit_id for trial in rows if trial.arm == arm} for arm in arms
