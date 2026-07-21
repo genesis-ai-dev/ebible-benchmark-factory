@@ -1,0 +1,88 @@
+schema_version: 1
+name: luna-gata-moderate-pev-confirmation
+question: "Does PEV improve Luna's Gata' translation when its source-only expansion ratio is between 2x and 3x?"
+decision: "Confirm or finally reject the outcome-discovered moderate-expansion applicability gate."
+hypothesis: "Moderate PEV explicitation clarifies implicit semantics, while shorter alternates add little and expansions of 3x or more become distracting."
+baseline_arm: gold_20
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_history:
+  screen_run: 20260721T201030Z-luna-gata-english-paraphrase-f8d13eea
+  unconditional_confirmation_run: 20260721T201538Z-luna-gata-english-paraphrase-confirmation-0d59ad43
+  gate_discovery: "Post-hoc across both runs: 2 <= content-word ratio < 3 yielded +5.79 on 5 screen units and +2.57 on 9 confirmation units; 12/14 wins."
+  multiplicity_warning: "Outcome-discovered threshold; this fresh confirmation is required and no further threshold search is authorized after it."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/eng-engPEV.txt"
+
+sampling:
+  sample_size: 24
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260820
+  history_length: 0
+  minimum_source_words: 5
+  maximum_source_words: 30
+  allocation: six_each_gospels_acts_pauline_general
+  limitation: PEV_has_no_usable_revelation_rows
+
+applicability_gate:
+  tokenizer: lowercase_ascii_letter_runs_minus_frozen_stopwords
+  ratio: pev_content_words_divided_by_ulb_content_words
+  minimum_inclusive: 2.0
+  maximum_exclusive: 3.0
+  selected_using_target_text: false
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+english_alternate:
+  label: PEV corpus paraphrase
+  role: explicit_same_language_paraphrase
+  file: "${EBIBLE_CORPUS_DIR}/eng-engPEV.txt"
+  sha256: 89e962d8b45ac256259d39e9be56ce67472fb65d4fbf45d4c34c9bee745df992
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: e5738538b0d4061349a61bdb6ac6bd9928b32c1afd8c8079fc526b4c9d0e9d94
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: bb462d23baf9c927108f6592a6415999cfdd737563458846d4a3f9b2f1e7bc18
+  provenance:
+    file: data/provenance.json
+    sha256: 2b0edab0c8a5a0d2b80d59f8cc38d98c9db6c9a2f7c678399a90df2a917883c6
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 40
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: gated PEV minus gold 20, paired sentence chrF
+  secondary_estimands: TER, positive units, output length, prompt tokens, cost, script purity, manual adequacy and additions
+  interpretation: "Fresh confirmation of an outcome-discovered single-language applicability gate; a pass requires second-language replication before a general recommendation."
+  confirmation_rule: "Confirm for eligible Gata' verses only if PEV gains at least +1.0 mean chrF, the 95% unit-bootstrap interval excludes zero, at least 15 of 24 units improve, mean TER does not worsen, treatment foreign-script units do not exceed baseline, and manual review finds no major semantic regression or explanatory additions absent from the authoritative source."
+
+cost_control:
+  planned_api_calls: 48
+  estimated_cost_usd: 0.19
+  conservative_stop_and_review_usd: 0.30
