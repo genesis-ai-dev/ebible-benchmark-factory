@@ -1,0 +1,231 @@
+{
+  "baseline_arm": "terra56",
+  "primary_metric": "chrf",
+  "conditions": {
+    "kimi_k3": {
+      "count": 40,
+      "failures": 2,
+      "format_contract_failures": 2,
+      "format_repairs": 0,
+      "truncated_failures": 2,
+      "mean_sentence_chrf": 26.406893735240562,
+      "mean_sentence_bleu": 4.167261382164235,
+      "mean_sentence_ter": 105.7951436380944,
+      "mean_word_edits": 53.15,
+      "mean_capped_word_edits": 52.625,
+      "corpus_metrics": {
+        "chrf": 25.36757847151005,
+        "bleu": 2.7559982947177373,
+        "ter": 99.06651108518086
+      },
+      "mean_prompt_tokens": 1227.9,
+      "mean_completion_tokens": 197.225,
+      "mean_reasoning_tokens": 67.95,
+      "total_reported_cost": 0.3419133,
+      "provider_counts": {
+        "Moonshot AI": 40
+      },
+      "actual_model_counts": {
+        "moonshotai/kimi-k3": 40
+      }
+    },
+    "opus48": {
+      "count": 40,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 31.03073718080334,
+      "mean_sentence_bleu": 5.892538462528447,
+      "mean_sentence_ter": 99.81456687014719,
+      "mean_word_edits": 48.75,
+      "mean_capped_word_edits": 47.925,
+      "corpus_metrics": {
+        "chrf": 28.802081995099936,
+        "bleu": 4.324697927308593,
+        "ter": 98.71645274212368
+      },
+      "mean_prompt_tokens": 1548.675,
+      "mean_completion_tokens": 173.275,
+      "mean_reasoning_tokens": 0.825,
+      "total_reported_cost": 0.48301,
+      "provider_counts": {
+        "Azure": 25,
+        "Anthropic": 15
+      },
+      "actual_model_counts": {
+        "anthropic/claude-opus-4.8": 40
+      }
+    },
+    "terra56": {
+      "count": 40,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 30.53854171387315,
+      "mean_sentence_bleu": 4.995834846883071,
+      "mean_sentence_ter": 97.00787214992945,
+      "mean_word_edits": 48.175,
+      "mean_capped_word_edits": 47.5,
+      "corpus_metrics": {
+        "chrf": 28.763758288687335,
+        "bleu": 3.6015692967355477,
+        "ter": 95.09918319719954
+      },
+      "mean_prompt_tokens": 1064.725,
+      "mean_completion_tokens": 113.6,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.188271625,
+      "provider_counts": {
+        "OpenAI": 40
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-terra": 40
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "kimi_k3": {
+      "chrf": {
+        "treatment": "kimi_k3",
+        "baseline": "terra56",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": -4.131647978632586,
+        "sd_difference": 7.482448832370111,
+        "standard_error": 1.1830790392978487,
+        "ci_low": -6.442032538465068,
+        "ci_high": -1.8385722406244085,
+        "bootstrap_two_sided_p": 0.0004999750012499375,
+        "probability_mean_leq_zero": 0.9998,
+        "probability_within_practical_band": 0.034,
+        "observed_mde_80pct_power": 3.3126213100339763,
+        "holm_adjusted_p": 0.000999950002499875
+      },
+      "bleu": {
+        "treatment": "kimi_k3",
+        "baseline": "terra56",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": -0.8285734647188356,
+        "sd_difference": 2.6133982451590696,
+        "standard_error": 0.4132145443894885,
+        "ci_low": -1.6359440825614353,
+        "ci_high": -0.05896288448396064,
+        "bootstrap_two_sided_p": 0.03529823508824559,
+        "probability_mean_leq_zero": 0.9824,
+        "probability_within_practical_band": 0.9974,
+        "observed_mde_80pct_power": 1.1570007242905678
+      },
+      "ter": {
+        "treatment": "kimi_k3",
+        "baseline": "terra56",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": 8.78727148816495,
+        "sd_difference": 19.19412811810453,
+        "standard_error": 3.0348581277145845,
+        "ci_low": 3.4125676055335195,
+        "ci_high": 15.056891926603317,
+        "bootstrap_two_sided_p": 0.000199990000499975,
+        "probability_mean_leq_zero": 5e-05,
+        "probability_within_practical_band": 0.00455,
+        "observed_mde_80pct_power": 8.497602757600836
+      },
+      "capped_word_edits": {
+        "treatment": "kimi_k3",
+        "baseline": "terra56",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": 5.125,
+        "sd_difference": 11.813046894136878,
+        "standard_error": 1.8678067145925252,
+        "ci_low": 1.9,
+        "ci_high": 9.0,
+        "bootstrap_two_sided_p": 0.00039998000099995,
+        "probability_mean_leq_zero": 0.00015,
+        "probability_within_practical_band": 0.0287,
+        "observed_mde_80pct_power": 5.229858800859071
+      }
+    },
+    "opus48": {
+      "chrf": {
+        "treatment": "opus48",
+        "baseline": "terra56",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": 0.49219546693019256,
+        "sd_difference": 8.438766934883272,
+        "standard_error": 1.334286207877448,
+        "ci_low": -2.127394550389034,
+        "ci_high": 3.029963757932033,
+        "bootstrap_two_sided_p": 0.6939653017349132,
+        "probability_mean_leq_zero": 0.34695,
+        "probability_within_practical_band": 0.84375,
+        "observed_mde_80pct_power": 3.736001382056854,
+        "holm_adjusted_p": 0.6939653017349132
+      },
+      "bleu": {
+        "treatment": "opus48",
+        "baseline": "terra56",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": 0.8967036156453763,
+        "sd_difference": 5.776900268719566,
+        "standard_error": 0.9134081332396295,
+        "ci_low": -0.8433560409126286,
+        "ci_high": 2.7180586049356723,
+        "bootstrap_two_sided_p": 0.31948402579871005,
+        "probability_mean_leq_zero": 0.1597,
+        "probability_within_practical_band": 0.8862,
+        "observed_mde_80pct_power": 2.5575427730709626
+      },
+      "ter": {
+        "treatment": "opus48",
+        "baseline": "terra56",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": 2.8066947202177395,
+        "sd_difference": 21.584832999054935,
+        "standard_error": 3.412861759568833,
+        "ci_low": -3.8788055559754713,
+        "ci_high": 9.282493765913678,
+        "bootstrap_two_sided_p": 0.4015799210039498,
+        "probability_mean_leq_zero": 0.20075,
+        "probability_within_practical_band": 0.32445,
+        "observed_mde_80pct_power": 9.55601292679273
+      },
+      "capped_word_edits": {
+        "treatment": "opus48",
+        "baseline": "terra56",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "n": 40,
+        "mean_difference": 0.425,
+        "sd_difference": 9.676531217861926,
+        "standard_error": 1.5299939249083345,
+        "ci_low": -2.4,
+        "ci_high": 3.575,
+        "bootstrap_two_sided_p": 0.8136593170341483,
+        "probability_mean_leq_zero": 0.4068,
+        "probability_within_practical_band": 0.80215,
+        "observed_mde_80pct_power": 4.283982989743336
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

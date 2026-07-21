@@ -91,5 +91,63 @@ panel before becoming a general low-resource policy.
 
 ## Status
 
-Frozen before any extension-model API calls; awaiting offline validation and
-the separate nine-call smoke.
+Completed. The design was frozen in commit `0715a45` before any paid
+extension-model calls.
+
+## Execution record
+
+Offline validation produced 120 trials, 40 condition units, three exact model
+arms, and no audit warnings. The separate nine-call Assyrian smoke completed
+successfully for all models at a reported cost of $0.0979. Requested and actual
+model IDs matched, reasoning was `low` for Opus and Kimi and `none` for Terra,
+and no smoke output reached its completion cap.
+
+The 120-call run used nine interleaved workers and completed in about three
+minutes. All 40 requests per model returned the exact requested model ID. Opus
+was served by Azure for 25 calls and Anthropic for 15, Kimi by Moonshot AI for
+40, and Terra by OpenAI for 40. The run cost $1.0132 in total: $0.4830 for
+Opus, $0.3419 for Kimi, and $0.1883 for Terra. Two Kimi zero-shot calls were
+truncated and remain zero-quality failures in the intent-to-treat analysis;
+the other 118 calls, including every ten-example call, succeeded.
+
+The immutable evidence is stored at:
+
+- `benchmark_results/low-resource-panel-frontier/smoke-20260721T023957Z-cca7141a`
+- `benchmark_results/low-resource-panel-frontier/20260721T024042Z-12ad0847`
+
+The combined analyzer verified exact agreement between old and new runs for all
+40 condition units, 120 extension prompt hashes, 600 approved indices, 24
+evaluation units, selection hashes, source hash, and eight target hashes.
+
+## Result
+
+The primary ten-example ranking was Fable 38.10 chrF++, Terra 35.53, Opus
+35.35, Kimi 33.01, Sonnet 29.55, and Qwen 18.79. None of the exact new models
+cleared the frozen Fable replacement rule:
+
+| Challenger − Fable | chrF++ effect (95% CI) | Holm p |
+|---|---:|---:|
+| Claude Opus 4.8 | −2.75 `[-10.32, +4.87]` | 0.9226 |
+| Kimi K3 | −5.09 `[-14.11, +3.52]` | 0.7833 |
+| GPT-5.6 Terra | −2.57 `[-11.64, +6.69]` | 0.9226 |
+
+Retain Fable as the panel incumbent. The close Fable/Terra/Opus ordering is
+unresolved, not tied. Terra is the best candidate for independent confirmation
+because its 24 ten-example calls cost $0.1475, about 80% less than Fable's
+stored $0.7426, while producing no unusable outputs. This benchmark did not
+predeclare a noninferiority test, so it cannot establish that Terra is
+equivalent to Fable.
+
+The matched one-verse-per-language anchors were directional. Terra improved
+from 30.15 at three examples to 33.49 at ten, an effect of +3.34
+`[+1.92, +4.82]`; Kimi improved by +4.81 `[+2.96, +7.02]`. Opus was flat at
+−1.31 `[-5.63, +2.91]`, as Fable had been. These curves suggest that the
+economical context count may be model-specific and should not be generalized
+from Fable alone.
+
+The extension calls ran after the incumbent calls. Prompts and evaluation units
+were exact matches, but provider and temporal drift were not controlled
+contemporaneously. The extension also omitted the optional temperature field
+because Kimi and Terra do not advertise it, while the original run requested
+temperature 0.0. A replacement decision should use a new, independently
+selected language panel with Fable and the chosen challenger run together.

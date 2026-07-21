@@ -155,6 +155,10 @@ objects directly while reusing `ExperimentContext` selections.
   uses 120 analyzed calls: three ten-example verses per language plus one
   matched 0/3/10 anchor. It is the default pattern for budgeted claims about
   underrepresented-language translation across languages rather than one pair.
+- [`low-resource-panel-frontier`](benchmarks/low-resource-panel-frontier) is the
+  exact-model extension pattern. It replays byte-identical stored prompts for
+  Claude Opus 4.8, Kimi K3, and GPT-5.6 Terra, then verifies cross-run identity
+  before comparing them with the original panel.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -187,23 +191,37 @@ claims until executed on a frozen target language, model, and held-out set.
   three. Its smoke runs, 120-call full run, and language-clustered analysis are
   preserved under
   [`benchmark_results/low-resource-panel`](benchmark_results/low-resource-panel).
+- [`low-resource-panel-frontier`](benchmarks/low-resource-panel-frontier) adds
+  the exact Opus 4.8, Kimi K3, and GPT-5.6 Terra models with 120 parallelized
+  calls. No challenger resolved above Fable, while Terra supplied the strongest
+  observed cost/quality tradeoff among the new models. The smoke, full run, raw
+  responses, and combined analysis are preserved under
+  [`benchmark_results/low-resource-panel-frontier`](benchmark_results/low-resource-panel-frontier).
 
 ### Low-resource multilingual screen
 
 ![Model quality at ten examples and matched zero-, three-, and ten-example curves across eight low-resource languages](docs/low-resource-panel.svg)
 
-At ten gold examples, Fable averaged 38.10 chrF++, Sonnet 29.55, and Qwen
-18.79 across eight languages from eight families. Fable's paired lead over
-Sonnet was +8.54 `[+2.94, +15.02]`; its lead over Qwen was +19.30
-`[+6.23, +33.66]`. Both passed the predeclared multiplicity correction, and the
-ordering remained in a successful-output sensitivity analysis.
+At ten gold examples, Fable remained the numerical leader at 38.10 chrF++.
+Terra averaged 35.53, Opus 35.35, Kimi 33.01, Sonnet 29.55, and Qwen 18.79
+across eight languages from eight families. None of the three exact new models
+resolved above Fable: Opus minus Fable was −2.75 `[-10.32, +4.87]`, Kimi was
+−5.09 `[-14.11, +3.52]`, and Terra was −2.57 `[-11.64, +6.69]` after the
+predeclared Holm correction.
+
+Terra was the most interesting economical challenger: its 24 ten-example calls
+cost $0.1475 versus $0.7426 for stored Fable, with no unusable outputs versus
+two for Fable. That is a promising cost/quality screen, not evidence of
+equivalence or superiority; the challenger calls were made later even though
+their prompts, sources, references, retrievals, and evaluation units were
+verified identical.
 
 For Fable, moving from zero to three examples improved chrF++ by +8.80
-`[+1.09, +15.52]`, while ten versus three was essentially flat at −0.17
-`[−10.83, +9.20]`. Three examples are the best-supported economical Fable
-setting in this screen, not a proven optimum. The complete design, model-specific
-curves, failures, and limitations are in the
-[`low-resource-panel` research record](benchmarks/low-resource-panel/research.md).
+`[+0.93, +15.61]`, while ten versus three was essentially flat at −0.17
+`[−10.85, +9.26]`. Terra and Kimi did show positive matched 3-to-10 effects,
+but those one-verse-per-language curves are directional screens. The complete
+extension design, model-specific curves, failures, exact IDs, and limitations
+are in the [`frontier research record`](benchmarks/low-resource-panel-frontier/research.md).
 
 ## Run artifacts
 
