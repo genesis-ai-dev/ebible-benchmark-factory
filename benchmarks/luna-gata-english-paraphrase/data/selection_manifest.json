@@ -1,0 +1,109 @@
+{
+  "selection_status": "frozen before any English-paraphrase translation call",
+  "selection_seed": 20260816,
+  "policy": "Deterministic random genre-stratified Gata' sample, excluding approved and every prior evaluation row and normalized source duplicate; require nonempty aligned FBV and PEV English rows. No alternate English content or Gata' target content is inspected.",
+  "allocation": {
+    "gospels": 3,
+    "acts": 2,
+    "pauline": 3,
+    "general_epistles": 2
+  },
+  "eligible_candidate_counts": {
+    "gospels": 1698,
+    "acts": 585,
+    "pauline": 1136,
+    "general_epistles": 179
+  },
+  "rows": [
+    {
+      "target_index": 26775,
+      "genre": "gospels",
+      "reference": "JHN 15:8",
+      "source_words": 19,
+      "source_text": "My Father is glorified in this, that you bear much fruit and so prove that you are my disciples.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 25483,
+      "genre": "gospels",
+      "reference": "LUK 11:10",
+      "source_words": 20,
+      "source_text": "For every asking person receives; and the seeking person finds; and to the person who knocks, it will be opened.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 25514,
+      "genre": "gospels",
+      "reference": "LUK 11:41",
+      "source_words": 16,
+      "source_text": "Give to the poor what is inside, and then all things will be clean for you.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 27370,
+      "genre": "acts",
+      "reference": "ACT 10:43",
+      "source_words": 25,
+      "source_text": "It is to him that all the prophets bear witness, so that everyone who believes in him shall receive forgiveness of sins through his name.”",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 27832,
+      "genre": "acts",
+      "reference": "ACT 23:31",
+      "source_words": 16,
+      "source_text": "So the soldiers obeyed their orders. They took Paul and brought him by night to Antipatris.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 29841,
+      "genre": "pauline",
+      "reference": "1TI 5:12",
+      "source_words": 12,
+      "source_text": "In this way they incur guilt because they revoke their first commitment.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 28567,
+      "genre": "pauline",
+      "reference": "1CO 7:13",
+      "source_words": 21,
+      "source_text": "If a woman has an unbelieving husband, and if he is content to live with her, she should not divorce him.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 28382,
+      "genre": "pauline",
+      "reference": "ROM 15:12",
+      "source_words": 25,
+      "source_text": "Again, Isaiah says, “The root of Jesse will come, the one who rises to rule over the Gentiles; in him the Gentiles will have hope.”",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 30520,
+      "genre": "general_epistles",
+      "reference": "1PE 4:8",
+      "source_words": 16,
+      "source_text": "Above all things, have fervent love for one another, for love covers a multitude of sins.",
+      "fbv_available": true,
+      "pev_available": true
+    },
+    {
+      "target_index": 30353,
+      "genre": "general_epistles",
+      "reference": "JAS 1:21",
+      "source_words": 24,
+      "source_text": "Therefore take off all sinful filth and abundant amounts of evil. In humility receive the implanted word, which is able to save your souls.",
+      "fbv_available": true,
+      "pev_available": true
+    }
+  ]
+}
