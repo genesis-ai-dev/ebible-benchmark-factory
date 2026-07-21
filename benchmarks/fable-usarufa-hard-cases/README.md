@@ -12,3 +12,10 @@ python3 -m ebiblebench.cli run benchmarks/fable-usarufa-hard-cases \
 ```
 
 See `research.md` for the strict claim boundary.
+
+## Result
+
+Fable was dramatically better on Revelation 6:13 and roughly tied with the
+best Luna draft on Acts 10:12. Across the two deliberately selected cases it
+scored 25.80 chrF++ versus Luna's 18.88 expected-draw mean, but cost $0.0881.
+See `result.md` for the qualitative inspection and limitations.

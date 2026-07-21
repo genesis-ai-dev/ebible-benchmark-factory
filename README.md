@@ -240,6 +240,12 @@ claims until executed on a frozen target language, model, and held-out set.
   `[-1.55, +0.87]`, 5/12 wins, and TER 4.11 worse. Excluding one post-hoc
   discovered `missing?` reference leaves the conclusion unchanged at -0.31.
   Target-form conformity is not a reliable source-adequacy selector here.
+- [`fable-usarufa-hard-cases`](benchmarks/fable-usarufa-hard-cases) ran exactly
+  two post-hoc qualitative Fable calls on hard 20-example Luna prompts. Fable
+  was roughly tied with Luna's best draw on Acts 10:12 but repaired the
+  Revelation 6:13 structure decisively: 32.07 chrF++ versus Luna's best 22.70.
+  The two calls cost $0.0881, about 22x an expected single Luna draw, so this is
+  evidence that Fable can escape a severe failure—not an average-quality claim.
 - [`luna-gata-masked-contrast`](benchmarks/luna-gata-masked-contrast) tested
   source-only-selected WITH/WITHOUT evidence against both 20 ordinary gold
   examples and an equal-row-count 26-example control. It failed: masked

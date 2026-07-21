@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "fable_20",
+  "primary_metric": "chrf",
+  "conditions": {
+    "fable_20": {
+      "count": 2,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 25.797982137946335,
+      "mean_sentence_bleu": 3.5085298089118693,
+      "mean_sentence_ter": 94.73684210526315,
+      "mean_word_edits": 19.0,
+      "mean_capped_word_edits": 17.5,
+      "corpus_metrics": {
+        "chrf": 26.954809491667532,
+        "bleu": 1.97983883714889,
+        "ter": 92.85714285714286
+      },
+      "mean_prompt_tokens": 3678.5,
+      "mean_completion_tokens": 145.5,
+      "mean_reasoning_tokens": 40.5,
+      "total_reported_cost": 0.08812,
+      "provider_counts": {
+        "Google": 2
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5": 2
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}
