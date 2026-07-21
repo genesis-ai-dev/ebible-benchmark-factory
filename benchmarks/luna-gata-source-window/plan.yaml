@@ -1,0 +1,77 @@
+schema_version: 1
+name: luna-gata-source-window
+question: "Does source-only English passage context improve Luna's Gata' output beyond 20 gold examples?"
+decision: "Decide whether untranslated neighboring source verses are a safe production aid worth multilingual confirmation."
+hypothesis: "A local English window clarifies discourse and referents without exposing Luna to unverified target text or cross-language anchoring."
+baseline_arm: gold_20
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_history:
+  previous_bridge_run: 20260721T195456Z-luna-gata-bridge-context-c885fad5
+  relationship: "Fresh outcome-blind units; replaces harmful/neutral target-language bridges with source-only context."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+sampling:
+  sample_size: 12
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260814
+  history_length: 0
+  minimum_source_words: 5
+  maximum_source_words: 30
+  allocation: three_gospels_three_pauline_two_each_acts_general_revelation
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+source_context:
+  previous_verses: 3
+  following_verses: 3
+  same_chapter_only: true
+  target_text_included: false
+  final_source_repeated_separately: true
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: 82a683d4c3a9629c7beec7e4cc63d9adc0c8eab5a7eef8f07d579b453242eb48
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: 8ccf944de208abafb73ed2ab984de10390c8827e47144e3b731b39a4c40e2dfa
+  provenance:
+    file: data/provenance.json
+    sha256: 48d4c287d316cef437f5027f264cf89ca92fb6ab8cc64e5b2dafd2e631e555ce
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 24
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: source window minus gold 20, paired sentence chrF
+  secondary_estimands: TER, positive units, prompt tokens, cost, manual adequacy and context leakage
+  interpretation: "Fresh outcome-blind single-language mechanism screen; a positive result requires fresh multilingual confirmation."
+  promising_rule: "Promising only if the source window exceeds gold 20 by at least +1.0 mean chrF, improves at least 8 of 12 units, does not worsen mean TER, and manual review finds no major semantic regression or translation of neighboring context."
+
+cost_control:
+  planned_api_calls: 24
+  estimated_cost_usd: 0.10
+  conservative_stop_and_review_usd: 0.18

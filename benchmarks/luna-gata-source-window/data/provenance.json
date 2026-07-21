@@ -1,0 +1,69 @@
+{
+  "selection_status": "frozen before any source-window translation call",
+  "source_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+  "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+  "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gaq-gaq.txt",
+  "target_availability_used": true,
+  "gata_target_text_used_for_selection": false,
+  "source_context_content_used_for_selection": false,
+  "source_context_availability_used": true,
+  "approved_file": "benchmarks/luna-language-profile/data/approved_indices.json",
+  "approved_sha256": "f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82",
+  "prior_evaluation_files": [
+    {
+      "path": "benchmarks/context-cardinality-claude/data/evaluation_indices.json",
+      "sha256": "16660d73545d6190cb11d72355cd10204843bae193d5fbda6961bedc7bbfbf44"
+    },
+    {
+      "path": "benchmarks/context-cardinality-fable/data/evaluation_indices.json",
+      "sha256": "407bda5278fac34580f4bf1079f0e8678e6279ca9dc55d5dc818b1e88f749e47"
+    },
+    {
+      "path": "benchmarks/low-resource-panel/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "benchmarks/low-resource-panel-frontier/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "benchmarks/low-resource-panel-luna/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "benchmarks/low-resource-panel-luna-cardinality/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "benchmarks/luna-gata-bridge-context/data/evaluation_indices.json",
+      "sha256": "f04b4dd934a78d02f089e1c5fc4c4b35473adb475a4e7d34bbd57e99e4d7eb7b"
+    },
+    {
+      "path": "benchmarks/luna-gata-differential-lexicon/data/evaluation_indices.json",
+      "sha256": "fa3d06459dc11479e4923e628f6b8c750c89b0adf5801115f7a9a0373462e40c"
+    },
+    {
+      "path": "benchmarks/luna-gata-masked-contrast/data/evaluation_indices.json",
+      "sha256": "b8624763d7e3392427d3c0e8d1220cc28387eddc6b7d71c49c57dd16c8f1ca08"
+    },
+    {
+      "path": "benchmarks/luna-gata-source-judge-confirmation-candidates/data/evaluation_indices.json",
+      "sha256": "ed9e77abf804f18ef59d541276e5e9db49f3b6d090aa06e84bbb8a3ccbbfcd20"
+    },
+    {
+      "path": "benchmarks/luna-language-profile/data/evaluation_indices.json",
+      "sha256": "a524559e3c00295e26360d343665aaca8b64318f3ce0fd261a79a0655e9fce72"
+    },
+    {
+      "path": "benchmarks/luna-usarufa-coverage-gated-aids/data/evaluation_indices.json",
+      "sha256": "f4c09eb022ec546a2bfff3d8f000712aee701170c1310e4ea9bfa53eb9d27d8b"
+    },
+    {
+      "path": "benchmarks/luna-usarufa-mbr-confirmation/data/evaluation_indices.json",
+      "sha256": "2b10a9bb8b0a5e12670419e5a8bac211e6f1daf49523ba9ff37c2dd5c7071cdc"
+    }
+  ],
+  "approved_count": 600,
+  "prior_evaluation_index_count": 141,
+  "selected_count": 12
+}

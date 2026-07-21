@@ -1,0 +1,201 @@
+{
+  "selection_status": "frozen before any source-window translation call",
+  "selection_seed": 20260814,
+  "policy": "Deterministic random genre-stratified Gata' sample, excluding approved and every prior evaluation row and normalized source duplicate; require three nonempty English neighbors on each side inside the same chapter. Gata' target content is never inspected.",
+  "allocation": {
+    "gospels": 3,
+    "acts": 2,
+    "pauline": 3,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "eligible_candidate_counts": {
+    "gospels": 2431,
+    "acts": 553,
+    "pauline": 1156,
+    "general_epistles": 390,
+    "revelation": 127
+  },
+  "rows": [
+    {
+      "target_index": 25246,
+      "genre": "gospels",
+      "reference": "LUK 6:32",
+      "source_words": 22,
+      "source_text": "If you only love people who love you, what credit is that to you? For even sinners love those who love them.",
+      "context_indices": [
+        25243,
+        25244,
+        25245,
+        25247,
+        25248,
+        25249
+      ]
+    },
+    {
+      "target_index": 24700,
+      "genre": "gospels",
+      "reference": "MRK 10:44",
+      "source_words": 14,
+      "source_text": "and whoever wishes to be first among you must be the slave of all.",
+      "context_indices": [
+        24697,
+        24698,
+        24699,
+        24701,
+        24702,
+        24703
+      ]
+    },
+    {
+      "target_index": 26246,
+      "genre": "gospels",
+      "reference": "JHN 4:22",
+      "source_words": 18,
+      "source_text": "You worship what you do not know. We worship what we know, for salvation is from the Jews.",
+      "context_indices": [
+        26243,
+        26244,
+        26245,
+        26247,
+        26248,
+        26249
+      ]
+    },
+    {
+      "target_index": 27461,
+      "genre": "acts",
+      "reference": "ACT 13:31",
+      "source_words": 27,
+      "source_text": "He was seen for many days by those who had come up with him from Galilee to Jerusalem. These people are now his witnesses to the people.",
+      "context_indices": [
+        27458,
+        27459,
+        27460,
+        27462,
+        27463,
+        27464
+      ]
+    },
+    {
+      "target_index": 27382,
+      "genre": "acts",
+      "reference": "ACT 11:7",
+      "source_words": 14,
+      "source_text": "Then I heard a voice say to me, “Get up, Peter; kill and eat!”",
+      "context_indices": [
+        27379,
+        27380,
+        27381,
+        27383,
+        27384,
+        27385
+      ]
+    },
+    {
+      "target_index": 30012,
+      "genre": "pauline",
+      "reference": "PHM 1:8",
+      "source_words": 18,
+      "source_text": "Therefore, although I have all the boldness in Christ to command you to do what you should do,",
+      "context_indices": [
+        30009,
+        30010,
+        30011,
+        30013,
+        30014,
+        30015
+      ]
+    },
+    {
+      "target_index": 29417,
+      "genre": "pauline",
+      "reference": "EPH 6:14",
+      "source_words": 16,
+      "source_text": "Stand, therefore, after you have put on the belt of truth and the breastplate of righteousness.",
+      "context_indices": [
+        29414,
+        29415,
+        29416,
+        29418,
+        29419,
+        29420
+      ]
+    },
+    {
+      "target_index": 29999,
+      "genre": "pauline",
+      "reference": "TIT 3:10",
+      "source_words": 13,
+      "source_text": "Reject anyone who is causing divisions among you, after one or two warnings,",
+      "context_indices": [
+        29996,
+        29997,
+        29998,
+        30000,
+        30001,
+        30002
+      ]
+    },
+    {
+      "target_index": 30139,
+      "genre": "general_epistles",
+      "reference": "HEB 7:9",
+      "source_words": 15,
+      "source_text": "And, in a manner of speaking, Levi, who received tithes, also paid tithes through Abraham,",
+      "context_indices": [
+        30136,
+        30137,
+        30138,
+        30140,
+        30141,
+        30142
+      ]
+    },
+    {
+      "target_index": 30603,
+      "genre": "general_epistles",
+      "reference": "2PE 3:15",
+      "source_words": 28,
+      "source_text": "Also, consider the patience of our Lord to be salvation, just as our beloved brother Paul wrote to you, according to the wisdom that was given to him.",
+      "context_indices": [
+        30600,
+        30601,
+        30602,
+        30604,
+        30605,
+        30606
+      ]
+    },
+    {
+      "target_index": 30872,
+      "genre": "revelation",
+      "reference": "REV 6:12",
+      "source_words": 29,
+      "source_text": "When the Lamb opened the sixth seal, I watched and there was a great earthquake. The sun became as black as sackcloth, and the full moon became like blood.",
+      "context_indices": [
+        30869,
+        30870,
+        30871,
+        30873,
+        30874,
+        30875
+      ]
+    },
+    {
+      "target_index": 30788,
+      "genre": "revelation",
+      "reference": "REV 2:4",
+      "source_words": 15,
+      "source_text": "But I have against you the fact that you have left behind your first love.",
+      "context_indices": [
+        30785,
+        30786,
+        30787,
+        30789,
+        30790,
+        30791
+      ]
+    }
+  ]
+}
