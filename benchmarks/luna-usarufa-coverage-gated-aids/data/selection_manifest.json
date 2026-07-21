@@ -1,0 +1,17 @@
+{
+  "selection_status": "frozen before scaffold generation or translation calls",
+  "selection_seed": 20260722,
+  "policy": "Two source-only-selected verses per New Testament genre stratum, each with at least one exact non-function-word gap after 20-example branching retrieval; historical and five development source groups excluded.",
+  "rows": [
+    {"target_index": 24883, "genre": "gospels", "reference": "MRK 14:61", "coverage_gaps": ["silent"]},
+    {"target_index": 26070, "genre": "gospels", "reference": "LUK 24:11", "coverage_gaps": ["seemed"]},
+    {"target_index": 27153, "genre": "acts", "reference": "ACT 5:26", "coverage_gaps": ["violence"]},
+    {"target_index": 27885, "genre": "acts", "reference": "ACT 25:22", "coverage_gaps": ["tomorrow"]},
+    {"target_index": 29761, "genre": "pauline", "reference": "2TH 3:17", "coverage_gaps": ["greeting"]},
+    {"target_index": 29746, "genre": "pauline", "reference": "2TH 3:2", "coverage_gaps": ["wicked"]},
+    {"target_index": 30265, "genre": "general_epistles", "reference": "HEB 11:27", "coverage_gaps": ["egypt", "endured", "invisible"]},
+    {"target_index": 30359, "genre": "general_epistles", "reference": "JAS 1:27", "coverage_gaps": ["religion", "unspoiled", "fatherless", "affliction", "oneself", "unstained"]},
+    {"target_index": 30828, "genre": "revelation", "reference": "REV 3:15", "coverage_gaps": ["hot"]},
+    {"target_index": 30955, "genre": "revelation", "reference": "REV 11:16", "coverage_gaps": ["twenty-four", "presence", "faces"]}
+  ]
+}

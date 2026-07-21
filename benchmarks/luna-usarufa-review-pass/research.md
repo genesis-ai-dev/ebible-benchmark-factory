@@ -32,3 +32,13 @@ repairs at least two known major errors without degrading other items.
 
 This is iterative development on five reused verses. Any winning mechanism
 requires a fresh multilingual confirmation set.
+
+## Result
+
+The 15 calls cost $0.026657. Generic and scaffold-grounded review measured
++1.27 and +1.32 chrF versus the fresh baseline rerun, respectively. That
+headline is misleading: four reviewed outputs were exact copies of their
+frozen drafts and the remaining changes were tiny; Revelation's major errors
+were untouched. The contemporaneous baseline simply regenerated worse than
+the frozen drafts. We therefore reject this review prompt rather than calling
+the positive contrast an improvement.

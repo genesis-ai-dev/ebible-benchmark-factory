@@ -1,0 +1,88 @@
+schema_version: 1
+name: luna-usarufa-coverage-gated-aids
+question: "Does applying structured source/alignment aids only when ordinary retrieval has an exact content-word gap improve GPT-5.6 Luna on fresh Usarufa verses?"
+decision: "Decide whether coverage-gated structured aids merit multilingual confirmation."
+hypothesis: "Gating avoids destabilizing already-covered prompts while source scaffolds and gap-only complete-form evidence repair missing concepts."
+baseline_arm: baseline
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Usarufa (ISO usa, Latin script)"
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260722
+  history_length: 0
+  minimum_source_words: 4
+  selection_condition: at_least_one_exact_content_word_gap_after_retrieval
+  genre_allocation: two_each_gospels_acts_pauline_general_epistles_revelation
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+frozen_inputs:
+  selection_file: data/selection_manifest.json
+  selection_sha256: fe52a30793cc4761fae840e5d9b25fddeb88170fb093ddd92a18f92d08e65194
+  scaffold_file: data/semantic_scaffolds.json
+  scaffold_sha256: c39ba9dc27549ac87055760b7dbcd2ef605f3ba25eb8a84aac1a8e42be3b0331
+  hmm_support_file: data/hmm_support.json
+  hmm_support_sha256: e89847ddac8103adfb7dff7aa848792f31570100c77fab2d22557be189971508
+
+contextual_concordance:
+  method: verse_coverage_gated_hybrid_plus_eflomal_agreement_full_target_form
+  ibm_iterations: 8
+  ibm_minimum_forward_probability: 0.04
+  ibm_minimum_reverse_probability: 0.04
+  ibm_minimum_confidence: 0.25
+  ibm_maximum_source_document_fraction: 0.35
+  ibm_reverse_rank: 5
+  maximum_source_words: 3
+  minimum_target_characters: 4
+  maximum_target_characters: 12
+  max_source_terms: 12
+  max_targets_per_term: 1
+  minimum_cooccurrences: 2
+  minimum_source_coverage: 0.7
+  minimum_target_precision: 0.1
+  minimum_confidence: 0.35
+  minimum_subword_unigram_confidence: 0.9
+  maximum_focuses: 5
+  maximum_forms_per_focus: 2
+  minimum_masked_similarity: 0.0
+  agreement_filter: eflomal_model3_forward_reverse_intersection_count_at_least_2
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  workers: 20
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: paired mean sentence chrF difference, coverage-gated aid minus baseline, conditional on an exact retrieval gap
+  secondary_estimands: per-verse chrF, gap-count interaction, prompt tokens, cost, manual semantic inspection
+  interpretation: fresh single-language confirmation of a development-set-derived gate
+  confirmation_required: true
+
+cost_control:
+  completed_scaffold_calls: 10
+  planned_translation_calls: 20
+  estimated_translation_cost_usd: 0.07
+  conservative_stop_and_review_usd: 0.12

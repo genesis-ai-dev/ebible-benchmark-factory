@@ -1,0 +1,744 @@
+{
+  "generated_at": "2026-07-21T17:26:32.848425+00:00",
+  "method": "eflomal_model_3_forward_reverse_intersection",
+  "eflomal_version": "2.0.0",
+  "approved_pair_count": 600,
+  "minimum_agreement_count_for_prompt": 2,
+  "source_terms": {
+    "affliction": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "again": {
+      "source_occurrences": 22,
+      "target_alignment_counts": {
+        "móragaraqa": 4,
+        "aónaraawana": 1,
+        "ókaraq": 1
+      }
+    },
+    "agrippa": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "all": {
+      "source_occurrences": 42,
+      "target_alignment_counts": {
+        "máqtemma": 9
+      }
+    },
+    "also": {
+      "source_occurrences": 34,
+      "target_alignment_counts": {}
+    },
+    "and": {
+      "source_occurrences": 493,
+      "target_alignment_counts": {}
+    },
+    "anger": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "answered": {
+      "source_occurrences": 17,
+      "target_alignment_counts": {
+        "yauwéqma": 10,
+        "tiráiye": 1,
+        "ikámma": 1
+      }
+    },
+    "apostles": {
+      "source_occurrences": 8,
+      "target_alignment_counts": {
+        "timáyíkarai-wayukama": 2
+      }
+    },
+    "are": {
+      "source_occurrences": 102,
+      "target_alignment_counts": {
+        "yemá": 3,
+        "aokaq-áágógáráq": 2
+      }
+    },
+    "as": {
+      "source_occurrences": 69,
+      "target_alignment_counts": {}
+    },
+    "back": {
+      "source_occurrences": 2,
+      "target_alignment_counts": {
+        "amáákaq": 1,
+        "yauweré": 1
+      }
+    },
+    "be": {
+      "source_occurrences": 121,
+      "target_alignment_counts": {
+        "mániye": 2
+      }
+    },
+    "before": {
+      "source_occurrences": 24,
+      "target_alignment_counts": {
+        "áqnáabaq": 2,
+        "wágáábaqa": 1
+      }
+    },
+    "believe": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {
+        "timáeta": 1
+      }
+    },
+    "blessed": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {
+        "amuqá": 2,
+        "máyáaro": 1
+      }
+    },
+    "brought": {
+      "source_occurrences": 14,
+      "target_alignment_counts": {
+        "irááe": 3,
+        "awíqmeta": 2,
+        "min-íyápómá": 1,
+        "yauwéqmena": 1
+      }
+    },
+    "but": {
+      "source_occurrences": 134,
+      "target_alignment_counts": {
+        "miráimanibo": 26,
+        "waagómá": 1
+      }
+    },
+    "by": {
+      "source_occurrences": 62,
+      "target_alignment_counts": {}
+    },
+    "captain": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {}
+    },
+    "christ": {
+      "source_occurrences": 37,
+      "target_alignment_counts": {
+        "îtu": 19,
+        "metáíyama": 2
+      }
+    },
+    "cold": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "delivered": {
+      "source_occurrences": 2,
+      "target_alignment_counts": {}
+    },
+    "did": {
+      "source_occurrences": 20,
+      "target_alignment_counts": {
+        "ítaraae": 3,
+        "nói-kanaararaq": 1,
+        "uyátéta": 1
+      }
+    },
+    "done": {
+      "source_occurrences": 11,
+      "target_alignment_counts": {
+        "aónane": 1
+      }
+    },
+    "egypt": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "either": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "elders": {
+      "source_occurrences": 5,
+      "target_alignment_counts": {}
+    },
+    "endured": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "every": {
+      "source_occurrences": 15,
+      "target_alignment_counts": {}
+    },
+    "evil": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {}
+    },
+    "faces": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "faith": {
+      "source_occurrences": 16,
+      "target_alignment_counts": {
+        "itáíq-itaiq": 13
+      }
+    },
+    "father": {
+      "source_occurrences": 37,
+      "target_alignment_counts": {
+        "ketibomá": 5,
+        "ketiboó": 3,
+        "ketiboní": 3,
+        "kímoramuye": 1,
+        "awi": 1
+      }
+    },
+    "fatherless": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "fear": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {
+        "ikatîqa": 2
+      }
+    },
+    "feared": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "fell": {
+      "source_occurrences": 7,
+      "target_alignment_counts": {
+        "makáitana": 1,
+        "marabí": 1,
+        "nunamummá": 1
+      }
+    },
+    "festus": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "for": {
+      "source_occurrences": 162,
+      "target_alignment_counts": {
+        "aúyánámmá": 1
+      }
+    },
+    "from": {
+      "source_occurrences": 108,
+      "target_alignment_counts": {}
+    },
+    "god": {
+      "source_occurrences": 92,
+      "target_alignment_counts": {
+        "áánûqtukaq": 4
+      }
+    },
+    "greeting": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "hand": {
+      "source_occurrences": 17,
+      "target_alignment_counts": {
+        "ayáámma": 5,
+        "maíya-kayukama": 2,
+        "utarááye": 1
+      }
+    },
+    "have": {
+      "source_occurrences": 99,
+      "target_alignment_counts": {}
+    },
+    "he": {
+      "source_occurrences": 205,
+      "target_alignment_counts": {
+        "wemá": 39
+      }
+    },
+    "hear": {
+      "source_occurrences": 12,
+      "target_alignment_counts": {
+        "maamin-áímmá": 2
+      }
+    },
+    "help": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {}
+    },
+    "high": {
+      "source_occurrences": 8,
+      "target_alignment_counts": {
+        "mú": 5
+      }
+    },
+    "him": {
+      "source_occurrences": 163,
+      "target_alignment_counts": {
+        "ámikaiye": 4
+      }
+    },
+    "hot": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "how": {
+      "source_occurrences": 17,
+      "target_alignment_counts": {
+        "náaraq": 5,
+        "nôraq": 1
+      }
+    },
+    "i": {
+      "source_occurrences": 175,
+      "target_alignment_counts": {
+        "kemá": 66,
+        "téq": 1
+      }
+    },
+    "idle": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {
+        "máákéti-marupitaa": 1
+      }
+    },
+    "if": {
+      "source_occurrences": 50,
+      "target_alignment_counts": {
+        "móra-waigoma": 2
+      }
+    },
+    "in": {
+      "source_occurrences": 194,
+      "target_alignment_counts": {}
+    },
+    "invisible": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "is": {
+      "source_occurrences": 165,
+      "target_alignment_counts": {
+        "maaminnáma": 2
+      }
+    },
+    "it": {
+      "source_occurrences": 100,
+      "target_alignment_counts": {}
+    },
+    "keep": {
+      "source_occurrences": 5,
+      "target_alignment_counts": {
+        "máqten-amaan-aimma": 1
+      }
+    },
+    "king's": {
+      "source_occurrences": 2,
+      "target_alignment_counts": {
+        "érôtimma": 1
+      }
+    },
+    "know": {
+      "source_occurrences": 22,
+      "target_alignment_counts": {
+        "îtue": 1
+      }
+    },
+    "left": {
+      "source_occurrences": 9,
+      "target_alignment_counts": {
+        "ayáánepaq": 1,
+        "patíragaraq": 1
+      }
+    },
+    "letter": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {
+        "ínôqtaba": 1
+      }
+    },
+    "like": {
+      "source_occurrences": 12,
+      "target_alignment_counts": {
+        "yabíkái-qtataakoma": 2,
+        "ámáan-aikopike": 1
+      }
+    },
+    "listen": {
+      "source_occurrences": 5,
+      "target_alignment_counts": {
+        "yáqtoraiyabama": 1
+      }
+    },
+    "man": {
+      "source_occurrences": 46,
+      "target_alignment_counts": {}
+    },
+    "may": {
+      "source_occurrences": 31,
+      "target_alignment_counts": {}
+    },
+    "message": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {}
+    },
+    "might": {
+      "source_occurrences": 8,
+      "target_alignment_counts": {
+        "maa-márábí": 1
+      }
+    },
+    "moses": {
+      "source_occurrences": 4,
+      "target_alignment_counts": {
+        "mótetima": 2,
+        "ennáé": 1
+      }
+    },
+    "my": {
+      "source_occurrences": 47,
+      "target_alignment_counts": {
+        "ketí": 12
+      }
+    },
+    "neither": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {}
+    },
+    "nor": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {}
+    },
+    "not": {
+      "source_occurrences": 151,
+      "target_alignment_counts": {}
+    },
+    "nothing": {
+      "source_occurrences": 10,
+      "target_alignment_counts": {
+        "yiwéqtatuwaamma": 1
+      }
+    },
+    "of": {
+      "source_occurrences": 357,
+      "target_alignment_counts": {}
+    },
+    "officers": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "on": {
+      "source_occurrences": 65,
+      "target_alignment_counts": {}
+    },
+    "one": {
+      "source_occurrences": 76,
+      "target_alignment_counts": {}
+    },
+    "oneself": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "or": {
+      "source_occurrences": 31,
+      "target_alignment_counts": {}
+    },
+    "our": {
+      "source_occurrences": 20,
+      "target_alignment_counts": {
+        "ketááí": 7,
+        "ketibotáámá": 3,
+        "téqtaa": 1
+      }
+    },
+    "own": {
+      "source_occurrences": 21,
+      "target_alignment_counts": {}
+    },
+    "paul": {
+      "source_occurrences": 19,
+      "target_alignment_counts": {
+        "póro": 9,
+        "póroma": 5
+      }
+    },
+    "people": {
+      "source_occurrences": 30,
+      "target_alignment_counts": {
+        "aarawaamá": 4
+      }
+    },
+    "pray": {
+      "source_occurrences": 8,
+      "target_alignment_counts": {
+        "nunamummá": 6,
+        "nunamummô": 1
+      }
+    },
+    "presence": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "priest": {
+      "source_occurrences": 7,
+      "target_alignment_counts": {
+        "mikákáá": 2
+      }
+    },
+    "pure": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {}
+    },
+    "questioned": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "religion": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "said": {
+      "source_occurrences": 109,
+      "target_alignment_counts": {
+        "tiráiye": 27,
+        "timá": 15,
+        "tirááe": 7,
+        "maará-tiraiye": 1
+      }
+    },
+    "seeing": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {}
+    },
+    "seemed": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "sign": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {
+        "anón-awaameqa": 1
+      }
+    },
+    "silent": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "sit": {
+      "source_occurrences": 2,
+      "target_alignment_counts": {}
+    },
+    "so": {
+      "source_occurrences": 75,
+      "target_alignment_counts": {}
+    },
+    "son": {
+      "source_occurrences": 28,
+      "target_alignment_counts": {
+        "waayúkagoni": 7,
+        "kekárátámá": 2,
+        "áaniko": 1
+      }
+    },
+    "spoke": {
+      "source_occurrences": 6,
+      "target_alignment_counts": {}
+    },
+    "stone": {
+      "source_occurrences": 5,
+      "target_alignment_counts": {}
+    },
+    "talk": {
+      "source_occurrences": 2,
+      "target_alignment_counts": {}
+    },
+    "that": {
+      "source_occurrences": 178,
+      "target_alignment_counts": {}
+    },
+    "the": {
+      "source_occurrences": 840,
+      "target_alignment_counts": {
+        "mamá": 17,
+        "wemá": 3,
+        "naayóbáqá": 1
+      }
+    },
+    "their": {
+      "source_occurrences": 32,
+      "target_alignment_counts": {
+        "yeqtí": 4,
+        "yenákátí": 1
+      }
+    },
+    "them": {
+      "source_occurrences": 112,
+      "target_alignment_counts": {}
+    },
+    "then": {
+      "source_occurrences": 82,
+      "target_alignment_counts": {
+        "ánibo": 6,
+        "mi-kánááráqá": 5,
+        "mikáké": 3,
+        "miráinana": 2
+      }
+    },
+    "they": {
+      "source_occurrences": 166,
+      "target_alignment_counts": {
+        "yemá": 20,
+        "yeráwáqá": 18,
+        "miráitata": 3,
+        "urááe": 2,
+        "iyápó-annama": 1,
+        "mú": 1
+      }
+    },
+    "this": {
+      "source_occurrences": 85,
+      "target_alignment_counts": {
+        "maamin-áímmá": 4
+      }
+    },
+    "thrones": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "to": {
+      "source_occurrences": 438,
+      "target_alignment_counts": {
+        "keráwáqá": 1,
+        "kéowana": 1
+      }
+    },
+    "tomorrow": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "twenty-four": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "unspoiled": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "unstained": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "upon": {
+      "source_occurrences": 3,
+      "target_alignment_counts": {
+        "kéwaraiya-kayukama": 1,
+        "yíméro": 1
+      }
+    },
+    "violence": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "was": {
+      "source_occurrences": 98,
+      "target_alignment_counts": {}
+    },
+    "we": {
+      "source_occurrences": 60,
+      "target_alignment_counts": {
+        "ketáámá": 22,
+        "kétima-timunatae": 1
+      }
+    },
+    "went": {
+      "source_occurrences": 33,
+      "target_alignment_counts": {
+        "uréna": 2,
+        "mó": 1
+      }
+    },
+    "were": {
+      "source_occurrences": 62,
+      "target_alignment_counts": {
+        "naaúpaqa": 1
+      }
+    },
+    "what": {
+      "source_occurrences": 46,
+      "target_alignment_counts": {
+        "nóineq": 2
+      }
+    },
+    "which": {
+      "source_occurrences": 14,
+      "target_alignment_counts": {}
+    },
+    "who": {
+      "source_occurrences": 154,
+      "target_alignment_counts": {
+        "móra-nakoma": 9
+      }
+    },
+    "wicked": {
+      "source_occurrences": 0,
+      "target_alignment_counts": {}
+    },
+    "widows": {
+      "source_occurrences": 4,
+      "target_alignment_counts": {}
+    },
+    "will": {
+      "source_occurrences": 150,
+      "target_alignment_counts": {
+        "paá": 3,
+        "máa-kayukama": 1
+      }
+    },
+    "wish": {
+      "source_occurrences": 4,
+      "target_alignment_counts": {}
+    },
+    "with": {
+      "source_occurrences": 103,
+      "target_alignment_counts": {}
+    },
+    "without": {
+      "source_occurrences": 7,
+      "target_alignment_counts": {}
+    },
+    "women": {
+      "source_occurrences": 2,
+      "target_alignment_counts": {
+        "aúge-ketoq-noinimma": 1
+      }
+    },
+    "world": {
+      "source_occurrences": 21,
+      "target_alignment_counts": {}
+    },
+    "worshiped": {
+      "source_occurrences": 1,
+      "target_alignment_counts": {}
+    },
+    "would": {
+      "source_occurrences": 22,
+      "target_alignment_counts": {}
+    },
+    "write": {
+      "source_occurrences": 4,
+      "target_alignment_counts": {}
+    },
+    "you": {
+      "source_occurrences": 344,
+      "target_alignment_counts": {
+        "keráwáqá": 79,
+        "kéeqa": 1,
+        "máqte-qtataakoma": 1,
+        "paá": 1,
+        "ítama": 1
+      }
+    }
+  }
+}
