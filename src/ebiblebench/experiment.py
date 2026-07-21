@@ -307,6 +307,10 @@ def validate_trials(
         errors.append("trial_id values are not unique")
     arms = sorted({trial.arm for trial in rows})
     is_frozen_extension = bool(context.plan.data.get("extension_parent"))
+    validation_options = context.plan.data.get("validation", {})
+    allow_source_variation = bool(
+        validation_options.get("allow_source_variation_by_arm", False)
+    )
     if len(arms) < 2 and not is_frozen_extension:
         errors.append("A comparative benchmark needs at least two arms")
     units_by_arm = {
@@ -323,7 +327,9 @@ def validate_trials(
         previous = targets_by_unit.setdefault(
             trial.unit_id, (trial.source_text, trial.reference_text)
         )
-        if previous != (trial.source_text, trial.reference_text):
+        if previous[1] != trial.reference_text or (
+            previous[0] != trial.source_text and not allow_source_variation
+        ):
             errors.append(f"{trial.unit_id}: source/reference differs across arms")
         target_index = trial.metadata.get("target_index")
         example_indices = set(trial.metadata.get("example_indices", []))

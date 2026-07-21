@@ -201,6 +201,31 @@ class FactoryExperimentTests(unittest.TestCase):
         self.assertEqual(report["arms"], ["new-model"])
         self.assertFalse(report["errors"])
 
+    def test_candidate_scoring_can_allow_source_variation_with_shared_reference(self):
+        context = SimpleNamespace(
+            approved_pool=frozenset(),
+            plan=SimpleNamespace(
+                data={"validation": {"allow_source_variation_by_arm": True}}
+            ),
+        )
+        rows = [
+            TrialSpec(
+                trial_id=f"{arm}|unit-1",
+                unit_id="unit-1",
+                arm=arm,
+                model="test/model",
+                messages=(Message("user", f"Score candidate: {candidate}"),),
+                source_text=candidate,
+                reference_text="shared target reference",
+                metadata={"target_index": 4, "example_indices": []},
+            )
+            for arm, candidate in (("one", "candidate one"), ("two", "candidate two"))
+        ]
+
+        report = validate_trials(context, rows)
+
+        self.assertFalse(report["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()
