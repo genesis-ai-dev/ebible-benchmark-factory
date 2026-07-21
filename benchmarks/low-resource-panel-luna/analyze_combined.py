@@ -192,6 +192,30 @@ def render_report(payload: dict) -> str:
                 f"{'passed' if payload['terra_noninferiority_screen_passed'] else 'not passed'} |"
             ),
             "",
+            "## Post-hoc no-format-repair sensitivity",
+            "",
+            "| Contrast | Paired verses | chrF++ effect (95% CI) |",
+            "|---|---:|---:|",
+            (
+                f"| Luna − Fable | "
+                f"{payload['no_format_repair_sensitivity']['luna_minus_fable']['paired_verses']} | "
+                f"{payload['no_format_repair_sensitivity']['luna_minus_fable']['mean_difference']:+.2f} "
+                f"`[{payload['no_format_repair_sensitivity']['luna_minus_fable']['ci_low']:+.2f}, "
+                f"{payload['no_format_repair_sensitivity']['luna_minus_fable']['ci_high']:+.2f}]` |"
+            ),
+            (
+                f"| Luna − Terra | "
+                f"{payload['no_format_repair_sensitivity']['luna_minus_terra']['paired_verses']} | "
+                f"{payload['no_format_repair_sensitivity']['luna_minus_terra']['mean_difference']:+.2f} "
+                f"`[{payload['no_format_repair_sensitivity']['luna_minus_terra']['ci_low']:+.2f}, "
+                f"{payload['no_format_repair_sensitivity']['luna_minus_terra']['ci_high']:+.2f}]` |"
+            ),
+            "",
+            (
+                "This diagnostic excludes four Luna outputs whose missing wrapper "
+                "tag was repaired locally; it does not replace intent-to-treat."
+            ),
+            "",
             "## Matched Luna context curve",
             "",
             "| k=0 | k=3 | k=10 | 3−0 (95% CI) | 10−3 (95% CI) |",
@@ -363,6 +387,33 @@ def main() -> None:
             practical_margin=margin,
         )
 
+    repaired_luna_units = {
+        row["unit_id"]
+        for row in ten_rows
+        if row["arm"] == LUNA_KEY and row.get("format_repair_used")
+    }
+    no_repair_rows = [
+        row for row in ten_rows if row["unit_id"] not in repaired_luna_units
+    ]
+    no_repair_sensitivity = {
+        "luna_minus_fable": ANALYSIS.hierarchical_effect(
+            no_repair_rows,
+            LUNA_KEY,
+            "fable",
+            samples=samples,
+            seed=stable_seed(seed, LUNA_KEY, "no-repair-minus-fable"),
+            practical_margin=margin,
+        ),
+        "luna_minus_terra": ANALYSIS.hierarchical_effect(
+            no_repair_rows,
+            LUNA_KEY,
+            "terra56",
+            samples=samples,
+            seed=stable_seed(seed, LUNA_KEY, "no-repair-minus-terra"),
+            practical_margin=margin,
+        ),
+    }
+
     if quality_passed:
         decision = (
             "Luna cleared the frozen Fable superiority screen. Advance it to a "
@@ -396,6 +447,7 @@ def main() -> None:
         "terra_noninferiority_screen_passed": noninferiority_passed,
         "luna_context_effects": context_effects,
         "luna_versus_existing_at_10": versus_existing,
+        "no_format_repair_sensitivity": no_repair_sensitivity,
         "decision": decision,
         "execution": {
             "luna_reported_cost_usd": sum(

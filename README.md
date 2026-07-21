@@ -159,6 +159,10 @@ objects directly while reusing `ExperimentContext` selections.
   exact-model extension pattern. It replays byte-identical stored prompts for
   Claude Opus 4.8, Kimi K3, and GPT-5.6 Terra, then verifies cross-run identity
   before comparing them with the original panel.
+- [`low-resource-panel-luna`](benchmarks/low-resource-panel-luna) demonstrates a
+  one-arm frozen extension: it validates 40 new Luna calls against immutable
+  comparators and applies separate quality-superiority and economical-
+  noninferiority decision rules.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -197,31 +201,35 @@ claims until executed on a frozen target language, model, and held-out set.
   observed cost/quality tradeoff among the new models. The smoke, full run, raw
   responses, and combined analysis are preserved under
   [`benchmark_results/low-resource-panel-frontier`](benchmark_results/low-resource-panel-frontier).
+- [`low-resource-panel-luna`](benchmarks/low-resource-panel-luna) adds exact
+  GPT-5.6 Luna with reasoning disabled. Luna was the numerical runner-up and
+  cheapest premium model, but narrowly missed the predeclared −2 chrF
+  noninferiority screen against Terra. Its smoke, 40-call run, and seven-model
+  analysis are preserved under
+  [`benchmark_results/low-resource-panel-luna`](benchmark_results/low-resource-panel-luna).
 
 ### Low-resource multilingual screen
 
 ![Model quality at ten examples and matched zero-, three-, and ten-example curves across eight low-resource languages](docs/low-resource-panel.svg)
 
 At ten gold examples, Fable remained the numerical leader at 38.10 chrF++.
-Terra averaged 35.53, Opus 35.35, Kimi 33.01, Sonnet 29.55, and Qwen 18.79
-across eight languages from eight families. None of the three exact new models
-resolved above Fable: Opus minus Fable was −2.75 `[-10.32, +4.87]`, Kimi was
-−5.09 `[-14.11, +3.52]`, and Terra was −2.57 `[-11.64, +6.69]` after the
-predeclared Holm correction.
+Luna averaged 35.75, Terra 35.53, Opus 35.35, Kimi 33.01, Sonnet 29.55, and
+Qwen 18.79 across eight languages from eight families. Luna minus Fable was
+−2.35 `[-9.81, +5.36]`, so Luna did not clear the quality-incumbent rule.
 
-Terra was the most interesting economical challenger: its 24 ten-example calls
-cost $0.1475 versus $0.7426 for stored Fable, with no unusable outputs versus
-two for Fable. That is a promising cost/quality screen, not evidence of
-equivalence or superiority; the challenger calls were made later even though
-their prompts, sources, references, retrievals, and evaluation units were
-verified identical.
+Luna was by far the least expensive premium challenger: its 24 ten-example
+calls cost $0.0519 versus $0.1475 for Terra and $0.7426 for Fable, with no
+unusable outputs. Its observed quality was 0.22 points above Terra, but the
+paired interval `[-2.87, +3.57]` narrowly missed the predeclared −2 chrF
+noninferiority margin. Luna is therefore promising but unresolved rather than a
+validated Terra replacement.
 
 For Fable, moving from zero to three examples improved chrF++ by +8.80
 `[+0.93, +15.61]`, while ten versus three was essentially flat at −0.17
-`[−10.85, +9.26]`. Terra and Kimi did show positive matched 3-to-10 effects,
-but those one-verse-per-language curves are directional screens. The complete
-extension design, model-specific curves, failures, exact IDs, and limitations
-are in the [`frontier research record`](benchmarks/low-resource-panel-frontier/research.md).
+`[−10.85, +9.26]`. Luna improved by +5.22 `[+1.08, +9.29]` from three to ten,
+reinforcing that economical context count is model-specific. The complete Luna
+design, exact run evidence, and limitations are in the
+[`Luna research record`](benchmarks/low-resource-panel-luna/research.md).
 
 ## Run artifacts
 

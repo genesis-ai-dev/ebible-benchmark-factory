@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
-  <title id="title">Six-model low-resource translation benchmark across eight languages</title>
-  <desc id="description">Two-panel chart. At ten retrieved examples, Claude Fable 5 averaged 38.10 chrF++, GPT-5.6 Terra 35.53, Claude Opus 4.8 35.35, Kimi K3 33.01, Claude Sonnet 4.6 29.55, and Qwen 3.5 9B 18.79. The matched anchor curves show quality at zero, three, and ten examples for all six models. Fable remains the numerical leader, while Terra is the least expensive frontier challenger.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title description">
+  <title id="title">Seven-model low-resource translation benchmark across eight languages</title>
+  <desc id="description">Two-panel chart. At ten retrieved examples, Claude Fable 5 averaged 38.10 chrF++, GPT-5.6 Luna 35.75, GPT-5.6 Terra 35.53, Claude Opus 4.8 35.35, Kimi K3 33.01, Claude Sonnet 4.6 29.55, and Qwen 3.5 9B 18.79. Luna cost 0.0519 dollars for its 24 ten-example calls. The matched anchor curves show quality at zero, three, and ten examples for all seven models.</desc>
   <style>
     .background { fill: #ffffff; }
     .axis, .grid, .divider, .leader { stroke: #d0d7de; }
@@ -18,6 +18,7 @@
     .tick { fill: #57606a; font-size: 12px; }
     .value { font-size: 13px; font-weight: 600; }
     .fable-fill { fill: #8250df; }
+    .luna-fill { fill: #bf3989; }
     .terra-fill { fill: #1a7f37; }
     .opus-fill { fill: #cf222e; }
     .kimi-fill { fill: #0a7f8f; }
@@ -30,6 +31,7 @@
       stroke-linejoin: round;
     }
     .fable-line { stroke: #8250df; }
+    .luna-line { stroke: #bf3989; }
     .terra-line { stroke: #1a7f37; }
     .opus-line { stroke: #cf222e; }
     .kimi-line { stroke: #0a7f8f; }
@@ -37,6 +39,7 @@
     .qwen-line { stroke: #0969da; }
     .series-point { fill: #ffffff; stroke-width: 3; }
     .fable-point { stroke: #8250df; }
+    .luna-point { stroke: #bf3989; }
     .terra-point { stroke: #1a7f37; }
     .opus-point { stroke: #cf222e; }
     .kimi-point { stroke: #0a7f8f; }
@@ -48,12 +51,14 @@
       .title, .panel-title, .label, .value { fill: #f0f6fc; }
       .subtitle, .tick, .note { fill: #8c959f; }
       .fable-fill { fill: #bc8cff; }
+      .luna-fill { fill: #f778ba; }
       .terra-fill { fill: #56d364; }
       .opus-fill { fill: #ff7b72; }
       .kimi-fill { fill: #39c5cf; }
       .sonnet-fill { fill: #f59e0b; }
       .qwen-fill { fill: #58a6ff; }
       .fable-line { stroke: #bc8cff; }
+      .luna-line { stroke: #f778ba; }
       .terra-line { stroke: #56d364; }
       .opus-line { stroke: #ff7b72; }
       .kimi-line { stroke: #39c5cf; }
@@ -61,6 +66,7 @@
       .qwen-line { stroke: #58a6ff; }
       .series-point { fill: #0d1117; }
       .fable-point { stroke: #bc8cff; }
+      .luna-point { stroke: #f778ba; }
       .terra-point { stroke: #56d364; }
       .opus-point { stroke: #ff7b72; }
       .kimi-point { stroke: #39c5cf; }
@@ -69,61 +75,66 @@
     }
   </style>
 
-  <rect class="background" width="1200" height="720" rx="10" />
+  <rect class="background" width="1200" height="780" rx="10" />
   <text class="title" x="56" y="42">Low-resource translation across 8 languages</text>
   <text class="subtitle" x="56" y="66">8 families · 6 macroareas · equal-language-weighted intent-to-treat chrF++</text>
-  <line class="divider" x1="588" y1="94" x2="588" y2="622" />
+  <line class="divider" x1="588" y1="94" x2="588" y2="680" />
 
   <g aria-label="Ten-example model comparison">
-    <text class="panel-title" x="56" y="108">A · Six-model comparison at 10 examples</text>
+    <text class="panel-title" x="56" y="108">A · Seven-model comparison at 10 examples</text>
 
     <g aria-hidden="true">
-      <line class="grid" x1="176" y1="132" x2="176" y2="566" />
-      <line class="grid" x1="261" y1="132" x2="261" y2="566" />
-      <line class="grid" x1="346" y1="132" x2="346" y2="566" />
-      <line class="grid" x1="431" y1="132" x2="431" y2="566" />
-      <line class="grid" x1="516" y1="132" x2="516" y2="566" />
+      <line class="grid" x1="176" y1="132" x2="176" y2="580" />
+      <line class="grid" x1="261" y1="132" x2="261" y2="580" />
+      <line class="grid" x1="346" y1="132" x2="346" y2="580" />
+      <line class="grid" x1="431" y1="132" x2="431" y2="580" />
+      <line class="grid" x1="516" y1="132" x2="516" y2="580" />
     </g>
 
-    <text class="label" x="176" y="151">Claude Fable 5</text>
-    <rect class="fable-fill" x="176" y="160" width="323.9" height="23" rx="4" />
-    <text class="value" x="507" y="177">38.10</text>
-    <text class="note" x="176" y="199">2/24 unusable · $0.7426</text>
+    <text class="label" x="176" y="145">Claude Fable 5</text>
+    <rect class="fable-fill" x="176" y="154" width="323.9" height="22" rx="4" />
+    <text class="value" x="507" y="170">38.10</text>
+    <text class="note" x="176" y="191">2/24 unusable · $0.7426</text>
 
-    <text class="label" x="176" y="220">GPT-5.6 Terra</text>
-    <rect class="terra-fill" x="176" y="229" width="302.0" height="23" rx="4" />
-    <text class="value" x="485" y="246">35.53</text>
-    <text class="note" x="176" y="268">0/24 unusable · $0.1475</text>
+    <text class="label" x="176" y="205">GPT-5.6 Luna</text>
+    <rect class="luna-fill" x="176" y="214" width="303.9" height="22" rx="4" />
+    <text class="value" x="487" y="230">35.75</text>
+    <text class="note" x="176" y="251">0/24 unusable · $0.0519</text>
 
-    <text class="label" x="176" y="289">Claude Opus 4.8</text>
-    <rect class="opus-fill" x="176" y="298" width="300.5" height="23" rx="4" />
-    <text class="value" x="484" y="315">35.35</text>
-    <text class="note" x="176" y="337">0/24 unusable · $0.3689</text>
+    <text class="label" x="176" y="265">GPT-5.6 Terra</text>
+    <rect class="terra-fill" x="176" y="274" width="302.0" height="22" rx="4" />
+    <text class="value" x="485" y="290">35.53</text>
+    <text class="note" x="176" y="311">0/24 unusable · $0.1475</text>
 
-    <text class="label" x="176" y="358">Kimi K3</text>
-    <rect class="kimi-fill" x="176" y="367" width="280.6" height="23" rx="4" />
-    <text class="value" x="464" y="384">33.01</text>
-    <text class="note" x="176" y="406">0/24 unusable · $0.2256</text>
+    <text class="label" x="176" y="325">Claude Opus 4.8</text>
+    <rect class="opus-fill" x="176" y="334" width="300.5" height="22" rx="4" />
+    <text class="value" x="484" y="350">35.35</text>
+    <text class="note" x="176" y="371">0/24 unusable · $0.3689</text>
 
-    <text class="label" x="176" y="427">Claude Sonnet 4.6</text>
-    <rect class="sonnet-fill" x="176" y="436" width="251.2" height="23" rx="4" />
-    <text class="value" x="435" y="453">29.55</text>
-    <text class="note" x="176" y="475">3/24 unusable · $0.2146</text>
+    <text class="label" x="176" y="385">Kimi K3</text>
+    <rect class="kimi-fill" x="176" y="394" width="280.6" height="22" rx="4" />
+    <text class="value" x="464" y="410">33.01</text>
+    <text class="note" x="176" y="431">0/24 unusable · $0.2256</text>
 
-    <text class="label" x="176" y="496">Qwen 3.5 9B</text>
-    <rect class="qwen-fill" x="176" y="505" width="159.7" height="23" rx="4" />
-    <text class="value" x="343" y="522">18.79</text>
-    <text class="note" x="176" y="544">7/24 unusable · $0.0062</text>
+    <text class="label" x="176" y="445">Claude Sonnet 4.6</text>
+    <rect class="sonnet-fill" x="176" y="454" width="251.2" height="22" rx="4" />
+    <text class="value" x="435" y="470">29.55</text>
+    <text class="note" x="176" y="491">3/24 unusable · $0.2146</text>
 
-    <line class="axis" x1="176" y1="566" x2="516" y2="566" />
+    <text class="label" x="176" y="505">Qwen 3.5 9B</text>
+    <rect class="qwen-fill" x="176" y="514" width="159.7" height="22" rx="4" />
+    <text class="value" x="343" y="530">18.79</text>
+    <text class="note" x="176" y="551">7/24 unusable · $0.0062</text>
+
+    <line class="axis" x1="176" y1="580" x2="516" y2="580" />
     <g class="tick" text-anchor="middle" aria-hidden="true">
-      <text x="176" y="586">0</text>
-      <text x="261" y="586">10</text>
-      <text x="346" y="586">20</text>
-      <text x="431" y="586">30</text>
-      <text x="516" y="586">40</text>
+      <text x="176" y="600">0</text>
+      <text x="261" y="600">10</text>
+      <text x="346" y="600">20</text>
+      <text x="431" y="600">30</text>
+      <text x="516" y="600">40</text>
     </g>
-    <text class="note" x="346" y="612" text-anchor="middle">Mean chrF++ · 3 verses per language</text>
+    <text class="note" x="346" y="626" text-anchor="middle">Mean chrF++ · 3 verses per language</text>
   </g>
 
   <g aria-label="Matched example-count curves">
@@ -162,6 +173,7 @@
     <path class="series-line opus-line" d="M 672 345.50 L 811 221.64 L 950 232.08" />
     <path class="series-line terra-line" d="M 672 352.37 L 811 238.78 L 950 212.08" />
     <path class="series-line fable-line" d="M 672 275.56 L 811 205.18 L 950 206.58" />
+    <path class="series-line luna-line" d="M 672 361.95 L 811 245.00 L 950 203.20" />
 
     <g aria-hidden="true">
       <circle class="series-point qwen-point" cx="672" cy="428.76" r="5" /><circle class="series-point qwen-point" cx="811" cy="344.56" r="5" /><circle class="series-point qwen-point" cx="950" cy="348.88" r="5" />
@@ -170,27 +182,30 @@
       <circle class="series-point opus-point" cx="672" cy="345.50" r="5" /><circle class="series-point opus-point" cx="811" cy="221.64" r="5" /><circle class="series-point opus-point" cx="950" cy="232.08" r="5" />
       <circle class="series-point terra-point" cx="672" cy="352.37" r="5" /><circle class="series-point terra-point" cx="811" cy="238.78" r="5" /><circle class="series-point terra-point" cx="950" cy="212.08" r="5" />
       <circle class="series-point fable-point" cx="672" cy="275.56" r="5" /><circle class="series-point fable-point" cx="811" cy="205.18" r="5" /><circle class="series-point fable-point" cx="950" cy="206.58" r="5" />
+      <circle class="series-point luna-point" cx="672" cy="361.95" r="5" /><circle class="series-point luna-point" cx="811" cy="245.00" r="5" /><circle class="series-point luna-point" cx="950" cy="203.20" r="5" />
     </g>
 
     <g aria-hidden="true">
-      <line class="leader" x1="956" y1="206.58" x2="978" y2="190" />
-      <line class="leader" x1="956" y1="212.08" x2="978" y2="214" />
-      <line class="leader" x1="956" y1="232.08" x2="978" y2="238" />
-      <line class="leader" x1="956" y1="255.92" x2="978" y2="266" />
-      <line class="leader" x1="956" y1="259.36" x2="978" y2="290" />
+      <line class="leader" x1="956" y1="203.20" x2="978" y2="182" />
+      <line class="leader" x1="956" y1="206.58" x2="978" y2="206" />
+      <line class="leader" x1="956" y1="212.08" x2="978" y2="230" />
+      <line class="leader" x1="956" y1="232.08" x2="978" y2="254" />
+      <line class="leader" x1="956" y1="255.92" x2="978" y2="278" />
+      <line class="leader" x1="956" y1="259.36" x2="978" y2="302" />
       <line class="leader" x1="956" y1="348.88" x2="978" y2="350" />
     </g>
-    <text class="value" x="984" y="194">Fable 34.18</text>
-    <text class="value" x="984" y="218">Terra 33.49</text>
-    <text class="value" x="984" y="242">Opus 30.99</text>
-    <text class="value" x="984" y="270">Kimi 28.03</text>
-    <text class="value" x="984" y="294">Sonnet 27.58</text>
+    <text class="value" x="984" y="186">Luna 34.60</text>
+    <text class="value" x="984" y="210">Fable 34.18</text>
+    <text class="value" x="984" y="234">Terra 33.49</text>
+    <text class="value" x="984" y="258">Opus 30.99</text>
+    <text class="value" x="984" y="282">Kimi 28.03</text>
+    <text class="value" x="984" y="306">Sonnet 27.58</text>
     <text class="value" x="984" y="354">Qwen 16.39</text>
 
-    <text class="note" x="811" y="568" text-anchor="middle">Terra 3→10: +3.34 [1.92, 4.82]</text>
-    <text class="note" x="811" y="592" text-anchor="middle">Fable 3→10: −0.17 [−10.85, 9.26]</text>
+    <text class="note" x="811" y="568" text-anchor="middle">Luna 3→10: +5.22 [1.08, 9.29]</text>
+    <text class="note" x="811" y="592" text-anchor="middle">Luna − Terra at k=10: +0.22 [−2.87, 3.57]</text>
   </g>
 
-  <text class="note" x="600" y="654" text-anchor="middle">Left: n=24/model · Right: one matched anchor per language, n=8/model/count</text>
-  <text class="note" x="600" y="678" text-anchor="middle">Unusable outputs score zero · challenger calls ran later; prompts and evaluation units were identical</text>
+  <text class="note" x="600" y="714" text-anchor="middle">Left: n=24/model · Right: one matched anchor per language, n=8/model/count</text>
+  <text class="note" x="600" y="738" text-anchor="middle">Unusable outputs score zero · challenger calls ran later; prompts and evaluation units were identical</text>
 </svg>
