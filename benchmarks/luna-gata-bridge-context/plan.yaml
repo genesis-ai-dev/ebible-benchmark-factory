@@ -1,0 +1,87 @@
+schema_version: 1
+name: luna-gata-bridge-context
+question: "Does a same-verse high-resource bridge translation improve Luna's Gata' output beyond 20 gold Gata' examples?"
+decision: "Decide whether bridge-language context is the first non-example-only aid worth multilingual confirmation."
+hypothesis: "An independent same-verse translation clarifies semantics and structure without the anchoring errors of automatically guessed Gata' target forms."
+baseline_arm: gold_20
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_history:
+  previous_explicit_target_hint_run: 20260721T194051Z-luna-gata-differential-lexicon-35685941
+  relationship: "Fresh outcome-blind units; bridge strategy chosen after explicit target hints and post-hoc selectors failed."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/ory-ory.txt"
+    - "${EBIBLE_CORPUS_DIR}/hin-hin2017.txt"
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260812
+  history_length: 0
+  minimum_source_words: 6
+  maximum_source_words: 35
+  allocation: two_each_gospels_acts_pauline_general_epistles_revelation
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+bridges:
+  odia:
+    language: Odia
+    iso: ory
+    relationship: high_resource_regional_same_script
+    file: "${EBIBLE_CORPUS_DIR}/ory-ory.txt"
+    sha256: 8c573dfa5eb916e60ca398469646360b0a7a14d75b5ddf95448d701f93b2ad6c
+  hindi:
+    language: Hindi
+    iso: hin
+    relationship: high_resource_semantic_different_script
+    file: "${EBIBLE_CORPUS_DIR}/hin-hin2017.txt"
+    sha256: 981c71c62726c1c47046942fbe2877213cb4cde61a2555b10feae288b020d09d
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: f04b4dd934a78d02f089e1c5fc4c4b35473adb475a4e7d34bbd57e99e4d7eb7b
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: 5ed59b2bc1c401afdeab3b82596bafaa1513ca4ea16c4dffa272a4f15f8be2a1
+  provenance:
+    file: data/provenance.json
+    sha256: 7778aae3682d2b3fc277d9e2d29fbc4c98d1a8ddb7162810f201dcb2f1464a5c
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 30
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimands: Odia bridge minus gold 20 and Hindi bridge minus gold 20, paired sentence chrF
+  secondary_estimands: TER, positive units, prompt tokens, cost, Odia bridge-copy similarity, manual adequacy
+  interpretation: "Fresh outcome-blind single-language mechanism screen with two planned bridge variants; any positive result requires fresh multilingual confirmation."
+  promising_rule: "A bridge is promising if it exceeds gold 20 by at least +1.0 mean chrF, improves at least 7 of 10 units, does not worsen mean TER, and manual review finds neither major semantic regressions nor bridge-language copying."
+
+cost_control:
+  planned_api_calls: 30
+  estimated_cost_usd: 0.12
+  conservative_stop_and_review_usd: 0.22

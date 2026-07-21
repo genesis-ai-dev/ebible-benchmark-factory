@@ -1,0 +1,111 @@
+{
+  "selection_status": "frozen before any bridge-context translation call",
+  "selection_seed": 20260812,
+  "policy": "Deterministic random two-per-NT-genre Gata' sample, excluding approved and every prior evaluation row and normalized source duplicate; require nonempty aligned Odia and Hindi bridge rows.",
+  "allocation": {
+    "gospels": 2,
+    "acts": 2,
+    "pauline": 2,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "eligible_candidate_counts": {
+    "gospels": 3196,
+    "acts": 796,
+    "pauline": 1722,
+    "general_epistles": 600,
+    "revelation": 262
+  },
+  "rows": [
+    {
+      "target_index": 25870,
+      "genre": "gospels",
+      "reference": "LUK 20:23",
+      "source_words": 9,
+      "source_text": "But Jesus understood their craftiness, and said to them,",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 26569,
+      "genre": "gospels",
+      "reference": "JHN 10:20",
+      "source_words": 17,
+      "source_text": "Many of them said, “He has a demon and is insane. Why do you listen to him?”",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 27610,
+      "genre": "acts",
+      "reference": "ACT 17:19",
+      "source_words": 20,
+      "source_text": "They took Paul and brought him to the Areopagus, saying, “May we know this new teaching which you were speaking?",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 27396,
+      "genre": "acts",
+      "reference": "ACT 11:21",
+      "source_words": 17,
+      "source_text": "The hand of the Lord was with them; a great number believed and turned to the Lord.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 28134,
+      "genre": "pauline",
+      "reference": "ROM 5:20",
+      "source_words": 17,
+      "source_text": "But the law came in to increase the trespass. But where sin abounded, grace abounded even more.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 29503,
+      "genre": "pauline",
+      "reference": "PHP 3:16",
+      "source_words": 11,
+      "source_text": "However, whatever we have reached, let us hold on to it.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 30209,
+      "genre": "general_epistles",
+      "reference": "HEB 10:10",
+      "source_words": 19,
+      "source_text": "By that will, we have been sanctified through the offering of the body of Jesus Christ once for all.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 30486,
+      "genre": "general_epistles",
+      "reference": "1PE 2:21",
+      "source_words": 26,
+      "source_text": "For it is to this that you were called, because Christ also suffered for you. He left an example for you to follow in his steps.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 31027,
+      "genre": "revelation",
+      "reference": "REV 16:5",
+      "source_words": 27,
+      "source_text": "I heard the angel of the waters say, “You are righteous—the one who is and who was, the Holy One— because you have judged these things.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    },
+    {
+      "target_index": 31160,
+      "genre": "revelation",
+      "reference": "REV 22:12",
+      "source_words": 21,
+      "source_text": "“Look! I am coming soon. My reward is with me, to pay back each one according to what he has done.",
+      "odia_bridge_available": true,
+      "hindi_bridge_available": true
+    }
+  ]
+}
