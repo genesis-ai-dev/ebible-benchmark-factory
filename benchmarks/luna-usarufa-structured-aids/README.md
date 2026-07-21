@@ -20,3 +20,13 @@ python -m ebiblebench.cli run benchmarks/luna-usarufa-structured-aids \
 The five generated scaffolds are frozen in
 [`data/semantic_scaffolds.json`](data/semantic_scaffolds.json). Read
 [`research.md`](research.md) for the preregistered claim boundary.
+
+## Completed result
+
+All 20 calls succeeded for $0.058906. Mean sentence chrF++ was 27.71 for the
+fresh baseline, 27.10 for contextual concordance (−0.61), 28.39 for the
+semantic scaffold (+0.69), and 26.49 for both aids (−1.22). The scaffold
+improved Matthew, Acts, and Revelation but did not reach the preregistered
+threshold. Concordance clearly repaired important Revelation terminology and
+helped Acts, but sharply degraded 1 John; copying automatically selected forms
+without inflection/role control remains unsafe.

@@ -56,3 +56,12 @@ Concordance preflight also found and fixed a generic ranking error before any
 translation calls: masked-context cosine now selects the best occurrence
 within each focus expression, while the aligner's confidence order ranks
 different focuses. Cross-query cosine values are not treated as calibrated.
+
+The 20-call run completed for $0.058906. Relative to the 27.71 fresh baseline,
+mean sentence chrF was −0.61 for concordance, +0.69 for semantic scaffold, and
+−1.22 for their combination. The semantic scaffold moved three of five verses
+up, but not enough to meet the success rule. Concordance repaired the names and
+rare Revelation terms it could observe, yet badly degraded 1 John, consistent
+with target-form copying that ignores syntactic role or inflection. No arm is
+accepted as a solution; source-grounded second-pass review is the next frozen
+mechanism test.
