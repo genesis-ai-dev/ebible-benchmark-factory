@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-07-21T17:07:03.192447+00:00",
+  "model": "openai/gpt-5.6-luna",
+  "method": "source-only explicit semantic decomposition",
+  "rows": [
+    {
+      "target_index": 24066,
+      "source_text": "Two women will be grinding with a mill—one will be taken, and one will be left.",
+      "scaffold": "Two women will be grinding grain together with a mill; one woman will be taken away, and the other woman will be left behind.",
+      "raw_output": "<scaffold>Two women will be grinding grain together with a mill; one woman will be taken away, and the other woman will be left behind.</scaffold>",
+      "requested_model": "openai/gpt-5.6-luna",
+      "actual_model": "openai/gpt-5.6-luna",
+      "provider": "Azure",
+      "prompt_tokens": 178,
+      "completion_tokens": 38,
+      "reasoning_tokens": 0,
+      "cost": 0.000406,
+      "finish_reason": "stop"
+    },
+    {
+      "target_index": 27164,
+      "source_text": "After this man, Judas of Galilee rose up in the days of the census and drew away some people after him. He also perished, and all who had been obeying him were scattered.",
+      "scaffold": "After this man, Judas from Galilee arose during the days when the census was being conducted and persuaded some people to follow him. Judas also died, and all who had been obeying him were dispersed.",
+      "raw_output": "<scaffold>After this man, Judas from Galilee arose during the days when the census was being conducted and persuaded some people to follow him. Judas also died, and all who had been obeying him were dispersed.</scaffold>",
+      "requested_model": "openai/gpt-5.6-luna",
+      "actual_model": "openai/gpt-5.6-luna",
+      "provider": "Azure",
+      "prompt_tokens": 198,
+      "completion_tokens": 52,
+      "reasoning_tokens": 0,
+      "cost": 0.00051,
+      "finish_reason": "stop"
+    },
+    {
+      "target_index": 28498,
+      "source_text": "For this reason, let no one boast in men. All things are yours,",
+      "scaffold": "Because of this, no person should boast about belonging to or relying on human beings. Everything belongs to you.",
+      "raw_output": "<scaffold>Because of this, no person should boast about belonging to or relying on human beings. Everything belongs to you.</scaffold>",
+      "requested_model": "openai/gpt-5.6-luna",
+      "actual_model": "openai/gpt-5.6-luna",
+      "provider": "Azure",
+      "prompt_tokens": 174,
+      "completion_tokens": 33,
+      "reasoning_tokens": 0,
+      "cost": 0.000372,
+      "finish_reason": "stop"
+    },
+    {
+      "target_index": 30701,
+      "source_text": "And the witness is this: God gave us eternal life, and this life is in his Son.",
+      "scaffold": "The testimony is this: God gave us life that is eternal, and this life is in his Son.",
+      "raw_output": "<scaffold>The testimony is this: God gave us life that is eternal, and this life is in his Son.</scaffold>",
+      "requested_model": "openai/gpt-5.6-luna",
+      "actual_model": "openai/gpt-5.6-luna",
+      "provider": "Azure",
+      "prompt_tokens": 178,
+      "completion_tokens": 31,
+      "reasoning_tokens": 0,
+      "cost": 0.000364,
+      "finish_reason": "stop"
+    },
+    {
+      "target_index": 31116,
+      "source_text": "The devil, who deceived them, was thrown into the lake of burning sulfur, where the beast and the false prophet had been thrown. They will be tormented day and night forever and ever.",
+      "scaffold": "The devil—the one who deceived them—was thrown into the lake of burning sulfur, the place where the beast and the false prophet had previously been thrown. The devil, the beast, and the false prophet will be tormented continuously, day and night, forever and ever.",
+      "raw_output": "<scaffold>The devil—the one who deceived them—was thrown into the lake of burning sulfur, the place where the beast and the false prophet had previously been thrown. The devil, the beast, and the false prophet will be tormented continuously, day and night, forever and ever.</scaffold>",
+      "requested_model": "openai/gpt-5.6-luna",
+      "actual_model": "openai/gpt-5.6-luna",
+      "provider": "Azure",
+      "prompt_tokens": 198,
+      "completion_tokens": 66,
+      "reasoning_tokens": 0,
+      "cost": 0.000594,
+      "finish_reason": "stop"
+    }
+  ]
+}
