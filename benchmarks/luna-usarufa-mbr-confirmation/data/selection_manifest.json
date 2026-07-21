@@ -1,0 +1,103 @@
+{
+  "selection_status": "frozen before any confirmation candidate call",
+  "selection_seed": 20260726,
+  "policy": "Source-only deterministic stratified sample from valid Usarufa rows; exclude the 600 approved examples, all historical evaluation indices, all ten MBR discovery verses, and normalized source duplicates of any excluded row; require 6-35 English lexical tokens.",
+  "allocation": {
+    "gospels": 3,
+    "acts": 2,
+    "pauline": 3,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "excluded_input_sha256": {
+    "approved_indices": "f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82",
+    "historical_evaluation_indices": "fb430278486b0e4f6dbf2d5b49bdf05a580fab899724807de52ed82d6c5fde21",
+    "mbr_discovery_evaluation_indices": "f4c09eb022ec546a2bfff3d8f000712aee701170c1310e4ea9bfa53eb9d27d8b"
+  },
+  "rows": [
+    {
+      "target_index": 26988,
+      "genre": "gospels",
+      "reference": "JHN 21:22",
+      "source_words": 20,
+      "source_text": "Jesus said to him, “If I want him to stay until I come, what is that to you? Follow me.”"
+    },
+    {
+      "target_index": 25065,
+      "genre": "gospels",
+      "reference": "LUK 2:24",
+      "source_words": 24,
+      "source_text": "So they offered a sacrifice according to what was said in the law of the Lord, “a pair of doves or two young pigeons.”"
+    },
+    {
+      "target_index": 26529,
+      "genre": "gospels",
+      "reference": "JHN 9:21",
+      "source_words": 28,
+      "source_text": "How he now sees, we do not know, and who opened his eyes, we do not know. Ask him, he is an adult. He can speak for himself.”"
+    },
+    {
+      "target_index": 27291,
+      "genre": "acts",
+      "reference": "ACT 9:7",
+      "source_words": 15,
+      "source_text": "The men who traveled with Saul stood speechless, hearing the voice, but seeing no one."
+    },
+    {
+      "target_index": 27572,
+      "genre": "acts",
+      "reference": "ACT 16:21",
+      "source_words": 13,
+      "source_text": "They proclaim customs that are not lawful for Romans to accept or practice.”"
+    },
+    {
+      "target_index": 29408,
+      "genre": "pauline",
+      "reference": "EPH 6:5",
+      "source_words": 29,
+      "source_text": "Slaves, be obedient to your human masters with deep respect and trembling, in the honesty of your heart. Be obedient to them as you would be obedient to Christ."
+    },
+    {
+      "target_index": 28360,
+      "genre": "pauline",
+      "reference": "ROM 14:13",
+      "source_words": 26,
+      "source_text": "Therefore, let us no longer judge one another, but instead decide this, that no one will place a stumbling block or a snare for his brother."
+    },
+    {
+      "target_index": 29179,
+      "genre": "pauline",
+      "reference": "GAL 3:11",
+      "source_words": 21,
+      "source_text": "Now it is clear that no one is justified before God by the law, because “the righteous will live by faith.”"
+    },
+    {
+      "target_index": 30683,
+      "genre": "general_epistles",
+      "reference": "1JN 4:14",
+      "source_words": 22,
+      "source_text": "Also, we have seen and have borne witness that the Father has sent the Son to be the Savior of the world."
+    },
+    {
+      "target_index": 30304,
+      "genre": "general_epistles",
+      "reference": "HEB 12:26",
+      "source_words": 29,
+      "source_text": "At one time, his voice shook the earth. But now he has promised and said, “One more time I will shake not only the earth, but also the heavens.”"
+    },
+    {
+      "target_index": 31029,
+      "genre": "revelation",
+      "reference": "REV 16:7",
+      "source_words": 15,
+      "source_text": "I heard the altar reply, “Yes, Lord God Almighty, your judgments are true and righteous.”"
+    },
+    {
+      "target_index": 31089,
+      "genre": "revelation",
+      "reference": "REV 19:4",
+      "source_words": 24,
+      "source_text": "The twenty-four elders and the four living creatures fell down and worshiped God who was seated on the throne. They were saying, “Amen. Hallelujah!”"
+    }
+  ]
+}

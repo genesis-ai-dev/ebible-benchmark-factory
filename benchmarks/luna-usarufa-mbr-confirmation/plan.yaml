@@ -1,0 +1,89 @@
+schema_version: 1
+name: luna-usarufa-mbr-confirmation
+question: "Does frozen reference-free chrF-MBR improve exact-prompt GPT-5.6 Luna selection on twelve new Usarufa verses?"
+decision: "Decide whether three-draw consensus is the first confirmed language-agnostic aid beyond adding examples."
+hypothesis: "Recurring character and word n-gram evidence across three independent translations identifies a more complete and reliable candidate than one random draw."
+baseline_arm: candidate_1
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Usarufa (ISO usa, Latin script)"
+
+sampling:
+  sample_size: 12
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260727
+  history_length: 0
+  minimum_source_words: 6
+  maximum_source_words: 35
+  selection: source_only_genre_stratified_disjoint_confirmation
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+selection:
+  candidates_per_unit: 3
+  method: reference_free_minimum_bayes_risk
+  utility: mean_sentence_chrf_plus_plus_candidate_to_each_other_candidate
+  chrf_word_order: 2
+  chrf_beta: 2
+  tie_break: earliest_candidate
+  source_used: false
+  gold_reference_used: false
+  target_language_resources_used: false
+
+frozen_inputs:
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: 2b10a9bb8b0a5e12670419e5a8bac211e6f1daf49523ba9ff37c2dd5c7071cdc
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: e8fac73f266c2b843e2e00f621bed14237570779667180cd17f3bc8a28ae4736
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  historical_evaluation_indices:
+    file: ../luna-language-profile/data/historical_evaluation_indices.json
+    sha256: fb430278486b0e4f6dbf2d5b49bdf05a580fab899724807de52ed82d6c5fde21
+  discovery_evaluation_indices:
+    file: ../luna-usarufa-coverage-gated-aids/data/evaluation_indices.json
+    sha256: f4c09eb022ec546a2bfff3d8f000712aee701170c1310e4ea9bfa53eb9d27d8b
+  selection_implementation:
+    file: ../../src/ebiblebench/selection.py
+    sha256: aa145c827422d58a03b3692b214773f68748142be934aaa61dc7b2de409b27d7
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  workers: 24
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: MBR-selected sentence chrF minus the within-unit mean chrF of three exchangeable candidates
+  secondary_estimands: MBR minus candidate one, positive-unit count, oracle match count, longest-candidate control, cost
+  interpretation: fresh single-language confirmation after a post-hoc discovery screen
+  confirmation_rule: "Confirm if the mean primary effect is at least +1.0 chrF, its 95% unit bootstrap interval is entirely positive, at least 8 of 12 units are positive, and manual review finds no major regression hidden among the largest measured gains."
+  next_rule: "If confirmed, rerun the frozen selector on at least one outcome-blind second low-resource language before recommending it generally."
+
+cost_control:
+  planned_api_calls: 36
+  estimated_translation_cost_usd: 0.09
+  conservative_stop_and_review_usd: 0.14
+  expected_production_cost_multiplier_vs_one_draw: 3.0
