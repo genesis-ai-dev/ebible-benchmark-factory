@@ -13,3 +13,10 @@ python3 benchmarks/luna-gata-reasoning-effort/analyze.py benchmark_results/<run-
 ```
 
 See `research.md` for the frozen manipulation and decision rule.
+
+## Result
+
+Low reasoning failed the fresh screen: -1.50 chrF++ `[-3.10, +0.05]`, 5/15
+wins, and TER 1.52 worse. Only 3/15 treatment calls reported any reasoning
+tokens; those three also showed no positive indication. See `result.md` and the
+timestamped raw run.

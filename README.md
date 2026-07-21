@@ -292,6 +292,12 @@ claims until executed on a frozen target language, model, and held-out set.
   supplied that fresh test and rejected the post-hoc gate: -0.86 chrF++
   `[-2.58, +0.70]`, 11/24 wins, and TER 1.27 worse. This closes PEV length-band
   search; the original 14-unit subgroup was a false positive.
+- [`luna-gata-reasoning-effort`](benchmarks/luna-gata-reasoning-effort) kept
+  Luna's prompt and twenty examples byte-identical while changing only hidden
+  reasoning from off to low. Low reasoning failed at -1.50 chrF++
+  `[-3.10, +0.05]`, 5/15 wins, and TER 1.52 worse. Only 3/15 treatment calls
+  reported nonzero reasoning tokens, and that subset averaged -1.24 chrF++.
+  The setting added 37 completion tokens per call without a quality benefit.
 
 ### Low-resource multilingual screen
 

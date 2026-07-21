@@ -24,3 +24,12 @@ report reasoning tokens, does not increase foreign-script outputs, and manual
 review finds no major semantic regression. This is a single-language screen;
 any pass needs larger fresh multilingual confirmation. Thirty calls are
 expected to cost $0.14, with a $0.30 stop-and-review ceiling.
+
+## Result
+
+All 30 calls succeeded for $0.143604. Low reasoning changed chrF++ by -1.50
+`[-3.10, +0.05]`, improved 5/15 units, and worsened TER by 1.52. It also failed
+the manipulation gate: only 3/15 low-effort calls reported nonzero reasoning
+tokens. Those three units averaged -1.24 chrF++ with one win, so the sparse
+activation does not conceal a favorable result. Both arms remained
+script-pure. Low reasoning is rejected for this Gata' configuration.
