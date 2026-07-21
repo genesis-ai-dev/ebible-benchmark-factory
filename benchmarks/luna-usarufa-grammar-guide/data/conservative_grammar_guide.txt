@@ -1,0 +1,30 @@
+Conservative Usarufa structure guide induced from approved parallel text:
+
+- Basic independent clauses usually place the predicate last. Preserve each
+  source participant and relation, but organize the Usarufa clause toward SOV
+  order when the retrieved examples support it.
+- Possessors precede possessed nouns. Approved forms often mark the possessor
+  with an associative/genitive ending, as in “Áánûqtuni …” (God's …), “Îtuni
+  …” (Jesus's …), and “wení …” (his …). Reuse the ending demonstrated by the
+  nearest example; do not invent one mechanically.
+- Common independent participant forms include kemá (I), emá (singular you),
+  wemá (he/she), ketáámá or ketááí (we/us/our in different roles), keráwáqá
+  (plural you), and yemá (they). Their case/role forms vary, so copy structure
+  from a matching approved sentence rather than treating this as a paradigm.
+- Agent nouns frequently occur with a final -ma form, but this is an
+  observation, not a suffix to attach blindly. Object, topic, and locative
+  forms vary with role.
+- Negation commonly places íma before the negated predicate. Preserve its
+  semantic scope, especially with quantities and coordinated clauses.
+- Direct quotations normally put the quoted content before a following
+  quotative/speech sequence such as téna/téta plus tiráiye/tirááe. Keep the
+  identity of each speaker and addressee explicit.
+- Common discourse sequencing includes ánibo for continuation or contrast and
+  miráitana/miráitata for “then/after that.” Use these only when the source has
+  the corresponding discourse relation.
+- Recurrent participant nominalizations include -nakoma for “one/person who”
+  and -kayukama for plural “people/those who.” Inflected surface forms vary.
+
+Treat this guide as fallible structural evidence. The 20 approved examples and
+the final English source remain authoritative. Do not copy a guide form unless
+its person, number, syntactic role, and discourse function fit the final verse.

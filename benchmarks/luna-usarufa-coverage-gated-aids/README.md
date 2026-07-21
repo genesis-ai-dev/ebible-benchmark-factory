@@ -16,3 +16,12 @@ python -m ebiblebench.cli run benchmarks/luna-usarufa-coverage-gated-aids \
 ```
 
 See [`research.md`](research.md) for selection rules and the success criterion.
+
+## Completed result
+
+All 20 translation calls succeeded for $0.059089. On ten fresh verses, the
+coverage-gated aid reduced mean sentence chrF from 27.96 to 26.46 (paired
+−1.49, 95% bootstrap interval `[−4.20, +1.05]`). It improved three items,
+including Mark 14:61 by +4.55, but degraded six and is rejected as a general
+policy. Even cross-aligner-confirmed target forms remain too distracting or
+syntactically underspecified.

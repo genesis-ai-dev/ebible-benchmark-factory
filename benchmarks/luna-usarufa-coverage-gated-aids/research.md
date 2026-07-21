@@ -55,3 +55,13 @@ fresh items without obvious new semantic failures, or if manual inspection
 shows at least four major source-coverage repairs with no more than one major
 new failure. This is a single-language confirmation; multilingual validation
 would still be required before a default policy.
+
+## Result
+
+The 20 translation calls completed for $0.059089. Mean sentence chrF fell from
+27.96 to 26.46: paired −1.49 with a 95% bootstrap interval of
+`[−4.20, +1.05]`. The treatment improved three of ten verses (Mark 14:61
++4.55, Luke 24:11 +2.48, 2 Thessalonians 3:17 +3.59), was effectively flat on
+Revelation 3:15, and degraded six, most severely Revelation 11:16 (−9.60).
+It fails both success rules. Coverage gating and cross-aligner agreement reduce
+obvious bad hints, but do not make sentence-external target forms safe.
