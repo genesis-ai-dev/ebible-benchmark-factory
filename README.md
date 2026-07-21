@@ -267,7 +267,7 @@ for the 24 calls in this run. The exact result and claim boundary are in the
 
 ### Luna across 20 languages
 
-![GPT-5.6 Luna reference agreement across 20 languages grouped by a frozen written-resource proxy](docs/luna-language-profile.svg)
+![MetricX-QE, chrF++, BLEU, and TER scores for the same GPT-5.6 Luna outputs across 20 languages](docs/luna-metric-comparison.svg)
 
 With 20 gold examples, Luna produced 100/100 usable translations across 20
 languages, with no wrong-script outputs, truncations, source copies, or
@@ -276,12 +276,20 @@ reasoning tokens. Equal-language mean chrF++ was 47.79
 with 57.92 for moderate and 55.79 for broad-resource languages; the tier
 pattern is descriptive, not a measure of model training exposure.
 
-No language crossed the frozen failure thresholds. Mandarin had the lowest
-reference agreement at 20.11, but all five outputs were fluent, faithful
-paraphrases on manual inspection, showing why chrF is not directly comparable
-across language/reference styles. Kaiwá, Usarufa, and Martu Wangka were the
-other low-score screens worth deeper human review. The run cost $0.2727. The
-complete design, per-language results, and claim boundary are in the
+No language crossed the frozen failure thresholds. Mandarin initially had the
+lowest chrF++ agreement at 20.11, but a post-hoc reference-free MetricX-24-QE
+rescore ranked it second of 20 at 2.84 predicted error, behind only French.
+Default-tokenizer BLEU and TER ranked Mandarin last at 0.0 and 100.0; changing
+only BLEU's tokenizer to Chinese raised the unchanged outputs to 24.91. Thus
+BLEU and TER do not solve the single-reference problem and can add severe
+tokenization artifacts.
+
+MetricX-QE gives the more credible Mandarin diagnosis because it evaluates the
+English source against the candidate without seeing the reference. It remains
+unvalidated for several languages in the sparse tier, so those results still
+need bilingual human review. The original run cost $0.2727; offline rescoring
+made no new Luna calls. The complete design, per-language results, and claim
+boundary are in the
 [`Luna language-profile research record`](benchmarks/luna-language-profile/research.md).
 
 ## Run artifacts

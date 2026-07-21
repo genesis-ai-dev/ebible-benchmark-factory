@@ -156,3 +156,36 @@ and a larger fresh set before making language-specific quality claims. The next
 useful confirmation is a deeper human-rated sample for the apparent low-score
 languages, especially Mandarin, Kaiwá, Usarufa, and Martu Wangka, rather than a
 larger indiscriminate model run.
+
+## Post-hoc reference-free rescore (added after the primary interpretation)
+
+No translation was regenerated. The same 100 stored English sources and Luna
+outputs were scored offline with
+`google/metricx-24-hybrid-large-v2p6-bfloat16` in reference-free QE mode. The
+gold references were not passed to MetricX. Google's official MetricX code was
+pinned at commit `fc4978eb064670f7cc33e93ea4f52d38396b8ae6`; the model revision
+was `febb720e29a059df2e8af3ffd71dcdc9e0a24910`. The MetricX evidence SHA-256 is
+`a7063422dd91361ae839f2259400188a859c6b0196851fd8993b57e089063af6`.
+The bfloat16 Large checkpoint scored all 100 outputs on CPU in 83 seconds, with
+no Luna or other translation API calls.
+
+MetricX-QE reversed the Mandarin diagnosis. Mandarin averaged 2.84 predicted
+error (lower is better), second-best of the 20 languages behind French at 2.67.
+The same Mandarin outputs ranked last under chrF++ (20.11), default-tokenizer
+BLEU (0.00), and TER (100.00). Rescoring only Mandarin BLEU with SacreBLEU's
+Chinese tokenizer raised the unchanged outputs to 24.91, confirming that the
+zero was partly a tokenizer artifact; BLEU still retains the single-reference
+overlap limitation.
+
+MetricX-QE tier means were 14.48 for sparse, 3.98 for moderate, and 3.63 for
+broad written-resource languages. Its language-mean quality ranks correlated
+only 0.50–0.54 with the three lexical metrics, while chrF++, BLEU, and TER
+correlated 0.93–0.95 with one another. This supports using a source-aware,
+reference-free metric alongside rather than replacing the frozen lexical
+scores after the fact.
+
+This rescore is exploratory and does not retroactively change the preregistered
+estimand. Chinese is represented in modern MT metric evaluations, making the
+Mandarin correction credible. MetricX is not validated for several languages
+in the sparse tier, so their absolute scores remain provisional and require
+bilingual human review.

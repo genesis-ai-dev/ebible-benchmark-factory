@@ -1,0 +1,1023 @@
+{
+  "status": "complete post-hoc reference-free rescore",
+  "created_at": "2026-07-21T15:15:12.658544+00:00",
+  "run_id": "20260721T145427Z-luna-language-profile-546e3682",
+  "trials_sha256": "d3136bff79794a59837be862bce1f4f88906418edb7007bcc62a2c9c69e05a43",
+  "metric": "MetricX-24 Hybrid-QE predicted error; lower is better",
+  "reference_used": false,
+  "model": "google/metricx-24-hybrid-large-v2p6-bfloat16",
+  "model_revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910",
+  "tokenizer": "google/mt5-large",
+  "tokenizer_revision": null,
+  "official_source_repository": "https://github.com/google-research/metricx",
+  "official_source_commit": "fc4978eb064670f7cc33e93ea4f52d38396b8ae6",
+  "maximum_input_length": 1536,
+  "dtype": "torch.bfloat16",
+  "device": "cpu",
+  "torch_version": "2.6.0",
+  "transformers_version": "4.38.1",
+  "python_version": "3.12.1",
+  "elapsed_seconds": 83.36039770799107,
+  "rows": [
+    {
+      "trial_id": "luna56|verse-04-lang-14-hau-line-30702-k20",
+      "unit_id": "verse-04-lang-14-hau-line-30702-k20",
+      "language_code": "hau",
+      "language_name": "Hausa",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 2.65625
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-13-mpj-line-28499-k20",
+      "unit_id": "verse-03-lang-13-mpj-line-28499-k20",
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 12.4375
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-02-ben-line-30702-k20",
+      "unit_id": "verse-04-lang-02-ben-line-30702-k20",
+      "language_code": "ben",
+      "language_name": "Bengali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.96875
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-15-fra-line-30702-k20",
+      "unit_id": "verse-04-lang-15-fra-line-30702-k20",
+      "language_code": "fra",
+      "language_name": "French",
+      "resource_tier": "broad",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.89453125
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-06-arb-line-24067-k20",
+      "unit_id": "verse-01-lang-06-arb-line-24067-k20",
+      "language_code": "arb",
+      "language_name": "Modern Standard Arabic",
+      "resource_tier": "broad",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 5.59375
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-17-hat-line-27165-k20",
+      "unit_id": "verse-02-lang-17-hat-line-27165-k20",
+      "language_code": "hat",
+      "language_name": "Haitian Creole",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 3.296875
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-02-ben-line-24067-k20",
+      "unit_id": "verse-01-lang-02-ben-line-24067-k20",
+      "language_code": "ben",
+      "language_name": "Bengali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 3.421875
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-02-ben-line-31117-k20",
+      "unit_id": "verse-05-lang-02-ben-line-31117-k20",
+      "language_code": "ben",
+      "language_name": "Bengali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 5.5625
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-16-kgk-line-27165-k20",
+      "unit_id": "verse-02-lang-16-kgk-line-27165-k20",
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 16.125
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-10-usa-line-28499-k20",
+      "unit_id": "verse-03-lang-10-usa-line-28499-k20",
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 24.75
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-11-swh-line-24067-k20",
+      "unit_id": "verse-01-lang-11-swh-line-24067-k20",
+      "language_code": "swh",
+      "language_name": "Swahili",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 5.96875
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-01-aii-line-27165-k20",
+      "unit_id": "verse-02-lang-01-aii-line-27165-k20",
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 6.6875
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-12-ind-line-24067-k20",
+      "unit_id": "verse-01-lang-12-ind-line-24067-k20",
+      "language_code": "ind",
+      "language_name": "Indonesian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 3.484375
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-02-ben-line-27165-k20",
+      "unit_id": "verse-02-lang-02-ben-line-27165-k20",
+      "language_code": "ben",
+      "language_name": "Bengali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 5.96875
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-05-tam-line-24067-k20",
+      "unit_id": "verse-01-lang-05-tam-line-24067-k20",
+      "language_code": "tam",
+      "language_name": "Tamil",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 5.375
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-20-wbi-line-28499-k20",
+      "unit_id": "verse-03-lang-20-wbi-line-28499-k20",
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 7.90625
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-20-wbi-line-27165-k20",
+      "unit_id": "verse-02-lang-20-wbi-line-27165-k20",
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 6.03125
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-18-rus-line-31117-k20",
+      "unit_id": "verse-05-lang-18-rus-line-31117-k20",
+      "language_code": "rus",
+      "language_name": "Russian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 7.3125
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-17-hat-line-28499-k20",
+      "unit_id": "verse-03-lang-17-hat-line-28499-k20",
+      "language_code": "hat",
+      "language_name": "Haitian Creole",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 4.5625
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-09-cmn-line-27165-k20",
+      "unit_id": "verse-02-lang-09-cmn-line-27165-k20",
+      "language_code": "cmn",
+      "language_name": "Mandarin Chinese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 6.4375
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-13-mpj-line-31117-k20",
+      "unit_id": "verse-05-lang-13-mpj-line-31117-k20",
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 14.6875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-14-hau-line-28499-k20",
+      "unit_id": "verse-03-lang-14-hau-line-28499-k20",
+      "language_code": "hau",
+      "language_name": "Hausa",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 2.84375
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-15-fra-line-24067-k20",
+      "unit_id": "verse-01-lang-15-fra-line-24067-k20",
+      "language_code": "fra",
+      "language_name": "French",
+      "resource_tier": "broad",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 4.5
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-07-gaq-line-27165-k20",
+      "unit_id": "verse-02-lang-07-gaq-line-27165-k20",
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 22.0
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-03-jpn-line-27165-k20",
+      "unit_id": "verse-02-lang-03-jpn-line-27165-k20",
+      "language_code": "jpn",
+      "language_name": "Japanese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 3.390625
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-15-fra-line-31117-k20",
+      "unit_id": "verse-05-lang-15-fra-line-31117-k20",
+      "language_code": "fra",
+      "language_name": "French",
+      "resource_tier": "broad",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 1.6171875
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-10-usa-line-27165-k20",
+      "unit_id": "verse-02-lang-10-usa-line-27165-k20",
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 23.0
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-05-tam-line-27165-k20",
+      "unit_id": "verse-02-lang-05-tam-line-27165-k20",
+      "language_code": "tam",
+      "language_name": "Tamil",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 2.671875
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-10-usa-line-24067-k20",
+      "unit_id": "verse-01-lang-10-usa-line-24067-k20",
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 20.75
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-04-lif-line-28499-k20",
+      "unit_id": "verse-03-lang-04-lif-line-28499-k20",
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 15.75
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-13-mpj-line-24067-k20",
+      "unit_id": "verse-01-lang-13-mpj-line-24067-k20",
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 14.0625
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-02-ben-line-28499-k20",
+      "unit_id": "verse-03-lang-02-ben-line-28499-k20",
+      "language_code": "ben",
+      "language_name": "Bengali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 1.578125
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-17-hat-line-30702-k20",
+      "unit_id": "verse-04-lang-17-hat-line-30702-k20",
+      "language_code": "hat",
+      "language_name": "Haitian Creole",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.77734375
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-08-npi-line-31117-k20",
+      "unit_id": "verse-05-lang-08-npi-line-31117-k20",
+      "language_code": "npi",
+      "language_name": "Nepali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 6.03125
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-17-hat-line-31117-k20",
+      "unit_id": "verse-05-lang-17-hat-line-31117-k20",
+      "language_code": "hat",
+      "language_name": "Haitian Creole",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 4.53125
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-12-ind-line-31117-k20",
+      "unit_id": "verse-05-lang-12-ind-line-31117-k20",
+      "language_code": "ind",
+      "language_name": "Indonesian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 2.953125
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-18-rus-line-28499-k20",
+      "unit_id": "verse-03-lang-18-rus-line-28499-k20",
+      "language_code": "rus",
+      "language_name": "Russian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 9.5
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-16-kgk-line-28499-k20",
+      "unit_id": "verse-03-lang-16-kgk-line-28499-k20",
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 18.125
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-05-tam-line-28499-k20",
+      "unit_id": "verse-03-lang-05-tam-line-28499-k20",
+      "language_code": "tam",
+      "language_name": "Tamil",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 2.140625
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-19-tzo-line-28499-k20",
+      "unit_id": "verse-03-lang-19-tzo-line-28499-k20",
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 12.8125
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-18-rus-line-30702-k20",
+      "unit_id": "verse-04-lang-18-rus-line-30702-k20",
+      "language_code": "rus",
+      "language_name": "Russian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 1.2421875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-06-arb-line-28499-k20",
+      "unit_id": "verse-03-lang-06-arb-line-28499-k20",
+      "language_code": "arb",
+      "language_name": "Modern Standard Arabic",
+      "resource_tier": "broad",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 4.8125
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-12-ind-line-30702-k20",
+      "unit_id": "verse-04-lang-12-ind-line-30702-k20",
+      "language_code": "ind",
+      "language_name": "Indonesian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.98046875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-07-gaq-line-28499-k20",
+      "unit_id": "verse-03-lang-07-gaq-line-28499-k20",
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 22.75
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-11-swh-line-30702-k20",
+      "unit_id": "verse-04-lang-11-swh-line-30702-k20",
+      "language_code": "swh",
+      "language_name": "Swahili",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.390625
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-15-fra-line-27165-k20",
+      "unit_id": "verse-02-lang-15-fra-line-27165-k20",
+      "language_code": "fra",
+      "language_name": "French",
+      "resource_tier": "broad",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 3.890625
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-09-cmn-line-30702-k20",
+      "unit_id": "verse-04-lang-09-cmn-line-30702-k20",
+      "language_code": "cmn",
+      "language_name": "Mandarin Chinese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 2.25
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-19-tzo-line-24067-k20",
+      "unit_id": "verse-01-lang-19-tzo-line-24067-k20",
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 11.9375
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-20-wbi-line-24067-k20",
+      "unit_id": "verse-01-lang-20-wbi-line-24067-k20",
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 7.5625
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-12-ind-line-27165-k20",
+      "unit_id": "verse-02-lang-12-ind-line-27165-k20",
+      "language_code": "ind",
+      "language_name": "Indonesian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 6.25
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-17-hat-line-24067-k20",
+      "unit_id": "verse-01-lang-17-hat-line-24067-k20",
+      "language_code": "hat",
+      "language_name": "Haitian Creole",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 4.90625
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-07-gaq-line-24067-k20",
+      "unit_id": "verse-01-lang-07-gaq-line-24067-k20",
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 17.875
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-06-arb-line-27165-k20",
+      "unit_id": "verse-02-lang-06-arb-line-27165-k20",
+      "language_code": "arb",
+      "language_name": "Modern Standard Arabic",
+      "resource_tier": "broad",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 4.46875
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-19-tzo-line-27165-k20",
+      "unit_id": "verse-02-lang-19-tzo-line-27165-k20",
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 13.875
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-07-gaq-line-30702-k20",
+      "unit_id": "verse-04-lang-07-gaq-line-30702-k20",
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 18.875
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-11-swh-line-27165-k20",
+      "unit_id": "verse-02-lang-11-swh-line-27165-k20",
+      "language_code": "swh",
+      "language_name": "Swahili",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 7.65625
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-08-npi-line-27165-k20",
+      "unit_id": "verse-02-lang-08-npi-line-27165-k20",
+      "language_code": "npi",
+      "language_name": "Nepali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 8.5625
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-07-gaq-line-31117-k20",
+      "unit_id": "verse-05-lang-07-gaq-line-31117-k20",
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 17.0
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-15-fra-line-28499-k20",
+      "unit_id": "verse-03-lang-15-fra-line-28499-k20",
+      "language_code": "fra",
+      "language_name": "French",
+      "resource_tier": "broad",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 2.453125
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-08-npi-line-28499-k20",
+      "unit_id": "verse-03-lang-08-npi-line-28499-k20",
+      "language_code": "npi",
+      "language_name": "Nepali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 3.46875
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-19-tzo-line-30702-k20",
+      "unit_id": "verse-04-lang-19-tzo-line-30702-k20",
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 13.25
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-14-hau-line-27165-k20",
+      "unit_id": "verse-02-lang-14-hau-line-27165-k20",
+      "language_code": "hau",
+      "language_name": "Hausa",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 3.484375
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-09-cmn-line-24067-k20",
+      "unit_id": "verse-01-lang-09-cmn-line-24067-k20",
+      "language_code": "cmn",
+      "language_name": "Mandarin Chinese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 2.4375
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-01-aii-line-30702-k20",
+      "unit_id": "verse-04-lang-01-aii-line-30702-k20",
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 5.71875
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-06-arb-line-30702-k20",
+      "unit_id": "verse-04-lang-06-arb-line-30702-k20",
+      "language_code": "arb",
+      "language_name": "Modern Standard Arabic",
+      "resource_tier": "broad",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.62109375
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-13-mpj-line-30702-k20",
+      "unit_id": "verse-04-lang-13-mpj-line-30702-k20",
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 12.9375
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-16-kgk-line-31117-k20",
+      "unit_id": "verse-05-lang-16-kgk-line-31117-k20",
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 17.125
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-06-arb-line-31117-k20",
+      "unit_id": "verse-05-lang-06-arb-line-31117-k20",
+      "language_code": "arb",
+      "language_name": "Modern Standard Arabic",
+      "resource_tier": "broad",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 6.71875
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-04-lif-line-27165-k20",
+      "unit_id": "verse-02-lang-04-lif-line-27165-k20",
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 16.0
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-13-mpj-line-27165-k20",
+      "unit_id": "verse-02-lang-13-mpj-line-27165-k20",
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 15.625
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-16-kgk-line-24067-k20",
+      "unit_id": "verse-01-lang-16-kgk-line-24067-k20",
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 10.0
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-05-tam-line-30702-k20",
+      "unit_id": "verse-04-lang-05-tam-line-30702-k20",
+      "language_code": "tam",
+      "language_name": "Tamil",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.98046875
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-04-lif-line-30702-k20",
+      "unit_id": "verse-04-lang-04-lif-line-30702-k20",
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 13.75
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-10-usa-line-30702-k20",
+      "unit_id": "verse-04-lang-10-usa-line-30702-k20",
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 17.625
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-18-rus-line-24067-k20",
+      "unit_id": "verse-01-lang-18-rus-line-24067-k20",
+      "language_code": "rus",
+      "language_name": "Russian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 6.46875
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-19-tzo-line-31117-k20",
+      "unit_id": "verse-05-lang-19-tzo-line-31117-k20",
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 17.625
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-08-npi-line-24067-k20",
+      "unit_id": "verse-01-lang-08-npi-line-24067-k20",
+      "language_code": "npi",
+      "language_name": "Nepali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 5.875
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-04-lif-line-31117-k20",
+      "unit_id": "verse-05-lang-04-lif-line-31117-k20",
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 14.5
+    },
+    {
+      "trial_id": "luna56|verse-02-lang-18-rus-line-27165-k20",
+      "unit_id": "verse-02-lang-18-rus-line-27165-k20",
+      "language_code": "rus",
+      "language_name": "Russian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 2,
+      "verse_reference": "ACT 5:37",
+      "metricx_qe_error": 1.5390625
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-03-jpn-line-24067-k20",
+      "unit_id": "verse-01-lang-03-jpn-line-24067-k20",
+      "language_code": "jpn",
+      "language_name": "Japanese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 3.796875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-11-swh-line-28499-k20",
+      "unit_id": "verse-03-lang-11-swh-line-28499-k20",
+      "language_code": "swh",
+      "language_name": "Swahili",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 2.65625
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-16-kgk-line-30702-k20",
+      "unit_id": "verse-04-lang-16-kgk-line-30702-k20",
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 19.875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-01-aii-line-28499-k20",
+      "unit_id": "verse-03-lang-01-aii-line-28499-k20",
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 10.3125
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-10-usa-line-31117-k20",
+      "unit_id": "verse-05-lang-10-usa-line-31117-k20",
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 19.125
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-01-aii-line-24067-k20",
+      "unit_id": "verse-01-lang-01-aii-line-24067-k20",
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 12.8125
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-04-lif-line-24067-k20",
+      "unit_id": "verse-01-lang-04-lif-line-24067-k20",
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 12.875
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-05-tam-line-31117-k20",
+      "unit_id": "verse-05-lang-05-tam-line-31117-k20",
+      "language_code": "tam",
+      "language_name": "Tamil",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 5.9375
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-11-swh-line-31117-k20",
+      "unit_id": "verse-05-lang-11-swh-line-31117-k20",
+      "language_code": "swh",
+      "language_name": "Swahili",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 3.046875
+    },
+    {
+      "trial_id": "luna56|verse-01-lang-14-hau-line-24067-k20",
+      "unit_id": "verse-01-lang-14-hau-line-24067-k20",
+      "language_code": "hau",
+      "language_name": "Hausa",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 1,
+      "verse_reference": "MAT 24:41",
+      "metricx_qe_error": 10.375
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-09-cmn-line-31117-k20",
+      "unit_id": "verse-05-lang-09-cmn-line-31117-k20",
+      "language_code": "cmn",
+      "language_name": "Mandarin Chinese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 1.7890625
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-20-wbi-line-30702-k20",
+      "unit_id": "verse-04-lang-20-wbi-line-30702-k20",
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 5.625
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-14-hau-line-31117-k20",
+      "unit_id": "verse-05-lang-14-hau-line-31117-k20",
+      "language_code": "hau",
+      "language_name": "Hausa",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 2.640625
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-03-jpn-line-31117-k20",
+      "unit_id": "verse-05-lang-03-jpn-line-31117-k20",
+      "language_code": "jpn",
+      "language_name": "Japanese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 5.96875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-03-jpn-line-28499-k20",
+      "unit_id": "verse-03-lang-03-jpn-line-28499-k20",
+      "language_code": "jpn",
+      "language_name": "Japanese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 3.09375
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-03-jpn-line-30702-k20",
+      "unit_id": "verse-04-lang-03-jpn-line-30702-k20",
+      "language_code": "jpn",
+      "language_name": "Japanese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.96875
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-01-aii-line-31117-k20",
+      "unit_id": "verse-05-lang-01-aii-line-31117-k20",
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 7.21875
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-12-ind-line-28499-k20",
+      "unit_id": "verse-03-lang-12-ind-line-28499-k20",
+      "language_code": "ind",
+      "language_name": "Indonesian",
+      "resource_tier": "broad",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 2.03125
+    },
+    {
+      "trial_id": "luna56|verse-04-lang-08-npi-line-30702-k20",
+      "unit_id": "verse-04-lang-08-npi-line-30702-k20",
+      "language_code": "npi",
+      "language_name": "Nepali",
+      "resource_tier": "moderate",
+      "shared_verse_slot": 4,
+      "verse_reference": "1JN 5:11",
+      "metricx_qe_error": 0.984375
+    },
+    {
+      "trial_id": "luna56|verse-03-lang-09-cmn-line-28499-k20",
+      "unit_id": "verse-03-lang-09-cmn-line-28499-k20",
+      "language_code": "cmn",
+      "language_name": "Mandarin Chinese",
+      "resource_tier": "broad",
+      "shared_verse_slot": 3,
+      "verse_reference": "1CO 3:21",
+      "metricx_qe_error": 1.296875
+    },
+    {
+      "trial_id": "luna56|verse-05-lang-20-wbi-line-31117-k20",
+      "unit_id": "verse-05-lang-20-wbi-line-31117-k20",
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "resource_tier": "sparse",
+      "shared_verse_slot": 5,
+      "verse_reference": "REV 20:10",
+      "metricx_qe_error": 12.0625
+    }
+  ]
+}

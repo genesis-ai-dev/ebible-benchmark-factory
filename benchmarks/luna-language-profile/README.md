@@ -46,6 +46,25 @@ beside the generic immutable run artifacts. It reports blocked-bootstrap
 overall and tier estimates, five-verse per-language profiles, execution and
 script diagnostics, and predeclared operational and quality-watch flags.
 
+### Optional offline MetricX-QE rescore
+
+The completed translations can be rescored without making any new Luna calls.
+Use Google's official MetricX source at the pinned commit recorded by the
+script:
+
+```bash
+git clone https://github.com/google-research/metricx /path/to/metricx
+PYTHONPATH=/path/to/metricx python \
+  benchmarks/luna-language-profile/score_metricx_qe.py FULL_RUN_DIRECTORY
+PYTHONPATH=src python \
+  benchmarks/luna-language-profile/analyze_metric_comparison.py FULL_RUN_DIRECTORY
+```
+
+The default evaluator is the 4.9 GB
+`google/metricx-24-hybrid-large-v2p6-bfloat16` checkpoint. It consumes only the
+stored English source and Luna candidate; the gold reference is deliberately
+excluded. The comparison preserves the original chrF++, BLEU, and TER scores.
+
 Read [`research.md`](research.md) for the complete frozen design, resource
 proxy, inference, cost gate, and claim boundary.
 
@@ -57,12 +76,15 @@ translations and no reasoning tokens. The equal-language mean was 47.79 chrF++
 34.19, 57.92, and 55.79 respectively. The full run cost $0.272725.
 
 No language triggered the frozen operational-failure or quality-watch rule.
-The lowest reference-agreement means were Mandarin Chinese (20.11), Kaiwá
-(21.83), Usarufa (23.72), and Martu Wangka (25.21). Mandarin's five outputs
-were semantically faithful on manual inspection despite low surface overlap,
-which illustrates why five-verse chrF is a screen rather than a definitive
-language ranking. Wrapper markup was locally repaired on nine otherwise usable
+The initial lowest reference-agreement means were Mandarin Chinese (20.11),
+Kaiwá (21.83), Usarufa (23.72), and Martu Wangka (25.21). A post-hoc,
+reference-free MetricX-24-QE rescore completely changed the Mandarin diagnosis:
+Mandarin had 2.84 predicted error (lower is better), ranking second of 20 behind
+French. Default-tokenizer BLEU and TER instead ranked Mandarin last at 0.0 and
+100.0. Merely switching BLEU to its Chinese tokenizer raised the same outputs
+to 24.91, showing that tokenization as well as single-reference wording drove
+the discrepancy. Wrapper markup was locally repaired on nine otherwise usable
 outputs, concentrated in Martu Wangka and Kaiwá.
 
-The immutable smoke, full evidence, custom analysis, and report are under
+The immutable smoke, full evidence, MetricX scores, analyses, and reports are under
 [`benchmark_results/luna-language-profile`](../../benchmark_results/luna-language-profile).
