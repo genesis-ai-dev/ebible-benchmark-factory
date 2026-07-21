@@ -31,5 +31,29 @@ semantic regression in manual review. The 12 judge calls are capped at $0.05.
 
 ## Result
 
-Pending. The exact judge prompt, candidate permutation, parent hash, and rule
-are committed before judge calls.
+The exact prompt and balanced label schedule were frozen in commit `d2a9a9e`.
+All 12 judge calls succeeded and cost $0.034710. The expected single-draw mean
+was 25.59 chrF++; the source-grounded choices scored 26.63: **+1.04**, with a
+unit-bootstrap interval of `[+0.14, +1.77]` and 11 of 12 positive units. The
+judge matched the gold-best candidate 6/12 times, versus 4/12 for MBR, and
+matched the longest candidate only 5/12 times, versus MBR's 9/12.
+
+Crucially, it rejected MBR's repetitive Revelation 19:4 candidate, selected
+the more concise candidate one, and also rejected the repetition-heavy
+Galatians 3:11 MBR choice. Its one negative unit was Revelation 19:4 by chrF
+(−2.98 versus the candidate mean), which is expected when the metric rewards
+the degenerate longer candidate. Manual review therefore agrees with the
+selector more than the lexical score on the exact failure this method targets.
+
+The judge chose underlying candidate one on 10/12 units and candidate three on
+two. Candidate labels were exactly balanced, so this is not an A/B/C position
+artifact. On the two departures—Acts 9:7 and Romans 14:13—candidate three beat
+candidate one by +6.22 and +4.28 chrF, respectively. Consequently the judge
+also improves over always taking candidate one by +0.87 mean chrF; the
+bootstrap interval includes the zero boundary because ten units are ties.
+
+**Decision:** passes the frozen promising rule. This remains exploratory
+because candidate gold outcomes existed before the judge method was proposed.
+The next action is a fully outcome-blind end-to-end confirmation on a different
+low-resource language: generate three new candidates, freeze their balanced
+judge prompts without inspecting gold scores, then adjudicate and evaluate.

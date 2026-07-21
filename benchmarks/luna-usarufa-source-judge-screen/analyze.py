@@ -82,12 +82,18 @@ def main() -> None:
                 "selected_minus_expected_single_draw": float(
                     qualities[selected_index] - mean_candidate
                 ),
+                "selected_minus_candidate_1": float(
+                    qualities[selected_index] - qualities[0]
+                ),
                 "oracle_candidate": int(np.argmax(qualities)) + 1,
                 "mbr_candidate": mbr_index + 1,
                 "longest_candidate": longest + 1,
             }
         )
     effects = np.asarray([unit["selected_minus_expected_single_draw"] for unit in units])
+    candidate_one_effects = np.asarray(
+        [unit["selected_minus_candidate_1"] for unit in units]
+    )
     total_judge_cost = sum(row["completion"]["cost"] or 0.0 for row in judge_rows)
     payload = {
         "status": "complete",
@@ -101,6 +107,10 @@ def main() -> None:
         "judge_minus_expected_single_draw": float(effects.mean()),
         "judge_minus_expected_single_draw_ci": list(_interval(effects, 20260730)),
         "positive_units": int((effects > 0).sum()),
+        "judge_minus_candidate_1": float(candidate_one_effects.mean()),
+        "judge_minus_candidate_1_ci": list(
+            _interval(candidate_one_effects, 20260731)
+        ),
         "oracle_matches": sum(
             unit["selected_candidate"] == unit["oracle_candidate"] for unit in units
         ),
