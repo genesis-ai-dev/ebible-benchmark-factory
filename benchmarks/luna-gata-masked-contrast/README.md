@@ -15,3 +15,11 @@ python3 benchmarks/luna-gata-masked-contrast/analyze.py benchmark_results/<run-i
 
 See `research.md` for the mechanism, equal-context control, applicability gate,
 and frozen decision rule.
+
+## Result
+
+The method failed the frozen screen. Masked contrast averaged 38.60 chrF++,
+versus 38.77 for the equal-row-count gold-26 control: -0.17
+`[-1.73, +1.38]`, with only 4/10 positive units. It also used more prompt tokens
+and introduced a major number error during manual review. See `result.md` and
+the preserved run for the full decision record.

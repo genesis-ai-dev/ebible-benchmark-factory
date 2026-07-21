@@ -46,3 +46,24 @@ single-language, applicability-gated mechanism screen; a positive result must
 still pass a fresh cross-language confirmation.
 
 Thirty calls are expected to cost about $0.16, with a $0.28 review ceiling.
+
+## Result
+
+The complete run `20260721T191503Z-luna-gata-masked-contrast-ed73dcda` rejected
+the method. Mean chrF++ was 39.09 for gold 20, 38.77 for gold 26, and 38.60 for
+masked contrast. The primary masked-minus-gold-26 effect was -0.17 with a 95%
+unit-bootstrap interval of [-1.73, +1.38], and only 4/10 units improved. Mean
+TER was 0.83 points better than gold 26, but its interval [-1.10, +2.91]
+included worsening.
+
+The contrasts were not an economical substitute: they used 5,246 mean prompt
+tokens, versus 4,955 for the equal-row-count control and 3,844 for gold 20.
+All 30 exact-Luna calls succeeded with reasoning off; seven needed tag-format
+repair only. The run cost $0.171876.
+
+Manual review also failed the safety rule. There were useful local changes,
+but `ROM 15:18` shifted obedience toward faith, and `REV 14:3` badly corrupted
+144,000. The result rejects complete WITH/WITHOUT rows as a prompt aid on this
+screen. It motivates a distinct, explicitly post-hoc development experiment:
+distill compact target forms from the frozen pairs and retain a form only when
+it is literally attested in its approved positive translation.

@@ -234,6 +234,13 @@ claims until executed on a frozen target language, model, and held-out set.
   but against a stored rather than contemporaneous baseline, so a paired rerun
   is required. See
   [`luna-usarufa-grammar-guide`](benchmarks/luna-usarufa-grammar-guide).
+- [`luna-gata-masked-contrast`](benchmarks/luna-gata-masked-contrast) tested
+  source-only-selected WITH/WITHOUT evidence against both 20 ordinary gold
+  examples and an equal-row-count 26-example control. It failed: masked
+  contrast was -0.17 chrF++ `[-1.73, +1.38]` versus gold 26, improved only
+  4/10 units, cost more prompt tokens, and introduced a major number error in
+  manual review. Its 30-call raw run and decision record are preserved under
+  [`benchmark_results/20260721T191503Z-luna-gata-masked-contrast-ed73dcda`](benchmark_results/20260721T191503Z-luna-gata-masked-contrast-ed73dcda).
 
 ### Low-resource multilingual screen
 
