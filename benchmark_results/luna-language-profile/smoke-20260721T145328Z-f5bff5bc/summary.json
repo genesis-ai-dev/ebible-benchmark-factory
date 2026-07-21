@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "luna56",
+  "primary_metric": "chrf",
+  "conditions": {
+    "luna56": {
+      "count": 3,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 51.21401079517529,
+      "mean_sentence_bleu": 21.498400699324705,
+      "mean_sentence_ter": 64.44444444444444,
+      "mean_word_edits": 15.666666666666666,
+      "mean_capped_word_edits": 15.666666666666666,
+      "corpus_metrics": {
+        "chrf": 55.93364688725605,
+        "bleu": 33.3183401838605,
+        "ter": 48.38709677419355
+      },
+      "mean_prompt_tokens": 2807.3333333333335,
+      "mean_completion_tokens": 85.66666666666667,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.009964,
+      "provider_counts": {
+        "Azure": 3
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

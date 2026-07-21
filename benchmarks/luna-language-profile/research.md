@@ -94,9 +94,20 @@ system as well as translation quality. Therefore resource-tier associations
 are descriptive, and any apparent language-specific failure needs a larger,
 fresh confirmation set and preferably human review.
 
+## Pre-full smoke gate
+
+The design was frozen in commit `92bb937` before any profile calls. The
+three-call smoke then passed: exact `openai/gpt-5.6-luna` through Azure, zero
+reasoning tokens, normal stop reasons, three usable in-script translations, no
+format repair, and no truncation. It cost $0.009964. The direct mean-cost
+projection for 100 full calls is $0.3321, below both the $0.35 planning estimate
+and the frozen $0.65 stop-and-review ceiling. No design or inference setting was
+changed after the smoke.
+
 ## Status
 
-Frozen before API calls. Offline validation and the custom audit passed for all
-100 trials, including 2,000 localized approved examples, exact shared retrieval
-indices, historical-source exclusion, model settings, completion caps, and
-smoke composition. Results are appended only after immutable execution.
+Frozen and cleared for full execution. Offline validation and the custom audit
+passed for all 100 trials, including 2,000 localized approved examples, exact
+shared retrieval indices, historical-source exclusion, model settings,
+completion caps, and smoke composition. Results are appended only after
+immutable execution.
