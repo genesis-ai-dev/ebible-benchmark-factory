@@ -15,3 +15,9 @@ python -m ebiblebench.cli run \
 
 The scaffold file, prompt parent, exact model settings, decision rule, and cost
 ceiling are frozen before calls. See `research.md` for the research contract.
+
+## Result
+
+The scaffold failed: baseline 28.21 versus scaffold 26.94 sentence chrF++
+(**−1.27**, 95% paired bootstrap CI `[-3.26, +0.74]`; 2/10 wins). All calls
+succeeded and cost $0.049244 total. It did not advance to another language.
