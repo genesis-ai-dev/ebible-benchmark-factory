@@ -38,7 +38,7 @@ class TrialSpec:
     line_number: int | None = None
     output_tag: str | None = "translation"
     require_output_tag: bool = True
-    temperature: float = 0.0
+    temperature: float | None = 0.0
     max_tokens: int = 500
     reasoning_effort: str | None = None
     metadata: Mapping[str, Any] = field(default_factory=dict)

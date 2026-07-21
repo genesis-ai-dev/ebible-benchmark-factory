@@ -1,8 +1,9 @@
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from ebiblebench.models import Completion, Message, TrialSpec
 from ebiblebench.providers import FunctionProvider, OpenRouterProvider
@@ -77,6 +78,45 @@ class RunnerStorageTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             OpenRouterProvider.reasoning_config("automatic")
+
+    def test_openrouter_omits_unsupported_temperature(self):
+        response = SimpleNamespace(
+            id="response",
+            model="exact/model",
+            provider="provider",
+            model_extra={},
+            usage=SimpleNamespace(
+                prompt_tokens=1,
+                completion_tokens=1,
+                completion_tokens_details=None,
+                cost=0.01,
+            ),
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(content="translation"),
+                    finish_reason="stop",
+                )
+            ],
+        )
+        create = MagicMock(return_value=response)
+        provider = object.__new__(OpenRouterProvider)
+        provider.client = SimpleNamespace(
+            chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+        )
+        provider.provider_sort = "throughput"
+        provider.reasoning_effort = "none"
+
+        provider.complete(
+            (Message("user", "Translate source"),),
+            model="exact/model",
+            temperature=None,
+            max_tokens=10,
+            reasoning_effort="none",
+        )
+
+        request = create.call_args.kwargs
+        self.assertNotIn("temperature", request)
+        self.assertEqual(request["extra_body"]["reasoning"], {"enabled": False})
 
     def test_runner_passes_trial_reasoning_override(self):
         class Provider:

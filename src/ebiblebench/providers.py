@@ -14,7 +14,7 @@ class CompletionProvider(Protocol):
         messages: Sequence[Message],
         *,
         model: str,
-        temperature: float,
+        temperature: float | None,
         max_tokens: int,
         reasoning_effort: str | None = None,
     ) -> Completion: ...
@@ -77,21 +77,26 @@ class OpenRouterProvider:
         messages: Sequence[Message],
         *,
         model: str,
-        temperature: float,
+        temperature: float | None,
         max_tokens: int,
         reasoning_effort: str | None = None,
     ) -> Completion:
         effective_reasoning_effort = reasoning_effort or self.reasoning_effort
-        response = self.client.chat.completions.create(
-            model=model,
-            messages=[{"role": message.role, "content": message.content} for message in messages],
-            temperature=temperature,
-            max_tokens=max_tokens,
-            extra_body={
+        request = {
+            "model": model,
+            "messages": [
+                {"role": message.role, "content": message.content}
+                for message in messages
+            ],
+            "max_tokens": max_tokens,
+            "extra_body": {
                 "provider": {"sort": self.provider_sort},
                 "reasoning": self.reasoning_config(effective_reasoning_effort),
             },
-        )
+        }
+        if temperature is not None:
+            request["temperature"] = temperature
+        response = self.client.chat.completions.create(**request)
         text = (response.choices[0].message.content or "").strip()
         extra = getattr(response, "model_extra", None) or {}
         usage = getattr(response, "usage", None)
@@ -136,7 +141,7 @@ class FunctionProvider:
         messages: Sequence[Message],
         *,
         model: str,
-        temperature: float,
+        temperature: float | None,
         max_tokens: int,
         reasoning_effort: str | None = None,
     ) -> Completion:
