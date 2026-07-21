@@ -45,3 +45,13 @@ baseline with `Holy Spirit` on `MRK 5:2`. Thus repeated matched association can
 solve provenance and reduce alignment noise while prompt exposure still
 creates harmful semantic anchoring. Explicit automatically induced target
 hints are closed pending a materially different safety mechanism.
+
+## Reference-free MetricX selector diagnostic
+
+The same 20 stored outputs were scored offline with MetricX-24 Hybrid-QE using
+only English source and Gata' candidate. It caught the unclean-to-Holy-Spirit
+regression, but chose the higher-reference candidate only 5/10 times and gained
+just +0.43 forward chrF++ over the within-pair random expectation. This does not
+justify a larger paid MetricX candidate-generation run. The preserved
+reference-free evidence and decision are in
+`../luna-gata-metricx-selection/result.md`.
