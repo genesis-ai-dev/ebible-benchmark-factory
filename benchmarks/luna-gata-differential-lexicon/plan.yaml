@@ -1,0 +1,90 @@
+schema_version: 1
+name: luna-gata-differential-lexicon
+question: "Does one high-confidence corpus-wide differential lexical signal improve Luna's Gata' translations beyond 20 gold examples alone?"
+decision: "Decide whether repeated source-matched target association deserves cross-language validation."
+hypothesis: "A target string recurring across several context-similar WITH rows but not matched WITHOUT controls provides useful lexical evidence without single-pair sense and morphology errors."
+baseline_arm: gold_20
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_history:
+  single_pair_glossary_run: 20260721T192607Z-luna-gata-attested-glossary-fc7f7f21
+  relationship: "Algorithm and thresholds were developed after inspecting earlier units; this screen uses ten new outcome-blind units."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260809
+  history_length: 0
+  minimum_source_words: 6
+  maximum_source_words: 35
+  allocation: two_each_gospels_acts_pauline_general_epistles_revelation
+  applicability_gate: exactly_one_selected_repeated_differential_entry
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+differential_lexicon:
+  maximum_positive_documents: 8
+  minimum_source_documents: 4
+  minimum_positive_documents: 3
+  minimum_recall: 0.50
+  maximum_control_rate: 0.25
+  minimum_global_precision: 0.50
+  minimum_matched_lift: 3.0
+  maximum_background_fraction: 0.15
+  minimum_query_positive_similarity: 0.08
+  minimum_score: 0.90
+  minimum_prefix_clusters: 3
+  maximum_entries_per_unit: 2
+  selected_entries_per_unit: 1
+  evaluation_target_used: false
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: fa3d06459dc11479e4923e628f6b8c750c89b0adf5801115f7a9a0373462e40c
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: f7fa3e6c32377df04df1cda7b268804ae6f9abdb7a4434b5013fac1e6563e703
+  lexicon_manifest:
+    file: data/lexicon_manifest.json
+    sha256: b8daca4a6a895e4fa9421c83335872cd9031b7c178d6e3294ccbfa8319579b0f
+  provenance:
+    file: data/provenance.json
+    sha256: b860c3e3f0c955923a5c1d74dec8b4bb2189cc55ed7e1e1cb92facfbf82159f6
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 20
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: paired sentence chrF difference, differential lexicon minus contemporaneous gold 20
+  secondary_estimands: TER, positive units, prompt tokens, cost, clue usage, manual adequacy
+  interpretation: "Fresh, outcome-blind, applicability-gated, single-language mechanism confirmation. Generalization still requires multiple languages."
+  promising_rule: "Promising if the lexicon exceeds gold 20 by at least +1.0 mean chrF, improves at least 7 of 10 units, does not worsen mean TER, and manual review finds no additional major semantic regressions."
+
+cost_control:
+  planned_api_calls: 20
+  estimated_cost_usd: 0.07
+  conservative_stop_and_review_usd: 0.14

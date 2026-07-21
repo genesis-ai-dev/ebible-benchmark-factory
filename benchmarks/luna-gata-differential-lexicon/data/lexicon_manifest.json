@@ -1,0 +1,1110 @@
+{
+  "method": "query-masked repeated positive rows plus unique source-matched controls",
+  "pair_and_focus_selection_uses_target_text": false,
+  "target_association_uses_only_approved_translations": true,
+  "evaluation_target_used": false,
+  "thresholds": {
+    "maximum_positive_documents": 8,
+    "minimum_source_documents": 4,
+    "minimum_positive_documents": 3,
+    "minimum_recall": 0.5,
+    "maximum_control_rate": 0.25,
+    "minimum_global_precision": 0.5,
+    "minimum_matched_lift": 3.0,
+    "maximum_background_fraction": 0.15,
+    "minimum_query_positive_similarity": 0.08,
+    "minimum_score": 0.9,
+    "minimum_prefix_clusters": 3,
+    "maximum_entries_per_unit": 2
+  },
+  "rows": [
+    {
+      "target_index": 24434,
+      "unit_id": "line-24435",
+      "verse_reference": "MRK 5:2",
+      "source_text": "When Jesus was getting out of the boat, immediately there came up to him out of the tombs a man with an unclean spirit.",
+      "baseline_indices": [
+        24293,
+        26622,
+        24015,
+        27215,
+        24291,
+        27126,
+        23775,
+        26949,
+        27384,
+        29253,
+        29124,
+        23627,
+        24302,
+        30401,
+        29843,
+        24254,
+        31039,
+        23456,
+        30527,
+        27644
+      ],
+      "entries": [
+        {
+          "focus": "spirit",
+          "feature": "ଆତ୍ମା",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଆତ୍ମା",
+            "ଆତ୍ମାନେ",
+            "ଆତ୍ମାକେ"
+          ],
+          "source_document_frequency": 16,
+          "selected_positive_indices": [
+            26624,
+            27136,
+            27403,
+            31046,
+            27098,
+            30774,
+            30518,
+            29710
+          ],
+          "matched_control_indices": [
+            30959,
+            24377,
+            24453,
+            30977,
+            24275,
+            26369,
+            24933,
+            29532
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 4,
+          "recall": 0.5,
+          "control_rate": 0.0,
+          "global_precision": 0.6666666666666666,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.09277333126290288,
+          "mean_positive_control_similarity": 0.19758281651753826,
+          "score": 1.356171465781643
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "spirit",
+          "feature": "ଆତ୍ମା",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଆତ୍ମା",
+            "ଆତ୍ମାନେ",
+            "ଆତ୍ମାକେ"
+          ],
+          "source_document_frequency": 16,
+          "selected_positive_indices": [
+            26624,
+            27136,
+            27403,
+            31046,
+            27098,
+            30774,
+            30518,
+            29710
+          ],
+          "matched_control_indices": [
+            30959,
+            24377,
+            24453,
+            30977,
+            24275,
+            26369,
+            24933,
+            29532
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 4,
+          "recall": 0.5,
+          "control_rate": 0.0,
+          "global_precision": 0.6666666666666666,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.09277333126290288,
+          "mean_positive_control_similarity": 0.19758281651753826,
+          "score": 1.356171465781643
+        }
+      ]
+    },
+    {
+      "target_index": 26879,
+      "unit_id": "line-26880",
+      "verse_reference": "JHN 18:26",
+      "source_text": "One of the servants of the high priest, who was a relative of the man whose ear Peter had cut off, said, “Did I not see you in the garden with him?”",
+      "baseline_indices": [
+        24173,
+        24186,
+        24115,
+        29140,
+        23960,
+        23928,
+        27377,
+        27217,
+        24921,
+        26652,
+        24742,
+        31161,
+        23218,
+        23238,
+        23267,
+        23270,
+        23309,
+        26866,
+        23782,
+        26523
+      ],
+      "entries": [
+        {
+          "focus": "peter",
+          "feature": "ପିତର୍‍",
+          "feature_kind": "token",
+          "attested_forms": [
+            "ପିତର୍‍"
+          ],
+          "source_document_frequency": 8,
+          "selected_positive_indices": [
+            27136,
+            27098,
+            27410,
+            24608,
+            27108,
+            24611,
+            27092,
+            27142
+          ],
+          "matched_control_indices": [
+            30792,
+            24875,
+            26122,
+            26925,
+            30773,
+            29662,
+            30720,
+            26839
+          ],
+          "positive_document_frequency": 5,
+          "control_document_frequency": 0,
+          "background_document_frequency": 1,
+          "recall": 0.625,
+          "control_rate": 0.0,
+          "global_precision": 0.8333333333333334,
+          "matched_lift": 11.0,
+          "mean_query_positive_similarity": 0.0947514713758426,
+          "mean_positive_control_similarity": 0.20008768704579,
+          "score": 2.0453800306824035
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "peter",
+          "feature": "ପିତର୍‍",
+          "feature_kind": "token",
+          "attested_forms": [
+            "ପିତର୍‍"
+          ],
+          "source_document_frequency": 8,
+          "selected_positive_indices": [
+            27136,
+            27098,
+            27410,
+            24608,
+            27108,
+            24611,
+            27092,
+            27142
+          ],
+          "matched_control_indices": [
+            30792,
+            24875,
+            26122,
+            26925,
+            30773,
+            29662,
+            30720,
+            26839
+          ],
+          "positive_document_frequency": 5,
+          "control_document_frequency": 0,
+          "background_document_frequency": 1,
+          "recall": 0.625,
+          "control_rate": 0.0,
+          "global_precision": 0.8333333333333334,
+          "matched_lift": 11.0,
+          "mean_query_positive_similarity": 0.0947514713758426,
+          "mean_positive_control_similarity": 0.20008768704579,
+          "score": 2.0453800306824035
+        }
+      ]
+    },
+    {
+      "target_index": 27952,
+      "unit_id": "line-27953",
+      "verse_reference": "ACT 27:30",
+      "source_text": "The sailors were looking for a way to abandon the ship and had lowered the lifeboat into the sea, and pretended that they would throw down the anchors from the bow.",
+      "baseline_indices": [
+        27939,
+        27960,
+        28850,
+        24403,
+        27402,
+        26796,
+        27943,
+        23874,
+        29767,
+        26668,
+        30875,
+        31161,
+        23218,
+        23238,
+        23267,
+        23270,
+        27000,
+        24726,
+        31107,
+        23953
+      ],
+      "entries": [
+        {
+          "focus": "sea",
+          "feature": "କେଣ୍ଡିଆଃ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "କେଣ୍ଡିଆଃ"
+          ],
+          "source_document_frequency": 5,
+          "selected_positive_indices": [
+            31016,
+            27926,
+            24453,
+            30933,
+            30977
+          ],
+          "matched_control_indices": [
+            31115,
+            27734,
+            23782,
+            24110,
+            31046
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 0,
+          "recall": 0.8,
+          "control_rate": 0.0,
+          "global_precision": 1.0,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.10578665175184346,
+          "mean_positive_control_similarity": 0.21518353536741874,
+          "score": 2.65754247590989
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "sea",
+          "feature": "କେଣ୍ଡିଆଃ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "କେଣ୍ଡିଆଃ"
+          ],
+          "source_document_frequency": 5,
+          "selected_positive_indices": [
+            31016,
+            27926,
+            24453,
+            30933,
+            30977
+          ],
+          "matched_control_indices": [
+            31115,
+            27734,
+            23782,
+            24110,
+            31046
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 0,
+          "recall": 0.8,
+          "control_rate": 0.0,
+          "global_precision": 1.0,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.10578665175184346,
+          "mean_positive_control_similarity": 0.21518353536741874,
+          "score": 2.65754247590989
+        }
+      ]
+    },
+    {
+      "target_index": 27295,
+      "unit_id": "line-27296",
+      "verse_reference": "ACT 9:11",
+      "source_text": "The Lord said to him, “Arise, and go to the street which is called Straight, and at the house of Judas ask for a man from Tarsus named Saul, for he is praying.",
+      "baseline_indices": [
+        27400,
+        23456,
+        27126,
+        23491,
+        23907,
+        26652,
+        23916,
+        24383,
+        24136,
+        23984,
+        27215,
+        30366,
+        28591,
+        30875,
+        23218,
+        23238,
+        23267,
+        23270,
+        23309,
+        27451
+      ],
+      "entries": [
+        {
+          "focus": "named",
+          "feature": "ମ୍ନିକ୍ନେ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "ମ୍ନିକ୍ନେ"
+          ],
+          "source_document_frequency": 5,
+          "selected_positive_indices": [
+            27418,
+            26592,
+            24370,
+            24254,
+            27702
+          ],
+          "matched_control_indices": [
+            27136,
+            26630,
+            24482,
+            27310,
+            27823
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 3,
+          "recall": 0.8,
+          "control_rate": 0.0,
+          "global_precision": 0.5714285714285714,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.09005876217210917,
+          "mean_positive_control_similarity": 0.18133476445026403,
+          "score": 2.008913282813837
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "named",
+          "feature": "ମ୍ନିକ୍ନେ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "ମ୍ନିକ୍ନେ"
+          ],
+          "source_document_frequency": 5,
+          "selected_positive_indices": [
+            27418,
+            26592,
+            24370,
+            24254,
+            27702
+          ],
+          "matched_control_indices": [
+            27136,
+            26630,
+            24482,
+            27310,
+            27823
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 3,
+          "recall": 0.8,
+          "control_rate": 0.0,
+          "global_precision": 0.5714285714285714,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.09005876217210917,
+          "mean_positive_control_similarity": 0.18133476445026403,
+          "score": 2.008913282813837
+        }
+      ]
+    },
+    {
+      "target_index": 29058,
+      "unit_id": "line-29059",
+      "verse_reference": "2CO 11:2",
+      "source_text": "For I am jealous about you. I have a godly jealousy for you, since I promised you in marriage to one husband. I promised to present you as a pure virgin to Christ.",
+      "baseline_indices": [
+        29215,
+        26779,
+        24647,
+        28850,
+        27847,
+        30643,
+        23970,
+        26240,
+        23310,
+        30401,
+        29127,
+        28591,
+        26579,
+        28556,
+        23871,
+        28442,
+        24742,
+        24829,
+        23218,
+        23238
+      ],
+      "entries": [
+        {
+          "focus": "christ",
+          "feature": "କିସ୍‌ଟ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "କିସ୍‌ଟ"
+          ],
+          "source_document_frequency": 33,
+          "selected_positive_indices": [
+            26216,
+            29494,
+            29456,
+            24190,
+            24030,
+            29266,
+            29496,
+            29135
+          ],
+          "matched_control_indices": [
+            26320,
+            26806,
+            28662,
+            29662,
+            24036,
+            23847,
+            26782,
+            29732
+          ],
+          "positive_document_frequency": 5,
+          "control_document_frequency": 0,
+          "background_document_frequency": 1,
+          "recall": 0.625,
+          "control_rate": 0.0,
+          "global_precision": 0.9444444444444444,
+          "matched_lift": 11.0,
+          "mean_query_positive_similarity": 0.13397689040326147,
+          "mean_positive_control_similarity": 0.2454364043355353,
+          "score": 2.1774733215134763
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "christ",
+          "feature": "କିସ୍‌ଟ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "କିସ୍‌ଟ"
+          ],
+          "source_document_frequency": 33,
+          "selected_positive_indices": [
+            26216,
+            29494,
+            29456,
+            24190,
+            24030,
+            29266,
+            29496,
+            29135
+          ],
+          "matched_control_indices": [
+            26320,
+            26806,
+            28662,
+            29662,
+            24036,
+            23847,
+            26782,
+            29732
+          ],
+          "positive_document_frequency": 5,
+          "control_document_frequency": 0,
+          "background_document_frequency": 1,
+          "recall": 0.625,
+          "control_rate": 0.0,
+          "global_precision": 0.9444444444444444,
+          "matched_lift": 11.0,
+          "mean_query_positive_similarity": 0.13397689040326147,
+          "mean_positive_control_similarity": 0.2454364043355353,
+          "score": 2.1774733215134763
+        }
+      ]
+    },
+    {
+      "target_index": 28654,
+      "unit_id": "line-28655",
+      "verse_reference": "1CO 10:20",
+      "source_text": "But I say about the things the Gentile pagans sacrifice, that they offer these things to demons and not to God. I do not want you to be participants with demons!",
+      "baseline_indices": [
+        29732,
+        26664,
+        26806,
+        29214,
+        23871,
+        30675,
+        24315,
+        23417,
+        29516,
+        28662,
+        30927,
+        28442,
+        24533,
+        23218,
+        23238,
+        23267,
+        26795,
+        29215,
+        26320,
+        28587
+      ],
+      "entries": [
+        {
+          "focus": "god",
+          "feature": "ଇସ୍‌ପ",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଇସ୍‌ପର୍",
+            "ଇସ୍‌ପର୍‌ନେ"
+          ],
+          "source_document_frequency": 77,
+          "selected_positive_indices": [
+            31128,
+            27717,
+            26585,
+            24847,
+            24607,
+            30523,
+            24403,
+            28505
+          ],
+          "matched_control_indices": [
+            24059,
+            23847,
+            26216,
+            24815,
+            23508,
+            26400,
+            23620,
+            27037
+          ],
+          "positive_document_frequency": 6,
+          "control_document_frequency": 1,
+          "background_document_frequency": 30,
+          "recall": 0.75,
+          "control_rate": 0.125,
+          "global_precision": 0.6428571428571429,
+          "matched_lift": 4.333333333333333,
+          "mean_query_positive_similarity": 0.15373471581647502,
+          "mean_positive_control_similarity": 0.2289933407157397,
+          "score": 1.270721657603356
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "god",
+          "feature": "ଇସ୍‌ପ",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଇସ୍‌ପର୍",
+            "ଇସ୍‌ପର୍‌ନେ"
+          ],
+          "source_document_frequency": 77,
+          "selected_positive_indices": [
+            31128,
+            27717,
+            26585,
+            24847,
+            24607,
+            30523,
+            24403,
+            28505
+          ],
+          "matched_control_indices": [
+            24059,
+            23847,
+            26216,
+            24815,
+            23508,
+            26400,
+            23620,
+            27037
+          ],
+          "positive_document_frequency": 6,
+          "control_document_frequency": 1,
+          "background_document_frequency": 30,
+          "recall": 0.75,
+          "control_rate": 0.125,
+          "global_precision": 0.6428571428571429,
+          "matched_lift": 4.333333333333333,
+          "mean_query_positive_similarity": 0.15373471581647502,
+          "mean_positive_control_similarity": 0.2289933407157397,
+          "score": 1.270721657603356
+        }
+      ]
+    },
+    {
+      "target_index": 30544,
+      "unit_id": "line-30545",
+      "verse_reference": "1PE 5:13",
+      "source_text": "The woman who is in Babylon, who is chosen together with you, greets you. Also Mark, my son, greets you.",
+      "baseline_indices": [
+        29587,
+        27547,
+        31055,
+        23967,
+        23954,
+        31128,
+        29490,
+        24829,
+        29732,
+        23218,
+        23238,
+        23267,
+        23356,
+        26487,
+        24069,
+        24763,
+        29768,
+        26751,
+        27136,
+        29595
+      ],
+      "entries": [
+        {
+          "focus": "son",
+          "feature": "ଉଙ୍ଗ୍‌ଡେ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "ଉଙ୍ଗ୍‌ଡେ"
+          ],
+          "source_document_frequency": 26,
+          "selected_positive_indices": [
+            24237,
+            23858,
+            23508,
+            24606,
+            24186,
+            23442,
+            26585,
+            30613
+          ],
+          "matched_control_indices": [
+            29829,
+            31135,
+            24607,
+            23324,
+            24110,
+            26235,
+            26786,
+            26461
+          ],
+          "positive_document_frequency": 8,
+          "control_document_frequency": 0,
+          "background_document_frequency": 2,
+          "recall": 1.0,
+          "control_rate": 0.0,
+          "global_precision": 0.8888888888888888,
+          "matched_lift": 17.0,
+          "mean_query_positive_similarity": 0.08558028997345732,
+          "mean_positive_control_similarity": 0.20659344001444827,
+          "score": 3.9314429940789104
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "son",
+          "feature": "ଉଙ୍ଗ୍‌ଡେ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "ଉଙ୍ଗ୍‌ଡେ"
+          ],
+          "source_document_frequency": 26,
+          "selected_positive_indices": [
+            24237,
+            23858,
+            23508,
+            24606,
+            24186,
+            23442,
+            26585,
+            30613
+          ],
+          "matched_control_indices": [
+            29829,
+            31135,
+            24607,
+            23324,
+            24110,
+            26235,
+            26786,
+            26461
+          ],
+          "positive_document_frequency": 8,
+          "control_document_frequency": 0,
+          "background_document_frequency": 2,
+          "recall": 1.0,
+          "control_rate": 0.0,
+          "global_precision": 0.8888888888888888,
+          "matched_lift": 17.0,
+          "mean_query_positive_similarity": 0.08558028997345732,
+          "mean_positive_control_similarity": 0.20659344001444827,
+          "score": 3.9314429940789104
+        }
+      ]
+    },
+    {
+      "target_index": 30477,
+      "unit_id": "line-30478",
+      "verse_reference": "1PE 2:12",
+      "source_text": "You should have good behavior among the Gentiles, so that, if they speak about you as having done evil things, they may observe your good works and praise God on the day of his coming.",
+      "baseline_indices": [
+        30398,
+        30491,
+        29982,
+        30600,
+        26664,
+        26887,
+        23578,
+        24656,
+        30726,
+        31107,
+        28684,
+        30504,
+        24464,
+        30401,
+        23965,
+        23997,
+        30021,
+        23367,
+        23218,
+        23238
+      ],
+      "entries": [
+        {
+          "focus": "god",
+          "feature": "ଇସ୍‌ପ",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଇସ୍‌ପର୍‌ନେ",
+            "ଇସ୍‌ପର୍",
+            "ଇସ୍‌ପର୍‌କେ"
+          ],
+          "source_document_frequency": 78,
+          "selected_positive_indices": [
+            29936,
+            26209,
+            29710,
+            30518,
+            23732,
+            28505,
+            26796,
+            30773
+          ],
+          "matched_control_indices": [
+            30010,
+            30613,
+            29598,
+            23352,
+            27939,
+            27037,
+            23267,
+            27108
+          ],
+          "positive_document_frequency": 8,
+          "control_document_frequency": 1,
+          "background_document_frequency": 29,
+          "recall": 1.0,
+          "control_rate": 0.125,
+          "global_precision": 0.6588235294117647,
+          "matched_lift": 5.666666666666667,
+          "mean_query_positive_similarity": 0.14987726447920563,
+          "mean_positive_control_similarity": 0.19685602187252907,
+          "score": 1.9438463869167035
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "god",
+          "feature": "ଇସ୍‌ପ",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଇସ୍‌ପର୍‌ନେ",
+            "ଇସ୍‌ପର୍",
+            "ଇସ୍‌ପର୍‌କେ"
+          ],
+          "source_document_frequency": 78,
+          "selected_positive_indices": [
+            29936,
+            26209,
+            29710,
+            30518,
+            23732,
+            28505,
+            26796,
+            30773
+          ],
+          "matched_control_indices": [
+            30010,
+            30613,
+            29598,
+            23352,
+            27939,
+            27037,
+            23267,
+            27108
+          ],
+          "positive_document_frequency": 8,
+          "control_document_frequency": 1,
+          "background_document_frequency": 29,
+          "recall": 1.0,
+          "control_rate": 0.125,
+          "global_precision": 0.6588235294117647,
+          "matched_lift": 5.666666666666667,
+          "mean_query_positive_similarity": 0.14987726447920563,
+          "mean_positive_control_similarity": 0.19685602187252907,
+          "score": 1.9438463869167035
+        }
+      ]
+    },
+    {
+      "target_index": 30911,
+      "unit_id": "line-30912",
+      "verse_reference": "REV 9:4",
+      "source_text": "They were told not to damage the grass on the earth or any green plant or tree, but only the people who did not have the seal of God on their foreheads.",
+      "baseline_indices": [
+        26444,
+        29944,
+        24954,
+        30720,
+        30933,
+        30397,
+        30869,
+        27939,
+        24331,
+        24659,
+        29506,
+        24921,
+        29843,
+        31161,
+        23218,
+        23238,
+        23267,
+        23270,
+        30927,
+        23494
+      ],
+      "entries": [
+        {
+          "focus": "earth",
+          "feature": "ଦର୍‌ତ",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଦର୍‌ତନିନେ",
+            "ଦର୍‌ତନି"
+          ],
+          "source_document_frequency": 12,
+          "selected_positive_indices": [
+            23995,
+            30856,
+            30875,
+            30945,
+            31115,
+            23453,
+            28599,
+            30943
+          ],
+          "matched_control_indices": [
+            26579,
+            31153,
+            30792,
+            23352,
+            30898,
+            24337,
+            23888,
+            29684
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 3,
+          "recall": 0.5,
+          "control_rate": 0.0,
+          "global_precision": 0.625,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.10115007317701413,
+          "mean_positive_control_similarity": 0.19601438599525722,
+          "score": 1.3131073753935012
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "earth",
+          "feature": "ଦର୍‌ତ",
+          "feature_kind": "prefix",
+          "attested_forms": [
+            "ଦର୍‌ତନିନେ",
+            "ଦର୍‌ତନି"
+          ],
+          "source_document_frequency": 12,
+          "selected_positive_indices": [
+            23995,
+            30856,
+            30875,
+            30945,
+            31115,
+            23453,
+            28599,
+            30943
+          ],
+          "matched_control_indices": [
+            26579,
+            31153,
+            30792,
+            23352,
+            30898,
+            24337,
+            23888,
+            29684
+          ],
+          "positive_document_frequency": 4,
+          "control_document_frequency": 0,
+          "background_document_frequency": 3,
+          "recall": 0.5,
+          "control_rate": 0.0,
+          "global_precision": 0.625,
+          "matched_lift": 9.0,
+          "mean_query_positive_similarity": 0.10115007317701413,
+          "mean_positive_control_similarity": 0.19601438599525722,
+          "score": 1.3131073753935012
+        }
+      ]
+    },
+    {
+      "target_index": 30765,
+      "unit_id": "line-30766",
+      "verse_reference": "REV 1:1",
+      "source_text": "This is the revelation of Jesus Christ that God gave him to show his servants what must soon take place. He made it known by sending his angel to his servant John.",
+      "baseline_indices": [
+        26782,
+        23764,
+        29135,
+        24174,
+        23417,
+        29127,
+        31107,
+        24285,
+        29809,
+        27867,
+        26122,
+        30717,
+        23997,
+        27547,
+        29485,
+        27326,
+        29253,
+        24844,
+        26171,
+        24377
+      ],
+      "entries": [
+        {
+          "focus": "christ",
+          "feature": "କିସ୍‌ଟ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "କିସ୍‌ଟ"
+          ],
+          "source_document_frequency": 34,
+          "selected_positive_indices": [
+            29490,
+            29456,
+            29428,
+            24219,
+            30696,
+            24647,
+            27860,
+            24190
+          ],
+          "matched_control_indices": [
+            30675,
+            28662,
+            24679,
+            23531,
+            26238,
+            24847,
+            26175,
+            29662
+          ],
+          "positive_document_frequency": 6,
+          "control_document_frequency": 0,
+          "background_document_frequency": 2,
+          "recall": 0.75,
+          "control_rate": 0.0,
+          "global_precision": 0.8888888888888888,
+          "matched_lift": 13.0,
+          "mean_query_positive_similarity": 0.11034111713975839,
+          "mean_positive_control_similarity": 0.2188371197369206,
+          "score": 2.692206483770911
+        }
+      ],
+      "all_eligible_entries": [
+        {
+          "focus": "christ",
+          "feature": "କିସ୍‌ଟ",
+          "feature_kind": "token",
+          "attested_forms": [
+            "କିସ୍‌ଟ"
+          ],
+          "source_document_frequency": 34,
+          "selected_positive_indices": [
+            29490,
+            29456,
+            29428,
+            24219,
+            30696,
+            24647,
+            27860,
+            24190
+          ],
+          "matched_control_indices": [
+            30675,
+            28662,
+            24679,
+            23531,
+            26238,
+            24847,
+            26175,
+            29662
+          ],
+          "positive_document_frequency": 6,
+          "control_document_frequency": 0,
+          "background_document_frequency": 2,
+          "recall": 0.75,
+          "control_rate": 0.0,
+          "global_precision": 0.8888888888888888,
+          "matched_lift": 13.0,
+          "mean_query_positive_similarity": 0.11034111713975839,
+          "mean_positive_control_similarity": 0.2188371197369206,
+          "score": 2.692206483770911
+        }
+      ]
+    }
+  ]
+}

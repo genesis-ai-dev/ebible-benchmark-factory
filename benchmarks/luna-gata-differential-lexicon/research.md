@@ -1,0 +1,31 @@
+# Research contract: repeated matched differential lexicon
+
+Single-pair target attestation failed because it preserved wrong word senses
+and context-specific morphology. This experiment operationalizes the stronger
+leave-one-focus-out idea across repeated corpus evidence.
+
+For each possible source focus, the algorithm removes that focus from the
+held-out English query and ranks approved WITH-focus verses by residual-context
+similarity. Each selected WITH row receives a unique, source-similar WITHOUT
+control. Only after all row identities are fixed does the algorithm compare
+Unicode-safe target surface strings. A signal must recur in at least three
+WITH translations, meet the frozen recall, matched-control, global-precision,
+lift, query-similarity, and score gates, and appear in at most 15% of background
+approved rows. It may be an exact surface token or a shared stem-like prefix.
+
+The ten evaluation verses are new and outcome-blind: two per New Testament
+genre stratum, excluding the 600 approved rows, every prior repository
+evaluation row, and normalized source duplicates. Selection uses only the
+English evaluation source, the approved parallel pool, and target availability;
+the held-out Gata' translations are never read. Every selected unit has exactly
+one gated signal.
+
+The paired arms use identical 20-example approved prompts. Treatment adds one
+compact statistical clue with its WITH/control counts and attested forms. Luna
+is told that meaning and normal morphology override the clue. The frozen success
+rule is +1.0 mean sentence chrF++, at least 7/10 positive units, no mean TER
+worsening, and no additional major semantic regressions on manual review.
+
+This is a fresh single-language, applicability-gated mechanism confirmation,
+not a general low-resource claim. Twenty exact-Luna calls with reasoning off
+are expected to cost $0.07, with a $0.14 stop-and-review ceiling.

@@ -1,0 +1,111 @@
+{
+  "selection_status": "frozen before any differential-lexicon translation call",
+  "selection_seed": 20260809,
+  "policy": "Deterministic five-genre Gata' sample; exclude approved and every prior evaluation row and normalized source duplicate; require one or two entries under the frozen repeated WITH/matched-WITHOUT gate.",
+  "allocation": {
+    "gospels": 2,
+    "acts": 2,
+    "pauline": 2,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "eligible_candidates_checked": {
+    "gospels": 28,
+    "acts": 14,
+    "pauline": 2,
+    "general_epistles": 11,
+    "revelation": 18
+  },
+  "rows": [
+    {
+      "target_index": 24434,
+      "genre": "gospels",
+      "reference": "MRK 5:2",
+      "source_words": 24,
+      "source_text": "When Jesus was getting out of the boat, immediately there came up to him out of the tombs a man with an unclean spirit.",
+      "source_focus_candidates": 2,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 26879,
+      "genre": "gospels",
+      "reference": "JHN 18:26",
+      "source_words": 32,
+      "source_text": "One of the servants of the high priest, who was a relative of the man whose ear Peter had cut off, said, “Did I not see you in the garden with him?”",
+      "source_focus_candidates": 4,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 27952,
+      "genre": "acts",
+      "reference": "ACT 27:30",
+      "source_words": 31,
+      "source_text": "The sailors were looking for a way to abandon the ship and had lowered the lifeboat into the sea, and pretended that they would throw down the anchors from the bow.",
+      "source_focus_candidates": 3,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 27295,
+      "genre": "acts",
+      "reference": "ACT 9:11",
+      "source_words": 33,
+      "source_text": "The Lord said to him, “Arise, and go to the street which is called Straight, and at the house of Judas ask for a man from Tarsus named Saul, for he is praying.",
+      "source_focus_candidates": 4,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 29058,
+      "genre": "pauline",
+      "reference": "2CO 11:2",
+      "source_words": 33,
+      "source_text": "For I am jealous about you. I have a godly jealousy for you, since I promised you in marriage to one husband. I promised to present you as a pure virgin to Christ.",
+      "source_focus_candidates": 2,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 28654,
+      "genre": "pauline",
+      "reference": "1CO 10:20",
+      "source_words": 31,
+      "source_text": "But I say about the things the Gentile pagans sacrifice, that they offer these things to demons and not to God. I do not want you to be participants with demons!",
+      "source_focus_candidates": 3,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 30544,
+      "genre": "general_epistles",
+      "reference": "1PE 5:13",
+      "source_words": 20,
+      "source_text": "The woman who is in Babylon, who is chosen together with you, greets you. Also Mark, my son, greets you.",
+      "source_focus_candidates": 2,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 30477,
+      "genre": "general_epistles",
+      "reference": "1PE 2:12",
+      "source_words": 35,
+      "source_text": "You should have good behavior among the Gentiles, so that, if they speak about you as having done evil things, they may observe your good works and praise God on the day of his coming.",
+      "source_focus_candidates": 5,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 30911,
+      "genre": "revelation",
+      "reference": "REV 9:4",
+      "source_words": 32,
+      "source_text": "They were told not to damage the grass on the earth or any green plant or tree, but only the people who did not have the seal of God on their foreheads.",
+      "source_focus_candidates": 4,
+      "selected_lexicon_entries": 1
+    },
+    {
+      "target_index": 30765,
+      "genre": "revelation",
+      "reference": "REV 1:1",
+      "source_words": 32,
+      "source_text": "This is the revelation of Jesus Christ that God gave him to show his servants what must soon take place. He made it known by sending his angel to his servant John.",
+      "source_focus_candidates": 6,
+      "selected_lexicon_entries": 1
+    }
+  ]
+}
