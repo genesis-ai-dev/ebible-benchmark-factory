@@ -31,5 +31,20 @@ semantic regression. Report candidate-one, Luna judge, oracle, MBR, longest,
 and cost diagnostics regardless of outcome.
 
 The ten inherited prompts contain 44,255 input tokens. At Fable's observed
-OpenRouter price, judge cost is expected near $0.47 and should be reviewed if
-it exceeds $0.65. The frozen Luna candidate generation cost was $0.104387.
+OpenRouter price, a clean judge run is expected near $0.55 and should be
+reviewed if it exceeds $0.80. The frozen Luna candidate generation cost was
+$0.104387.
+
+## Execution correction before outcome inspection
+
+The first attempt (`20260721T185629Z-fable-gata-source-judge-screen-c8b6e88b`)
+inherited Luna's 32-token cap. Six calls returned a valid label, while four
+exhausted the allowance without visible output. Four retries of each empty
+response made the attempt cost $1.74054, above the stop boundary. No Fable
+choice or candidate-quality comparison was inspected before this correction.
+
+That attempt is excluded in full. The replacement keeps every message and
+prompt hash unchanged, raises only the completion ceiling to 256 (the cap used
+for prior Fable translation benchmarks), and sets retries to one to prevent a
+second multiplicative failure. All ten calls will be regenerated so no result
+mixes different caps.
