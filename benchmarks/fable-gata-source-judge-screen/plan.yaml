@@ -58,7 +58,7 @@ execution:
   model: anthropic/claude-fable-5
   reasoning_effort: low
   temperature: null
-  max_tokens: 256
+  max_tokens: 1024
   workers: 10
   retries: 1
 
@@ -72,6 +72,6 @@ inference:
 cost_control:
   planned_api_calls: 10
   frozen_parent_prompt_tokens: 44255
-  estimated_judge_cost_usd: 0.55
-  conservative_stop_and_review_usd: 0.80
+  estimated_judge_cost_usd: 0.80
+  conservative_stop_and_review_usd: 1.30
   candidate_generation_cost_usd: 0.1043874

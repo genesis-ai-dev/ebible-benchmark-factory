@@ -5,9 +5,10 @@ the same three frozen Luna candidates used in the failed Gata' self-judge
 confirmation. Every prompt is byte-identical to the Luna judge parent; only
 the requested model and its minimum supported reasoning effort change.
 
-The first attempt's inherited 32-token ceiling caused four empty responses and
-is excluded. The committed clean retry uses a 256-token ceiling and one attempt
-per item; prompts remain byte-identical to the parent.
+The first attempt's inherited 32-token ceiling caused four empty responses;
+the uniform 256-token retry left one empty response. Both attempts are excluded
+in full. The committed final design uses a uniform 1,024-token ceiling and one
+attempt per item; prompts remain byte-identical to the parent.
 
 ```bash
 export EBIBLE_CORPUS_DIR=/path/to/ebible/corpus

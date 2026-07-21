@@ -30,10 +30,10 @@ more than 6/10 times, and manual review finds no obvious repetitive or major
 semantic regression. Report candidate-one, Luna judge, oracle, MBR, longest,
 and cost diagnostics regardless of outcome.
 
-The ten inherited prompts contain 44,255 input tokens. At Fable's observed
-OpenRouter price, a clean judge run is expected near $0.55 and should be
-reviewed if it exceeds $0.80. The frozen Luna candidate generation cost was
-$0.104387.
+The ten inherited prompts contain 44,255 Luna-tokenizer input tokens (Fable's
+tokenizer reports more). At Fable's observed OpenRouter price, a clean judge
+run is expected near $0.80 and should be reviewed if it exceeds $1.30. The
+frozen Luna candidate generation cost was $0.104387.
 
 ## Execution correction before outcome inspection
 
@@ -43,8 +43,16 @@ exhausted the allowance without visible output. Four retries of each empty
 response made the attempt cost $1.74054, above the stop boundary. No Fable
 choice or candidate-quality comparison was inspected before this correction.
 
-That attempt is excluded in full. The replacement keeps every message and
-prompt hash unchanged, raises only the completion ceiling to 256 (the cap used
-for prior Fable translation benchmarks), and sets retries to one to prevent a
-second multiplicative failure. All ten calls will be regenerated so no result
-mixes different caps.
+That attempt is excluded in full. A replacement kept every message and prompt
+hash unchanged, raised only the completion ceiling to 256 (the cap used for
+prior Fable translation benchmarks), and set retries to one. Run
+`20260721T185810Z-fable-gata-source-judge-screen-777e18cd` returned nine valid
+labels but one specific prompt again exhausted its allowance without visible
+output. It cost $0.76075. No Fable choice text or candidate-quality comparison
+was inspected before the second correction.
+
+The 9/10 run is also excluded in full. Because the runner correctly refuses to
+resume when a trial cap changes, the final clean design regenerates all ten
+calls under a uniform 1,024-token ceiling and still permits only one attempt.
+This ceiling bounds occasional hidden reasoning but does not alter prompt
+content; every reconstructed prompt hash remains identical to the Luna parent.
