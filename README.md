@@ -163,6 +163,9 @@ objects directly while reusing `ExperimentContext` selections.
   one-arm frozen extension: it validates 40 new Luna calls against immutable
   comparators and applies separate quality-superiority and economical-
   noninferiority decision rules.
+- [`low-resource-panel-luna-cardinality`](benchmarks/low-resource-panel-luna-cardinality)
+  tests Luna contemporaneously at 10, 15, and 20 nested gold examples on the
+  same 24 multilingual evaluation verses.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -207,6 +210,12 @@ claims until executed on a frozen target language, model, and held-out set.
   noninferiority screen against Terra. Its smoke, 40-call run, and seven-model
   analysis are preserved under
   [`benchmark_results/low-resource-panel-luna`](benchmark_results/low-resource-panel-luna).
+- [`low-resource-panel-luna-cardinality`](benchmarks/low-resource-panel-luna-cardinality)
+  reruns Luna at 10, 15, and 20 examples. Twenty improved over ten by +3.46
+  chrF++ `[+0.31, +6.45]`, but neither five-example adjacent step resolved, so
+  the frozen conservative policy retains ten pending confirmation. Its smoke,
+  72-call full run, and language-clustered analysis are preserved under
+  [`benchmark_results/low-resource-panel-luna-cardinality`](benchmark_results/low-resource-panel-luna-cardinality).
 
 ### Low-resource multilingual screen
 
@@ -230,6 +239,22 @@ For Fable, moving from zero to three examples improved chrF++ by +8.80
 reinforcing that economical context count is model-specific. The complete Luna
 design, exact run evidence, and limitations are in the
 [`Luna research record`](benchmarks/low-resource-panel-luna/research.md).
+
+### Luna beyond ten examples
+
+![GPT-5.6 Luna quality and paired effects with 10, 15, and 20 gold examples](docs/luna-cardinality.svg)
+
+On the same 24 verses, Luna averaged 34.87 chrF++ at ten examples, 35.51 at
+fifteen, and 38.33 at twenty. The total 20−10 effect was +3.46
+`[+0.31, +6.45]`, providing positive evidence that Luna benefits from twenty
+examples. However, 15−10 was +0.64 `[-1.95, +3.13]` and 20−15 was +2.82
+`[-1.07, +6.62]`; neither adjacent comparison resolved after Holm adjustment.
+
+Accordingly, the predeclared conservative default remains ten, while twenty is
+the quality-first candidate for a fresh-language confirmation. Twenty nearly
+doubled mean prompt tokens (3,035 vs 1,557), but cost only $0.0234 more than ten
+for the 24 calls in this run. The exact result and claim boundary are in the
+[`cardinality research record`](benchmarks/low-resource-panel-luna-cardinality/research.md).
 
 ## Run artifacts
 

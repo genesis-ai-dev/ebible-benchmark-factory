@@ -195,18 +195,37 @@ class BenchmarkRunner:
                 continue
             effects[arm] = {}
             for metric in ("chrf", "bleu", "ter", "capped_word_edits"):
-                effects[arm][metric] = paired_effect(
-                    rows,
-                    arm,
-                    baseline_arm,
-                    metric,
-                    samples=self.bootstrap_samples,
-                    seed=seed,
-                    practical_margin=self.practical_margin,
-                )
+                try:
+                    effects[arm][metric] = paired_effect(
+                        rows,
+                        arm,
+                        baseline_arm,
+                        metric,
+                        samples=self.bootstrap_samples,
+                        seed=seed,
+                        practical_margin=self.practical_margin,
+                    )
+                except ValueError as exc:
+                    if str(exc) != "At least two paired differences are required":
+                        raise
+                    common_units = set(
+                        row["unit_id"] for row in by_arm[arm]
+                    ).intersection(row["unit_id"] for row in by_arm[baseline_arm])
+                    effects[arm][metric] = {
+                        "treatment": arm,
+                        "baseline": baseline_arm,
+                        "metric": metric,
+                        "estimand": (
+                            f"mean paired {metric} difference, treatment minus baseline"
+                        ),
+                        "status": "inference_unavailable",
+                        "reason": str(exc),
+                        "n": len(common_units),
+                    }
         primary_p = {
             arm: result[primary_metric]["bootstrap_two_sided_p"]
             for arm, result in effects.items()
+            if "bootstrap_two_sided_p" in result[primary_metric]
         }
         adjusted = holm_adjust(primary_p)
         for arm, value in adjusted.items():
@@ -249,11 +268,17 @@ class BenchmarkRunner:
         lines.extend(["", "## Paired effects", ""])
         for arm, metrics in summary["paired_effects_vs_baseline"].items():
             effect = metrics[primary]
-            lines.append(
-                f"- `{arm}` minus `{baseline}`: {effect['mean_difference']:+.2f} {primary}, "
-                f"95% bootstrap CI `[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]`, "
-                f"n={effect['n']}."
-            )
+            if effect.get("status") == "inference_unavailable":
+                lines.append(
+                    f"- `{arm}` minus `{baseline}`: inference unavailable with "
+                    f"n={effect['n']} paired unit; at least two are required."
+                )
+            else:
+                lines.append(
+                    f"- `{arm}` minus `{baseline}`: {effect['mean_difference']:+.2f} {primary}, "
+                    f"95% bootstrap CI `[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]`, "
+                    f"n={effect['n']}."
+                )
         lines.extend(
             [
                 "",

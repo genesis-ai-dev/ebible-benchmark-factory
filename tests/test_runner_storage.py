@@ -301,6 +301,48 @@ class RunnerStorageTests(unittest.TestCase):
             self.assertEqual(len(store.trials()), 4)
             self.assertEqual(store.registry.list()[0]["status"], "complete")
 
+    def test_single_pair_smoke_summary_marks_inference_unavailable(self):
+        trials = [
+            replace(
+                self._trial(),
+                trial_id=f"{arm}|0",
+                arm=arm,
+            )
+            for arm in ("baseline", "treatment")
+        ]
+
+        with tempfile.TemporaryDirectory() as temporary:
+            store = RunStore.create(
+                temporary,
+                "single-pair-smoke",
+                "1" * 64,
+                {
+                    "plan": {
+                        "name": "single-pair-smoke",
+                        "primary_metric": "chrf",
+                        "execution": {"model": "fake/model"},
+                    }
+                },
+            )
+            runner = BenchmarkRunner(
+                FunctionProvider(
+                    lambda messages, model: "<translation>translation</translation>"
+                ),
+                store,
+                bootstrap_samples=100,
+            )
+            rows = runner.run(trials, seed=1)
+            summary = runner.summarize(
+                rows, baseline_arm="baseline", primary_metric="chrf", seed=1
+            )
+            effect = summary["paired_effects_vs_baseline"]["treatment"]["chrf"]
+
+            self.assertEqual(effect["status"], "inference_unavailable")
+            self.assertEqual(effect["n"], 1)
+            self.assertNotIn("holm_adjusted_p", effect)
+            report = runner.report(summary, "Smoke?", "Check the plumbing")
+            self.assertIn("inference unavailable", report)
+
 
 if __name__ == "__main__":
     unittest.main()

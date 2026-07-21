@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+  <title id="title">GPT-5.6 Luna translation quality with 10, 15, and 20 gold examples</title>
+  <desc id="description">Two-panel chart across eight low-resource languages. Mean chrF++ was 34.87 with 10 examples, 35.51 with 15, and 38.33 with 20. The language-weighted paired effect was 0.64 for 15 minus 10 with interval negative 1.95 to 3.13, 2.82 for 20 minus 15 with interval negative 1.07 to 6.62, and 3.46 for 20 minus 10 with interval 0.31 to 6.45.</desc>
+  <style>
+    .background { fill: #ffffff; }
+    .axis, .grid, .divider, .zero, .interval { stroke: #d0d7de; }
+    .axis { stroke-width: 1.5; }
+    .grid, .divider { stroke-width: 1; }
+    .zero { stroke-width: 2; }
+    .interval { stroke-width: 4; stroke-linecap: round; }
+    .title, .subtitle, .panel-title, .label, .tick, .value, .note {
+      fill: #24292f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .title { font-size: 24px; font-weight: 500; }
+    .subtitle, .note { fill: #57606a; font-size: 13px; }
+    .panel-title { font-size: 17px; font-weight: 500; }
+    .label, .value { font-size: 14px; font-weight: 500; }
+    .tick { fill: #57606a; font-size: 12px; }
+    .luna-line { fill: none; stroke: #bf3989; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .luna-point { fill: #ffffff; stroke: #bf3989; stroke-width: 4; }
+    .effect-point { fill: #bf3989; stroke: #bf3989; stroke-width: 2; }
+    .adjacent-point { fill: #ffffff; stroke: #bf3989; stroke-width: 3; }
+    .positive-interval { stroke: #bf3989; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0d1117; }
+      .axis, .grid, .divider, .interval { stroke: #30363d; }
+      .zero { stroke: #8c959f; }
+      .title, .panel-title, .label, .value { fill: #f0f6fc; }
+      .subtitle, .tick, .note { fill: #8c959f; }
+      .luna-line, .positive-interval { stroke: #f778ba; }
+      .luna-point, .adjacent-point { fill: #0d1117; stroke: #f778ba; }
+      .effect-point { fill: #f778ba; stroke: #f778ba; }
+    }
+  </style>
+
+  <rect class="background" width="1200" height="650" rx="10" />
+  <text class="title" x="56" y="42">Does Luna benefit beyond 10 examples?</text>
+  <text class="subtitle" x="56" y="67">24 paired verses · 8 low-resource languages · nested, approved gold examples · reasoning off</text>
+  <line class="divider" x1="604" y1="96" x2="604" y2="535" />
+
+  <g aria-label="Mean translation quality by example count">
+    <text class="panel-title" x="56" y="116">A · Mean translation quality</text>
+
+    <g aria-hidden="true">
+      <line class="grid" x1="120" y1="430" x2="540" y2="430" />
+      <line class="grid" x1="120" y1="360" x2="540" y2="360" />
+      <line class="grid" x1="120" y1="290" x2="540" y2="290" />
+      <line class="grid" x1="120" y1="220" x2="540" y2="220" />
+      <line class="grid" x1="120" y1="150" x2="540" y2="150" />
+    </g>
+    <line class="axis" x1="120" y1="150" x2="120" y2="430" />
+    <line class="axis" x1="120" y1="430" x2="540" y2="430" />
+
+    <g class="tick" text-anchor="end" aria-hidden="true">
+      <text x="108" y="434">32</text>
+      <text x="108" y="364">34</text>
+      <text x="108" y="294">36</text>
+      <text x="108" y="224">38</text>
+      <text x="108" y="154">40</text>
+    </g>
+    <g class="tick" text-anchor="middle" aria-hidden="true">
+      <text x="150" y="454">10</text>
+      <text x="330" y="454">15</text>
+      <text x="510" y="454">20</text>
+    </g>
+
+    <path class="luna-line" d="M 150 329.62 L 330 307.11 L 510 208.49" />
+    <circle class="luna-point" cx="150" cy="329.62" r="7" />
+    <circle class="luna-point" cx="330" cy="307.11" r="7" />
+    <circle class="luna-point" cx="510" cy="208.49" r="7" />
+
+    <text class="value" x="150" y="308" text-anchor="middle">34.87</text>
+    <text class="value" x="330" y="285" text-anchor="middle">35.51</text>
+    <text class="value" x="510" y="186" text-anchor="middle">38.33</text>
+
+    <text class="note" x="150" y="482" text-anchor="middle">1,557 prompt tokens</text>
+    <text class="note" x="330" y="482" text-anchor="middle">2,280 prompt tokens</text>
+    <text class="note" x="510" y="482" text-anchor="middle">3,035 prompt tokens</text>
+    <text class="note" x="150" y="504" text-anchor="middle">$0.0529 / 24 calls</text>
+    <text class="note" x="330" y="504" text-anchor="middle">$0.0665 / 24 calls</text>
+    <text class="note" x="510" y="504" text-anchor="middle">$0.0763 / 24 calls</text>
+    <text class="note" x="330" y="529" text-anchor="middle">Retrieved gold examples</text>
+    <text class="note" transform="translate(68 290) rotate(-90)" text-anchor="middle">Equal-language-weighted chrF++</text>
+  </g>
+
+  <g aria-label="Language-weighted paired effects with 95 percent intervals">
+    <text class="panel-title" x="642" y="116">B · Paired chrF++ effects</text>
+    <line class="zero" x1="822" y1="142" x2="822" y2="405" />
+
+    <g aria-hidden="true">
+      <line class="grid" x1="734" y1="392" x2="734" y2="405" />
+      <line class="grid" x1="822" y1="392" x2="822" y2="405" />
+      <line class="grid" x1="910" y1="392" x2="910" y2="405" />
+      <line class="grid" x1="998" y1="392" x2="998" y2="405" />
+      <line class="grid" x1="1086" y1="392" x2="1086" y2="405" />
+    </g>
+
+    <text class="label" x="650" y="163">15 − 10</text>
+    <text class="note" x="650" y="184">+0.64 [−1.95, +3.13]</text>
+    <line class="interval" x1="736.2" y1="208" x2="959.7" y2="208" />
+    <circle class="adjacent-point" cx="850.2" cy="208" r="7" />
+
+    <text class="label" x="650" y="248">20 − 15</text>
+    <text class="note" x="650" y="269">+2.82 [−1.07, +6.62]</text>
+    <line class="interval" x1="774.9" y1="293" x2="1113.3" y2="293" />
+    <circle class="adjacent-point" cx="946.1" cy="293" r="7" />
+
+    <text class="label" x="650" y="333">20 − 10</text>
+    <text class="note" x="650" y="354">+3.46 [+0.31, +6.45]</text>
+    <line class="interval positive-interval" x1="835.6" y1="378" x2="1105.8" y2="378" />
+    <circle class="effect-point" cx="974.2" cy="378" r="7" />
+
+    <line class="axis" x1="690" y1="405" x2="1130" y2="405" />
+    <g class="tick" text-anchor="middle" aria-hidden="true">
+      <text x="734" y="426">−2</text>
+      <text x="822" y="426">0</text>
+      <text x="910" y="426">+2</text>
+      <text x="998" y="426">+4</text>
+      <text x="1086" y="426">+6</text>
+    </g>
+    <text class="note" x="910" y="454" text-anchor="middle">Treatment minus comparison · 95% hierarchical bootstrap interval</text>
+    <text class="note" x="910" y="480" text-anchor="middle">Adjacent contrasts are the Holm-adjusted primary family; neither resolved.</text>
+    <text class="note" x="910" y="504" text-anchor="middle">The predeclared secondary 20−10 contrast stayed entirely above zero.</text>
+  </g>
+
+  <text class="note" x="600" y="578" text-anchor="middle">All 72 calls used exact openai/gpt-5.6-luna on Azure with zero reasoning tokens and no unusable outputs.</text>
+  <text class="note" x="600" y="604" text-anchor="middle">Observed curve favors 20 over 10, but the eight-language sample does not resolve where the gain begins.</text>
+</svg>

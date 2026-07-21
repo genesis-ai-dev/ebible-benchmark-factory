@@ -1,0 +1,172 @@
+{
+  "baseline_arm": "k10",
+  "primary_metric": "chrf",
+  "conditions": {
+    "k10": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 44.93074514620583,
+      "mean_sentence_bleu": 6.022428768790014,
+      "mean_sentence_ter": 79.16666666666666,
+      "mean_word_edits": 66.0,
+      "mean_capped_word_edits": 66.0,
+      "corpus_metrics": {
+        "chrf": 44.93074514620583,
+        "bleu": 6.022428768790014,
+        "ter": 79.16666666666666
+      },
+      "mean_prompt_tokens": 2537.0,
+      "mean_completion_tokens": 321.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.004463,
+      "provider_counts": {
+        "Azure": 1
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 1
+      }
+    },
+    "k15": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 47.834062483929515,
+      "mean_sentence_bleu": 6.250381527944883,
+      "mean_sentence_ter": 79.16666666666666,
+      "mean_word_edits": 62.0,
+      "mean_capped_word_edits": 62.0,
+      "corpus_metrics": {
+        "chrf": 47.834062483929515,
+        "bleu": 6.250381527944883,
+        "ter": 79.16666666666666
+      },
+      "mean_prompt_tokens": 3877.0,
+      "mean_completion_tokens": 324.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.005821,
+      "provider_counts": {
+        "Azure": 1
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 1
+      }
+    },
+    "k20": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 47.61601533962232,
+      "mean_sentence_bleu": 6.376715693797412,
+      "mean_sentence_ter": 75.0,
+      "mean_word_edits": 63.0,
+      "mean_capped_word_edits": 63.0,
+      "corpus_metrics": {
+        "chrf": 47.61601533962232,
+        "bleu": 6.376715693797412,
+        "ter": 75.0
+      },
+      "mean_prompt_tokens": 5238.0,
+      "mean_completion_tokens": 336.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.007254,
+      "provider_counts": {
+        "Azure": 1
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 1
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "k15": {
+      "chrf": {
+        "treatment": "k15",
+        "baseline": "k10",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "bleu": {
+        "treatment": "k15",
+        "baseline": "k10",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "ter": {
+        "treatment": "k15",
+        "baseline": "k10",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "capped_word_edits": {
+        "treatment": "k15",
+        "baseline": "k10",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      }
+    },
+    "k20": {
+      "chrf": {
+        "treatment": "k20",
+        "baseline": "k10",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "bleu": {
+        "treatment": "k20",
+        "baseline": "k10",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "ter": {
+        "treatment": "k20",
+        "baseline": "k10",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "capped_word_edits": {
+        "treatment": "k20",
+        "baseline": "k10",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}
