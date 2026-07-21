@@ -1,0 +1,77 @@
+schema_version: 1
+name: fable-gata-source-judge-screen
+question: "Can Fable select better outputs from the exact frozen Gata' candidate sets that Luna could not judge reliably?"
+decision: "Determine whether source-grounded candidate adjudication remains promising when selection uses a stronger model."
+hypothesis: "Fable can use the English source and approved Gata' examples to distinguish candidate adequacy better than Luna self-adjudication."
+baseline_arm: fable_source_grounded_judge
+primary_metric: chrf
+practical_effect_chrf: 0.75
+
+extension_parent:
+  run_id: 20260721T185207Z-luna-gata-source-judge-confirmation-4f8a549b
+  relationship: "Single-arm, model-only extension over the exact frozen Luna judge prompts."
+
+prompt_parent:
+  run_id: 20260721T185207Z-luna-gata-source-judge-confirmation-4f8a549b
+  trials_file: ../../benchmark_results/20260721T185207Z-luna-gata-source-judge-confirmation-4f8a549b/trials.jsonl
+  trials_sha256: 65fd5686e2e1bdd490c8832d9e69f341f0f2dfeabb39bb3a33ef6b2d2bf18e48
+  relationship: "Messages, source, candidates, A/B/C order, and output contract are byte-identical; only requested model and minimum reasoning effort change."
+  gold_outcomes_inspected_before_model_choice: true
+
+candidate_parent:
+  run_id: 20260721T184703Z-luna-gata-source-judge-confirmation-candidates-b237fa4e
+  trials_file: ../../benchmark_results/20260721T184703Z-luna-gata-source-judge-confirmation-candidates-b237fa4e/trials.jsonl
+  trials_sha256: 8b712ef34dd00b899c20ad0c8ac639d304cb05376d6277bcdba6b4c77ad0b403
+  reported_cost_usd: 0.1043874
+
+format_recovery:
+  file: ../luna-gata-source-judge-confirmation-candidates/data/format_recovery.json
+  sha256: a42dc58686c3544fb4e1e9fb31bca3f26464b8293d11fdb21893dc646e214b50
+  recovered_candidates: 1
+  gold_reference_used: false
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: ../luna-gata-source-judge-confirmation-candidates/data/evaluation_indices.json
+  seed: 20260803
+  history_length: 0
+  minimum_source_words: 6
+
+adjudication:
+  candidate_count: 3
+  candidate_order: inherited_exactly_from_frozen_luna_judge
+  evidence: inherited_same_20_approved_examples_plus_english_source_plus_candidates
+  rubric: inherited_byte_identical_source_grounded_rubric
+  output_contract: one_A_B_or_C_choice_only
+  gold_reference_used: false
+  edits_allowed: false
+
+execution:
+  model: anthropic/claude-fable-5
+  reasoning_effort: low
+  temperature: null
+  max_tokens: 32
+  workers: 10
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: Fable-selected sentence chrF minus within-unit mean chrF of the same three exchangeable Luna candidates
+  secondary_estimands: Fable minus candidate one, Luna judge comparison, positive units, oracle matches, longest matches, MBR matches, cost, manual review
+  interpretation: exploratory post-hoc stronger-judge screen; a positive result requires fresh outcome-blind confirmation
+  promising_rule: "Promising if the primary mean is at least +0.75 chrF, its 95% unit-bootstrap interval is entirely positive, at least 7 of 10 units improve, longest matches do not exceed 6 of 10, and manual review finds no obvious repetitive or major semantic regression among selected outputs."
+
+cost_control:
+  planned_api_calls: 10
+  frozen_parent_prompt_tokens: 44255
+  estimated_judge_cost_usd: 0.47
+  conservative_stop_and_review_usd: 0.65
+  candidate_generation_cost_usd: 0.1043874
