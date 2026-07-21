@@ -1,0 +1,126 @@
+{
+  "selection_status": "frozen before any reasoning-effort call",
+  "selection_seed": 20260822,
+  "policy": "Deterministic random three-per-NT-stratum Gata' sample, excluding approved and every prior or historical evaluation row and normalized source duplicate; selection reads no held-out target.",
+  "allocation": {
+    "gospels": 3,
+    "acts": 3,
+    "pauline": 3,
+    "general_epistles": 3,
+    "revelation": 3
+  },
+  "eligible_candidate_counts": {
+    "gospels": 2796,
+    "acts": 622,
+    "pauline": 1493,
+    "general_epistles": 498,
+    "revelation": 187
+  },
+  "rows": [
+    {
+      "target_index": 25598,
+      "genre": "gospels",
+      "reference": "LUK 13:12",
+      "source_words": 17,
+      "source_text": "When Jesus saw her, he called to her and said, “Woman, you are freed from your weakness.”"
+    },
+    {
+      "target_index": 23942,
+      "genre": "gospels",
+      "reference": "MAT 22:2",
+      "source_words": 17,
+      "source_text": "“The kingdom of heaven is like a certain king who prepared a marriage feast for his son."
+    },
+    {
+      "target_index": 26638,
+      "genre": "gospels",
+      "reference": "JHN 11:47",
+      "source_words": 22,
+      "source_text": "Then the chief priests and the Pharisees gathered the council together and said, “What will we do? This man does many signs."
+    },
+    {
+      "target_index": 27521,
+      "genre": "acts",
+      "reference": "ACT 15:11",
+      "source_words": 19,
+      "source_text": "But we believe that we shall be saved through the grace of the Lord Jesus, just as they were.”"
+    },
+    {
+      "target_index": 27653,
+      "genre": "acts",
+      "reference": "ACT 18:28",
+      "source_words": 17,
+      "source_text": "Apollos powerfully refuted the Jews in public debate, showing by the scriptures that Jesus is the Christ."
+    },
+    {
+      "target_index": 27815,
+      "genre": "acts",
+      "reference": "ACT 23:14",
+      "source_words": 27,
+      "source_text": "They went to the chief priests and the elders and said, “We have put ourselves under a great curse, to eat nothing until we have killed Paul."
+    },
+    {
+      "target_index": 28431,
+      "genre": "pauline",
+      "reference": "1CO 1:1",
+      "source_words": 18,
+      "source_text": "Paul, called by Christ Jesus to be an apostle by the will of God, and Sosthenes our brother,"
+    },
+    {
+      "target_index": 28681,
+      "genre": "pauline",
+      "reference": "1CO 11:14",
+      "source_words": 20,
+      "source_text": "Does not even nature itself teach you that if a man has long hair, it is a disgrace for him?"
+    },
+    {
+      "target_index": 28586,
+      "genre": "pauline",
+      "reference": "1CO 7:32",
+      "source_words": 24,
+      "source_text": "I would like you to be free from worries. The unmarried man is concerned about the things of the Lord, how to please him."
+    },
+    {
+      "target_index": 30587,
+      "genre": "general_epistles",
+      "reference": "2PE 2:21",
+      "source_words": 28,
+      "source_text": "It would have been better for them not to know the way of righteousness than to know it and turn away from the holy commandment delivered to them."
+    },
+    {
+      "target_index": 30428,
+      "genre": "general_epistles",
+      "reference": "JAS 5:8",
+      "source_words": 14,
+      "source_text": "You, too, be patient. Make your hearts strong, because the Lord's coming is near."
+    },
+    {
+      "target_index": 30065,
+      "genre": "general_epistles",
+      "reference": "HEB 3:4",
+      "source_words": 15,
+      "source_text": "For every house is built by someone, but the one who built everything is God."
+    },
+    {
+      "target_index": 31136,
+      "genre": "revelation",
+      "reference": "REV 21:15",
+      "source_words": 22,
+      "source_text": "The one who spoke with me had a measuring rod made of gold to measure the city, its gates, and its wall."
+    },
+    {
+      "target_index": 30989,
+      "genre": "revelation",
+      "reference": "REV 13:13",
+      "source_words": 19,
+      "source_text": "It performed mighty miracles. It even made fire come down on the earth from heaven in front of people."
+    },
+    {
+      "target_index": 30896,
+      "genre": "revelation",
+      "reference": "REV 8:2",
+      "source_words": 17,
+      "source_text": "Then I saw the seven angels who stand before God, and seven trumpets were given to them."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+schema_version: 1
+name: luna-gata-reasoning-effort
+question: "Does low hidden reasoning improve Luna's Gata' translation relative to reasoning disabled?"
+decision: "Decide whether reasoning effort is a promising non-example translation aid worth a larger multilingual confirmation."
+hypothesis: "A small hidden reasoning budget helps Luna plan semantic roles and target phrasing without adding prompt context."
+baseline_arm: reasoning_none
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_history:
+  prior_context_result: "Target hints, selectors, bridge languages, source windows, PEV, and a PEV applicability gate all failed fresh confirmation."
+  relationship: "Entirely fresh outcome-blind units and a new causal axis; prompt bytes are identical across arms."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+sampling:
+  sample_size: 15
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260822
+  history_length: 0
+  minimum_source_words: 5
+  maximum_source_words: 30
+  allocation: three_each_gospels_acts_pauline_general_revelation
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: 36e4095710ad8a5fbea601179afd934e70f24d0d69e9d8cdd698ca61c9f1bf75
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: 2321238b6f93a4ed6bce7c76971f8d86e877cd6b16f9a5854c05f993b9039e15
+  provenance:
+    file: data/provenance.json
+    sha256: b575e21b81c942da0693743436270af5d2c62ae41fb7112b1483531cdd286951
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  treatment_reasoning_effort: low
+  temperature: null
+  max_tokens: 768
+  workers: 30
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: low reasoning minus reasoning disabled, paired sentence chrF
+  secondary_estimands: TER, positive units, reported reasoning tokens, script purity, completion tokens, cost, manual adequacy
+  interpretation: "Fresh single-language mechanism screen; a pass requires a larger fresh multilingual confirmation."
+  promising_rule: "Promising only if low reasoning gains at least +1.0 mean chrF, improves at least 10 of 15 units, mean TER does not worsen, at least 12 low-reasoning calls report reasoning tokens, treatment foreign-script units do not exceed baseline, and manual review finds no major semantic regression."
+
+cost_control:
+  planned_api_calls: 30
+  estimated_cost_usd: 0.14
+  conservative_stop_and_review_usd: 0.30
