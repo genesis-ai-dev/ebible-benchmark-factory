@@ -1,0 +1,88 @@
+schema_version: 1
+name: luna-gata-masked-contrast
+question: "Do source-only masked contrast pairs improve Luna's Gata' translations beyond the same number of ordinary gold examples?"
+decision: "Decide whether masked contrast retrieval merits a fresh cross-language confirmation as a language-agnostic terminology aid."
+hypothesis: "Three matched WITH/WITHOUT focus pairs help Luna infer target realizations more reliably than six additional ordinary retrieved examples."
+baseline_arm: gold_26
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+languages:
+  source: English
+  target: "Gata' (ISO gaq, Odia script)"
+  family: Austroasiatic
+  resource_tier: sparse
+
+sampling:
+  sample_size: 10
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260806
+  history_length: 0
+  minimum_source_words: 6
+  maximum_source_words: 35
+  genre_allocation: two_each_gospels_acts_pauline_general_epistles_revelation
+  applicability_gate: at_least_three_masked_contrast_pairs_under_frozen_source_only_thresholds
+
+retrieval:
+  strategy: branching
+  baseline_examples: 20
+  equal_count_control_examples: 26
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+masked_contrast:
+  pairs: 3
+  parallel_rows_added: 6
+  maximum_phrase_words: 3
+  minimum_document_frequency: 2
+  maximum_document_fraction: 0.20
+  maximum_baseline_coverage: 2
+  minimum_score: 0.09
+  selection_uses_target_text: false
+  comparison: "20 ordinary examples plus 6 contrast rows versus 26 ordinary examples"
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: b8624763d7e3392427d3c0e8d1220cc28387eddc6b7d71c49c57dd16c8f1ca08
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: 0965957605faaf34a46c127e9508125160d8cfb4829ce11a403dfafb04882b74
+  evidence_manifest:
+    file: data/evidence_manifest.json
+    sha256: daa23c432e0b6cd69f896086731455a703513a425b001451fa49df8081081ee4
+  provenance:
+    file: data/provenance.json
+    sha256: 09efb8682b0438ba84a8ca75d459b83ca6d54172cc5c9ecb28076fcfdfb2a198
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 30
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: paired sentence chrF difference, masked contrast 20 plus 6 minus ordinary gold 26
+  secondary_estimands: masked contrast minus gold 20, gold 26 minus gold 20, TER, positive units, prompt tokens, cost, manual adequacy
+  interpretation: source-only-selected, applicability-gated, single-language mechanism screen
+  promising_rule: "Promising if masked contrast exceeds gold 26 by at least +1.0 mean chrF, improves at least 7 of 10 units, does not worsen mean TER, and manual review finds no more major semantic regressions than the equal-count control. A positive result requires fresh cross-language confirmation."
+
+cost_control:
+  planned_api_calls: 30
+  estimated_cost_usd: 0.16
+  conservative_stop_and_review_usd: 0.28

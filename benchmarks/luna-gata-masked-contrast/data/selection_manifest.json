@@ -1,0 +1,101 @@
+{
+  "selection_status": "frozen before any masked-contrast translation call",
+  "selection_seed": 20260806,
+  "policy": "Source-only deterministic stratified sample from valid Gata' rows; exclude the 600 approved rows, every prior repository evaluation row and normalized source duplicate; require 6-35 English lexical tokens and exactly three evidence pairs under the frozen source-only gate.",
+  "allocation": {
+    "gospels": 2,
+    "acts": 2,
+    "pauline": 2,
+    "general_epistles": 2,
+    "revelation": 2
+  },
+  "eligible_candidates_checked": {
+    "gospels": 10,
+    "acts": 4,
+    "pauline": 8,
+    "general_epistles": 12,
+    "revelation": 4
+  },
+  "rows": [
+    {
+      "target_index": 23405,
+      "genre": "gospels",
+      "reference": "MAT 7:21",
+      "source_words": 29,
+      "source_text": "Not everyone who says to me, 'Lord, Lord,' will enter into the kingdom of heaven, but only those who do the will of my Father who is in heaven.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 26163,
+      "genre": "gospels",
+      "reference": "JHN 1:51",
+      "source_words": 28,
+      "source_text": "Then he said, “Truly, truly, I say to you, you will see the heavens opened, and the angels of God ascending and descending upon the Son of Man.”",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 27072,
+      "genre": "acts",
+      "reference": "ACT 3:8",
+      "source_words": 25,
+      "source_text": "Leaping up, the lame man stood and began to walk; and he entered with Peter and John into the temple, walking, leaping, and praising God.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 27735,
+      "genre": "acts",
+      "reference": "ACT 21:4",
+      "source_words": 22,
+      "source_text": "After we found the disciples, we stayed there seven days. Through the Spirit they kept urging Paul not to go to Jerusalem.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 28743,
+      "genre": "pauline",
+      "reference": "1CO 13:11",
+      "source_words": 30,
+      "source_text": "When I was a child, I spoke like a child, I thought like a child, I reasoned like a child. When I became an adult, I put away childish things.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 28388,
+      "genre": "pauline",
+      "reference": "ROM 15:18",
+      "source_words": 30,
+      "source_text": "For I will not dare to speak of anything except what Christ has accomplished through me for the obedience of the Gentiles. These are things done by word and action,",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 30607,
+      "genre": "general_epistles",
+      "reference": "1JN 1:1",
+      "source_words": 34,
+      "source_text": "That which was from the beginning—which we have heard, which we have seen with our eyes, which we have looked at, and our hands have touched—it is about the Word of life.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 30708,
+      "genre": "general_epistles",
+      "reference": "1JN 5:18",
+      "source_words": 29,
+      "source_text": "We know that whoever is born from God does not sin. But the one who was born from God keeps him safe, and the evil one cannot harm him.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 30995,
+      "genre": "revelation",
+      "reference": "REV 14:1",
+      "source_words": 25,
+      "source_text": "I looked and saw the Lamb standing on Mount Zion. With him were 144,000 who had his name and his Father's name written on their foreheads.",
+      "evidence_count": 3
+    },
+    {
+      "target_index": 30997,
+      "genre": "revelation",
+      "reference": "REV 14:3",
+      "source_words": 33,
+      "source_text": "They sang a new song before the throne and before the four living creatures and the elders. No one could learn the song except for the 144,000 who had been bought from the earth.",
+      "evidence_count": 3
+    }
+  ]
+}

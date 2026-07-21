@@ -1,0 +1,586 @@
+{
+  "selection_uses_target_text": false,
+  "method": "masked source phrase, closest positive context, closest source-only negative context",
+  "rows": [
+    {
+      "target_index": 23405,
+      "reference": "MAT 7:21",
+      "baseline_indices": [
+        29944,
+        23321,
+        28833,
+        23757,
+        23324,
+        23847,
+        24069,
+        30354,
+        28736,
+        26370,
+        27038,
+        24679,
+        23841,
+        26750,
+        30620,
+        26192,
+        29991,
+        24030,
+        27984,
+        23492
+      ],
+      "evidence": [
+        {
+          "focus": "father",
+          "positive_index": 26757,
+          "negative_index": 31128,
+          "baseline_coverage": 2,
+          "source_document_frequency": 31,
+          "query_positive_similarity": 0.2857392076520966,
+          "positive_negative_similarity": 0.3132447791185057,
+          "score": 0.20897208927761793
+        },
+        {
+          "focus": "says",
+          "positive_index": 28662,
+          "negative_index": 29456,
+          "baseline_coverage": 2,
+          "source_document_frequency": 5,
+          "query_positive_similarity": 0.14561820282888902,
+          "positive_negative_similarity": 0.328600043913248,
+          "score": 0.19674754300625075
+        },
+        {
+          "focus": "kingdom of heaven",
+          "positive_index": 23844,
+          "negative_index": 29684,
+          "baseline_coverage": 2,
+          "source_document_frequency": 7,
+          "query_positive_similarity": 0.13198424347803497,
+          "positive_negative_similarity": 0.2187289093384603,
+          "score": 0.1962746202070477
+        }
+      ]
+    },
+    {
+      "target_index": 26163,
+      "reference": "JHN 1:51",
+      "baseline_indices": [
+        23858,
+        24606,
+        27451,
+        27826,
+        24293,
+        26547,
+        27520,
+        30869,
+        27939,
+        23218,
+        23238,
+        24607,
+        23767,
+        30600,
+        30898,
+        30958,
+        29795,
+        30875,
+        23267,
+        23270
+      ],
+      "evidence": [
+        {
+          "focus": "truly truly",
+          "positive_index": 26814,
+          "negative_index": 31128,
+          "baseline_coverage": 0,
+          "source_document_frequency": 2,
+          "query_positive_similarity": 0.18887643985578206,
+          "positive_negative_similarity": 0.2649280805144792,
+          "score": 0.8278813756932618
+        },
+        {
+          "focus": "truly i say",
+          "positive_index": 23508,
+          "negative_index": 24186,
+          "baseline_coverage": 2,
+          "source_document_frequency": 10,
+          "query_positive_similarity": 0.22073968409711428,
+          "positive_negative_similarity": 0.25589988084851845,
+          "score": 0.3222793573494161
+        },
+        {
+          "focus": "angels",
+          "positive_index": 24117,
+          "negative_index": 24110,
+          "baseline_coverage": 2,
+          "source_document_frequency": 6,
+          "query_positive_similarity": 0.13807000263098493,
+          "positive_negative_similarity": 0.2861678811532962,
+          "score": 0.16709750431666062
+        }
+      ]
+    },
+    {
+      "target_index": 27072,
+      "reference": "ACT 3:8",
+      "baseline_indices": [
+        24608,
+        24337,
+        26572,
+        24639,
+        24933,
+        24912,
+        23732,
+        23718,
+        26406,
+        30676,
+        26496,
+        23218,
+        23238,
+        23267,
+        26647,
+        24302,
+        31143,
+        27092,
+        30717,
+        24383
+      ],
+      "evidence": [
+        {
+          "focus": "peter and john",
+          "positive_index": 27108,
+          "negative_index": 27375,
+          "baseline_coverage": 1,
+          "source_document_frequency": 2,
+          "query_positive_similarity": 0.0356474058240982,
+          "positive_negative_similarity": 0.1978462574447813,
+          "score": 0.17933469185626108
+        },
+        {
+          "focus": "entered",
+          "positive_index": 26902,
+          "negative_index": 27836,
+          "baseline_coverage": 1,
+          "source_document_frequency": 2,
+          "query_positive_similarity": 0.07317038416524169,
+          "positive_negative_similarity": 0.1851212225018228,
+          "score": 0.1555294092217921
+        },
+        {
+          "focus": "began",
+          "positive_index": 24482,
+          "negative_index": 30943,
+          "baseline_coverage": 1,
+          "source_document_frequency": 5,
+          "query_positive_similarity": 0.07597461464085206,
+          "positive_negative_similarity": 0.19124946284509486,
+          "score": 0.14368220095165907
+        }
+      ]
+    },
+    {
+      "target_index": 27735,
+      "reference": "ACT 21:4",
+      "baseline_indices": [
+        26175,
+        27402,
+        27273,
+        24276,
+        27700,
+        26430,
+        27734,
+        24763,
+        28502,
+        27551,
+        24292,
+        27494,
+        29807,
+        31161,
+        23218,
+        30675,
+        29140,
+        26210,
+        23965,
+        27644
+      ],
+      "evidence": [
+        {
+          "focus": "spirit",
+          "positive_index": 29490,
+          "negative_index": 29684,
+          "baseline_coverage": 2,
+          "source_document_frequency": 19,
+          "query_positive_similarity": 0.16937357358375044,
+          "positive_negative_similarity": 0.2740100580082767,
+          "score": 0.14786049415609823
+        },
+        {
+          "focus": "jerusalem",
+          "positive_index": 24689,
+          "negative_index": 23879,
+          "baseline_coverage": 2,
+          "source_document_frequency": 12,
+          "query_positive_similarity": 0.14737571268671848,
+          "positive_negative_similarity": 0.25859911801328445,
+          "score": 0.14292882509302893
+        },
+        {
+          "focus": "kept",
+          "positive_index": 27410,
+          "negative_index": 26122,
+          "baseline_coverage": 1,
+          "source_document_frequency": 4,
+          "query_positive_similarity": 0.03562967266739078,
+          "positive_negative_similarity": 0.1808400459842615,
+          "score": 0.11025520034108269
+        }
+      ]
+    },
+    {
+      "target_index": 28743,
+      "reference": "1CO 13:11",
+      "baseline_indices": [
+        30774,
+        29209,
+        29633,
+        27644,
+        24742,
+        26689,
+        28512,
+        27835,
+        30527,
+        29767,
+        28771,
+        23218,
+        23238,
+        23267,
+        23270,
+        23309,
+        23310,
+        23315,
+        23316,
+        23321
+      ],
+      "evidence": [
+        {
+          "focus": "became",
+          "positive_index": 28629,
+          "negative_index": 29732,
+          "baseline_coverage": 1,
+          "source_document_frequency": 4,
+          "query_positive_similarity": 0.14182963709781432,
+          "positive_negative_similarity": 0.1994892497808961,
+          "score": 0.20964093872987333
+        },
+        {
+          "focus": "away",
+          "positive_index": 31046,
+          "negative_index": 30977,
+          "baseline_coverage": 1,
+          "source_document_frequency": 18,
+          "query_positive_similarity": 0.1146693052912113,
+          "positive_negative_similarity": 0.31674952821095326,
+          "score": 0.1992418158426513
+        },
+        {
+          "focus": "put",
+          "positive_index": 26523,
+          "negative_index": 26216,
+          "baseline_coverage": 1,
+          "source_document_frequency": 11,
+          "query_positive_similarity": 0.08845093065293665,
+          "positive_negative_similarity": 0.18150633856103832,
+          "score": 0.13033590479482665
+        }
+      ]
+    },
+    {
+      "target_index": 28388,
+      "reference": "ROM 15:18",
+      "baseline_indices": [
+        28622,
+        29516,
+        23315,
+        29532,
+        24830,
+        29456,
+        26887,
+        23578,
+        26742,
+        30927,
+        30354,
+        26430,
+        28684,
+        23218,
+        23238,
+        23267,
+        23270,
+        23767,
+        26140,
+        26664
+      ],
+      "evidence": [
+        {
+          "focus": "gentiles",
+          "positive_index": 24689,
+          "negative_index": 31128,
+          "baseline_coverage": 1,
+          "source_document_frequency": 3,
+          "query_positive_similarity": 0.1203241602424819,
+          "positive_negative_similarity": 0.20819144172019358,
+          "score": 0.20412367866742784
+        },
+        {
+          "focus": "word",
+          "positive_index": 29684,
+          "negative_index": 29490,
+          "baseline_coverage": 1,
+          "source_document_frequency": 12,
+          "query_positive_similarity": 0.15034450479139486,
+          "positive_negative_similarity": 0.23205397250433196,
+          "score": 0.2009053724152102
+        },
+        {
+          "focus": "speak",
+          "positive_index": 27108,
+          "negative_index": 27375,
+          "baseline_coverage": 1,
+          "source_document_frequency": 5,
+          "query_positive_similarity": 0.06279454641222601,
+          "positive_negative_similarity": 0.2138619850716102,
+          "score": 0.14324068370473203
+        }
+      ]
+    },
+    {
+      "target_index": 30607,
+      "reference": "1JN 1:1",
+      "baseline_indices": [
+        27110,
+        28512,
+        29684,
+        28595,
+        29655,
+        27835,
+        24464,
+        27714,
+        24551,
+        26487,
+        27930,
+        24533,
+        29506,
+        29587,
+        27000,
+        30366,
+        29768,
+        23218,
+        23238,
+        30613
+      ],
+      "evidence": [
+        {
+          "focus": "beginning",
+          "positive_index": 30717,
+          "negative_index": 30619,
+          "baseline_coverage": 0,
+          "source_document_frequency": 2,
+          "query_positive_similarity": 0.15332357690805534,
+          "positive_negative_similarity": 0.25907552886404983,
+          "score": 0.573060894745757
+        },
+        {
+          "focus": "touched",
+          "positive_index": 24462,
+          "negative_index": 29490,
+          "baseline_coverage": 0,
+          "source_document_frequency": 4,
+          "query_positive_similarity": 0.03220617846247513,
+          "positive_negative_similarity": 0.1906717981792832,
+          "score": 0.2224692436766201
+        },
+        {
+          "focus": "life",
+          "positive_index": 26317,
+          "negative_index": 26839,
+          "baseline_coverage": 1,
+          "source_document_frequency": 12,
+          "query_positive_similarity": 0.08846276103867264,
+          "positive_negative_similarity": 0.23819882001494608,
+          "score": 0.15404316909431515
+        }
+      ]
+    },
+    {
+      "target_index": 30708,
+      "reference": "1JN 5:18",
+      "baseline_indices": [
+        30676,
+        30620,
+        26192,
+        30420,
+        30619,
+        26757,
+        27971,
+        23341,
+        30944,
+        26414,
+        23316,
+        30675,
+        26572,
+        24319,
+        23218,
+        26528,
+        30720,
+        30500,
+        30690,
+        29124
+      ],
+      "evidence": [
+        {
+          "focus": "sin",
+          "positive_index": 30613,
+          "negative_index": 26461,
+          "baseline_coverage": 1,
+          "source_document_frequency": 4,
+          "query_positive_similarity": 0.1626549704741463,
+          "positive_negative_similarity": 0.2392445136969816,
+          "score": 0.25791926966430656
+        },
+        {
+          "focus": "keeps",
+          "positive_index": 23321,
+          "negative_index": 30773,
+          "baseline_coverage": 1,
+          "source_document_frequency": 2,
+          "query_positive_similarity": 0.11668683989699073,
+          "positive_negative_similarity": 0.17988259897205985,
+          "score": 0.19103713289027668
+        },
+        {
+          "focus": "evil",
+          "positive_index": 29127,
+          "negative_index": 29743,
+          "baseline_coverage": 2,
+          "source_document_frequency": 6,
+          "query_positive_similarity": 0.10320101925560002,
+          "positive_negative_similarity": 0.23786765859267567,
+          "score": 0.12478478691860172
+        }
+      ]
+    },
+    {
+      "target_index": 30995,
+      "reference": "REV 14:1",
+      "baseline_indices": [
+        31016,
+        30933,
+        31135,
+        30563,
+        26450,
+        27157,
+        27038,
+        24464,
+        29181,
+        24713,
+        29506,
+        24921,
+        28442,
+        23218,
+        23238,
+        23267,
+        30977,
+        23578,
+        24319,
+        24614
+      ],
+      "evidence": [
+        {
+          "focus": "lamb",
+          "positive_index": 30869,
+          "negative_index": 30773,
+          "baseline_coverage": 1,
+          "source_document_frequency": 3,
+          "query_positive_similarity": 0.10051862120284968,
+          "positive_negative_similarity": 0.19903364007677474,
+          "score": 0.1802542219470923
+        },
+        {
+          "focus": "written",
+          "positive_index": 26664,
+          "negative_index": 27000,
+          "baseline_coverage": 1,
+          "source_document_frequency": 7,
+          "query_positive_similarity": 0.0955584056709574,
+          "positive_negative_similarity": 0.21696854991339806,
+          "score": 0.16485616011749443
+        },
+        {
+          "focus": "looked",
+          "positive_index": 24934,
+          "negative_index": 24302,
+          "baseline_coverage": 2,
+          "source_document_frequency": 8,
+          "query_positive_similarity": 0.11020434413005561,
+          "positive_negative_similarity": 0.15797344398174995,
+          "score": 0.09401847708152082
+        }
+      ]
+    },
+    {
+      "target_index": 30997,
+      "reference": "REV 14:3",
+      "baseline_indices": [
+        27181,
+        26630,
+        26742,
+        23782,
+        27030,
+        30890,
+        24204,
+        29477,
+        31115,
+        30964,
+        27716,
+        23784,
+        24331,
+        31039,
+        23464,
+        26235,
+        23334,
+        24742,
+        23218,
+        23238
+      ],
+      "evidence": [
+        {
+          "focus": "throne",
+          "positive_index": 23858,
+          "negative_index": 31135,
+          "baseline_coverage": 1,
+          "source_document_frequency": 3,
+          "query_positive_similarity": 0.08823030083680439,
+          "positive_negative_similarity": 0.22019883682771785,
+          "score": 0.1811840548400308
+        },
+        {
+          "focus": "earth",
+          "positive_index": 30875,
+          "negative_index": 31161,
+          "baseline_coverage": 1,
+          "source_document_frequency": 13,
+          "query_positive_similarity": 0.14492354826108544,
+          "positive_negative_similarity": 0.21028322776612793,
+          "score": 0.18085212247095966
+        },
+        {
+          "focus": "living",
+          "positive_index": 26382,
+          "negative_index": 26369,
+          "baseline_coverage": 1,
+          "source_document_frequency": 2,
+          "query_positive_similarity": 0.04879348637264129,
+          "positive_negative_similarity": 0.2092693899124915,
+          "score": 0.14495400357835486
+        }
+      ]
+    }
+  ]
+}
