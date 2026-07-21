@@ -16,3 +16,11 @@ python -m ebiblebench.cli run benchmarks/luna-usarufa-grammar-guide \
 Because the OpenRouter weekly limit prevented another paired baseline, this is
 a directional screen against the exact stored parent baseline. Any positive
 result must be repeated contemporaneously.
+
+## Completed directional result
+
+All ten guide calls succeeded for $0.022972. Against the exact stored parent
+baseline, the guide improved mean sentence chrF++ from 27.96 to 29.74 (+1.78,
+conditional paired bootstrap interval `[+0.23, +3.36]`) and improved 8 of 10
+verses. It added 487 prompt tokens on average. This is promising but not yet a
+production result because the baseline was not contemporaneously regenerated.

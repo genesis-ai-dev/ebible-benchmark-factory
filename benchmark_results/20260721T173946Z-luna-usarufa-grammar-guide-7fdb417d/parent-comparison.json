@@ -1,0 +1,32 @@
+{
+  "comparison": "grammar guide extension versus exact stored parent baseline",
+  "paired_units": 10,
+  "baseline_mean_sentence_chrf": 27.955374880440502,
+  "grammar_guide_mean_sentence_chrf": 29.73618432664421,
+  "mean_difference_chrf": 1.7808094462037074,
+  "bootstrap_ci_low": 0.23471162953881636,
+  "bootstrap_ci_high": 3.3599388724982417,
+  "bootstrap_probability_mean_leq_zero": 0.0111,
+  "improved_units": 8,
+  "worsened_units": 2,
+  "mean_baseline_prompt_tokens": 2581.4,
+  "mean_guide_prompt_tokens": 3068.4,
+  "mean_added_prompt_tokens": 487.0,
+  "guide_call_reported_cost_usd": 0.0229716,
+  "provider": "Azure",
+  "actual_model": "openai/gpt-5.6-luna",
+  "reasoning_tokens": 0,
+  "per_verse_chrf_differences": {
+    "MRK 14:61": 3.358880608990227,
+    "LUK 24:11": 1.897692632262598,
+    "ACT 5:26": 1.115669259234741,
+    "ACT 25:22": 0.7701762890653663,
+    "2TH 3:17": 5.399654894151457,
+    "2TH 3:2": 1.4854353346490594,
+    "HEB 11:27": 6.135267101385261,
+    "JAS 1:27": -0.14155538681587387,
+    "REV 3:15": 0.7768364855576553,
+    "REV 11:16": -3.0003947564443485
+  },
+  "claim_boundary": "Directional screen only: the comparator is the exact stored parent baseline, not a contemporaneous rerun. The bootstrap interval conditions on those stored generations and does not include cross-run model nondeterminism."
+}

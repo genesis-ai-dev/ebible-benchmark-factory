@@ -20,19 +20,6 @@ MODEL = "anthropic/claude-sonnet-4.6"
 SEED = 20260722
 PAIR_COUNT = 80
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", re.UNICODE)
-PHENOMENA = {
-    "first_second_person": re.compile(r"\b(i|me|my|we|us|our|you|your)\b", re.I),
-    "third_person": re.compile(r"\b(he|him|his|she|her|they|them|their)\b", re.I),
-    "negation": re.compile(r"\b(no|not|never|without|neither|nor)\b", re.I),
-    "question": re.compile(r"\?"),
-    "quotation": re.compile(r"[“”\"]"),
-    "possession": re.compile(r"\b(my|your|his|her|our|their|god's|lord's)\b", re.I),
-    "coordination": re.compile(r"\b(and|but|then|after|because|so)\b", re.I),
-    "tense_aspect_modality": re.compile(
-        r"\b(will|would|shall|should|had|has|have|was|were|may|might|must)\b",
-        re.I,
-    ),
-}
 
 SYSTEM = """You are a careful descriptive linguist inducing a practical grammar
 from gold English–Usarufa parallel sentences. Produce a compact guide for a
@@ -44,11 +31,7 @@ connectors. Explain how English relations tend to be expressed in Usarufa and
 include short attested Usarufa snippets from the supplied pairs. Clearly label
 uncertain or variable patterns. Do not provide a verse-specific translation,
 a vocabulary list of content words, cultural or theological interpretation, or
-claims unsupported by repeated examples. Distinguish singular and plural
-pronouns only when the data supports the contrast, and do not label a
-construction imperative merely because the English is imperative. Every rule
-must cite at least two supplied pair numbers with short attested snippets; omit
-a rule when two examples do not support it. Keep the guide under 800 words and
+claims unsupported by repeated examples. Keep the guide under 650 words and
 return only <guide>...</guide>."""
 
 
@@ -67,24 +50,8 @@ def main() -> None:
         if 6 <= token_count(source_lines[index]) <= 28
         and 4 <= token_count(target_lines[index]) <= 45
     ]
-    selected_set: set[int] = set()
-    labels: dict[int, list[str]] = {}
-    quota = 8
-    for name, pattern in PHENOMENA.items():
-        candidates = [
-            index
-            for index in eligible
-            if pattern.search(source_lines[index])
-        ]
-        random.Random(f"{SEED}:{name}").shuffle(candidates)
-        additions = [index for index in candidates if index not in selected_set][:quota]
-        for index in additions:
-            selected_set.add(index)
-            labels.setdefault(index, []).append(name)
-    remaining = [index for index in eligible if index not in selected_set]
-    random.Random(f"{SEED}:fill").shuffle(remaining)
-    selected_set.update(remaining[: PAIR_COUNT - len(selected_set)])
-    selected = sorted(selected_set)
+    random.Random(SEED).shuffle(eligible)
+    selected = sorted(eligible[:PAIR_COUNT])
     if len(selected) != PAIR_COUNT:
         raise ValueError("Not enough eligible approved pairs")
     pairs = "\n\n".join(
@@ -127,13 +94,6 @@ def main() -> None:
         "generation_model": MODEL,
         "method": "one_time_descriptive_grammar_induction_from_approved_bitext",
         "selection_seed": SEED,
-        "selection_method": "phenomenon_stratified_then_seeded_fill",
-        "phenomenon_patterns": {
-            name: pattern.pattern for name, pattern in PHENOMENA.items()
-        },
-        "selection_labels": {
-            str(index): labels.get(index, ["fill"]) for index in selected
-        },
         "approved_pair_indices": selected,
         "guide": guide,
         "raw_output": raw,

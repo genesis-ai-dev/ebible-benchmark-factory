@@ -36,3 +36,19 @@ The accepted raw guide call cost $0.054858. Earlier format-contract attempts
 may also have incurred provider charges and are treated as development
 overhead. A replacement phenomenon-stratified guide call was rejected before
 billing when the weekly key limit could not reserve its requested completion.
+
+## Result
+
+All ten Luna guide calls succeeded for $0.022972. Relative to the exact stored
+parent baseline, mean sentence chrF increased from 27.96 to 29.74: +1.78 with a
+conditional paired bootstrap interval of `[+0.23, +3.36]`. Eight of ten verses
+improved. The largest changes were Hebrews 11:27 (+6.14), 2 Thessalonians 3:17
+(+5.40), and Mark 14:61 (+3.36); James 1:27 was effectively flat (−0.14), and
+Revelation 11:16 fell by 3.00. The guide added 487 prompt tokens on average.
+
+This is the first promising non-example-only direction in this research line,
+not a confirmed success. It narrowly misses the preregistered +2 practical
+threshold, and the conditional interval ignores cross-run model nondeterminism
+because the weekly key cap prevented a fresh baseline. The exact next action is
+a contemporaneous two-arm rerun of baseline versus this frozen conservative
+guide, preferably followed by a new-language test if it replicates.

@@ -225,6 +225,15 @@ claims until executed on a frozen target language, model, and held-out set.
   scripted. Its raw calls, language-aware analysis, and limitations are
   preserved under
   [`benchmark_results/luna-language-profile`](benchmark_results/luna-language-profile).
+- The Usarufa structured-aid research line tested bare lexical hints,
+  masked-context complete-form concordance, source semantic scaffolds,
+  second-pass review, coverage gating, cross-aligner HMM filtering, and a
+  corpus-induced grammar guide. The lexical/scaffold/review policies failed to
+  generalize. The conservative reusable grammar guide is the first promising
+  non-example-only direction: +1.78 chrF on 10 fresh verses and 8/10 improved,
+  but against a stored rather than contemporaneous baseline, so a paired rerun
+  is required. See
+  [`luna-usarufa-grammar-guide`](benchmarks/luna-usarufa-grammar-guide).
 
 ### Low-resource multilingual screen
 
