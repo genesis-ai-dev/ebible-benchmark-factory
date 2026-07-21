@@ -241,6 +241,14 @@ claims until executed on a frozen target language, model, and held-out set.
   4/10 units, cost more prompt tokens, and introduced a major number error in
   manual review. Its 30-call raw run and decision record are preserved under
   [`benchmark_results/20260721T191503Z-luna-gata-masked-contrast-ed73dcda`](benchmark_results/20260721T191503Z-luna-gata-masked-contrast-ed73dcda).
+- [`luna-gata-attested-glossary`](benchmarks/luna-gata-attested-glossary)
+  distilled those pairs to compact, literally attested target spans and tested
+  them against a fresh contemporaneous 20-example baseline. Prompt overhead
+  fell to 133 tokens, but quality fell by -1.92 chrF++ `[-5.67, +1.66]` and
+  TER worsened. Manual review showed why single-pair attestation is inadequate:
+  wrong word senses and context-bound morphology remained. Its induction and
+  paired raw evidence are preserved under the corresponding timestamped
+  `benchmark_results` directories.
 
 ### Low-resource multilingual screen
 

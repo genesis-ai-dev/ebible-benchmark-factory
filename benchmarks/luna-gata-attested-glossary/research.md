@@ -30,3 +30,20 @@ mechanism screen and requires an outcome-blind cross-language confirmation.
 Twenty translation calls are expected to cost $0.11; including the already
 completed $0.018763 induction stage, the workflow estimate is $0.13 with a
 $0.22 stop-and-review ceiling.
+
+## Result
+
+Run `20260721T192607Z-luna-gata-attested-glossary-fc7f7f21` rejected the
+method. Fresh gold 20 averaged 39.24 chrF++, while the glossary averaged 37.32:
+-1.92 with a 95% unit-bootstrap interval of [-5.67, +1.66]. Only 5/10 units
+improved, and mean TER worsened by 4.83 points `[-12.36, +1.83]`. The 20 calls
+cost $0.061775; the full workflow including induction cost $0.080538.
+
+The glossary was compact—only 133 additional mean prompt tokens—but manual
+review found the anticipated confidence problem. Literal single-pair forms
+encoded the wrong sense for `kept`, `away`, and `evil`, and several forms
+carried incompatible morphology from their evidence sentence. Attestation is
+therefore necessary for provenance but insufficient for semantic alignment.
+The single-pair glossary direction is closed. A future variant must require
+repeated differential evidence across several positive occurrences and matched
+controls before exposing any target signal.

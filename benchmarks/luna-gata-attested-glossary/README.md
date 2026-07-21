@@ -15,3 +15,10 @@ python3 benchmarks/luna-gata-attested-glossary/analyze.py benchmark_results/<run
 
 See `research.md` for the frozen estimand, success rule, and post-hoc claim
 boundary.
+
+## Result
+
+The compact glossary failed: -1.92 chrF++ `[-5.67, +1.66]` versus a fresh
+gold-20 baseline, only 5/10 positive units, and TER worsened by 4.83 points.
+The prompt overhead was only 133 tokens, but manual review found wrong-sense and
+context-bound morphology errors. See `result.md` for the full decision.
