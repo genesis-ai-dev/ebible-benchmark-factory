@@ -14,10 +14,8 @@ def main() -> None:
     benchmark = Path(__file__).parent.resolve()
     _, context, trials = load_experiment(benchmark)
     validation = validate_trials(context, trials)
-    allowed_single_arm = "A comparative benchmark needs at least two arms"
-    errors = [error for error in validation["errors"] if error != allowed_single_arm]
-    if errors:
-        raise ValueError(errors)
+    if validation["errors"]:
+        raise ValueError(validation["errors"])
     plan = context.plan.data
     parent = plan["prompt_parent"]
     parent_path = (benchmark / parent["trials_file"]).resolve()
@@ -56,10 +54,7 @@ def main() -> None:
                 "model": "anthropic/claude-fable-5",
                 "reasoning_effort": "low",
                 "claim": "qualitative post-hoc case inspection only",
-                "validation_warnings": [
-                    *validation["warnings"],
-                    "Intentional single-arm qualitative model extension.",
-                ],
+                "validation_warnings": validation["warnings"],
             },
             indent=2,
         )

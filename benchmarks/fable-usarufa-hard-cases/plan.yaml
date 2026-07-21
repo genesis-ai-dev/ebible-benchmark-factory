@@ -11,6 +11,10 @@ claim_boundary:
   selection: "Post-hoc Acts 10:12 and Revelation 6:13, chosen because Luna struggled and both have usable gold references."
   inference: "Two deliberately selected cases cannot estimate average Fable quality or a causal model effect."
 
+extension_parent:
+  run_id: 20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc
+  relationship: "Single-arm model extension over two exact frozen Luna prompts; comparison is performed offline against their existing candidate trios."
+
 prompt_parent:
   run_id: 20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc
   trials_file: ../../benchmark_results/20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc/trials.jsonl
