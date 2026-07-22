@@ -1,0 +1,21 @@
+schema_version: 1
+name: terra-mandatory-revision-enforcement-amendment
+status: "preregistered after prompt-only smoke failure and before any full-run calls"
+observed_without_quality_inspection:
+  raw_smoke_run: "20260722T233626Z-smoke-terra-forced-review-2b5da8f3"
+  agent_smoke_run: "smoke-20260722T233618Z-terra-forced-agent"
+  finding: "The raw arm returned one of three drafts byte-for-byte unchanged; the agent arm changed all three."
+  scope: "This amendment uses only treatment-compliance status. No metric or reference-based result is used to choose retries."
+rationale: "A byte-identical answer did not receive the assigned mandatory-revision treatment, so prompt wording alone cannot enforce the user's requested intervention."
+enforcement:
+  raw_arm:
+    - "When the first parsed translation is byte-identical to its frozen draft, continue that same conversation once with a corrective treatment-compliance message."
+    - "The corrective message states that the prior answer violated the contract and again requires the smallest evidence-backed change."
+    - "Never retry because of chrF++, BLEU, TER, reference agreement, perceived translation quality, or the kind of change made."
+    - "If the one corrective retry is still byte-identical or invalid, record a failed call and fail the smoke/full integrity gate."
+  agent_arm:
+    - "Retain the already-preregistered single structural retry for invalid evidence or unchanged output; no amendment to agent behavior."
+accounting:
+  - "Save the complete corrective conversation, a hash of the first response, retry count, summed provider tokens, and summed provider cost."
+  - "Report mandatory-revision retries separately."
+revised_stopping_rule: "Rerun the Assyrian raw smoke under this score-blind enforcement and audit it alongside the already-compliant Assyrian agent smoke. Continue to the full runs only if all six outputs differ and every original integrity condition passes."

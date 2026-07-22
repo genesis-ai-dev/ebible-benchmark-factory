@@ -25,6 +25,9 @@ def main() -> None:
     agents = load_jsonl(args.agent_run / "sessions.jsonl")
     review_manifest = json.loads((args.review_run / "manifest.json").read_text())
     agent_manifest = json.loads((args.agent_run / "manifest.json").read_text())
+    forced_revision = review_manifest.get("arm") == "forced_review_terra"
+    if forced_revision != (agent_manifest.get("arm") == "forced_agent_terra"):
+        raise ValueError("Review and agent runs use different revision policies")
     smoke = bool(review_manifest.get("smoke_language") or agent_manifest.get("smoke_language"))
     expected_languages = 1 if smoke else 12
     expected_translations = expected_languages * 3
@@ -46,6 +49,8 @@ def main() -> None:
             issues.append(f"review reference leak: {row['unit_id']}")
         if row["metadata"]["baseline_draft"] != baseline[row["unit_id"]]["translated_text"]:
             issues.append(f"review draft mismatch: {row['unit_id']}")
+        if forced_revision and row["translated_text"] == row["metadata"]["baseline_draft"]:
+            issues.append(f"mandatory review did not change draft: {row['unit_id']}")
     required = {27157, 27023, 24201}
     for session in agents:
         code = session["language_code"]
@@ -56,6 +61,11 @@ def main() -> None:
         behavior = session.get("postedit_evidence", {}).get("behavior", [])
         if len(behavior) != 3 or not all(row.get("compliant") for row in behavior):
             issues.append(f"keep/revise behavior mismatch: {code}")
+        if forced_revision and any(
+            row.get("decision") != "revise" or not row.get("changed")
+            for row in behavior
+        ):
+            issues.append(f"mandatory agent revision missing: {code}")
         if session.get("input_mutations"):
             issues.append(f"input mutation: {code}")
         if session.get("command_policy_violations"):
@@ -79,6 +89,7 @@ def main() -> None:
     payload = {
         "status": "passed" if not issues else "failed",
         "smoke": smoke,
+        "forced_revision": forced_revision,
         "review_run_id": args.review_run.name,
         "agent_run_id": args.agent_run.name,
         "languages": expected_languages,

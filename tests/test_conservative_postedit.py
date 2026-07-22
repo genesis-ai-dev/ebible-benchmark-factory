@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+from ebiblebench.models import Completion, Message, TrialSpec
+
 
 BENCHMARK = Path(__file__).resolve().parents[1] / "benchmarks" / "terra-conservative-postedit"
 sys.path.insert(0, str(BENCHMARK))
@@ -12,6 +14,12 @@ SPEC = importlib.util.spec_from_file_location(
 assert SPEC and SPEC.loader
 RUNNER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(RUNNER)
+REVIEW_SPEC = importlib.util.spec_from_file_location(
+    "conservative_postedit_review", BENCHMARK / "run_review.py"
+)
+assert REVIEW_SPEC and REVIEW_SPEC.loader
+REVIEW = importlib.util.module_from_spec(REVIEW_SPEC)
+REVIEW_SPEC.loader.exec_module(REVIEW)
 
 
 def test_postedit_evidence_enforces_keep_and_revise_behavior(tmp_path):
@@ -45,3 +53,53 @@ def test_postedit_evidence_enforces_keep_and_revise_behavior(tmp_path):
     invalid = RUNNER.evidence_record(tmp_path, tasks, result)
     assert invalid["valid"] is False
     assert "contradicts" in invalid["error"]
+
+
+def test_mandatory_revision_retries_only_an_unchanged_output():
+    class Provider:
+        def __init__(self):
+            self.messages = []
+
+        def complete(
+            self,
+            messages,
+            *,
+            model,
+            temperature,
+            max_tokens,
+            reasoning_effort=None,
+        ):
+            self.messages.append(messages)
+            output = "draft" if len(self.messages) == 1 else "revised draft"
+            return Completion(
+                text=f"<translation>{output}</translation>",
+                requested_model=model,
+                actual_model=model,
+                prompt_tokens=10,
+                completion_tokens=2,
+                cost=0.01,
+            )
+
+    trial = TrialSpec(
+        trial_id="forced|1",
+        unit_id="1",
+        arm="forced_review_terra",
+        model="fake/model",
+        messages=(Message("user", "Improve this draft."),),
+        source_text="source",
+        reference_text="reference",
+        metadata={"baseline_draft": "draft"},
+    )
+    provider = Provider()
+    result = REVIEW.MandatoryRevisionRunner(
+        provider, None, workers=1, retries=1
+    )._execute(trial)
+
+    assert result.translated_text == "revised draft"
+    assert len(provider.messages) == 2
+    assert len(provider.messages[1]) == 3
+    assert result.trial.metadata["mandatory_revision_retry_used"] is True
+    assert result.completion.attempts == 2
+    assert result.completion.prompt_tokens == 20
+    assert result.completion.completion_tokens == 4
+    assert result.completion.cost == 0.02

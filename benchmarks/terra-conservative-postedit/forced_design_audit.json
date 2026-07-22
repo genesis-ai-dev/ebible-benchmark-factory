@@ -2,6 +2,7 @@
   "status": "passed",
   "issues": [],
   "extension_sha256": "4e3982eb449840c5a984f1b109d6d36e90e584090954f6e612b2a7c3f172f692",
+  "enforcement_amendment_sha256": "24430150c34bff0a38f443e31538dc2abb319e0ee427857bea992d2ba3132103",
   "protocol_sha256": "cc4a8e6ebde508c752c0c35ee430faf58689ee84b7c42aff43783284e60e2c1c",
   "prompt_signature": "84b097f087fd80f1a4e96aae90d6e2451fc3458c5257783fe9604192ee05d3e5",
   "review_calls": 36,

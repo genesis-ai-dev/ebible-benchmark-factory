@@ -53,6 +53,9 @@ def main() -> None:
         "status": "passed" if not issues else "failed",
         "issues": issues,
         "extension_sha256": hashlib.sha256((HERE / "forced_revision_extension.yaml").read_bytes()).hexdigest(),
+        "enforcement_amendment_sha256": hashlib.sha256(
+            (HERE / "forced_revision_enforcement.yaml").read_bytes()
+        ).hexdigest(),
         "protocol_sha256": hashlib.sha256((HERE / "FORCED_POSTEDIT_PROTOCOL.md").read_bytes()).hexdigest(),
         "prompt_signature": forced_prompt_signature(),
         "review_calls": len(trials),

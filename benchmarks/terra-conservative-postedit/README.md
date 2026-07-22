@@ -40,4 +40,8 @@ python3 benchmarks/terra-conservative-postedit/run_agent.py \
   --forced-revision --smoke-language aii --workers 1 --yes
 ```
 
-See [`forced_revision_extension.yaml`](forced_revision_extension.yaml).
+See [`forced_revision_extension.yaml`](forced_revision_extension.yaml). The
+score-blind enforcement amendment in
+[`forced_revision_enforcement.yaml`](forced_revision_enforcement.yaml) gives a
+raw output copied byte-for-byte one corrective continuation; it never retries
+based on a quality signal.
