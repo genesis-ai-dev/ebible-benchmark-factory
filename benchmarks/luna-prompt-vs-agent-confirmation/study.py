@@ -57,6 +57,7 @@ def initial_agent_prompt(
     tasks: list[dict],
     *,
     enforce_exploration: bool = False,
+    research_only: bool = False,
 ) -> str:
     """Put each raw comparator's exact top-ten block in the launch prompt."""
 
@@ -69,13 +70,21 @@ def initial_agent_prompt(
             "baseline evidence you must equal or improve upon."
         ),
         (
-            "Do not merely re-run retrieval and stop. Complete the project in "
-            "AGENTS.md and TASK.md, use the full masked parallel corpus and local "
-            "tools to go above and beyond these supplied examples, and follow "
-            "EXPLORATION_PROTOCOL.md. Investigate immediate context, semantic "
-            "parallels, and target-language concordances wherever they can make "
-            "the translations more faithful and idiomatic. Return all three "
-            "translations in the required structured final response."
+            "Do not merely re-run retrieval and stop. Complete the research "
+            "workflow in AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md using "
+            "the full masked parallel corpus and local tools. Investigate "
+            "immediate context, semantic parallels, and target-language "
+            "concordances wherever they can make the eventual translations more "
+            "faithful and idiomatic. This first turn is research only; do not "
+            "translate or return translation JSON until the continuation turn."
+            if research_only
+            else "Do not merely re-run retrieval and stop. Complete the project "
+            "in AGENTS.md and TASK.md, use the full masked parallel corpus and "
+            "local tools to go above and beyond these supplied examples, and "
+            "follow EXPLORATION_PROTOCOL.md. Investigate immediate context, "
+            "semantic parallels, and target-language concordances wherever they "
+            "can make the translations more faithful and idiomatic. Return all "
+            "three translations in the required structured final response."
         ),
     ]
     for task in tasks:
@@ -92,6 +101,16 @@ def initial_agent_prompt(
             f"{task['line_number']} --top-k 10"
             for task in tasks
         )
+        ending = (
+            "Write `.runner/evidence.json` as required, then end this research "
+            "turn without translating any verse. Reply only that the research "
+            "phase is complete; the harness will resume this same session for "
+            "the translations."
+            if research_only
+            else "Write `.runner/evidence.json` as required. Only after "
+            "completing that tool-based exploration may you finalize all three "
+            "translations."
+        )
         sections.append(
             "# Phase one is mandatory: use the project before translating\n\n"
             "Do not return translation JSON yet. Begin by reading AGENTS.md, "
@@ -99,9 +118,7 @@ def initial_agent_prompt(
             f"```bash\n{commands}\n```\n\n"
             "Those commands only verify the supplied baseline. Continue beyond "
             "them with passage context, semantic parallels, and target-language "
-            "concordances for every verse. Write `.runner/evidence.json` as "
-            "required. Only after completing that tool-based exploration may "
-            "you finalize all three translations."
+            f"concordances for every verse. {ending}"
         )
     return "\n\n".join(sections)
 

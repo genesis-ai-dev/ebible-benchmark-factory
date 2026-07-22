@@ -8,90 +8,91 @@
   "followup_sha256": "d364aec7ffe2a3c2ea43c92c3f51abae2a30ae1f32b5dc2f1b9572f421fb0679",
   "enforced_followup_sha256": "d79de2e59b3aa88140971f6deb0d66576ffad6a66f9d0d87e39f04a40088bd64",
   "phase_separated_followup_sha256": "6f573709ca149b2001b901b6f007186990f039ab71acb58c7f5e0195d91f7cfe",
+  "staged_followup_sha256": "854a534cb0d9aaf43196f8c68f7629f946939169f86f52fdd3029979f6e0e22d",
   "prompts": [
     {
       "language_code": "aii",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 9955,
-      "prompt_sha256": "0bc3c75c236f42b90d526277b7daa535a3d597f72b736e7833e6d9be2ad1f7b4"
+      "prompt_characters": 10032,
+      "prompt_sha256": "194f3ad73bb42f357f88dafa574b377ec5fef87148b1e3dc1d76cad5a2c4d837"
     },
     {
       "language_code": "lif",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 12469,
-      "prompt_sha256": "ef8553d1f75d71beb6ae1f80bff97de606cbb39408b786ce79fa417e16b45fa6"
+      "prompt_characters": 12546,
+      "prompt_sha256": "39e2a5920b49a58814e2e8823cb8e1c41f453d9fcfb51a95f561d1e56ef602dc"
     },
     {
       "language_code": "gaq",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 11541,
-      "prompt_sha256": "c917171623be17fb66744602646e17c3071809da17f79a9e911762ed6c5ab89d"
+      "prompt_characters": 11618,
+      "prompt_sha256": "961d06d435bf348c38879308cd3fed1d084185702bcbfadc001f960b4b43f254"
     },
     {
       "language_code": "usa",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 12748,
-      "prompt_sha256": "036539725a351b5c495d12a2b0a3ad20968c1e2b2c709db82d376bacf65256f5"
+      "prompt_characters": 12825,
+      "prompt_sha256": "ed903f0b501af2e6dab77ba03ff385b189336519f3ccfebbe8b13d5c7106c469"
     },
     {
       "language_code": "mpj",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 14364,
-      "prompt_sha256": "b6f74f4864caebb049fe53c7b913d3bd8c05319b93655785c7548e123c92f686"
+      "prompt_characters": 14441,
+      "prompt_sha256": "0b6df0d966060b9a4a19ff33e0355dd2136f0eb577ae407eb98b9402db062f52"
     },
     {
       "language_code": "kgk",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 14064,
-      "prompt_sha256": "0ae653faf79b0570c4f031a66883512dfd36ad62eb769a12eac0534bcd0ed55c"
+      "prompt_characters": 14141,
+      "prompt_sha256": "f2f3fc398dfcdf0232fec230a2471efac5ef1b53287647e8a6f80f6d12346b14"
     },
     {
       "language_code": "tzo",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 11872,
-      "prompt_sha256": "fb4a7dc4aa4e455141941d964ffd43a0e5caa738b34f28b45af0e837578150c7"
+      "prompt_characters": 11949,
+      "prompt_sha256": "f757d881a4523c8d8a4c7ebb4a75e4273da731babb0de906105d32ade7af9903"
     },
     {
       "language_code": "wbi",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 10863,
-      "prompt_sha256": "04eec6c6685e2b6f4600db16eb4cf2768b9b642972ad1e5e6824e983dbde3f26"
+      "prompt_characters": 10940,
+      "prompt_sha256": "30a9da3063674fc67ede88a9199b2dce7b22703979de8a9a0e53ede35fefbb62"
     },
     {
       "language_code": "hat",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 10369,
-      "prompt_sha256": "942703d0b01b6a66931ff6b79837423a7bb1d9a1df17b25c013cd5f5c1e0bb67"
+      "prompt_characters": 10446,
+      "prompt_sha256": "fe36244962cd83284b409a0954fe22543f6db5481d8d651f30f83689d09d5643"
     },
     {
       "language_code": "tam",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 11369,
-      "prompt_sha256": "6fbdba81a26dff821abe6cd24ac231239c50a8d2d8de9d2b67df07581a141c6c"
+      "prompt_characters": 11446,
+      "prompt_sha256": "af586ef6e493b9bbb9269b279b40d8e0ece4e86cdef68e0d346d299faff0df35"
     },
     {
       "language_code": "fra",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 10900,
-      "prompt_sha256": "f4fc8dd7e05cd5520dd9dfb529d5ea0d89aa7e67e5c0efcf40a158221cfe4fc9"
+      "prompt_characters": 10977,
+      "prompt_sha256": "a921940b6b31acfb17549308444452993b37543b0ea5d642a8dcad087390b5b2"
     },
     {
       "language_code": "jpn",
       "tasks": 3,
       "raw_top_ten_blocks_embedded": 3,
-      "prompt_characters": 8649,
-      "prompt_sha256": "88e9f05536ab7c42f4588b396f9f54a412607816dcaf770a2292ac2164e056c7"
+      "prompt_characters": 8726,
+      "prompt_sha256": "b4091c26ba6b0da6c914365f64e84f1e86f60211b26bbc30ffc348c763b59674"
     }
   ]
 }

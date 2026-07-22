@@ -27,6 +27,7 @@ def main() -> None:
             language["name"],
             tasks[code],
             enforce_exploration=True,
+            research_only=True,
         )
         for task in tasks[code]:
             example_block = raw_comparator_example_block(task)
@@ -39,7 +40,7 @@ def main() -> None:
             if task["reference_text"] in prompt:
                 raise ValueError(f"Held-out reference leaked: {task['task_id']}")
         if not prompt.endswith(
-            "you finalize all three translations."
+            "the translations."
         ):
             raise ValueError(f"Mandatory exploration footer missing for {code}")
         rows.append(
@@ -66,6 +67,9 @@ def main() -> None:
         ),
         "phase_separated_followup_sha256": sha256_file(
             HERE / "preloaded_phase_separated_followup.yaml"
+        ),
+        "staged_followup_sha256": sha256_file(
+            HERE / "preloaded_staged_followup.yaml"
         ),
         "prompts": rows,
     }

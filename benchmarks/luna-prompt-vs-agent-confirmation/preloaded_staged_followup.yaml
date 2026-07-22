@@ -1,0 +1,9 @@
+schema_version: 1
+name: luna-preloaded-staged-agent-followup
+reason_for_revision: "The phase-separated prompt still failed the Assyrian smoke twice with zero tools. Codex was launched with the final translation output schema from turn one, which supplies a harness-level completion cue that conflicts with the required research-first treatment. No full run was made."
+registered_change: "Use Codex's supported non-interactive session resume workflow. Turn one receives all 30 ordered example pairs and the whole project goal but has no translation output schema; it must use tools and create the evidence file. Only after that file exists does the harness resume the same Codex session with the final translation schema and request all three translations."
+held_constant:
+  - "Exact ordered example pairs at initial launch, source verses, model and reasoning, project, corpus, tools, prompt content other than phase boundary, frozen panel and references, raw outputs, metric, retry ceiling, and analysis"
+gate: "The continuation turn is never launched unless turn one creates .runner/evidence.json. A missing gate may trigger the one frozen treatment-integrity retry."
+session_note: "The session is persisted locally only because Codex resume requires a saved session; user config and rules remain ignored, network and optional integrations remain disabled, and the project sandbox is unchanged."
+validity_rule: "The smoke and full run must pass every existing exploration, retrieval-line, leak, mutation, and command-policy check."

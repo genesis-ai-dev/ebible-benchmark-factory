@@ -79,16 +79,18 @@ def _command(
     plan: dict,
     *,
     initial_prompt: str | None = None,
+    ephemeral: bool = True,
+    output_schema: bool = True,
+    output_last_message: str = "final.json",
 ) -> list[str]:
     execution = plan["execution"]
     runner = project / ".runner"
-    return [
+    command = [
         str(codex),
         "exec",
         "--ignore-user-config",
         "--ignore-rules",
         "--skip-git-repo-check",
-        "--ephemeral",
         "--json",
         "--color",
         "never",
@@ -96,6 +98,60 @@ def _command(
         execution["model"],
         "--cd",
         str(project),
+        "--output-last-message",
+        str(runner / output_last_message),
+        "--disable",
+        "apps",
+        "--disable",
+        "remote_plugin",
+        "--disable",
+        "memories",
+        "--disable",
+        "multi_agent",
+        "-c",
+        'default_permissions=":workspace"',
+        "-c",
+        'approval_policy="never"',
+        "-c",
+        'web_search="disabled"',
+        "-c",
+        'shell_environment_policy.inherit="core"',
+        "-c",
+        f'model_reasoning_effort="{execution["reasoning_effort"]}"',
+        "-c",
+        f'model_verbosity="{execution["model_verbosity"]}"',
+    ]
+    if ephemeral:
+        command.insert(5, "--ephemeral")
+    if output_schema:
+        command[command.index("--output-last-message"):command.index("--output-last-message")] = [
+            "--output-schema",
+            str(project / "output_schema.json"),
+        ]
+    command.append(initial_prompt or PROMPT)
+    return command
+
+
+def _resume_command(
+    codex: Path,
+    project: Path,
+    plan: dict,
+    *,
+    thread_id: str,
+    prompt: str,
+) -> list[str]:
+    execution = plan["execution"]
+    runner = project / ".runner"
+    return [
+        str(codex),
+        "exec",
+        "resume",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--skip-git-repo-check",
+        "--json",
+        "--model",
+        execution["model"],
         "--output-schema",
         str(project / "output_schema.json"),
         "--output-last-message",
@@ -120,7 +176,8 @@ def _command(
         f'model_reasoning_effort="{execution["reasoning_effort"]}"',
         "-c",
         f'model_verbosity="{execution["model_verbosity"]}"',
-        initial_prompt or PROMPT,
+        thread_id,
+        prompt,
     ]
 
 
@@ -164,6 +221,8 @@ def run_session(
     plan: dict,
     tasks_by_language: dict[str, list[dict]],
     initial_prompt: str | None = None,
+    continuation_prompt: str | None = None,
+    research_gate_path: str | None = None,
 ) -> dict:
     project = work_root / arm / code
     manifest = build_project(project, arm, code, plan=plan)
@@ -174,9 +233,20 @@ def run_session(
     prompt_path = run_dir / "initial_prompts" / f"{arm}-{code}.txt"
     prompt_path.parent.mkdir(parents=True, exist_ok=True)
     prompt_path.write_text(launch_prompt, encoding="utf-8")
-    command = _command(codex, project, plan, initial_prompt=launch_prompt)
+    staged = continuation_prompt is not None
+    command = _command(
+        codex,
+        project,
+        plan,
+        initial_prompt=launch_prompt,
+        ephemeral=not staged,
+        output_schema=not staged,
+        output_last_message="research.txt" if staged else "final.json",
+    )
     started = time.monotonic()
     timed_out = False
+    research_phase = None
+    phase_failure = ""
     try:
         completed = subprocess.run(
             command,
@@ -195,6 +265,90 @@ def run_session(
         returncode = 124
         stdout = error.stdout if isinstance(error.stdout, str) else ""
         stderr = error.stderr if isinstance(error.stderr, str) else ""
+    if staged:
+        research_elapsed = time.monotonic() - started
+        research_stdout = stdout
+        research_stderr = stderr
+        research_events = []
+        for line in research_stdout.splitlines():
+            try:
+                research_events.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+        thread_id = next(
+            (
+                str(event["thread_id"])
+                for event in research_events
+                if event.get("type") == "thread.started" and event.get("thread_id")
+            ),
+            "",
+        )
+        gate_valid = bool(
+            not research_gate_path or (project / research_gate_path).is_file()
+        )
+        research_trace_path = (
+            run_dir / "research_traces" / f"{arm}-{code}.jsonl"
+        )
+        research_trace_path.parent.mkdir(parents=True, exist_ok=True)
+        research_trace_path.write_text(research_stdout, encoding="utf-8")
+        research_phase = {
+            "returncode": returncode,
+            "timed_out": timed_out,
+            "elapsed_seconds": research_elapsed,
+            "thread_id": thread_id,
+            "gate_path": research_gate_path,
+            "gate_valid": gate_valid,
+            "trace_sha256": sha256_file(research_trace_path),
+        }
+        if timed_out:
+            phase_failure = "research phase timeout"
+        elif returncode:
+            phase_failure = f"research phase exited {returncode}"
+        elif not thread_id:
+            phase_failure = "research phase did not return a thread id"
+        elif not gate_valid:
+            phase_failure = f"research phase did not create {research_gate_path}"
+        else:
+            command = _resume_command(
+                codex,
+                project,
+                plan,
+                thread_id=thread_id,
+                prompt=continuation_prompt,
+            )
+            continuation_started = time.monotonic()
+            continuation_timed_out = False
+            try:
+                completed = subprocess.run(
+                    command,
+                    cwd=project,
+                    env=_safe_environment(),
+                    text=True,
+                    capture_output=True,
+                    timeout=int(plan["execution"]["timeout_seconds"]),
+                    check=False,
+                )
+                returncode = completed.returncode
+                continuation_stdout = completed.stdout
+                continuation_stderr = completed.stderr
+            except subprocess.TimeoutExpired as error:
+                continuation_timed_out = True
+                returncode = 124
+                continuation_stdout = (
+                    error.stdout if isinstance(error.stdout, str) else ""
+                )
+                continuation_stderr = (
+                    error.stderr if isinstance(error.stderr, str) else ""
+                )
+            timed_out = continuation_timed_out
+            stdout = research_stdout + continuation_stdout
+            stderr = research_stderr + continuation_stderr
+            research_phase["continuation_elapsed_seconds"] = (
+                time.monotonic() - continuation_started
+            )
+        if phase_failure:
+            stdout = research_stdout
+            stderr = research_stderr
     elapsed = time.monotonic() - started
     trace_path = run_dir / "traces" / f"{arm}-{code}.jsonl"
     trace_path.parent.mkdir(parents=True, exist_ok=True)
@@ -218,7 +372,9 @@ def run_session(
     scorer = TranslationScorer()
     failure = ""
     parsed = []
-    if timed_out:
+    if phase_failure:
+        failure = phase_failure
+    elif timed_out:
         failure = "session timeout"
     elif returncode:
         failure = f"Codex exited {returncode}"
@@ -273,6 +429,7 @@ def run_session(
         "trace_sha256": sha256_file(trace_path),
         "initial_prompt_sha256": sha256_file(prompt_path),
         "initial_prompt_characters": len(launch_prompt),
+        "research_phase": research_phase,
         "trace_summary": trace_summary,
         "unparsed_trace_lines": unparsed_trace_lines,
         "input_manifest_before": before,

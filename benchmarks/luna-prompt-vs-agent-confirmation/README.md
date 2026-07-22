@@ -62,3 +62,14 @@ After that revision still failed the smoke by answering directly, the final
 prompt construction separates the exact example pairs from the deferred source
 queries and makes the three corpus commands the mandatory first phase. See
 [`preloaded_phase_separated_followup.yaml`](preloaded_phase_separated_followup.yaml).
+
+Because the final translation schema itself continued to cue immediate answers,
+the accepted harness design uses a same-session two-turn workflow: research and
+evidence first, then resume that exact Codex session for structured translation.
+
+```bash
+python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
+  --preload-baseline --require-exploration-compliance --staged-research --yes
+```
+
+See [`preloaded_staged_followup.yaml`](preloaded_staged_followup.yaml).

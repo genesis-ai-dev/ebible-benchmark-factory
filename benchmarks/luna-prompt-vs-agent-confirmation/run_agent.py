@@ -57,6 +57,7 @@ def run_language(
     tasks_by_language: dict[str, list[dict]],
     preload_baseline: bool,
     require_exploration: bool,
+    staged_research: bool,
 ) -> dict:
     attempts = []
     selected = None
@@ -77,9 +78,22 @@ def run_language(
                     tasks_by_language[code][0]["language_name"],
                     tasks_by_language[code],
                     enforce_exploration=require_exploration,
+                    research_only=staged_research,
                 )
                 if preload_baseline
                 else None
+            ),
+            continuation_prompt=(
+                "The required research phase is complete in this same session. "
+                "Now use the exact top-ten examples supplied at launch, your "
+                "tool results, and `.runner/evidence.json` to produce the most "
+                "faithful and idiomatic translations of all three assigned "
+                "verses. Return only the required structured translation JSON."
+                if staged_research
+                else None
+            ),
+            research_gate_path=(
+                ".runner/evidence.json" if staged_research else None
             ),
         )
         project = attempt_work / AGENT_ARM / code
@@ -122,6 +136,7 @@ def main() -> None:
     parser.add_argument("--work-root", type=Path)
     parser.add_argument("--preload-baseline", action="store_true")
     parser.add_argument("--require-exploration-compliance", action="store_true")
+    parser.add_argument("--staged-research", action="store_true")
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args()
     if not args.yes:
@@ -129,6 +144,10 @@ def main() -> None:
     if args.require_exploration_compliance and not args.preload_baseline:
         raise SystemExit(
             "--require-exploration-compliance requires --preload-baseline"
+        )
+    if args.staged_research and not args.require_exploration_compliance:
+        raise SystemExit(
+            "--staged-research requires --require-exploration-compliance"
         )
     plan = load_plan()
     tasks = cached_tasks_with_prompts()
@@ -152,7 +171,9 @@ def main() -> None:
 
     prefix = "smoke-" if args.smoke_language else ""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    if args.require_exploration_compliance:
+    if args.staged_research:
+        treatment = "luna-preloaded-staged-agent-confirmation"
+    elif args.require_exploration_compliance:
         treatment = "luna-preloaded-enforced-agent-confirmation"
     elif args.preload_baseline:
         treatment = "luna-preloaded-agent-confirmation"
@@ -166,7 +187,9 @@ def main() -> None:
         / "benchmark_results"
         / "luna-prompt-vs-agent-confirmation"
         / (
-            "preloaded-enforced-agent"
+            "preloaded-staged-agent"
+            if args.staged_research
+            else "preloaded-enforced-agent"
             if args.require_exploration_compliance
             else "preloaded-agent"
             if args.preload_baseline
@@ -210,6 +233,11 @@ def main() -> None:
             if args.require_exploration_compliance
             else None
         ),
+        "preloaded_staged_followup_sha256": (
+            sha256_file(HERE / "preloaded_staged_followup.yaml")
+            if args.staged_research
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": version,
@@ -224,6 +252,7 @@ def main() -> None:
             else "retrieved by agent after launch"
         ),
         "exploration_compliance_required": args.require_exploration_compliance,
+        "staged_research": args.staged_research,
         "exploration_compliance_retry": (
             "Retry once when .runner/evidence.json is missing or invalid; this "
             "is a treatment-integrity retry and never depends on translation "
@@ -233,7 +262,8 @@ def main() -> None:
         ),
         "work_root": str(work_root),
         "command_contract": {
-            "ephemeral": True,
+            "ephemeral": not args.staged_research,
+            "same_session_resume": args.staged_research,
             "ignore_user_config": True,
             "ignore_rules": True,
             "permission_profile": ":workspace",
@@ -257,6 +287,7 @@ def main() -> None:
                 tasks_by_language=tasks,
                 preload_baseline=args.preload_baseline,
                 require_exploration=args.require_exploration_compliance,
+                staged_research=args.staged_research,
             ): code
             for code in languages
         }
