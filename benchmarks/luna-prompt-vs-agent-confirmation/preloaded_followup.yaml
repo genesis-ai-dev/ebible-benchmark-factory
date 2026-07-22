@@ -1,0 +1,12 @@
+schema_version: 1
+name: luna-preloaded-agent-followup
+question: "Does Luna improve when its agent launch prompt already contains the exact same ordered top ten as raw prompted Luna, while the agent is required to explore beyond that baseline?"
+registered_change: "Embed each of the three raw comparator user prompts, including its exact ordered top-ten examples and source query, directly in the corresponding language agent's initial Codex launch prompt."
+held_constant:
+  - "The existing 12-language, 3-verse frozen panel and held-out references"
+  - "The previously completed 36 raw Luna comparator outputs"
+  - "Exact GPT-5.6 Luna with reasoning disabled"
+  - "The masked full parallel corpus, BranchingBM25 implementation, isolation policy, exploration protocol, evidence schema, retry rule, metric, and paired analysis"
+agent_requirement: "Treat the supplied top ten as baseline evidence, then inspect immediate passage context, semantic parallels, and target concordances to seek a better translation; re-running the same top-ten search alone is not additional exploration."
+primary_estimand: "Equal-language mean paired chrF++ difference, preloaded explore-first agent minus the unchanged prompted Luna comparator"
+interpretation: "This prospective follow-up tests the corrected agent design. It is separate from, and does not overwrite, the completed confirmation in which the agent acquired the top ten through tools after launch."

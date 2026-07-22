@@ -28,3 +28,20 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/analyze.py \
 
 See [`research.md`](research.md) for the preregistered claim boundary and
 [`result.md`](result.md) for the completed result.
+
+## Preloaded-baseline follow-up
+
+The prospective follow-up gives the agent all three exact raw comparator
+top-ten blocks directly in its launch prompt, then requires it to use the full
+project to go beyond that baseline. It reuses the completed raw run.
+
+```bash
+python3 benchmarks/luna-prompt-vs-agent-confirmation/audit_preloaded_design.py
+python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
+  --preload-baseline --smoke-language aii --yes
+python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
+  --preload-baseline --yes
+```
+
+The frozen delta is documented in
+[`preloaded_followup.yaml`](preloaded_followup.yaml).

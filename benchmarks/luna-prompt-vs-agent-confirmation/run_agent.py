@@ -29,6 +29,7 @@ from study import (
     build_project,
     cached_tasks_with_prompts,
     evidence_record,
+    initial_agent_prompt,
     load_plan,
 )
 
@@ -50,6 +51,7 @@ def run_language(
     codex: Path,
     plan: dict,
     tasks_by_language: dict[str, list[dict]],
+    preload_baseline: bool,
 ) -> dict:
     attempts = []
     selected = None
@@ -65,6 +67,14 @@ def run_language(
             codex=codex,
             plan=plan,
             tasks_by_language=tasks_by_language,
+            initial_prompt=(
+                initial_agent_prompt(
+                    tasks_by_language[code][0]["language_name"],
+                    tasks_by_language[code],
+                )
+                if preload_baseline
+                else None
+            ),
         )
         project = attempt_work / AGENT_ARM / code
         result["attempt"] = attempt
@@ -99,15 +109,9 @@ def main() -> None:
     parser.add_argument("--smoke-language")
     parser.add_argument("--workers", type=int)
     parser.add_argument("--codex-bin")
-    parser.add_argument(
-        "--results-root",
-        type=Path,
-        default=PROJECT_ROOT
-        / "benchmark_results"
-        / "luna-prompt-vs-agent-confirmation"
-        / "agent",
-    )
+    parser.add_argument("--results-root", type=Path)
     parser.add_argument("--work-root", type=Path)
+    parser.add_argument("--preload-baseline", action="store_true")
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args()
     if not args.yes:
@@ -124,12 +128,31 @@ def main() -> None:
     expected = plan["execution"]["codex_version_preregistered"]
     if expected not in version:
         raise ValueError(f"Codex CLI version changed: {version}")
-    base_runner.build_project = build_project
+    base_runner.build_project = lambda root, arm, code, *, plan: build_project(
+        root,
+        arm,
+        code,
+        plan=plan,
+        preload_baseline=args.preload_baseline,
+    )
 
     prefix = "smoke-" if args.smoke_language else ""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_id = f"{prefix}{stamp}-luna-agent-confirmation"
-    run_dir = args.results_root.expanduser().resolve() / run_id
+    treatment = (
+        "luna-preloaded-agent-confirmation"
+        if args.preload_baseline
+        else "luna-agent-confirmation"
+    )
+    run_id = f"{prefix}{stamp}-{treatment}"
+    results_root = (
+        args.results_root.expanduser().resolve()
+        if args.results_root
+        else PROJECT_ROOT
+        / "benchmark_results"
+        / "luna-prompt-vs-agent-confirmation"
+        / ("preloaded-agent" if args.preload_baseline else "agent")
+    )
+    run_dir = results_root / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     work_root = (
         args.work_root.expanduser().resolve() / run_id
@@ -146,6 +169,16 @@ def main() -> None:
         "smoke_language": args.smoke_language,
         "plan_sha256": sha256_file(HERE / "plan.yaml"),
         "protocol_sha256": sha256_file(PROTOCOL),
+        "preloaded_followup_sha256": (
+            sha256_file(HERE / "preloaded_followup.yaml")
+            if args.preload_baseline
+            else None
+        ),
+        "preloaded_design_audit_sha256": (
+            sha256_file(HERE / "preloaded_design_audit.json")
+            if args.preload_baseline
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": version,
@@ -154,6 +187,11 @@ def main() -> None:
         "languages": languages,
         "workers": workers,
         "automatic_retry": plan["execution"]["automatic_retry"],
+        "baseline_examples_delivery": (
+            "exact ordered top ten embedded in initial launch prompt"
+            if args.preload_baseline
+            else "retrieved by agent after launch"
+        ),
         "work_root": str(work_root),
         "command_contract": {
             "ephemeral": True,
@@ -178,6 +216,7 @@ def main() -> None:
                 codex=codex,
                 plan=plan,
                 tasks_by_language=tasks,
+                preload_baseline=args.preload_baseline,
             ): code
             for code in languages
         }

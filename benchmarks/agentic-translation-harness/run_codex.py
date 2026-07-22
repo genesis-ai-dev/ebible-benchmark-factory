@@ -73,7 +73,13 @@ def _safe_environment() -> dict[str, str]:
     return {key: value for key, value in os.environ.items() if key in allowed}
 
 
-def _command(codex: Path, project: Path, plan: dict) -> list[str]:
+def _command(
+    codex: Path,
+    project: Path,
+    plan: dict,
+    *,
+    initial_prompt: str | None = None,
+) -> list[str]:
     execution = plan["execution"]
     runner = project / ".runner"
     return [
@@ -114,7 +120,7 @@ def _command(codex: Path, project: Path, plan: dict) -> list[str]:
         f'model_reasoning_effort="{execution["reasoning_effort"]}"',
         "-c",
         f'model_verbosity="{execution["model_verbosity"]}"',
-        PROMPT,
+        initial_prompt or PROMPT,
     ]
 
 
@@ -157,13 +163,18 @@ def run_session(
     codex: Path,
     plan: dict,
     tasks_by_language: dict[str, list[dict]],
+    initial_prompt: str | None = None,
 ) -> dict:
     project = work_root / arm / code
     manifest = build_project(project, arm, code, plan=plan)
     before = project_file_manifest(project, ignored_parts=MANIFEST_IGNORES)
     runner = project / ".runner"
     runner.mkdir()
-    command = _command(codex, project, plan)
+    launch_prompt = initial_prompt or PROMPT
+    prompt_path = run_dir / "initial_prompts" / f"{arm}-{code}.txt"
+    prompt_path.parent.mkdir(parents=True, exist_ok=True)
+    prompt_path.write_text(launch_prompt, encoding="utf-8")
+    command = _command(codex, project, plan, initial_prompt=launch_prompt)
     started = time.monotonic()
     timed_out = False
     try:
@@ -260,6 +271,8 @@ def run_session(
         "raw_final": raw_final,
         "stderr": stderr,
         "trace_sha256": sha256_file(trace_path),
+        "initial_prompt_sha256": sha256_file(prompt_path),
+        "initial_prompt_characters": len(launch_prompt),
         "trace_summary": trace_summary,
         "unparsed_trace_lines": unparsed_trace_lines,
         "input_manifest_before": before,

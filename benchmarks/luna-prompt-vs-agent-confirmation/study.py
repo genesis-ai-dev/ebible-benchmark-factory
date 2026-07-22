@@ -39,6 +39,40 @@ SYSTEM_TEMPLATE = """You are an expert Bible translator working from English int
 Use the approved example pairs to match the target translation's vocabulary, grammar, orthography, script, and style. Preserve every proposition, participant and semantic role, negation, number, quantity, time relation, quotation, and discourse relation. Do not explain your answer. Return exactly one translation wrapped in <translation> and </translation>."""
 
 
+def initial_agent_prompt(language: str, tasks: list[dict]) -> str:
+    """Put each raw comparator's exact top-ten block in the launch prompt."""
+
+    sections = [
+        f"You are translating three English Bible verses into {language}.",
+        (
+            "The exact ordered top-ten approved examples used by the raw Luna "
+            "comparator are included below for every verse. They are already in "
+            "your context before your first tool call. Treat them as the strong "
+            "baseline evidence you must equal or improve upon."
+        ),
+        (
+            "Do not merely re-run retrieval and stop. Complete the project in "
+            "AGENTS.md and TASK.md, use the full masked parallel corpus and local "
+            "tools to go above and beyond these supplied examples, and follow "
+            "EXPLORATION_PROTOCOL.md. Investigate immediate context, semantic "
+            "parallels, and target-language concordances wherever they can make "
+            "the translations more faithful and idiomatic. Return all three "
+            "translations in the required structured final response."
+        ),
+    ]
+    for task in tasks:
+        raw_user = next(
+            message["content"]
+            for message in task["static_messages"]
+            if message["role"] == "user"
+        )
+        sections.append(
+            f"# Baseline evidence for {task['verse_reference']} "
+            f"(line {task['line_number']})\n\n{raw_user}"
+        )
+    return "\n\n".join(sections)
+
+
 def load_plan() -> dict:
     return yaml.safe_load((HERE / "plan.yaml").read_text(encoding="utf-8"))
 
@@ -191,7 +225,14 @@ def cached_tasks_with_prompts() -> dict[str, list[dict]]:
     return tasks_with_prompts(load_plan())
 
 
-def build_project(root: Path, arm: str, code: str, *, plan: dict) -> dict:
+def build_project(
+    root: Path,
+    arm: str,
+    code: str,
+    *,
+    plan: dict,
+    preload_baseline: bool = False,
+) -> dict:
     if arm != AGENT_ARM:
         raise ValueError(f"Unknown agent arm: {arm}")
     tasks = cached_tasks_with_prompts()
@@ -204,8 +245,18 @@ def build_project(root: Path, arm: str, code: str, *, plan: dict) -> dict:
         encoding="utf-8",
     )
     task_path = root / "TASK.md"
+    preloaded_note = (
+        "\nThe exact ordered top-ten baseline examples for every task were "
+        "provided directly in your launch prompt. Re-running the required "
+        "BM25 commands verifies that baseline; it does not count as going "
+        "beyond it. Use the remaining exploration steps to seek additional "
+        "evidence that can improve the translations.\n"
+        if preload_baseline
+        else ""
+    )
     task_path.write_text(
         task_path.read_text(encoding="utf-8")
+        + preloaded_note
         + "\nYou must complete every step in `EXPLORATION_PROTOCOL.md` and write "
         + "the required `.runner/evidence.json` before returning translations.\n",
         encoding="utf-8",
