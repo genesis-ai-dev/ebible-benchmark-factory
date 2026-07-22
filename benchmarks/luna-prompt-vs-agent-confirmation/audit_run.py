@@ -18,6 +18,19 @@ def load_jsonl(path: Path) -> list[dict]:
     ]
 
 
+def searched_line_coverage(row: dict, required_lines: list[int]) -> set[int]:
+    commands = [
+        str(call.get("command") or "")
+        for call in row.get("trace_summary", {}).get("tool_calls", [])
+        if "search_examples.py" in str(call.get("command") or "")
+    ]
+    return {
+        line_number
+        for line_number in required_lines
+        if any(str(line_number) in command for command in commands)
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("raw_run", type=Path)
@@ -39,6 +52,7 @@ def main() -> None:
         else {row["code"] for row in plan["language_panel"]}
     )
     expected_raw = len(expected_codes) * 3
+    required_lines = [int(value) for value in plan["frozen_panel"]["line_numbers"]]
     issues = []
     if len(raw) != expected_raw:
         issues.append(f"expected {expected_raw} raw trials; got {len(raw)}")
@@ -62,8 +76,12 @@ def main() -> None:
         session = row["session_id"]
         if row.get("failure"):
             issues.append(f"{session}: {row['failure']}")
-        if int(row.get("search_invocations", 0)) < 3:
-            issues.append(f"{session}: fewer than three BM25 searches")
+        coverage = searched_line_coverage(row, required_lines)
+        if len(coverage) < 3:
+            issues.append(
+                f"{session}: BM25 search did not cover every required line "
+                f"({sorted(coverage)})"
+            )
         if not row.get("exploration_evidence", {}).get("valid"):
             issues.append(f"{session}: invalid exploration evidence")
         if row.get("input_mutations"):
@@ -111,6 +129,9 @@ def main() -> None:
         ),
         "agent_search_invocations": sum(
             int(row.get("search_invocations", 0)) for row in agents
+        ),
+        "agent_required_search_line_coverage": sum(
+            len(searched_line_coverage(row, required_lines)) for row in agents
         ),
         "input_mutations": sum(bool(row.get("input_mutations")) for row in agents),
         "command_policy_violations": sum(

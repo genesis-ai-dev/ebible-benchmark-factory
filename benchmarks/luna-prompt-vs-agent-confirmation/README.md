@@ -26,4 +26,5 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/analyze.py \
   <raw-run> <agent-run>
 ```
 
-See [`research.md`](research.md) for the preregistered claim boundary.
+See [`research.md`](research.md) for the preregistered claim boundary and
+[`result.md`](result.md) for the completed result.

@@ -1,0 +1,103 @@
+{
+  "arm": "agent_luna",
+  "language": {
+    "code": "lif",
+    "name": "Limbu",
+    "script": "Devanagari",
+    "family": "Sino-Tibetan",
+    "resource_tier": "sparse"
+  },
+  "tasks": [
+    {
+      "task_id": "lif|line-27157",
+      "line_number": 27157,
+      "target_index": 27156,
+      "verse_reference": "ACT 5:29",
+      "source_text": "But Peter and the apostles answered, “We must obey God rather than men.",
+      "reference_sha256": "53c88b2f8d957268b52837f50ee8ef3fdf5b353699d99dcfb984913fe7337105",
+      "raw_prompt_sha256": "157e18958ded66f2deb9d2c197b20102dd587a5daa555df4a148a33b7ecd78e2"
+    },
+    {
+      "task_id": "lif|line-27023",
+      "line_number": 27023,
+      "target_index": 27022,
+      "verse_reference": "ACT 2:5",
+      "source_text": "Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.",
+      "reference_sha256": "f05d2d13dac5a75dc2aeeb661b2d02064c9599508caad65c8e4c954a2704af8f",
+      "raw_prompt_sha256": "b1e9af9597d75501d1c27ca098b5a6f77cf06422eff5f3c3553fafc72be49d7d"
+    },
+    {
+      "task_id": "lif|line-24201",
+      "line_number": 24201,
+      "target_index": 24200,
+      "verse_reference": "MAT 27:3",
+      "source_text": "Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,",
+      "reference_sha256": "6824bed677033a454bee5f4841a796b13c287cb4a389e627a2a21f0bda55dfe7",
+      "raw_prompt_sha256": "a52a98fcf5b2ee6a07f92cce74d7890a4dcec5a3dc800ef010e85ea669f685c7"
+    }
+  ],
+  "corpus_provenance": {
+    "source_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+    "target_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/lif-lifNT2.txt",
+    "target_sha256": "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+    "vref_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+    "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+    "line_count": 41899,
+    "visible_target_lines": 7954,
+    "additional_duplicate_lines_masked": []
+  },
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "EXPLORATION_PROTOCOL.md": {
+      "bytes": 1775,
+      "sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3"
+    },
+    "TASK.md": {
+      "bytes": 753,
+      "sha256": "3c35bf95d180b582851901e1cc3dba8acc84c56658b9e87efad2f6bf78f13f05"
+    },
+    "corpus/source.txt": {
+      "bytes": 4080686,
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "corpus/target.masked.txt": {
+      "bytes": 4206447,
+      "sha256": "7c89aac22ffe97152f06d6e82c321d6501b220de503bdad122cec47d133ec789"
+    },
+    "corpus/vref.txt": {
+      "bytes": 389928,
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845"
+    },
+    "lib/ebiblebench/__init__.py": {
+      "bytes": 62,
+      "sha256": "9a4f13eb6e77b0a3dcfe4b12c114250094aee0d5bb7f8eae5031859e9255e872"
+    },
+    "lib/ebiblebench/corpus.py": {
+      "bytes": 4216,
+      "sha256": "5c27cf5c6d03acea2b7264b770268d533a38e16ccfcc9dc7ecd25b025ac0d29e"
+    },
+    "lib/ebiblebench/retrieval.py": {
+      "bytes": 8707,
+      "sha256": "9ddd094cb3822b1b1c08b8f51d308b096070821fe68fe5657e98b4b43de728c1"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "tasks.json": {
+      "bytes": 782,
+      "sha256": "86251d468c42f77c39cde7f3162d113d0baae4bcc057168c93c78704b562a2bc"
+    },
+    "tools/search_examples.py": {
+      "bytes": 1565,
+      "sha256": "57d902363a92dd11cc2c9b2f42a432b4b0acd7bdca3780b95dcb949fa9fbc83e"
+    }
+  },
+  "base_project_arm": "codex_project",
+  "instruction_protocol_sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3"
+}

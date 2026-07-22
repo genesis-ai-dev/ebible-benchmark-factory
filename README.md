@@ -180,6 +180,10 @@ objects directly while reusing `ExperimentContext` selections.
   holds that project, model, corpus, and tools fixed while testing whether a
   mandatory passage, parallel, concordance, and completeness protocol changes
   agent behavior and translation quality.
+- [`luna-prompt-vs-agent-confirmation`](benchmarks/luna-prompt-vs-agent-confirmation)
+  is the fresh confirmation pattern: raw and agent Luna share full-corpus
+  retrieval across a resource-stratified panel, with structural retries frozen
+  before execution and language-clustered inference.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -260,6 +264,14 @@ claims until executed on a frozen target language, model, and held-out set.
   retrieval, but it needs fresh-panel confirmation. All primary failures,
   exact retries, traces, and audits are under
   [`benchmark_results/agentic-exploration-instruction`](benchmark_results/agentic-exploration-instruction).
+- [`luna-prompt-vs-agent-confirmation`](benchmarks/luna-prompt-vs-agent-confirmation)
+  tested the promising exploration result on three fresh shared verses in
+  twelve languages: eight sparse, two moderate, and two broad. It did not
+  replicate: agent minus prompted was -1.78 chrF++ `[-5.00, +1.54]`, prompted
+  won 9/12 language means, and the sparse-only effect was +0.45
+  `[-2.76, +3.93]`. Full-corpus prompted Luna remains the default. The raw
+  calls, agent traces, automatic retries, and audit are under
+  [`benchmark_results/luna-prompt-vs-agent-confirmation`](benchmark_results/luna-prompt-vs-agent-confirmation).
 - The Usarufa structured-aid research line tested bare lexical hints,
   masked-context complete-form concordance, source semantic scaffolds,
   second-pass review, coverage gating, cross-aligner HMM filtering, and a
@@ -452,29 +464,28 @@ the [`agentic translation result`](benchmarks/agentic-translation-harness/result
 
 ### Does forcing the agent to explore first help?
 
-![Explore-before-translating benchmark](docs/agentic-exploration-instruction.svg)
+![Fresh prompted-versus-agent confirmation](docs/luna-prompt-vs-agent-confirmation.svg)
 
-Yes behaviorally, and possibly in translation quality. The standard Codex/Luna
-sessions averaged 3.4 completed tool calls; a mandatory protocol covering
-passage context, biblical parallels, target-language concordances, cross-task
-comparison, and a semantic completeness check raised that to 6.6. It also
-doubled elapsed time and raised reported input tokens by about 2.8×.
+Not reliably. The initial reused-verse diagnostic suggested +3.64 chrF++ for
+deliberate exploration over raw Luna with matching retrieval
+`[-0.11, +7.47]`. A preregistered confirmation then tested three fresh shared
+verses in twelve languages—eight sparse-resource, two moderate, and two broad.
+It did not replicate the gain.
 
-The preregistered intent-to-treat comparison was disrupted by one
-infrastructure failure in each arm. An exact one-time failure diagnostic scored
-deliberate exploration at 46.45 chrF++, raw Luna with full-corpus top-ten
-retrieval at 42.81, and the standard project instruction at 39.55. Deliberate
-minus standard was +6.90 `[-0.69, +15.81]`; deliberate minus raw replay was
-+3.64 `[-0.11, +7.47]`. Both lower bounds narrowly cross zero, while a
-six-language successful-session sensitivity was +10.03 `[+1.31, +20.24]`.
+Prompted Luna scored 49.91 chrF++ versus 48.12 for the explore-first agent.
+Agent minus prompted was -1.78 `[-5.00, +1.54]`, and prompted won nine of
+twelve language means. Among the eight sparse-resource languages alone, the
+systems were effectively tied at +0.45 `[-2.76, +3.93]`. All agent sessions
+completed, all required searches and evidence records were present, and there
+were no leakage or policy violations, so shallow tool use does not explain the
+null.
 
-This is promising evidence that agent-directed exploration can add something
-beyond few-shot retrieval, not confirmation. The verses were reused from the
-prior study, the clean panel is post-hoc, and manual inspection found at least
-one case where chrF++ rewards matching an expanded reference rather than
-directly translating the requested source. The design, traces, qualitative
-inspection, and fresh-panel recommendation are in the
-[`exploration-instruction result`](benchmarks/agentic-exploration-instruction/result.md).
+The agent averaged 7.2 completed tools and 189k reported input tokens per
+three-verse project; the 36 prompted calls cost $0.0691 total. Full-corpus
+prompted Luna is therefore the default. The heterogeneous Vwanji and Tzotzil
+gains may motivate a prospectively gated fallback, but no reliable trigger is
+known. See the
+[`fresh confirmation result`](benchmarks/luna-prompt-vs-agent-confirmation/result.md).
 
 ## Run artifacts
 

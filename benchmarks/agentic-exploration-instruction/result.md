@@ -1,5 +1,12 @@
 # Result: explore before translating
 
+> **Fresh-confirmation update:** the subsequent twelve-language study did not
+> reproduce this apparent gain. Agent minus prompted Luna was -1.78 chrF++
+> `[-5.00, +1.54]`; the eight sparse-language effect was +0.45
+> `[-2.76, +3.93]`. See the
+> [`confirmation result`](../luna-prompt-vs-agent-confirmation/result.md). The
+> original result below remains preserved as exploratory history.
+
 The stricter instruction clearly changed Luna's behavior and produced the first
 promising evidence in this research line of an agentic gain beyond simply
 handing the raw model the best ten retrieved examples. It is not yet a

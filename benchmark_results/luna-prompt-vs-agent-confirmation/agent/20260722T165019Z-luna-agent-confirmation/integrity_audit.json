@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "smoke": false,
+  "raw_run_id": "20260722T165027Z-luna-prompt-vs-agent-confirmation-raw-4f765656",
+  "agent_run_id": "20260722T165019Z-luna-agent-confirmation",
+  "languages": 12,
+  "raw_translations": 36,
+  "agent_translations": 36,
+  "raw_failures": 0,
+  "agent_failed_sessions": 0,
+  "agent_retried_sessions": 2,
+  "agent_valid_evidence_records": 12,
+  "agent_search_invocations": 37,
+  "agent_required_search_line_coverage": 36,
+  "input_mutations": 0,
+  "command_policy_violations": 0,
+  "issues": [],
+  "stopping_rule": {
+    "smoke": "Run three raw calls and one agent session for Assyrian. Continue only if all six translations parse, raw and agent inputs contain no held-out reference, the agent performs all three required searches and writes valid evidence, and no mutation or policy violation occurs.",
+    "full": "After a passing smoke, run all 36 raw calls and 12 agent sessions with no design changes. Apply only the frozen structural retry policy."
+  }
+}

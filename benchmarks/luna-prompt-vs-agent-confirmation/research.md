@@ -28,3 +28,12 @@ creating another post-hoc repaired panel while avoiding outcome-based resampling
 Even a positive automatic-metric result remains a screening result. The largest
 language-level disagreements should receive blinded bilingual accept/revise
 review before production adoption.
+
+## Outcome
+
+The result did not confirm the agent hypothesis. Prompted Luna scored 49.91
+chrF++ and the agent scored 48.12; agent minus prompted was -1.78
+`[-5.00, +1.54]`, with only three of twelve language means favoring the agent.
+The sparse-tier effect was +0.45 `[-2.76, +3.93]`. See [`result.md`](result.md)
+for the resource-tier breakdown, trace audit, qualitative inspection, and
+production recommendation.

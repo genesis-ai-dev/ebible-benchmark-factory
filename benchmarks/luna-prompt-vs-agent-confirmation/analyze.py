@@ -72,7 +72,7 @@ def agent_rows(sessions: list[dict], plan: dict) -> list[dict]:
     return rows
 
 
-def operational(sessions: list[dict]) -> dict:
+def operational(sessions: list[dict], required_lines: list[int]) -> dict:
     completed_calls = [
         [
             call
@@ -95,6 +95,24 @@ def operational(sessions: list[dict]) -> dict:
         ),
         "mean_search_invocations": float(
             np.mean([int(row.get("search_invocations", 0)) for row in sessions])
+        ),
+        "mean_required_search_line_coverage": float(
+            np.mean(
+                [
+                    len(
+                        {
+                            line_number
+                            for line_number in required_lines
+                            if any(
+                                "search_examples.py" in str(call.get("command") or "")
+                                and str(line_number) in str(call.get("command") or "")
+                                for call in row.get("trace_summary", {}).get("tool_calls", [])
+                            )
+                        }
+                    )
+                    for row in sessions
+                ]
+            )
         ),
         "mean_input_tokens": float(
             np.mean(
@@ -269,7 +287,10 @@ def main() -> None:
                     np.mean([row["completion"].get("prompt_tokens", 0) for row in raw])
                 ),
             },
-            "agent": operational(sessions),
+            "agent": operational(
+                sessions,
+                [int(value) for value in plan["frozen_panel"]["line_numbers"]],
+            ),
         },
         "per_translation_rows": rows,
     }
