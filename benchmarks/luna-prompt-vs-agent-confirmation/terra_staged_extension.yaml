@@ -1,0 +1,19 @@
+schema_version: 1
+name: terra-preloaded-staged-agent-extension
+question: "Does GPT-5.6 Terra benefit more than GPT-5.6 Luna from receiving the exact top ten at launch followed by gated same-session corpus research?"
+model:
+  raw: "openai/gpt-5.6-terra"
+  agent: "gpt-5.6-terra"
+  reasoning_effort: none
+held_constant:
+  - "The exact frozen 12-language, 3-verse panel and held-out references"
+  - "The exact ordered full-corpus top-ten examples and source tasks"
+  - "The phase-one evidence gate, same-session resume, full masked corpus, tools, exploration protocol, output schema, retry ceiling, and audits"
+  - "chrF++, equal-language weighting, tier definitions, and hierarchical paired bootstrap"
+arms:
+  - "prompted_terra: one raw OpenRouter call per verse with the top ten"
+  - "agent_terra: one three-verse Codex project per language; top tens at launch, gated research turn, then same-session translation turn"
+primary_estimand: "Equal-language mean paired chrF++ difference, agent_terra minus prompted_terra"
+secondary_estimand: "Difference in agent gains: (agent_terra - prompted_terra) - (agent_luna - prompted_luna), using the completed staged Luna run"
+interpretation: "This is a prospective same-panel model extension, not an independent replication of the staged Luna finding. A larger Terra effect is evidence of model-by-harness interaction on this panel; confidence intervals govern generalization."
+stopping_rule: "Run Assyrian smoke calls for both arms. Continue only if all outputs parse and the agent passes the full evidence/search/leak/mutation/policy gate. Then run the frozen 36 raw calls and 12 agent sessions without prompt or harness changes."

@@ -25,6 +25,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     result = json.loads(args.analysis.read_text(encoding="utf-8"))
+    model_label = result.get("model_label", "GPT-5.6 Luna")
 
     plt.rcParams.update(
         {
@@ -42,8 +43,8 @@ def main() -> None:
     for axis in (means, effects):
         axis.set_facecolor("white")
 
-    prompted = result["cells"]["prompted_luna"]["macro_mean_chrf"]
-    agent = result["cells"]["agent_luna"]["macro_mean_chrf"]
+    prompted = result["cells"][result["raw_arm"]]["macro_mean_chrf"]
+    agent = result["cells"][result["agent_arm"]]["macro_mean_chrf"]
     bars = means.bar(
         [0, 1], [prompted, agent], color=["#94A3B8", "#F97316"], width=0.62
     )
@@ -61,8 +62,8 @@ def main() -> None:
     means.set_xticks(
         [0, 1],
         [
-            "Prompted Luna\nfull-corpus top 10",
-            "Luna agent\ntop 10 + staged research",
+            f"Prompted {model_label}\nfull-corpus top 10",
+            f"{model_label} agent\ntop 10 + staged research",
         ],
     )
     means.set_ylim(0, 58)
@@ -118,7 +119,7 @@ def main() -> None:
     effects.spines["bottom"].set_color("#CBD5E1")
 
     figure.suptitle(
-        "Giving Luna the top 10 first, then forcing research, improved the point estimate",
+        f"Giving {model_label} the top 10 first, then forcing research",
         x=0.075,
         y=0.985,
         ha="left",
@@ -160,13 +161,17 @@ def main() -> None:
             "<svg ", '<svg role="img" aria-labelledby="title description" ', 1
         )
         root_end = svg.index(">", svg.index("<svg")) + 1
+        primary = result["primary_effect"]
+        sparse = result["tier_effects"]["sparse"]
         accessibility = (
-            '\n <title id="title">Preloaded staged Luna agent follow-up</title>'
-            '\n <desc id="description">Prompted Luna scores 49.91 chrF and the '
-            "preloaded staged Luna agent scores 51.70. The overall agent effect "
-            "is plus 1.80 with a 95 percent interval from minus 1.72 to plus "
-            "5.74. The sparse-language effect is plus 2.98 with an interval "
-            "from minus 0.52 to plus 6.84.</desc>"
+            f'\n <title id="title">Preloaded staged {model_label} agent follow-up</title>'
+            f'\n <desc id="description">Prompted {model_label} scores {prompted:.2f} '
+            f"chrF and the preloaded staged agent scores {agent:.2f}. The overall "
+            f"agent effect is {primary['mean_difference']:+.2f} with a 95 percent "
+            f"interval from {primary['ci_low']:+.2f} to {primary['ci_high']:+.2f}. "
+            f"The sparse-language effect is {sparse['mean_difference']:+.2f} with "
+            f"an interval from {sparse['ci_low']:+.2f} to {sparse['ci_high']:+.2f}."
+            "</desc>"
         )
         svg = svg[:root_end] + accessibility + svg[root_end:]
         svg = "\n".join(line.rstrip() for line in svg.splitlines()) + "\n"

@@ -50,6 +50,7 @@ def should_retry(result: dict, *, require_exploration: bool = False) -> bool:
 def run_language(
     *,
     code: str,
+    arm: str,
     run_dir: Path,
     work_root: Path,
     codex: Path,
@@ -66,7 +67,7 @@ def run_language(
         attempt_run.mkdir(parents=True, exist_ok=True)
         attempt_work = work_root / f"attempt-{attempt}"
         result = base_runner.run_session(
-            arm=AGENT_ARM,
+            arm=arm,
             code=code,
             run_dir=attempt_run,
             work_root=attempt_work,
@@ -96,7 +97,7 @@ def run_language(
                 ".runner/evidence.json" if staged_research else None
             ),
         )
-        project = attempt_work / AGENT_ARM / code
+        project = attempt_work / arm / code
         result["attempt"] = attempt
         result["exploration_evidence"] = evidence_record(
             project,
@@ -132,6 +133,8 @@ def main() -> None:
     parser.add_argument("--smoke-language")
     parser.add_argument("--workers", type=int)
     parser.add_argument("--codex-bin")
+    parser.add_argument("--model")
+    parser.add_argument("--arm-key")
     parser.add_argument("--results-root", type=Path)
     parser.add_argument("--work-root", type=Path)
     parser.add_argument("--preload-baseline", action="store_true")
@@ -150,6 +153,19 @@ def main() -> None:
             "--staged-research requires --require-exploration-compliance"
         )
     plan = load_plan()
+    model = args.model or plan["execution"]["agent_model"]
+    short_name = model.rsplit("/", 1)[-1].removeprefix("gpt-5.6-")
+    agent_arm = args.arm_key or (
+        AGENT_ARM if short_name == "luna" else f"agent_{short_name}"
+    )
+    plan = {
+        **plan,
+        "execution": {
+            **plan["execution"],
+            "model": model,
+            "agent_model": model,
+        },
+    }
     tasks = cached_tasks_with_prompts()
     languages = [row["code"] for row in plan["language_panel"]]
     if args.smoke_language:
@@ -172,7 +188,7 @@ def main() -> None:
     prefix = "smoke-" if args.smoke_language else ""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     if args.staged_research:
-        treatment = "luna-preloaded-staged-agent-confirmation"
+        treatment = f"{short_name}-preloaded-staged-agent-confirmation"
     elif args.require_exploration_compliance:
         treatment = "luna-preloaded-enforced-agent-confirmation"
     elif args.preload_baseline:
@@ -187,7 +203,7 @@ def main() -> None:
         / "benchmark_results"
         / "luna-prompt-vs-agent-confirmation"
         / (
-            "preloaded-staged-agent"
+            f"{short_name}-preloaded-staged-agent"
             if args.staged_research
             else "preloaded-enforced-agent"
             if args.require_exploration_compliance
@@ -238,10 +254,16 @@ def main() -> None:
             if args.staged_research
             else None
         ),
+        "terra_staged_extension_sha256": (
+            sha256_file(HERE / "terra_staged_extension.yaml")
+            if short_name == "terra"
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": version,
-        "model": plan["execution"]["agent_model"],
+        "model": model,
+        "arm": agent_arm,
         "reasoning_effort": plan["execution"]["reasoning_effort"],
         "languages": languages,
         "workers": workers,
@@ -280,6 +302,7 @@ def main() -> None:
             executor.submit(
                 run_language,
                 code=code,
+                arm=agent_arm,
                 run_dir=run_dir,
                 work_root=work_root,
                 codex=codex,
@@ -298,8 +321,8 @@ def main() -> None:
                     result = future.result()
                 except Exception as error:
                     result = {
-                        "session_id": f"{AGENT_ARM}|{code}",
-                        "arm": AGENT_ARM,
+                        "session_id": f"{agent_arm}|{code}",
+                        "arm": agent_arm,
                         "language_code": code,
                         "failure": f"runner exception: {type(error).__name__}: {error}",
                         "attempts_executed": 1,

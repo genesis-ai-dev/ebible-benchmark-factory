@@ -75,3 +75,25 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
 See [`preloaded_staged_followup.yaml`](preloaded_staged_followup.yaml).
 The completed result is in
 [`preloaded_staged_result.md`](preloaded_staged_result.md).
+
+## Terra model-by-harness extension
+
+The prospective Terra extension holds the staged panel, ordered top-ten
+examples, prompts, tools, evidence gate, metrics, and analysis constant while
+changing both arms to GPT-5.6 Terra with reasoning disabled. It estimates both
+Terra's within-model agent gain and the difference in agent gains between Terra
+and Luna. Because it reuses the same panel, it is a model extension rather than
+an independent replication.
+
+```bash
+python3 benchmarks/luna-prompt-vs-agent-confirmation/run_raw.py \
+  --model openai/gpt-5.6-terra --arm-key prompted_terra \
+  --env-file /path/to/.env --yes
+python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
+  --model gpt-5.6-terra --arm-key agent_terra \
+  --preload-baseline --require-exploration-compliance \
+  --staged-research --yes
+```
+
+The frozen extension is documented in
+[`terra_staged_extension.yaml`](terra_staged_extension.yaml).

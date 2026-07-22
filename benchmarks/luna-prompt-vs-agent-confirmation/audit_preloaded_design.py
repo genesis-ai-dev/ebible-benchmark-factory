@@ -71,6 +71,9 @@ def main() -> None:
         "staged_followup_sha256": sha256_file(
             HERE / "preloaded_staged_followup.yaml"
         ),
+        "terra_extension_sha256": sha256_file(
+            HERE / "terra_staged_extension.yaml"
+        ),
         "prompts": rows,
     }
     path = HERE / "preloaded_design_audit.json"

@@ -31,7 +31,7 @@ def load_jsonl(path: Path) -> list[dict]:
     ]
 
 
-def agent_rows(sessions: list[dict], plan: dict) -> list[dict]:
+def agent_rows(sessions: list[dict], plan: dict, agent_arm: str) -> list[dict]:
     metadata = {row["code"]: row for row in plan["language_panel"]}
     rows = []
     for session in sessions:
@@ -44,9 +44,9 @@ def agent_rows(sessions: list[dict], plan: dict) -> list[dict]:
             ) + 1
             rows.append(
                 {
-                    "trial_id": f"{AGENT_ARM}|{translation['task_id']}",
+                    "trial_id": f"{agent_arm}|{translation['task_id']}",
                     "unit_id": translation["task_id"],
-                    "arm": AGENT_ARM,
+                    "arm": agent_arm,
                     "source_text": translation["source_text"],
                     "reference_text": translation["reference_text"],
                     "translated_text": translation["translated_text"],
@@ -173,7 +173,7 @@ def render_report(result: dict) -> str:
     effect = result["primary_effect"]
     lines = [
         (
-            "# Prompted Luna versus preloaded staged Luna agent"
+            "# Prompted model versus preloaded staged agent"
             if result.get("staged_research")
             else "# Prompted Luna versus explore-first Luna agent"
         ),
@@ -184,8 +184,8 @@ def render_report(result: dict) -> str:
         "|---|---:|---:|",
     ]
     for arm, label in (
-        (RAW_ARM, "Prompted Luna — full-corpus top ten"),
-        (AGENT_ARM, result["agent_label"]),
+        (result["raw_arm"], result["raw_label"]),
+        (result["agent_arm"], result["agent_label"]),
     ):
         cell = result["cells"][arm]
         lines.append(
@@ -204,8 +204,8 @@ def render_report(result: dict) -> str:
         ]
     )
     for tier in ("sparse", "moderate", "broad"):
-        raw = result["tiers"][tier][RAW_ARM]
-        agent = result["tiers"][tier][AGENT_ARM]
+        raw = result["tiers"][tier][result["raw_arm"]]
+        agent = result["tiers"][tier][result["agent_arm"]]
         tier_effect = result["tier_effects"][tier]
         lines.append(
             f"| {tier.title()} | {raw['languages']} | {raw['macro_mean_chrf']:.2f} | "
@@ -233,20 +233,26 @@ def main() -> None:
     plan = load_plan()
     raw = load_jsonl(raw_run / "trials.jsonl")
     sessions = load_jsonl(agent_run / "sessions.jsonl")
+    raw_arms = {row["arm"] for row in raw}
+    agent_arms = {row["arm"] for row in sessions}
+    if len(raw_arms) != 1 or len(agent_arms) != 1:
+        raise ValueError("Each run must contain exactly one arm")
+    raw_arm = next(iter(raw_arms))
+    agent_arm = next(iter(agent_arms))
     agent_manifest = json.loads(
         (agent_run / "manifest.json").read_text(encoding="utf-8")
     )
     staged = bool(agent_manifest.get("staged_research"))
     if len(raw) != 36 or len(sessions) != 12:
         raise ValueError("Full analysis requires 36 raw trials and 12 agent sessions")
-    rows = raw + agent_rows(sessions, plan)
+    rows = raw + agent_rows(sessions, plan, agent_arm)
     cells = {
-        arm: PANEL.macro_cell(rows, arm, 10) for arm in (RAW_ARM, AGENT_ARM)
+        arm: PANEL.macro_cell(rows, arm, 10) for arm in (raw_arm, agent_arm)
     }
     primary = PANEL.hierarchical_effect(
         rows,
-        AGENT_ARM,
-        RAW_ARM,
+        agent_arm,
+        raw_arm,
         samples=args.bootstrap_samples,
         seed=stable_seed(20260723, "prompt-vs-agent-confirmation"),
         practical_margin=2.0,
@@ -254,7 +260,7 @@ def main() -> None:
     tiers = {
         tier: {
             arm: tier_descriptives(rows, tier, arm)
-            for arm in (RAW_ARM, AGENT_ARM)
+            for arm in (raw_arm, agent_arm)
         }
         for tier in ("sparse", "moderate", "broad")
     }
@@ -263,27 +269,34 @@ def main() -> None:
         selected = [row for row in rows if row["metadata"]["resource_tier"] == tier]
         tier_effects[tier] = PANEL.hierarchical_effect(
             selected,
-            AGENT_ARM,
-            RAW_ARM,
+            agent_arm,
+            raw_arm,
             samples=args.bootstrap_samples,
             seed=stable_seed(20260723, "prompt-vs-agent", tier),
             practical_margin=2.0,
         )
     language_differences = primary["language_mean_differences"]
+    model = str(agent_manifest.get("model") or "gpt-5.6-luna")
+    short_name = model.rsplit("/", 1)[-1].removeprefix("gpt-5.6-")
+    model_label = f"GPT-5.6 {short_name.title()}"
     result = {
         "status": "complete",
         "raw_run_id": raw_run.name,
         "agent_run_id": agent_run.name,
         "question": (
-            "Does Luna improve when the exact raw top ten are supplied at "
+            f"Does {model_label} improve when the exact raw top ten are supplied at "
             "launch and translation is gated on same-session agent research?"
             if staged
             else plan["question"]
         ),
+        "raw_arm": raw_arm,
+        "agent_arm": agent_arm,
+        "model_label": model_label,
+        "raw_label": f"Prompted {model_label} — full-corpus top ten",
         "agent_label": (
-            "Luna agent — preloaded top ten plus staged research"
+            f"{model_label} agent — preloaded top ten plus staged research"
             if staged
-            else "Luna agent — explore-first project"
+            else f"{model_label} agent — explore-first project"
         ),
         "staged_research": staged,
         "cells": cells,

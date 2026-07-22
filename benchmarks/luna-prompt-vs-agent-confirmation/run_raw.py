@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -22,6 +23,9 @@ def main() -> None:
     parser.add_argument("--smoke-language")
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--model")
+    parser.add_argument("--arm-key")
+    parser.add_argument("--results-root", type=Path)
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args()
     if not args.yes:
@@ -29,10 +33,24 @@ def main() -> None:
     if args.env_file:
         load_dotenv(args.env_file.expanduser().resolve(), override=False)
     plan = load_plan()
+    model = args.model or plan["execution"]["raw_model"]
+    short_name = model.rsplit("/", 1)[-1].removeprefix("gpt-5.6-")
+    arm = args.arm_key or (
+        "prompted_luna" if short_name == "luna" else f"prompted_{short_name}"
+    )
     languages = {row["code"] for row in plan["language_panel"]}
     if args.smoke_language and args.smoke_language not in languages:
         raise ValueError(f"Unknown smoke language: {args.smoke_language}")
     trials = build_raw_trials(plan)
+    trials = [
+        replace(
+            trial,
+            trial_id=f"{arm}|{trial.unit_id}",
+            arm=arm,
+            model=model,
+        )
+        for trial in trials
+    ]
     if args.smoke_language:
         trials = [
             trial
@@ -52,17 +70,22 @@ def main() -> None:
         "primary_metric": plan["inference"]["primary_metric"],
         "execution": {
             **plan["execution"],
-            "model": plan["execution"]["raw_model"],
+            "model": model,
         },
     }
     manifest = {
         "plan": run_plan,
         "plan_sha256": hashlib.sha256((HERE / "plan.yaml").read_bytes()).hexdigest(),
-        "arm": "prompted_luna",
+        "arm": arm,
         "smoke_language": args.smoke_language,
         "trial_signature": signature,
+        "terra_staged_extension_sha256": (
+            hashlib.sha256((HERE / "terra_staged_extension.yaml").read_bytes()).hexdigest()
+            if short_name == "terra"
+            else None
+        ),
         "execution": {
-            "model": plan["execution"]["raw_model"],
+            "model": model,
             "reasoning_effort": "none",
             "workers": workers,
             "trial_count": len(trials),
@@ -70,12 +93,19 @@ def main() -> None:
         },
     }
     result_root = (
-        PROJECT_ROOT
+        args.results_root.expanduser().resolve()
+        if args.results_root
+        else PROJECT_ROOT
         / "benchmark_results"
         / "luna-prompt-vs-agent-confirmation"
-        / "raw"
+        / ("raw" if short_name == "luna" else f"{short_name}-raw")
     )
-    store = RunStore.create(result_root, plan["name"] + "-raw", signature, manifest)
+    store = RunStore.create(
+        result_root,
+        plan["name"] + f"-{short_name}-raw",
+        signature,
+        manifest,
+    )
     provider = OpenRouterProvider(provider_sort="throughput", reasoning_effort="none")
     runner = BenchmarkRunner(provider, store, workers=workers, retries=4)
     rows = runner.run(trials, seed=int(plan["frozen_panel"]["selection_seed"]))
@@ -87,7 +117,7 @@ def main() -> None:
     }
     store.finish(
         summary,
-        "# Prompted Luna execution\n\n"
+        f"# Prompted {short_name.title()} execution\n\n"
         f"Completed {summary['calls']} calls with {summary['failures']} failures.\n",
     )
     print(store.run_dir)

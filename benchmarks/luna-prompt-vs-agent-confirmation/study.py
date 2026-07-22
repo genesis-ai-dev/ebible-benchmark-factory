@@ -34,6 +34,7 @@ import project as base_project
 
 RAW_ARM = "prompted_luna"
 AGENT_ARM = "agent_luna"
+TERRA_AGENT_ARM = "agent_terra"
 PROTOCOL = EXPLORATION / "templates" / "EXPLORATION_PROTOCOL.md"
 SYSTEM_TEMPLATE = """You are an expert Bible translator working from English into {language}.
 Use the approved example pairs to match the target translation's vocabulary, grammar, orthography, script, and style. Preserve every proposition, participant and semantic role, negation, number, quantity, time relation, quotation, and discourse relation. Do not explain your answer. Return exactly one translation wrapped in <translation> and </translation>."""
@@ -64,7 +65,7 @@ def initial_agent_prompt(
     sections = [
         f"You are translating three English Bible verses into {language}.",
         (
-            "The exact ordered top-ten approved examples used by the raw Luna "
+            "The exact ordered top-ten approved examples used by the raw prompted "
             "comparator are included below for every verse. They are already in "
             "your context before your first tool call. Treat them as the strong "
             "baseline evidence you must equal or improve upon."
@@ -283,7 +284,7 @@ def build_project(
     plan: dict,
     preload_baseline: bool = False,
 ) -> dict:
-    if arm != AGENT_ARM:
+    if arm not in {AGENT_ARM, TERRA_AGENT_ARM}:
         raise ValueError(f"Unknown agent arm: {arm}")
     tasks = cached_tasks_with_prompts()
     # This benchmark process uses one immutable task panel. Leaving the module
