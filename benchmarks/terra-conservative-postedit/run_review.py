@@ -49,6 +49,14 @@ def main() -> None:
     design = load_design()
     manifest = {
         "status": "running",
+        "plan": {
+            **design,
+            "primary_metric": "chrf",
+            "execution": {
+                "model": design["models"]["raw_review"],
+                "reasoning_effort": "none",
+            },
+        },
         "arm": REVIEW_ARM,
         "smoke_language": args.smoke_language,
         "model": design["models"]["raw_review"],
