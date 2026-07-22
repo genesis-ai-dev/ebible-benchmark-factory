@@ -49,7 +49,12 @@ def main() -> None:
             issues.append(f"review reference leak: {row['unit_id']}")
         if row["metadata"]["baseline_draft"] != baseline[row["unit_id"]]["translated_text"]:
             issues.append(f"review draft mismatch: {row['unit_id']}")
-        if forced_revision and row["translated_text"] == row["metadata"]["baseline_draft"]:
+        if forced_revision and (
+            row["translated_text"] == row["metadata"]["baseline_draft"]
+            or row.get("completion", {}).get("error", "").startswith(
+                "Mandatory revision"
+            )
+        ):
             issues.append(f"mandatory review did not change draft: {row['unit_id']}")
     required = {27157, 27023, 24201}
     for session in agents:

@@ -49,3 +49,8 @@ After one corrective continuation proved insufficient for two raw trials, the
 uniform final policy in
 [`forced_revision_enforcement_v2.yaml`](forced_revision_enforcement_v2.yaml)
 allows up to four score-blind corrective continuations.
+
+The final raw run still had one exact-copy noncompliance. The frozen
+[`forced_analysis_policy.yaml`](forced_analysis_policy.yaml) therefore keeps
+that failure visible but scores the assignment effect using the unchanged
+provider output rather than the harness's empty failure sentinel.

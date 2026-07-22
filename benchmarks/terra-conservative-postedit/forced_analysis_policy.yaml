@@ -1,0 +1,15 @@
+schema_version: 1
+name: terra-mandatory-revision-noncompliance-analysis-policy
+status: "frozen after the final treatment-compliance audit and before aggregate analysis"
+trigger: "One of 36 final raw-arm trials returned the frozen draft unchanged after all four corrective continuations; all 36 agent outputs changed."
+primary_interpretation:
+  - "The planned full mandatory-revision comparison did not pass its raw-arm treatment-compliance gate and must not be described as a fully compliant three-arm experiment."
+  - "The forced-agent-minus-baseline comparison remains a complete 36-pair result because every agent task received the assigned treatment and passed its evidence gates."
+assignment_effect:
+  - "For descriptive raw-prompt and agent-minus-raw estimates, score the noncompliant raw cell as the byte-identical translation the provider actually returned, not as an empty string introduced by the enforcement harness."
+  - "Retain the failure/noncompliance flag and report compliance as 35/36; do not call the restored cell a successful forced edit."
+  - "Use the same hierarchical paired bootstrap and all other preregistered metrics without cell exclusion."
+prohibitions:
+  - "Do not retry again, replace the cell with an agent output, exclude it, or choose an alternative response using reference quality."
+  - "Do not treat agent-minus-raw as a pure research effect without noting the raw arm's one treatment noncompliance."
+scope: "This policy is determined by exact-string compliance, not aggregate chrF++, BLEU, TER, or qualitative selection."

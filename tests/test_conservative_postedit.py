@@ -20,6 +20,12 @@ REVIEW_SPEC = importlib.util.spec_from_file_location(
 assert REVIEW_SPEC and REVIEW_SPEC.loader
 REVIEW = importlib.util.module_from_spec(REVIEW_SPEC)
 REVIEW_SPEC.loader.exec_module(REVIEW)
+ANALYZE_SPEC = importlib.util.spec_from_file_location(
+    "conservative_postedit_analysis", BENCHMARK / "analyze.py"
+)
+assert ANALYZE_SPEC and ANALYZE_SPEC.loader
+ANALYSIS = importlib.util.module_from_spec(ANALYZE_SPEC)
+ANALYZE_SPEC.loader.exec_module(ANALYSIS)
 
 
 def test_postedit_evidence_enforces_keep_and_revise_behavior(tmp_path):
@@ -149,3 +155,31 @@ def test_mandatory_revision_can_apply_multiple_score_blind_corrections():
     assert len(result.trial.metadata["copied_response_sha256"]) == 3
     assert result.completion.attempts == 4
     assert result.completion.cost == 0.04
+
+
+def test_assignment_analysis_restores_copied_output_not_empty_sentinel():
+    baseline = [
+        {
+            "unit_id": "one",
+            "translated_text": "draft",
+            "metrics": {"chrf": 42.0},
+        }
+    ]
+    review = [
+        {
+            "unit_id": "one",
+            "translated_text": "",
+            "metrics": {"chrf": 0.0},
+            "metadata": {"baseline_draft": "draft"},
+            "completion": {
+                "error": "Mandatory revision remained byte-identical after four corrective retries"
+            },
+        }
+    ]
+
+    restored = ANALYSIS.restore_mandatory_noncompliance(review, baseline)
+
+    assert restored == 1
+    assert review[0]["translated_text"] == "draft"
+    assert review[0]["metrics"]["chrf"] == 42.0
+    assert review[0]["metadata"]["analysis_assignment_noncompliance"] is True
