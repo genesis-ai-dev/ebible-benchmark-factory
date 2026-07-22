@@ -18,6 +18,7 @@ from ebiblebench.metrics import TranslationScorer
 
 from design import (
     AGENT_ARM,
+    FORCED_AGENT_ARM,
     HARNESS,
     HERE,
     PROJECT_ROOT,
@@ -26,6 +27,9 @@ from design import (
     base_plan,
     baseline_path,
     build_agent_project,
+    forced_agent_continuation_prompt,
+    forced_agent_initial_prompt,
+    forced_prompt_signature,
     load_design,
     prompt_signature,
     tasks_with_drafts,
@@ -35,7 +39,13 @@ sys.path.insert(0, str(HARNESS))
 import run_codex as base_runner
 
 
-def evidence_record(project: Path, tasks: list[dict], result: dict | None = None) -> dict:
+def evidence_record(
+    project: Path,
+    tasks: list[dict],
+    result: dict | None = None,
+    *,
+    forced_revision: bool = False,
+) -> dict:
     path = project / ".runner" / "postedit_evidence.json"
     if not path.is_file():
         return {"valid": False, "error": "missing .runner/postedit_evidence.json"}
@@ -56,6 +66,8 @@ def evidence_record(project: Path, tasks: list[dict], result: dict | None = None
             semantic = str(row.get("semantic_check") or "").strip()
             if decision not in {"keep", "revise"}:
                 raise ValueError(f"invalid decision for line {line}")
+            if forced_revision and decision != "revise":
+                raise ValueError(f"mandatory revision received {decision} for line {line}")
             if not isinstance(defects, list) or not isinstance(supporting, list):
                 raise ValueError(f"invalid evidence lists for line {line}")
             if not semantic:
@@ -113,6 +125,7 @@ def run_language(
     codex: Path,
     plan: dict,
     tasks_by_language: dict[str, list[dict]],
+    forced_revision: bool,
 ) -> dict:
     attempts = []
     selected = None
@@ -122,20 +135,31 @@ def run_language(
         attempt_work = work_root / f"attempt-{attempt}"
         tasks = tasks_by_language[code]
         language = tasks[0]["language_name"]
+        arm = FORCED_AGENT_ARM if forced_revision else AGENT_ARM
         result = base_runner.run_session(
-            arm=AGENT_ARM,
+            arm=arm,
             code=code,
             run_dir=attempt_run,
             work_root=attempt_work,
             codex=codex,
             plan=plan,
             tasks_by_language=tasks_by_language,
-            initial_prompt=agent_initial_prompt(language, tasks),
-            continuation_prompt=agent_continuation_prompt(language, tasks),
+            initial_prompt=(
+                forced_agent_initial_prompt(language, tasks)
+                if forced_revision
+                else agent_initial_prompt(language, tasks)
+            ),
+            continuation_prompt=(
+                forced_agent_continuation_prompt(language, tasks)
+                if forced_revision
+                else agent_continuation_prompt(language, tasks)
+            ),
             research_gate_path=".runner/postedit_evidence.json",
         )
-        project = attempt_work / AGENT_ARM / code
-        evidence = evidence_record(project, tasks, result)
+        project = attempt_work / arm / code
+        evidence = evidence_record(
+            project, tasks, result, forced_revision=forced_revision
+        )
         result["postedit_evidence"] = evidence
         result["attempt"] = attempt
         if not evidence["valid"]:
@@ -169,6 +193,7 @@ def main() -> None:
     parser.add_argument("--smoke-language")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--codex-bin")
+    parser.add_argument("--forced-revision", action="store_true")
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args()
     if not args.yes:
@@ -183,8 +208,10 @@ def main() -> None:
     rng = random.Random(20260724)
     rng.shuffle(languages)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_id = f"{'smoke-' if args.smoke_language else ''}{stamp}-terra-conservative-agent"
-    run_dir = PROJECT_ROOT / "benchmark_results" / "terra-conservative-postedit" / "agent-review" / run_id
+    treatment = "terra-forced-agent" if args.forced_revision else "terra-conservative-agent"
+    run_id = f"{'smoke-' if args.smoke_language else ''}{stamp}-{treatment}"
+    result_folder = "forced-agent-review" if args.forced_revision else "agent-review"
+    run_dir = PROJECT_ROOT / "benchmark_results" / "terra-conservative-postedit" / result_folder / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     work_root = Path("/private/tmp/ebible-terra-conservative-postedit") / run_id
     if work_root.exists():
@@ -193,19 +220,36 @@ def main() -> None:
     codex = Path(args.codex_bin).expanduser().resolve() if args.codex_bin else base_runner._codex_binary(None)
     base_runner.build_project = build_agent_project
     design = load_design()
+    arm = FORCED_AGENT_ARM if args.forced_revision else AGENT_ARM
     manifest = {
         "status": "running",
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "arm": AGENT_ARM,
+        "arm": arm,
         "smoke_language": args.smoke_language,
         "model": design["models"]["agent_review"],
         "reasoning_effort": "none",
         "plan_sha256": hashlib.sha256((HERE / "plan.yaml").read_bytes()).hexdigest(),
-        "protocol_sha256": hashlib.sha256((HERE / "POSTEDIT_PROTOCOL.md").read_bytes()).hexdigest(),
+        "protocol_sha256": hashlib.sha256(
+            (
+                HERE
+                / (
+                    "FORCED_POSTEDIT_PROTOCOL.md"
+                    if args.forced_revision
+                    else "POSTEDIT_PROTOCOL.md"
+                )
+            ).read_bytes()
+        ).hexdigest(),
         "baseline_trials": str(baseline_path()),
         "baseline_trials_sha256": design["baseline"]["trials_sha256"],
-        "prompt_signature": prompt_signature(),
+        "prompt_signature": (
+            forced_prompt_signature() if args.forced_revision else prompt_signature()
+        ),
+        "forced_revision_extension_sha256": (
+            hashlib.sha256((HERE / "forced_revision_extension.yaml").read_bytes()).hexdigest()
+            if args.forced_revision
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": base_runner._version(codex),
@@ -219,7 +263,16 @@ def main() -> None:
     output = run_dir / "sessions.jsonl"
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
-            executor.submit(run_language, code, run_dir, work_root, codex, plan, tasks): code
+            executor.submit(
+                run_language,
+                code,
+                run_dir,
+                work_root,
+                codex,
+                plan,
+                tasks,
+                args.forced_revision,
+            ): code
             for code in languages
         }
         with output.open("a", encoding="utf-8") as handle:
@@ -229,8 +282,8 @@ def main() -> None:
                     result = future.result()
                 except Exception as error:
                     result = {
-                        "session_id": f"{AGENT_ARM}|{code}",
-                        "arm": AGENT_ARM,
+                        "session_id": f"{arm}|{code}",
+                        "arm": arm,
                         "language_code": code,
                         "failure": f"runner exception: {type(error).__name__}: {error}",
                         "attempts_executed": 1,

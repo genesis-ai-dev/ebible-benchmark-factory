@@ -1,0 +1,25 @@
+schema_version: 1
+name: terra-mandatory-revision-extension
+question: "If Terra is told every frozen draft is guaranteed imperfect and must be changed, do revisions improve quality, and does corpus research outperform a no-tools forced revision?"
+status: "prospective exploratory prompt-tuning extension on the same outcome-exposed panel"
+baseline:
+  trials_sha256: "cc5444252835229ba1490fbc74a5b066f953885862a31ddca2ddae652c2ba5d4"
+arms:
+  - "forced_review_terra: one raw Terra call per verse; exact source, top ten, and frozen draft; output must differ from draft"
+  - "forced_agent_terra: one staged Codex/Terra project per language; full masked corpus and evidence gate; all three outputs must differ from drafts"
+held_constant:
+  - "The same 36 frozen drafts, sources, top-ten examples, model, reasoning-none setting, corpus, tools, metrics, and language weighting"
+  - "The agent's same-session research-then-translation structure and recency re-injection"
+prompt_contract:
+  - "Every draft is guaranteed to contain at least one improvable defect."
+  - "The model must identify and repair at least one defect; byte-identical output is invalid."
+  - "Preserve correct material and prefer the smallest source- and corpus-supported improvement rather than arbitrary stylistic novelty."
+primary_estimands:
+  - "forced_agent_terra minus prompted_terra"
+  - "forced_agent_terra minus forced_review_terra, isolating the value of corpus research within mandatory revision"
+secondary_estimands:
+  - "forced_review_terra minus prompted_terra"
+  - "Changed-output win rate, language and tier effects, failures, retries, tools, latency, tokens, and cost"
+inference: "Paired hierarchical bootstrap over 12 languages and three verses per language; 30,000 samples."
+stopping_rule: "Smoke both new arms on Assyrian. Continue only if all six outputs parse and differ from their drafts, agent evidence marks all three revise with cited defects and corpus lines, all required searches occur, and there are no leaks, mutations, or policy violations. Then run all 36 raw reviews and 12 agent sessions unchanged."
+interpretation: "This directly tests the user's mandatory-improvement instruction, but it is prompt development on an outcome-exposed panel and cannot be treated as independent confirmation."

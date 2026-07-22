@@ -33,8 +33,12 @@ import study as base_study
 BASELINE_ARM = "prompted_terra"
 REVIEW_ARM = "conservative_review_terra"
 AGENT_ARM = "conservative_agent_terra"
+FORCED_REVIEW_ARM = "forced_review_terra"
+FORCED_AGENT_ARM = "forced_agent_terra"
 POSTEDIT_SYSTEM = """You are a conservative Bible-translation post-editor working in {language}.
 The supplied baseline draft is presumptively correct. Repair it only when the English source and approved target-language examples support a concrete semantic, grammatical, orthographic, or corpus-consistency defect. Do not replace attested wording merely for stylistic variety. If no supported defect exists, return the baseline draft byte-for-byte. Do not explain your answer. Return exactly one translation wrapped in <translation> and </translation>."""
+FORCED_SYSTEM = """You are an exacting Bible-translation post-editor working in {language}.
+The supplied baseline draft is guaranteed not to be perfect. You must improve it and your final translation must differ from the draft. Preserve correct material, identify at least one concrete semantic, grammatical, orthographic, or corpus-consistency weakness, and make the smallest correction supported by the English source and approved target-language examples. Do not make an arbitrary synonym substitution merely to be different. Do not explain your answer. Return exactly one improved translation wrapped in <translation> and </translation>."""
 
 
 def load_design() -> dict:
@@ -146,6 +150,57 @@ def review_trials() -> list[TrialSpec]:
     return trials
 
 
+def forced_review_user_prompt(row: dict) -> str:
+    return (
+        row["messages"][1]["content"]
+        + "\n\nBaseline draft that is guaranteed to contain at least one improvable defect:\n"
+        + row["translated_text"]
+        + "\n\nYou are not allowed to return this draft unchanged. Silently find its "
+        "weakest source-faithfulness, grammar, orthography, or corpus-consistency "
+        "point and repair it. Preserve everything else. The result must be "
+        "meaningfully improved and byte-different, not arbitrarily rephrased. "
+        "Return only the improved translation in the required tags."
+    )
+
+
+def forced_review_trials() -> list[TrialSpec]:
+    trials = []
+    for row in baseline_rows():
+        language = row["metadata"]["language_name"]
+        messages = (
+            Message("system", FORCED_SYSTEM.format(language=language)),
+            Message("user", forced_review_user_prompt(row)),
+        )
+        visible = "\n".join(message.content for message in messages)
+        if row["reference_text"] in visible:
+            raise ValueError(f"Held-out reference leaked: {row['unit_id']}")
+        trials.append(
+            TrialSpec(
+                trial_id=f"{FORCED_REVIEW_ARM}|{row['unit_id']}",
+                unit_id=row["unit_id"],
+                arm=FORCED_REVIEW_ARM,
+                model="openai/gpt-5.6-terra",
+                messages=messages,
+                source_text=row["source_text"],
+                reference_text=row["reference_text"],
+                line_number=row["line_number"],
+                output_tag="translation",
+                require_output_tag=True,
+                temperature=None,
+                max_tokens=512,
+                reasoning_effort="none",
+                metadata={
+                    **row["metadata"],
+                    "baseline_trial_id": row["trial_id"],
+                    "baseline_draft": row["translated_text"],
+                    "baseline_chrf": row["metrics"]["chrf"],
+                    "mandatory_revision": True,
+                },
+            )
+        )
+    return trials
+
+
 def evidence_block(task: dict) -> str:
     return (
         f"## {task['verse_reference']} (line {task['line_number']})\n\n"
@@ -191,8 +246,52 @@ For recency, the exact sources, baseline drafts, and top-ten evidence are repeat
 """
 
 
+def forced_evidence_block(task: dict) -> str:
+    return (
+        f"## {task['verse_reference']} (line {task['line_number']})\n\n"
+        f"Source:\n{task['source_text']}\n\n"
+        f"Imperfect baseline draft (must be improved):\n{task['baseline_draft']}\n\n"
+        "Exact baseline prompt and approved top-ten evidence:\n\n"
+        f"{task['static_messages'][1]['content']}"
+    )
+
+
+def forced_agent_initial_prompt(language: str, tasks: list[dict]) -> str:
+    commands = "\n".join(
+        f"python3 tools/search_examples.py --line-number {task['line_number']} --top-k 10"
+        for task in tasks
+    )
+    blocks = "\n\n".join(forced_evidence_block(task) for task in tasks)
+    return f"""You are improving three existing {language} Bible translations.
+
+Every supplied draft is guaranteed not to be perfect. You must improve every draft, and each final string must differ from its baseline. Preserve correct material and find the smallest concrete semantic, grammatical, orthographic, or corpus-consistency repair supported by the English and target corpus. Do not use arbitrary stylistic novelty merely to differ.
+
+This first turn is research only. Read AGENTS.md, TASK.md, EXPLORATION_PROTOCOL.md, and FORCED_POSTEDIT_PROTOCOL.md. Run all three baseline searches, then investigate the weakest span in each draft using passage context and target concordances:
+
+```bash
+{commands}
+```
+
+For every task, write `decision: "revise"`, a specific defect, and supporting corpus lines to `.runner/postedit_evidence.json`. Do not return translations in this turn. Reply only that the mandatory-revision research phase is complete.
+
+{blocks}
+"""
+
+
+def forced_agent_continuation_prompt(language: str, tasks: list[dict]) -> str:
+    blocks = "\n\n".join(forced_evidence_block(task) for task in tasks)
+    return f"""The mandatory-revision evidence gate is complete. Now improve all three {language} drafts.
+
+Read `.runner/postedit_evidence.json`. Every output must differ from its baseline and repair the recorded defect. Preserve all unrelated correct material; make the smallest evidence-backed improvement rather than an arbitrary synonym change. Return only the required structured translation JSON.
+
+For recency, the exact sources, imperfect drafts, and top-ten evidence are repeated below:
+
+{blocks}
+"""
+
+
 def build_agent_project(root: Path, arm: str, code: str, *, plan: dict) -> dict:
-    if arm != AGENT_ARM:
+    if arm not in {AGENT_ARM, FORCED_AGENT_ARM}:
         raise ValueError(f"Unknown arm: {arm}")
     base_study.base_project.frozen_tasks = lambda unused_plan=None: tasks_with_drafts()
     manifest = base_study.build_project(
@@ -202,15 +301,19 @@ def build_agent_project(root: Path, arm: str, code: str, *, plan: dict) -> dict:
         plan=plan,
         preload_baseline=True,
     )
-    (root / "POSTEDIT_PROTOCOL.md").write_text(
-        (HERE / "POSTEDIT_PROTOCOL.md").read_text(encoding="utf-8"),
+    protocol_name = (
+        "FORCED_POSTEDIT_PROTOCOL.md" if arm == FORCED_AGENT_ARM else "POSTEDIT_PROTOCOL.md"
+    )
+    (root / protocol_name).write_text(
+        (HERE / protocol_name).read_text(encoding="utf-8"),
         encoding="utf-8",
     )
     task_path = root / "TASK.md"
     task_path.write_text(
         task_path.read_text(encoding="utf-8")
-        + "\nThis is conservative post-editing, not fresh translation. Complete "
-        "POSTEDIT_PROTOCOL.md and write `.runner/postedit_evidence.json`.\n",
+        + "\nThis is draft post-editing, not fresh translation. Complete "
+        + protocol_name
+        + " and write `.runner/postedit_evidence.json`.\n",
         encoding="utf-8",
     )
     references = {
@@ -242,4 +345,19 @@ def prompt_signature() -> str:
     for code in sorted(tasks):
         digest.update(agent_initial_prompt(tasks[code][0]["language_name"], tasks[code]).encode())
         digest.update(agent_continuation_prompt(tasks[code][0]["language_name"], tasks[code]).encode())
+    return digest.hexdigest()
+
+
+def forced_prompt_signature() -> str:
+    digest = hashlib.sha256()
+    for trial in forced_review_trials():
+        digest.update(trial.trial_id.encode())
+        for message in trial.messages:
+            digest.update(message.role.encode())
+            digest.update(message.content.encode())
+    tasks = tasks_with_drafts()
+    for code in sorted(tasks):
+        language = tasks[code][0]["language_name"]
+        digest.update(forced_agent_initial_prompt(language, tasks[code]).encode())
+        digest.update(forced_agent_continuation_prompt(language, tasks[code]).encode())
     return digest.hexdigest()

@@ -25,3 +25,19 @@ for the frozen design and conservative decision contract.
 
 The completed result is in [`result.md`](result.md): both review arms retained
 all 36 drafts byte-for-byte, producing exactly zero quality change.
+
+## Mandatory-revision extension
+
+The follow-up implements the opposite instruction: every draft is guaranteed
+imperfect and every output must differ, while preserving correct material and
+using the smallest evidence-backed repair.
+
+```bash
+python3 benchmarks/terra-conservative-postedit/audit_forced_design.py
+python3 benchmarks/terra-conservative-postedit/run_review.py \
+  --forced-revision --smoke-language aii --env-file /path/to/.env --yes
+python3 benchmarks/terra-conservative-postedit/run_agent.py \
+  --forced-revision --smoke-language aii --workers 1 --yes
+```
+
+See [`forced_revision_extension.yaml`](forced_revision_extension.yaml).
