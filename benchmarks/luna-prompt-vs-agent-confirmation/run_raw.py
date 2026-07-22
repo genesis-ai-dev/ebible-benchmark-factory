@@ -47,8 +47,16 @@ def main() -> None:
         ).encode("utf-8")
     ).hexdigest()
     workers = args.workers or int(plan["execution"]["raw_workers"])
+    run_plan = {
+        **plan,
+        "primary_metric": plan["inference"]["primary_metric"],
+        "execution": {
+            **plan["execution"],
+            "model": plan["execution"]["raw_model"],
+        },
+    }
     manifest = {
-        "plan": plan,
+        "plan": run_plan,
         "plan_sha256": hashlib.sha256((HERE / "plan.yaml").read_bytes()).hexdigest(),
         "arm": "prompted_luna",
         "smoke_language": args.smoke_language,
