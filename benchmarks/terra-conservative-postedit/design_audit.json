@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "issues": [],
+  "baseline_trials": "/private/tmp/ebible-factory-agentic-harness/benchmark_results/luna-prompt-vs-agent-confirmation/terra-raw/20260722T210307Z-luna-prompt-vs-agent-confirmation-terra-raw-8975a5bd/trials.jsonl",
+  "baseline_trials_sha256": "cc5444252835229ba1490fbc74a5b066f953885862a31ddca2ddae652c2ba5d4",
+  "plan_sha256": "263cc38c3a91bcb0b525214a4d14f729a52a37201c3a7d831564a2184ab44aba",
+  "protocol_sha256": "217c8eeaab3c116008d06c2559b7edff9e6c7cb7e3306ce6b769b63a232154ca",
+  "prompt_signature": "6bec78f8bc10f9573316b238e81cfbb41898c0f5c5a7c0a530185c94ee2ec514",
+  "baseline_calls": 36,
+  "review_calls": 36,
+  "agent_sessions": 12,
+  "agent_prompt_hashes": {
+    "aii": {
+      "initial_sha256": "1d94f51deaebbfcddac33e3f39f11c8edcf8e3349bb22669c3e6c4a1d0f0b768",
+      "continuation_sha256": "7a65f144dbc4a5158a4b9ad9b2b4e16e0826d4cd683ce9d6ba3c87087eb4e26f"
+    },
+    "lif": {
+      "initial_sha256": "f2606bef7b76eb486f8eaf790b03b02fcd4000e84e8a14240646fccb9e6ed88c",
+      "continuation_sha256": "d98c9bd28faef96da1b30ecd4e5dc0f489623390460a1abaf95e9ed80b85be7d"
+    },
+    "gaq": {
+      "initial_sha256": "edd582eba082c72588b2246bc14045d09f10e7e350da7493eee3ee4700800774",
+      "continuation_sha256": "ab950a4b5af26dedc43adabd00ae966e498fa8f14ed499040885a2185299de7b"
+    },
+    "usa": {
+      "initial_sha256": "d9d9f75e78bd49cff3a3e16fbf7736891630cdaeea2bc57d10ff83fb235df931",
+      "continuation_sha256": "c82b2ba58f08a6fd4d31f0a65c99a329202a88fd6b0ff9dbc7cbf4eeb18469c5"
+    },
+    "mpj": {
+      "initial_sha256": "044ec75e0fc30bd01dbfc4d59ef02c478cb7fc9c72e75070e5738b94053bcf3a",
+      "continuation_sha256": "d8a350598c7f5f06969f2ec42d3486613109d7e55822af50c6ce6accbd2171b4"
+    },
+    "kgk": {
+      "initial_sha256": "6a9d3544432cba21ab678cd7d3859861f4b2814bda478b5d7c4b41b1288d31df",
+      "continuation_sha256": "ac609d48b589d7d6c93298e15043ff83ae3cbdfd6d51bc5ee71cd1ed4d306d10"
+    },
+    "tzo": {
+      "initial_sha256": "f50d99fb4ea504e8bf806474f61634204cd03cea78071cd1c8709d098692f80a",
+      "continuation_sha256": "7f153528f3f865cf9110a2b0d0a40459dacf77a56be70089746b1ac65c29825f"
+    },
+    "wbi": {
+      "initial_sha256": "db58ba6e09e23a30c8f5d43fdc18df518f8520e8c0c4d29621e0b87c5b9a231d",
+      "continuation_sha256": "1e1c9d32a8d5311b5c2b300c3bd7ca252d995fb7a63839567dbc4ccd382c4c86"
+    },
+    "hat": {
+      "initial_sha256": "6039a5a66d66dc75edab0d32fb5469f3138d884f1313a10c26c650e14d334ec6",
+      "continuation_sha256": "9a8cb8bf44592af6bf451d4efc3ec1b75b490472e0b727ed908ccbcc4e4405dd"
+    },
+    "tam": {
+      "initial_sha256": "8cf6ab3defda6fc03259d24e96b17cc38ed3afa3a5a3bd924af5c9e9b130f2f1",
+      "continuation_sha256": "110a79f3f2dcc56c1b858a697506449921f011930cbf137d7214d1bfb530202f"
+    },
+    "fra": {
+      "initial_sha256": "201f6f54fe94389bcdea2d3d44bb7c7cc891479f119433be4e6402441565ad1d",
+      "continuation_sha256": "d1f1d3e888f2885a9f9f06a7dccffd88791f8d65a27650f7f13bda887d4c37e3"
+    },
+    "jpn": {
+      "initial_sha256": "790f2b17e54c8ba10fa1ebf8e66357f757358301a335c4ba81a3c7d57c499679",
+      "continuation_sha256": "ac9007b93dcca89a901a33ccc6c55ee4dafc79bd0d4b4d11e8f515182a9bdff0"
+    }
+  }
+}
