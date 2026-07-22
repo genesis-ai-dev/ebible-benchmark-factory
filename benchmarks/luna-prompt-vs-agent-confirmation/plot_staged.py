@@ -112,7 +112,12 @@ def main() -> None:
     effects.invert_yaxis()
     effects.set_xlim(-12, 21)
     effects.set_xlabel("Staged agent − prompted chrF++ (95% interval)")
-    effects.set_title("Promising, not confirmed", fontweight="bold", pad=10)
+    effect_title = (
+        "Promising, not confirmed"
+        if result["primary_effect"]["mean_difference"] >= 1.0
+        else "No measurable overall gain"
+    )
+    effects.set_title(effect_title, fontweight="bold", pad=10)
     effects.grid(axis="x", color="#E2E8F0", linewidth=1)
     effects.set_axisbelow(True)
     effects.spines["left"].set_color("#CBD5E1")

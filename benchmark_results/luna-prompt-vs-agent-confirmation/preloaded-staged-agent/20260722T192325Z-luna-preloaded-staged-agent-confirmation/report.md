@@ -1,11 +1,11 @@
-# Prompted Luna versus preloaded staged Luna agent
+# Prompted GPT-5.6 Luna versus preloaded staged GPT-5.6 Luna agent
 
 Every overall mean gives each language equal weight.
 
 | System | Macro chrF++ | Failures |
 |---|---:|---:|
-| Prompted Luna — full-corpus top ten | 49.91 | 0/36 |
-| Luna agent — preloaded top ten plus staged research | 51.70 | 0/36 |
+| Prompted GPT-5.6 Luna — full-corpus top ten | 49.91 | 0/36 |
+| GPT-5.6 Luna agent — preloaded top ten plus staged research | 51.70 | 0/36 |
 
 Primary agent-minus-prompted effect: +1.80 `[-1.72, +5.74]`; 8/12 language means favored the agent.
 

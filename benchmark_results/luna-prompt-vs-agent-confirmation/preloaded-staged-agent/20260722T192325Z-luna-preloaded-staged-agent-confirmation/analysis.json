@@ -2,8 +2,12 @@
   "status": "complete",
   "raw_run_id": "20260722T165027Z-luna-prompt-vs-agent-confirmation-raw-4f765656",
   "agent_run_id": "20260722T192325Z-luna-preloaded-staged-agent-confirmation",
-  "question": "Does Luna improve when the exact raw top ten are supplied at launch and translation is gated on same-session agent research?",
-  "agent_label": "Luna agent — preloaded top ten plus staged research",
+  "question": "Does GPT-5.6 Luna improve when the exact raw top ten are supplied at launch and translation is gated on same-session agent research?",
+  "raw_arm": "prompted_luna",
+  "agent_arm": "agent_luna",
+  "model_label": "GPT-5.6 Luna",
+  "raw_label": "Prompted GPT-5.6 Luna — full-corpus top ten",
+  "agent_label": "GPT-5.6 Luna agent — preloaded top ten plus staged research",
   "staged_research": true,
   "cells": {
     "prompted_luna": {

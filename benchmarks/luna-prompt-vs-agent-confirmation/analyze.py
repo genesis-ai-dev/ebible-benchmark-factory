@@ -173,9 +173,11 @@ def render_report(result: dict) -> str:
     effect = result["primary_effect"]
     lines = [
         (
-            "# Prompted model versus preloaded staged agent"
+            f"# Prompted {result['model_label']} versus preloaded staged "
+            f"{result['model_label']} agent"
             if result.get("staged_research")
-            else "# Prompted Luna versus explore-first Luna agent"
+            else f"# Prompted {result['model_label']} versus explore-first "
+            f"{result['model_label']} agent"
         ),
         "",
         "Every overall mean gives each language equal weight.",

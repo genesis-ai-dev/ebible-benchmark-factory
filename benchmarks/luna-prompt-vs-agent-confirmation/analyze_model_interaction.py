@@ -13,7 +13,7 @@ import numpy as np
 from ebiblebench.sampling import stable_seed
 
 
-def paired_deltas(analysis: dict) -> dict[str, list[float]]:
+def paired_deltas(analysis: dict) -> dict[str, dict[str, float]]:
     raw_arm = analysis["raw_arm"]
     agent_arm = analysis["agent_arm"]
     scores: dict[str, dict[str, float]] = defaultdict(dict)
@@ -21,32 +21,33 @@ def paired_deltas(analysis: dict) -> dict[str, list[float]]:
     for row in analysis["per_translation_rows"]:
         scores[row["unit_id"]][row["arm"]] = float(row["metrics"]["chrf"])
         languages[row["unit_id"]] = row["metadata"]["language_code"]
-    by_language: dict[str, list[float]] = defaultdict(list)
+    by_language: dict[str, dict[str, float]] = defaultdict(dict)
     for unit_id, cells in scores.items():
         if set(cells) != {raw_arm, agent_arm}:
             raise ValueError(f"Incomplete paired unit: {unit_id}")
-        by_language[languages[unit_id]].append(cells[agent_arm] - cells[raw_arm])
+        by_language[languages[unit_id]][unit_id] = cells[agent_arm] - cells[raw_arm]
     if any(len(values) != 3 for values in by_language.values()):
         raise ValueError("Expected three paired verses per language")
     return dict(by_language)
 
 
 def interaction(
-    luna: dict[str, list[float]],
-    terra: dict[str, list[float]],
+    luna: dict[str, dict[str, float]],
+    terra: dict[str, dict[str, float]],
     *,
     samples: int,
 ) -> dict:
     if set(luna) != set(terra):
         raise ValueError("Model analyses use different language panels")
     languages = sorted(luna)
-    differences = {
-        language: [
-            terra_value - luna_value
-            for terra_value, luna_value in zip(terra[language], luna[language])
+    differences = {}
+    for language in languages:
+        if set(luna[language]) != set(terra[language]):
+            raise ValueError(f"Model analyses use different tasks for {language}")
+        differences[language] = [
+            terra[language][unit_id] - luna[language][unit_id]
+            for unit_id in sorted(luna[language])
         ]
-        for language in languages
-    }
     language_means = {
         language: float(np.mean(values))
         for language, values in differences.items()

@@ -97,3 +97,5 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
 
 The frozen extension is documented in
 [`terra_staged_extension.yaml`](terra_staged_extension.yaml).
+The completed result is in
+[`terra_staged_result.md`](terra_staged_result.md).

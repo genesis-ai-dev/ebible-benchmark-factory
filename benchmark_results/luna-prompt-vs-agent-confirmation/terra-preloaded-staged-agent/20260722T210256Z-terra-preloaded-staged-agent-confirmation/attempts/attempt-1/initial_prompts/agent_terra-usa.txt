@@ -1,0 +1,158 @@
+You are translating three English Bible verses into Usarufa.
+
+The exact ordered top-ten approved examples used by the raw prompted comparator are included below for every verse. They are already in your context before your first tool call. Treat them as the strong baseline evidence you must equal or improve upon.
+
+Do not merely re-run retrieval and stop. Complete the research workflow in AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md using the full masked parallel corpus and local tools. Investigate immediate context, semantic parallels, and target-language concordances wherever they can make the eventual translations more faithful and idiomatic. This first turn is research only; do not translate or return translation JSON until the continuation turn.
+
+# Baseline evidence for ACT 5:29 (line 27157)
+
+Source verse, held for translation after exploration:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: miráimanibo Pítaayaa Yóáanema yenákámá maará téta tirááye: “kerátámá Áánûqtun aúrakaqa arupú-aainaq tarôq óyú keráwáqtí táawaq itáyúyô? keráwáqá kenamáárîq yainaí-wáyúkáráá umá máeqa timá tíméro.
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: káqo-yuma makatínoe. yemá áwáábiq-araaq-wayukama máeta yeqtí yúma maméta anókariq umá wínoe. yemá yeqtí yúyánámmá Áánûqtukaq íma maránôbo yemá paá yeqtí yúgoma mamá yimuqá maraíyábá yúyánámmá maránoe.
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: minnáyataba keráwáqá paá wáráaro. wenamáa Áánûqtuni áyaqtaba íwaimanibo wemá áyámma mayéna keráwáqtí túyánákómá mamá yawááq umátikaniye.
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: ketááí tíwîqa keráwákáráq káqo-kayukagaraq múte yauwígáae téqtaa íketunataamanibo
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: Îtuma mirá-timatuwaitana Pítaama yauwéqma tiráiye: “éqtukenaro. ketáámá máqte-qtataaqa yuqmá ánatetaa enanaaé ya kéwaraunataae. miráinataa ketáámá nói-qtataaraq mayánúnataabiyo?” téna Pítaama tiráiye.
+
+Example 6:
+Source: But before they lay down, the men of the city, the men of Sodom, surrounded the house, both young and old, all the men from every part of the city.
+Translation: Kaya (2) énítóré kórátá yú-waiyeta kéoyana máte wayanammá Tótómkemma, mapukáráq wayúka ariqa Rótiní nammá yáútúraq-umákae.
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: mi-káyúkámá náayuwabi anó-monoq-naupaqa mayaímá máyáa-yuma aáwaqa mipíké kémayaae. ánibo mi-káyúkámá amí-yááréráqá waí-waamma agáyáa-yuma yaímma-aawaqa uyátárai-nakokaq ámépikemma kémayaae. móraiq umá uyátárai-nakoma wenamáárîq maannâ wakúyakaraiye. mi-káyúkámá Áánûqtuni átê-wataama waabá-káyúkátí yúbáq tíya-yuma waayúkama yemmá aáwaqa yímero. káqo-kayukama yemá maami-náápáámmá keráwáqtábá matáamanibo Páánabatite kerátámá maami-náápáámmá keráwáqtábá uyátá-maqma anómma matáuye. miráimanibo kerátámá aati-aatimá keráwákáqá aáwaqtabama unáákáqtôyabama waí-náqtábámá kéqokeq-yataaqtabama íma ítama káonauye. maannáyaba keráwákáqá íma ítama káonauye. minnâ kekárátámá keráwáqá mamá íráqôniq ínôqtaba ítama aónaiyaba íkétikaikaratae. keráwáqá kekárátá mamá íráqôniq umátikanoqtaba mirá kéuyaka keráwáqá miráiyabama íkétikainanama keráwáqá Îtu Káríqtoni anaaémma waraíbíkémmá mamá paábaq tiyuwánoe.
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: Îtuma yauwéqma tiráiye: “keráwáqá kenamáárîq keqtábámá náawae téraq kéteo?” téna ítáitana Pítaama yauwéqma tiráiye: “emá Áánûqtuni Metáíyama yauwéqma tiwiraí-náqóne.” téna tiráiye.
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: maami-qtátááqtábá ketáámá Aokaq-Áágógáráq aónaraunatae. aarawaamá Áánûqtun-aimma wáráa-kayukama wení Aokaq-Áámá kéyimiye.
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: Îtumo kaawéqtábámô timá waayúkama íma ítama arútareta yeráwáqá Îtumma ítama aónaraae: “náaraq umátaawaq Áánûqtuni mayaímá wení amuq-yatááqá kanaaráq mayanúnataabiyo?” mi-káyúkámá mirá téta Îtumma ítama aónaraae.
+
+# Baseline evidence for ACT 2:5 (line 27023)
+
+Source verse, held for translation after exploration:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: ánibo Ítíráaeo-wayukama yemá máqtemma ketáaimma aónaraae. naayóbáqá kemá pááqyan-iyapogoma ketí-wayukate yagaroqtamá kémaeqa kemá Yérútáárebaqa uréire uráune.
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: máqtemma Ítíráaeo-wayukama Máríaagaraqa naaúpaqa máeta wenáyaqa mamá íráqôniq émáa-kayukama aónaamma wemá iyánáaq umárena páátákáá máápaq yaúbagitata yemá anaaé waqméta kukááe. wemá pukái-nakoma muríánóbáq móyukaapaq ibiqá márú-yaranenawaq kéiyaa téta waqmé kukááe.
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: Yóáanema nommá péqyikai-qtataaqa minnâ Áánûqtunawabi waayúkagonawabiyo?” téna tiráiye.
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: miráinaq máqtemma Áánûqtuni-marupaqa máa-yugaraq máqtemma maa-márábí máa-yugaraq máqtemma maa-márágóní aménáápáqá máa-yugaraq min-áwíqá kéiteq Îtuni aúbáq yiraayutaúmmá ayánoe.
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: máqte-kayukama náayuwabi Áánûqtun-aaqa ikatéta wenaúrakaqa arupú-aaimma tarôq oyúmá yemmá Áánûqtu kéyiwiraiye.
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: áqnáabaq maéwae kéo-kamma áwáábiq anó-putiraa (arááyane) uráiye. anaaé maéwae kéo-kamma miráuma awaiq-púrúmákáákóráá uráiye. mamá mikáq maéwae kéo-kamma miráuma waayúka óíkaa uráiye. mamá írêq-kamma akikígómá arabêna uréire iníkáá uráiye.
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: máqtemma náayubi Îtu Káríqtogaraq yagaroqtamá mórabi katekoîq ónnáe tíya-yuma waayúkama mamá táíq umáyiketa yemá káqo-yuma kémakateta yenamáárîq yetábágáráq makatínoe.
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: íbêqa máqtemma maa-márábí-káyúkámá Áánûqtu kéyainaiye. maa-márá áaikoni anó-naqa Tááqtaama íbêqa ikámma waqtuwániye.
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: owé. máqten-aukapaq kanaaráq wáiye. Áánûqtuma wení watáama Ítíráaeo-wayukama áqnáabaq iyáápi yímikaitata abarokáq Áánûqtun-aaimma kéitaae.
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: miráitana kímora-naqa wemá tarôq uráitana wepíkémmá mamá netuq-wáyúkámá abarokáq urááwana wemá mamá máqte-marabaq yíkáraiye. miráitana wenamáárîq yeráwáqtí máe-kanaama maréna yeráwáqtí máa-maruqa kéyimena uráiye.
+
+# Baseline evidence for MAT 27:3 (line 24201)
+
+Source verse, held for translation after exploration:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: miráitana naayóbáqá Áánûqtuma amuné-náqá Yérémáíyani óyaukaq tiráimma áraimma pááq uráimma maará-tiraine. “yemá kaumo-tíyááká-mónéqá matááe. yemá Ítíráaeo-wayukama awaaméqá maréta maamin-náqá meyánîq í-méyáné tirááe.
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: yemá anó-monoq-wayukagaraq anó-kayukagaraq aarawaamá íyaqa timá utaéta Pááíratima ááyama tíyana “Baráábatimma ánnábike káyuweta Îtumma ikámma púyoro.” téta tirááe.
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: Îtuma aúyánámmá ítaraiye min-nákómá karímá naayóbáq matáiye. ááqibo mibáq min-náqá aipaq atáitana aónatuwena Îtuma ítama aónaraiye: “emá atóbaiyaba kákaiyo?” téna Îtuma ítama aónaitana
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: “ketáámá Îtumma Náátárêtibake-nakoqtabataa kábaa-unnatae.” tewana Îtuma tiráiye: “kemúne.” téna tiráiye. Yúqtaati namuro-wáyúkátí iyáápi Îtumma mayuwáí-nákómá yeráwáqtê itó-uma máqe-uraiye.
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: móra-mora-nakoma arummô amínanama Áánûqtu wemmá íma yawááq kéumakaiye. ááqibo móra-mora-nakoma íbêqa arummô ímo kámitanama Áánûqtu wemmá íbêqa yawááq kéumakaiye. miráipoana wemmá kímora Áánûqtuni áanikon-awikaqa arummá íkamitanama min-nákómá íkákaitana Áánûqtu wemmá yawááq kéumakaiye.
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: owé. minnâ Waayúkagoni Áráaqa ‘puíniye’ téna Áánûqtuni agamatá-kánnáágómá tiráiniq íniye. miráimanibo min-nákómá wemmá mamá namuro-wáyúkátí iyáápi marání-nakoni táí-meyamma ôriq umá wániye. wemmá anóama íráqôniq umá íma marákáraitanaboana kemmá mamá namuro-wáyúkátí iyáápi maraínata tíkaminoe.” téna Îtuma tiráiye.
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: miráitata yemá Yérútáárebaq yauwéqma uréta yimuqá makááe.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: yaímma-marupaqa Îtuma awaaméq-yátáárîqa netuqyaapaq immá íma yirummá waékáae. miráitana mi-kánááráqá Îtuma aamá yiwáágéna
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: anaaékaqa mi wítigoma utaréna arammá iyánáae téna aónaimma karaa-qtatáákáráq mipí wáqe-uraiye.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: Îtuma yauwéqma anó-monoq-naupaq uréna aarawaamá yiráátiraiye. ánibo uyátá-maqma anó-monoq-wayukagaraq anó-kawaa-wayukagaraq Îtunopaq iréta tirááe: “emá nói-naapaanaq yokéyaq maami-máyáímá kémayaano? náawaq maami-náápáámmá ámikaiyo?” téta tirááe.
+
+# Phase one is mandatory: use the project before translating
+
+Do not return translation JSON yet. Begin by reading AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md, then run all three commands:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+Those commands only verify the supplied baseline. Continue beyond them with passage context, semantic parallels, and target-language concordances for every verse. Write `.runner/evidence.json` as required, then end this research turn without translating any verse. Reply only that the research phase is complete; the harness will resume this same session for the translations.

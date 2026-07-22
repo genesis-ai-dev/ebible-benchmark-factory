@@ -1,0 +1,158 @@
+You are translating three English Bible verses into Gata'.
+
+The exact ordered top-ten approved examples used by the raw prompted comparator are included below for every verse. They are already in your context before your first tool call. Treat them as the strong baseline evidence you must equal or improve upon.
+
+Do not merely re-run retrieval and stop. Complete the research workflow in AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md using the full masked parallel corpus and local tools. Investigate immediate context, semantic parallels, and target-language concordances wherever they can make the eventual translations more faithful and idiomatic. This first turn is research only; do not translate or return translation JSON until the continuation turn.
+
+# Baseline evidence for ACT 5:29 (line 27157)
+
+Source verse, held for translation after exploration:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: ମାତର୍‍ ପିତର ଆରି ଜହନ୍‌ ଆମେଇଂକେ ଉତର୍‍ ବିଃକେ, “ପର୍‍ମେସର୍‍ନେ ଆଦେସ୍‌ ଆନ୍ତାର୍‍ଚେ ପେନେ ଆଦେସ୍‌ ପାଲନ୍‍ ଡିଙ୍ଗ୍‍ନେ ନେନେ ଟିକ୍‌ କି ଣ୍ଡୁ, ଆତେନ୍‌‍ ପେ ବିଚାର୍‌ ଡିଙ୍ଗ୍‍ପା ।
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: ମେଇଂ ଗରବ୍‌ରେ ବଡ଼୍‌ପନ୍‌ ଡିଙ୍ଗ୍‌ଚେ ବିସ୍‌ବାସ୍‌ଗାତକ୍ ବାରି ବିଚାର୍ ଆଡିଙ୍ଗ୍‌ଆର୍ ଣ୍ତୁ; ମେଇଂ ଇସ୍‌ପର୍‌ନେ ପାର୍‌ତନା ବାନ୍ ଡୁଙ୍ଗ୍‌ୱିଗ୍‌ ଡୁଙ୍ଗ୍‌ପାଙ୍ଗ୍‌ନେ ଜାବର୍ ସୁକ୍‌ ଡାଗ୍‌ଚେ ମାନେଆର୍‌ଏ ।
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: ତେସା ପେ ସାସନ୍‍ ଡିଙ୍ଗ୍‍ଣ୍ଡ୍ରେନେ ମାନେଃନେ ଦର୍‌କାର୍, ଡାଗ୍‍ଲା ଇସ୍‍ପର୍‍ନେ ଡଣ୍ଡ୍‍କେ ବୁଟଚେ ଣ୍ଡୁ, ମାତର୍‍ ନିଜର୍‍ ବୁଦିନେ ଦଂସ ଡିଙ୍ଗ୍‍ନେବାନ୍‍ ରକ୍ୟା ଆଡିଙ୍ଗ୍‍ନେସା ।
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: ପେଇଂନେବାନ୍‌ ଣ୍ତୁଲା ବିନ୍ ଜାଣ୍ଡେବାନ୍‌ ଡିଗ୍ ପ୍ରସଂସା ବା ନ୍‍ସାଃ ନେନେ ଚେସ୍‍ଟା ଡିଙ୍ଗ୍‍ନେବଗେ ପେ ଡାଗ୍ରାବାନ୍ କି ବିନ୍‌ଣ୍ଡ୍ରେବାନ୍ ଣ୍ଡୁ ।
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: ଏନ୍‌ ଅଁଚେ ପିତର୍ ବାସଙ୍ଗ୍‌କେ, “କେଲାପା ନେ ସାପା ଆନ୍ତାର୍ଚେ ନାଁ ପ୍ଲା ପାଙ୍ଗ୍‍ନେଡିଙ୍ଗ୍‍କେ । ତେଲା ନେଁ ମେଃନେ ନେବାଏ ?”
+
+Example 6:
+Source: For am I now seeking the approval of men or God? Am I seeking to please men? If I am still trying to please men, I am not a servant of Christ.
+Translation: ଆକେନ୍‌ ଦ୍ରିଗ୍‌ଚେ ପେଇଂ ମେଃ ମନେ ଡିଂପେଡିଂକେ ଜେ, ନେଙ୍ଗ୍‍ ରେମୁଆଁଇଂନେ ସପଟ୍‌ ବାନ୍‌ସା ଚେସ୍‌ଟା ଡିଂଣ୍ଡିଂକେ ? ଣ୍ଡୁ ଅଃନା ଡିଗ୍‌ ଣ୍ଡୁ । ନେଙ୍ଗ୍‌ ଚାଏଁ ଣ୍ଡିଙ୍ଗ୍‌କେ ଇସ୍‌ପର୍‌ନେ ସପଟ୍‌ । ନେଙ୍ଗ୍‌ ମେଃନେ ରେମୁଆଁଇଂ ଡାଗ୍ରା ଉଡ୍ରା ଆଡିଂନେସା ଇକ୍‌ଚା ଡିଂଣ୍ଡିଂକେ ? ନେଙ୍ଗ୍ ଜଦି ଏଃଜାକ ରେମୁଆଁଇଂ ଡାଗ୍ରା ଉଡ୍ରା ଆଡିଂନେସା ଚେସ୍‍ଟା ମ୍ପାଡିଂ ତେଲା ନେଙ୍ଗ୍ ଏକେ କିସ୍‌ଟନେ ସେବକ୍ ଡିଂନାଲେ ପାଡିଂ ଣ୍ଡୁ ।
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: ପେଇଂନେବାନ୍‌ ଦେକ୍‌ରକମ୍ ଆସା ଡିଗ୍ ନ୍‌ସା ବିନ୍‌ଣ୍ଡ୍ରେନେ ଅଦିକାର୍ ଲେଃକେ । ତେଲା ନେନେ ଅଦିକାର୍ ମେଃନେ ମେଇଂନେ ବାନ୍ ଜାବର୍ ଣ୍ତୁ ? ନେ ଏନ୍‌ ଅଦିକାର୍‌କେ ବେବ‍ଆର୍ ନେଡିଙ୍ଗ୍‌କେ ଣ୍ତୁ । ମାତର୍‌‌ କିସ୍‌ଟନେ ନିମାଣ୍ତା ସାମୁଆଁ ବାସଙ୍ଗ୍‌ନ୍ନିଆ ମେଃଡିଗ୍‌ କସ୍ଟ ତିଆର୍ ଆଡିଙ୍ଗ୍ ନ୍‌ସା ନେନେ ସାପା ସାମ୍ୱାଲେ ୱେ ନେଡିଙ୍ଗ୍‌କେ ।
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: ଜିସୁ ଆମେଇଂକେ ସାଲିଆକୁକେ ମାତର୍‌ ନେଙ୍ଗ୍ ଜାଣ୍ଡେ ଡାଗ୍‌ଚେ ପେ ମେଁନେ ବାସଙ୍ଗ୍‌ ପେଡିଙ୍ଗ୍ ? ପିତର୍ ଉତର୍ ବିକେ ନାନେ ଇସ୍‌ପର୍‌ନେ କିସ୍‌ଟ ।
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: ନେ ଆକେନ୍‍ ସାପା ସାମୁଆଁନ୍ନିଆ ସାକି ନେଲେକେ । ଆରି ଆଣ୍ଡିନେ ପବିତ୍ର ଆତ୍ମାକେ ଇସ୍‍ପର୍‍ ମେଁନେ ଆଦେସ୍‍ ମାନେଃମ୍ୟାଃକ୍ନେ ରେମୁଆଁଇଂକେ ଦାନ୍‍ ଡିଙ୍ଗ୍‍ବକେ ମେଁ ଡିଗ୍‍ ଆକେନ୍‍ ବିସୟ୍‍ରେ ସାକି ।”
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: ଆତ୍‌ବାନ୍ ମେଇଂ ଆମେକେ ସାଲ୍ୟାକୁ ଆର୍‌କେ, “ଇସ୍‌ପର୍‌ ମେଃନେ ଇକ୍‌ଚା ଡିଙ୍ଗ୍‌ଡିଙ୍କେ, ଆତେନ୍‌ ଡିଙ୍ଗ୍ ନ୍‌ସା ଆନେକେ ମେଃନେ ଡିଙ୍ଗ୍‌ ପଡ଼େଏ ?”
+
+# Baseline evidence for ACT 2:5 (line 27023)
+
+Source verse, held for translation after exploration:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: “ଗଡ଼େଅବାନ୍‍ ନେଙ୍ଗ୍‍ ଡିରକମ୍‍ ବ୍ରୁଆ ଡିକେଃ ନ୍ଲେକେ ଆତେନ୍‌‍ ଜିଉଦିଇଂ ମ୍ୟାଲେଃଆର୍କେ । ସେନୁଗ୍‍ ନିଜେନେ ଦେସ୍‌ନ୍ନିଆ ତେନ୍ଇଡ଼ିଂ ଯିରୁସାଲାମ୍‌ନ୍ନିଆ ନେଙ୍ଗ୍‍ ଡିରକମ୍‍ ମ୍ବ୍ରୁଆ ନ୍ଲେକେ ମେଇଂ ଆତେନ୍‌‍ ମ୍ୟାଲେଃଆର୍କେ ।
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: ମରିୟମ୍‌କେ ବଲ୍ ମନ୍ଦ୍‍ ବାଲିର୍‌ ନ୍‌ସା ଡୁଆ ପାଙ୍ଗ୍‌ଲେକ୍ନେ ରେମୁଆଁଇଂ ଉଡ଼ିବେଲା କେକେ ଜେ ମେଁ ତଡ଼୍ୟାଚେ ତେରେପେତେ ଡିଙ୍ଗ୍‌ଚେ ବାଏରେ ୱେଡିଙ୍ଗ୍ ମେଇଂ ଡିଗ୍ ମେଁନେ ପ୍ଲା ୱେଗେ । ମେଇଂ ବାବେକେ ମେଁ ରାଃଚ୍ୟାନ୍ନିଆ ଅଃନ୍‌ସା ୱେଡିଙ୍ଗ୍‌କେ ।
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: ଉଡ଼ିବେଲା ଜହନ୍‌ ରେମୁଆଁଇଂକେ ଦିକ୍ୟା ବିକେ ଆତେନ୍‌ ପର୍‍ମେସର୍‍ବାନ୍‍ ପାଙ୍ଗ୍‍ଲେକେଲେ ରେମୁଆଁବାନ୍‍ ପାଙ୍ଗ୍‍ଲେକେ ?”
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: ଡିରକମ୍ କିତଂଇନି ମଞ୍ଚ୍‌ପୁର୍‌ ବାରି ପାତାଲ୍‌ନ୍ନିଆ ଲେଃକ୍ନେ ସାପା ରେମୁଆଁ ଜିସୁନେ ମ୍ନିରେ ଡେଙ୍ଗାଚେ ମୁଣ୍ଡିଆ ବଗ୍‌ଆର୍‌ଏ
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: ମୁଡ଼ି ରେମୁଆଁ ଡିଙ୍ଗ୍‍ଲେ ମାତର୍‍ ମାପ୍‍ରୁକେ ବୁଟଚେ ପାର୍‌ତନା ଡିଙ୍ଗ୍‍ଲା ଆରି ମେଁ ମୁଆଃନ୍ନିଆ ସତ୍‌କାମ୍‌ ଡିଙ୍ଗ୍‍ଲା ମାପ୍‌ରୁ ଆମେକେ ଗ୍ରଅନ୍‍ ଡିଙ୍ଗ୍‍ଏ ।
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: ମୁଲ୍ ଜିବ୍‌ ସିଂଅଙ୍କୁ ସୁଗୁଆ ତ୍ନାଡିଂଗେ; ଦୁତିୟନେ ଗ୍ଲେଃ ସୁଗୁଆ ତ୍ନାଡିଂଗେ । ତୁର୍ତିୟନେ ସାର୍ମୁଆଁଃ ରେମୁଆଁନେ ସାର୍ମୁଆଁଃ ସୁଗୁଆ ଲେଃଗେ ବାରି ଚତୁର୍ତନେ ୱାଲେନେ ରାବନ୍ ପିଗ୍ ସୁଗୁଆ ତ୍ନାଡିଂଗେ ।
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: ସତ୍‌ରେ ଜାଣ୍ଡେଇଂ କିସ୍‌ଟ ଜିସୁନେ ଏତେ ଦରମ୍ ଜିବନ୍ ପାରାନ୍ ଡିଙ୍ଗ୍‌ନ୍‌ସା ଇକ୍‌ଚା ଡିଙ୍ଗ୍‌ଆର୍‌ଏ ମେଇଂ କସ୍ଟ ବାଆର୍‌ଏ ।
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: ମଞ୍ଚ୍‌ପୁର୍‌କେ ବିଚାର୍ ଡିଙ୍ଗ୍‌ନେ ଦିନା ଏବେ ପାଙ୍ଗ୍‌ଲେକେ । ଏନ୍‌ ମଞ୍ଚ୍‌ପୁର୍‌ ସାସନ୍ ଡିଂଣ୍ଡ୍ରେକେ କୁର୍‍ଚିବାନ୍‍ ଆଜାର୍ ଆର୍‌ଏ ।
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: ଗୁଲେ ଏତେ ଲେଃକେ । ପର୍‍ତୁମ୍‍ ଇସ୍‍ପର୍‍ ମେଃନେ ବ୍ନାଲିର୍‍ନେ ଦାଇତ୍‍ ଜିଉଦି ରେମୁଆଁଇଂନେ ଆଡ଼ାତ୍ରା ବିବକେ ।
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: ମୁଇଂ ରେମୁଆଁବାନ୍‍ ମେଁ ସର୍‍ତେ ରେମୁଆଁ ବଂସକେ ଆଃରେବକେ ଆରି ମେଁନେ ସାମୁଆଁରେ ମେଇଂ ମଞ୍ଚ୍‌ପୁର୍‌ନେ ସର୍‍ତେ ଟାନ୍‍ନ୍ତୁଗ୍‍ ଲେଃଡିଂକେ । ଉଡ଼ିବେଲା ଜାଣ୍ଡେ ଆଣ୍ଡିଡାଗ୍ରା ଲେଃଏ ମୁଲେବାନ୍‍ ଇସ୍‍ପର୍‍ ଆତେନ୍‌‍ ତିଆର୍ ଡିଂବକେ ।
+
+# Baseline evidence for MAT 27:3 (line 24201)
+
+Source verse, held for translation after exploration:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: ଆକେନ୍ ବିସୟ୍‌ରେ ବାବବାଦି ଯିରିମିୟ ମେଁନେ ବାସଙ୍ଗ୍‍ବଗେ ଆତେନ୍‌ ସତ୍ ଡିଙ୍ଗ୍‌କେ: “ଜା ମୁଇଂକୁଡ଼ି ଗୁଆ ରୁପା ଡାବୁ ଏତେ ସନ୍‌ସା ଇଶ୍ରାୟେଲନେ ଗୋଗିସିଆଇଂ ରାଜି ଡିଙ୍ଗ୍‌ଲେ ଆର୍‌ଗେ ଆତେନ୍‌ ଡୁଂଡ ଆର୍‌କେ ।
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: ମ୍ନା ଜାଜକ୍‍ ଆରି ଦର୍ମ ନେତାଇଂ ବାରବ୍‍ବା କିକେ କୁଲାସ୍‍ ଆଡିଙ୍ଗ୍‌ଚେ ଜିସୁକେ ଗୁଏନେ ଡଣ୍ଡ୍‍ ବିଃନ୍‍ସା ପିଲାତଡାଗ୍ରା ଦାବି ଡିଙ୍ଗ୍‌ନ୍‌ସା ରେମୁଆଁଇଂକେ ବାସଙ୍ଗ୍‌କେ ।
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: ଜିସୁ ଆତ୍‌ଅରିଆ ଆମେକେ ଡୁଲେଗ୍ ଲେଃକ୍ନେ କେ ମ୍ୟାଚେ ସାଲ୍ୟାକୁକେ, ରେମୁଆଁ ଜବର୍ ମୁଆଁ ସାଚେ ଆଃସି ଲେଃକେ । ତେସା ଜିସୁ ଆମେକେ ସାଲ୍ୟାକୁକେ; “ନାନେ ମେଁନେ ନିମାଣ୍ତା ଡିଙ୍ଗ୍‌ନେ ଚାଏଁ ନାଡିଙ୍ଗ୍‌ ?”
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: ମେଇଂ ବାସଙ୍ଗ୍‌ ଆର୍‌କେ “ନାଜରିତିୟ ଜିସୁକେ ।” ଜିସୁ ବାସଙ୍ଗ୍‌କେ “ନେଙ୍ଗ୍‍ଆ ଆତେନ୍‌ ରେମୁଆଁ ।” ବିସ୍‌ବାସ୍‌ଗାତ୍ ଜିଉଦା ମେଁ ଏତେ ତୁଆଁ ଲେଃଗେ ।
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: ଜାଣ୍ତେକି ଉଙ୍ଗ୍‌ଡେନେ ଅରିଆ ବିସ୍‌ବାସ୍ ଡିଙ୍ଗ୍‌ଏ ମେଁ ଆରି ବିଚାର୍‌ ଆଡିଙ୍ଗ୍ ଣ୍ତୁ ଡାଗ୍ଲା ଜା ବିସ୍‌ବାସ୍ ଆଡିଙ୍ଗ୍ ଣ୍ତୁ ମେଁନେ ବିଚାର୍‌ ଡିଙ୍ଗ୍ ଆଃଡାବକେ ଡାଗ୍ଲା ମେଁ ପର୍‌ମେସର୍‌‌ନେ ମୁଇଂ ଆଃ ଉଙ୍ଗ୍‌ଡେକେ ବିସ୍‌ବାସ୍ ଆଡିଙ୍ଗ୍‌କେ ଣ୍ତୁ ।
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: ସାସ୍ତର୍‌ନ୍ନିଆ ଗୁଆର୍‍କ୍ନେ ଇସାବ୍‌ରେ ରେମୁଆଁ ଉଙ୍ଗ୍‌ଡେ ଗୁଏଃଏ ମାତର୍‌ ରେମୁଆଁ ଉଙ୍ଗ୍‌ଡେକେ ଜା ଆସା ବିଏ ମେଁନେ ଗଟ୍‌ନା ବଡ଼େ ବୟ୍‍ଙ୍କାର୍‍ ଡିଙ୍ଗ୍‌ଏ ! ଅଃନାଡିଗ୍ ଜନମ୍ ଡିଙ୍ଗ୍ ଆଲେଃଲା ମେଁ ଆତ୍‍ଲା ବଲ୍ ପାଡିଙ୍ଗ୍‍ ।”
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: ସିସ୍‌‌ଇଙ୍ଗ୍‌ ଆତ୍‌ଅରିଆ ଆମେକେ ପୁଜା ଡିଙ୍ଗ୍ଆର୍‌କେ ଆରି ମେଇଂ ଜାବର୍‌ ସାର୍ଦାରେ ଯିରୁଶାଲାମ୍‍ନ୍ନିଆ ଆଣ୍ଡେ ୱେଗେ ।
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: ଆଣ୍ଡିନେ ଇନିନ୍ନିଆ ଜିସୁ ମେଁନେ କାବା ସୁଗୁଆ ଜାବର୍ କାମ୍ ଡିଙ୍ଗ୍‍ବଗେ ଆତେନ୍‌ ଏରିଆନେ ରେମୁଆଁ ମେଁଇଙ୍ଗ୍‌ନେ ପାପ୍‍ ଆତ୍‍ଲା ମନେ ମାଏତେନେ କେଚେ ଜିସୁ ଆତେନ୍‌ ଇନି‍ଇଂକେ ତିରସ୍କାର୍‍ ଡିଙ୍ଗ୍‌ଚେ ବାସଙ୍ଗ୍‌କେ
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: ଉଡ଼ି ବେଲା ସ୍ଲା ମ୍ନାଚେ କେନ୍ଦା ତାର୍‌କେ, ମଜେ ମଜେ ଚେଃମୁଆଁ ତ୍ନାକେ ।”
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: ଜିସୁ ମନ୍ଦିର୍‌ନ୍ନିଆ ଆଣ୍ଡେଚେ ଆତ୍‌ଅରିଆ ବୁଦି ବିକେଲା ମ୍ନା ଜାଜକ୍‍ଇଂ ଆରି ଜିହୁଦି ନେତାଇଂ ଆମେକେ ସାଲ୍ୟାକୁକେ “ଆଣ୍ଡିନେ ଅଦିକାର୍‌ରେ ନାଁ ଆକେନ୍ ସାପା କାମ୍ ଡିଙ୍ଗ୍‌ନାଡିଙ୍ଗ୍‌କେ ? ଆନାକେ ଆକେନ୍ ଅଦିକାର୍ ଜା ବିକେ ?”
+
+# Phase one is mandatory: use the project before translating
+
+Do not return translation JSON yet. Begin by reading AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md, then run all three commands:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+Those commands only verify the supplied baseline. Continue beyond them with passage context, semantic parallels, and target-language concordances for every verse. Write `.runner/evidence.json` as required, then end this research turn without translating any verse. Reply only that the research phase is complete; the harness will resume this same session for the translations.

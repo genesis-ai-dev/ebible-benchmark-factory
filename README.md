@@ -507,6 +507,19 @@ replication, but not enough to claim a reliable general gain or justify the
 agent's roughly 370k reported input tokens per three-verse project. See the
 [`preloaded staged result`](benchmarks/luna-prompt-vs-agent-confirmation/preloaded_staged_result.md).
 
+### Does Terra gain more from the same agent harness?
+
+![Luna and Terra staged-agent comparison](docs/terra-luna-agent-interaction.svg)
+
+No. On the same 36 translations, prompted Terra scored 51.54 chrF++ and the
+staged Terra agent scored 51.70: +0.16 `[-3.32, +3.72]`. Luna's corresponding
+gain was +1.80 `[-1.72, +5.74]`; the preregistered Terra-minus-Luna interaction
+was -1.64 `[-6.46, +2.66]`. Terra therefore did not show a larger benefit from
+agentic research. The full Terra run passed every evidence, search, leakage,
+mutation, and policy audit. Its 36 raw calls cost $0.17072; the Codex-app agent
+sessions had no incremental model charge under the test setup. See the
+[`Terra staged result`](benchmarks/luna-prompt-vs-agent-confirmation/terra_staged_result.md).
+
 ## Run artifacts
 
 Every run receives an immutable directory:
