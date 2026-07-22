@@ -33,47 +33,70 @@ from design import (
 class MandatoryRevisionRunner(BenchmarkRunner):
     """Apply a score-blind corrective retry when a draft is copied unchanged."""
 
-    def _execute(self, trial: TrialSpec) -> TrialResult:
-        first = super()._execute(trial)
-        draft = str(trial.metadata["baseline_draft"])
-        if first.completion.error or first.translated_text != draft:
-            return first
+    corrective_retries = 4
 
-        correction = Message(
-            "user",
-            "Treatment-contract violation: your previous translation was byte-for-byte "
-            "identical to the supplied draft. The draft is guaranteed imperfect, so you "
-            "must repair at least one concrete defect. Preserve everything else and make "
-            "the smallest source- and example-supported improvement. Return only the "
-            "revised translation inside <translation>...</translation>.",
-        )
-        retry_trial = replace(
-            trial,
-            messages=[*trial.messages, Message("assistant", first.raw_output), correction],
-            metadata={
-                **trial.metadata,
-                "mandatory_revision_retry_used": True,
-                "initial_response_sha256": hashlib.sha256(
-                    first.raw_output.encode("utf-8")
-                ).hexdigest(),
-            },
-        )
-        second = super()._execute(retry_trial)
-        second.completion.prompt_tokens += first.completion.prompt_tokens
-        second.completion.completion_tokens += first.completion.completion_tokens
-        second.completion.reasoning_tokens += first.completion.reasoning_tokens
-        second.completion.attempts += first.completion.attempts
-        if first.completion.cost is not None or second.completion.cost is not None:
-            second.completion.cost = float(first.completion.cost or 0) + float(
-                second.completion.cost or 0
+    def _execute(self, trial: TrialSpec) -> TrialResult:
+        draft = str(trial.metadata["baseline_draft"])
+        active_trial = trial
+        copied_response_hashes: list[str] = []
+        total_prompt_tokens = 0
+        total_completion_tokens = 0
+        total_reasoning_tokens = 0
+        total_provider_attempts = 0
+        total_cost = 0.0
+        cost_observed = False
+
+        for corrective_retry in range(self.corrective_retries + 1):
+            result = super()._execute(active_trial)
+            total_prompt_tokens += result.completion.prompt_tokens
+            total_completion_tokens += result.completion.completion_tokens
+            total_reasoning_tokens += result.completion.reasoning_tokens
+            total_provider_attempts += result.completion.attempts
+            if result.completion.cost is not None:
+                total_cost += result.completion.cost
+                cost_observed = True
+            result.completion.prompt_tokens = total_prompt_tokens
+            result.completion.completion_tokens = total_completion_tokens
+            result.completion.reasoning_tokens = total_reasoning_tokens
+            result.completion.attempts = total_provider_attempts
+            result.completion.cost = total_cost if cost_observed else None
+
+            if result.completion.error or result.translated_text != draft:
+                return result
+            copied_response_hashes.append(
+                hashlib.sha256(result.raw_output.encode("utf-8")).hexdigest()
             )
-        if not second.completion.error and second.translated_text == draft:
-            second.completion.error = (
-                "Mandatory revision remained byte-identical after one corrective retry"
+            if corrective_retry == self.corrective_retries:
+                result.completion.error = (
+                    "Mandatory revision remained byte-identical after four corrective retries"
+                )
+                result.translated_text = ""
+                result.metrics = self.scorer.sentence("", trial.reference_text)
+                return result
+
+            correction = Message(
+                "user",
+                "Treatment-contract violation: your previous translation was byte-for-byte "
+                "identical to the supplied draft. The draft is guaranteed imperfect, so you "
+                "must repair at least one concrete defect. Preserve everything else and make "
+                "the smallest source- and example-supported improvement. Return only the "
+                "revised translation inside <translation>...</translation>.",
             )
-            second.translated_text = ""
-            second.metrics = self.scorer.sentence("", trial.reference_text)
-        return second
+            active_trial = replace(
+                active_trial,
+                messages=[
+                    *active_trial.messages,
+                    Message("assistant", result.raw_output),
+                    correction,
+                ],
+                metadata={
+                    **trial.metadata,
+                    "mandatory_revision_retry_used": True,
+                    "mandatory_revision_corrective_retries": corrective_retry + 1,
+                    "copied_response_sha256": copied_response_hashes,
+                },
+            )
+        raise AssertionError("unreachable mandatory-revision loop")
 
 
 def main() -> None:
@@ -132,9 +155,16 @@ def main() -> None:
             if args.forced_revision
             else None
         ),
+        "forced_revision_enforcement_v2_sha256": (
+            hashlib.sha256(
+                (HERE / "forced_revision_enforcement_v2.yaml").read_bytes()
+            ).hexdigest()
+            if args.forced_revision
+            else None
+        ),
         "mandatory_revision_retry_policy": (
-            "One score-blind corrective continuation only when the first parsed output "
-            "is byte-identical to the frozen draft; never retry based on quality."
+            "Up to four score-blind corrective continuations only while parsed output is "
+            "byte-identical to the frozen draft; never retry based on quality."
             if args.forced_revision
             else None
         ),
@@ -171,7 +201,8 @@ def main() -> None:
             float(row["completion"].get("cost") or 0) for row in rows
         ),
         "drafts_changed": sum(
-            row["translated_text"] != row["metadata"]["baseline_draft"]
+            not row["completion"]["error"]
+            and row["translated_text"] != row["metadata"]["baseline_draft"]
             for row in rows
         ),
         "mandatory_revision_violations": sum(
@@ -183,6 +214,10 @@ def main() -> None:
             for row in rows
         ),
         "mandatory_revision_retries": sum(
+            int(row["metadata"].get("mandatory_revision_corrective_retries", 0))
+            for row in rows
+        ),
+        "mandatory_revision_retry_trials": sum(
             bool(row["metadata"].get("mandatory_revision_retry_used")) for row in rows
         ),
     }

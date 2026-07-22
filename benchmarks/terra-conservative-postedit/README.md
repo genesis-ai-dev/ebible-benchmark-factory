@@ -45,3 +45,7 @@ score-blind enforcement amendment in
 [`forced_revision_enforcement.yaml`](forced_revision_enforcement.yaml) gives a
 raw output copied byte-for-byte one corrective continuation; it never retries
 based on a quality signal.
+After one corrective continuation proved insufficient for two raw trials, the
+uniform final policy in
+[`forced_revision_enforcement_v2.yaml`](forced_revision_enforcement_v2.yaml)
+allows up to four score-blind corrective continuations.

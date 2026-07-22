@@ -103,3 +103,49 @@ def test_mandatory_revision_retries_only_an_unchanged_output():
     assert result.completion.prompt_tokens == 20
     assert result.completion.completion_tokens == 4
     assert result.completion.cost == 0.02
+
+
+def test_mandatory_revision_can_apply_multiple_score_blind_corrections():
+    class Provider:
+        def __init__(self):
+            self.calls = 0
+
+        def complete(
+            self,
+            messages,
+            *,
+            model,
+            temperature,
+            max_tokens,
+            reasoning_effort=None,
+        ):
+            self.calls += 1
+            output = "draft" if self.calls < 4 else "finally revised"
+            return Completion(
+                text=f"<translation>{output}</translation>",
+                requested_model=model,
+                actual_model=model,
+                cost=0.01,
+            )
+
+    trial = TrialSpec(
+        trial_id="forced|2",
+        unit_id="2",
+        arm="forced_review_terra",
+        model="fake/model",
+        messages=(Message("user", "Improve this draft."),),
+        source_text="source",
+        reference_text="reference",
+        metadata={"baseline_draft": "draft"},
+    )
+    provider = Provider()
+    result = REVIEW.MandatoryRevisionRunner(
+        provider, None, workers=1, retries=1
+    )._execute(trial)
+
+    assert result.translated_text == "finally revised"
+    assert provider.calls == 4
+    assert result.trial.metadata["mandatory_revision_corrective_retries"] == 3
+    assert len(result.trial.metadata["copied_response_sha256"]) == 3
+    assert result.completion.attempts == 4
+    assert result.completion.cost == 0.04

@@ -1,0 +1,18 @@
+schema_version: 1
+name: terra-mandatory-revision-enforcement-amendment-v2
+status: "preregistered after the first full raw treatment-compliance audit and before the final raw rerun"
+supersedes: "forced_revision_enforcement.yaml raw-arm limit of one corrective continuation"
+observed_without_quality_inspection:
+  raw_full_run: "20260722T234626Z-terra-forced-review-b563f6ce"
+  finding: "Six of 36 trials required a corrective continuation; two of those six remained byte-identical after the one allowed correction."
+  scope: "This amendment uses only exact-string treatment compliance and provider failure status. No reference, metric, or qualitative judgment was inspected."
+rationale: "The intended intervention is mandatory revision. A fixed single correction did not reliably deliver it, and scoring noncompliance as empty would estimate prompt obedience plus translation quality rather than the quality of forced edits."
+enforcement:
+  - "Apply the identical corrective continuation after every byte-identical parsed response, up to four corrective continuations after the initial call."
+  - "Stop immediately at the first non-identical parsed translation, regardless of its content or quality."
+  - "Never retry because of chrF++, BLEU, TER, reference agreement, perceived quality, or the kind or size of edit."
+  - "If all five responses are byte-identical, record a failed call and fail the integrity gate."
+accounting:
+  - "Save the complete multi-turn conversation, hashes of every copied response, corrective-retry count, and summed provider token/cost usage."
+  - "Preserve the prior smoke and failed full attempt as development artifacts; rerun all 36 raw trials uniformly and use only the final compliant run for the planned comparison."
+agent_arm: "Unchanged; use the already-running full agent arm without restart."

@@ -56,6 +56,9 @@ def main() -> None:
         "enforcement_amendment_sha256": hashlib.sha256(
             (HERE / "forced_revision_enforcement.yaml").read_bytes()
         ).hexdigest(),
+        "enforcement_v2_amendment_sha256": hashlib.sha256(
+            (HERE / "forced_revision_enforcement_v2.yaml").read_bytes()
+        ).hexdigest(),
         "protocol_sha256": hashlib.sha256((HERE / "FORCED_POSTEDIT_PROTOCOL.md").read_bytes()).hexdigest(),
         "prompt_signature": forced_prompt_signature(),
         "review_calls": len(trials),

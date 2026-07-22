@@ -257,6 +257,13 @@ def main() -> None:
             if args.forced_revision
             else None
         ),
+        "forced_revision_enforcement_v2_sha256": (
+            hashlib.sha256(
+                (HERE / "forced_revision_enforcement_v2.yaml").read_bytes()
+            ).hexdigest()
+            if args.forced_revision
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": base_runner._version(codex),
