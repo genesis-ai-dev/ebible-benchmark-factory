@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="title description" xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="486pt" viewBox="0 0 864 486" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title id="title">Luna prompted versus Luna as an agent</title>
+ <desc id="description">Prompted Luna scores 42.81 chrF and Luna using the explore-first agent workflow scores 46.45, an observed difference of 3.64 points. The confidence interval ranges from minus 0.11 to plus 7.47.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 486
+L 864 486
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.4 388.8
+L 829.44 388.8
+L 829.44 97.2
+L 86.4 97.2
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="fill: #334155; font: 14px 'DejaVu Sans'" transform="translate(229.179773 412.437813)">LUNA PROMPTED</text>
+      <text style="fill: #334155; font: 14px 'DejaVu Sans'" transform="translate(210.116804 428.11475)">10 retrieved examples</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="fill: #334155; font: 14px 'DejaVu Sans'" transform="translate(558.136946 412.437813)">LUNA AS AN AGENT</text>
+      <text style="fill: #334155; font: 14px 'DejaVu Sans'" transform="translate(550.74429 428.11475)">Explore-first workflow</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <path d="M 86.4 388.8
+L 829.44 388.8
+" clip-path="url(#p82ee9d4d64)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <defs>
+       <path id="m51379a137a" d="M 0 0
+L -3.5 0
+" style="stroke: #64748b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m51379a137a" x="86.4" y="388.8" style="fill: #64748b; stroke: #64748b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #64748b; font: 11px 'DejaVu Sans'; text-anchor: end" x="79.4" y="392.979141" transform="rotate(-0 79.4 392.979141)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <path d="M 86.4 336.728571
+L 829.44 336.728571
+" clip-path="url(#p82ee9d4d64)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m51379a137a" x="86.4" y="336.728571" style="fill: #64748b; stroke: #64748b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="fill: #64748b; font: 11px 'DejaVu Sans'; text-anchor: end" x="79.4" y="340.907712" transform="rotate(-0 79.4 340.907712)">10</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <path d="M 86.4 284.657143
+L 829.44 284.657143
+" clip-path="url(#p82ee9d4d64)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m51379a137a" x="86.4" y="284.657143" style="fill: #64748b; stroke: #64748b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="fill: #64748b; font: 11px 'DejaVu Sans'; text-anchor: end" x="79.4" y="288.836283" transform="rotate(-0 79.4 288.836283)">20</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <path d="M 86.4 232.585714
+L 829.44 232.585714
+" clip-path="url(#p82ee9d4d64)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m51379a137a" x="86.4" y="232.585714" style="fill: #64748b; stroke: #64748b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="fill: #64748b; font: 11px 'DejaVu Sans'; text-anchor: end" x="79.4" y="236.764855" transform="rotate(-0 79.4 236.764855)">30</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <path d="M 86.4 180.514286
+L 829.44 180.514286
+" clip-path="url(#p82ee9d4d64)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m51379a137a" x="86.4" y="180.514286" style="fill: #64748b; stroke: #64748b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="fill: #64748b; font: 11px 'DejaVu Sans'; text-anchor: end" x="79.4" y="184.693426" transform="rotate(-0 79.4 184.693426)">40</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <path d="M 86.4 128.442857
+L 829.44 128.442857
+" clip-path="url(#p82ee9d4d64)" style="fill: none; stroke: #e2e8f0; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m51379a137a" x="86.4" y="128.442857" style="fill: #64748b; stroke: #64748b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="fill: #64748b; font: 11px 'DejaVu Sans'; text-anchor: end" x="79.4" y="132.621998" transform="rotate(-0 79.4 132.621998)">50</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="fill: #334155; font: 14px 'DejaVu Sans'; text-anchor: middle" x="58.490938" y="243" transform="rotate(-90 58.490938 243)">Translation quality (chrF++; higher is better)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 191.101091 388.8
+L 386.993455 388.8
+L 386.993455 165.902838
+L 191.101091 165.902838
+z
+" clip-path="url(#p82ee9d4d64)" style="fill: #94a3b8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 528.846545 388.8
+L 724.738909 388.8
+L 724.738909 146.951489
+L 528.846545 146.951489
+z
+" clip-path="url(#p82ee9d4d64)" style="fill: #10b981"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 86.4 388.8
+L 86.4 97.2
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 86.4 388.8
+L 829.44 388.8
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="fill: #0f172a; font: 700 25px 'DejaVu Sans'; text-anchor: middle" x="289.047273" y="155.496476" transform="rotate(-0 289.047273 155.496476)">42.81</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #0f172a; font: 700 25px 'DejaVu Sans'; text-anchor: middle" x="626.792727" y="136.545128" transform="rotate(-0 626.792727 136.545128)">46.45</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 293.285509 120.915775
+Q 457.920811 120.915775 622.556114 120.915775
+" style="fill: none; stroke: #0f766e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 298.885509 123.715775
+L 293.285509 120.915775
+L 298.885509 118.115775
+" style="fill: none; stroke: #0f766e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 616.956114 118.115775
+L 622.556114 120.915775
+L 616.956114 123.715775
+" style="fill: none; stroke: #0f766e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="fill: #0f766e; font: 700 17px 'DejaVu Sans'; text-anchor: middle" x="457.92" y="114.643922" transform="rotate(-0 457.92 114.643922)">Agent: +3.64 chrF++</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="fill: #0f172a; font: 700 27px 'DejaVu Sans'; text-anchor: start" x="77.76" y="39.955781" transform="rotate(-0 77.76 39.955781)">Luna translation: prompt vs agent</text>
+  </g>
+  <g id="text_14">
+   <text style="fill: #475569; font: 13.5px 'DejaVu Sans'; text-anchor: start" x="77.76" y="55.89" transform="rotate(-0 77.76 55.89)">Same model and full-corpus retrieval; the agent must explore context, parallels, and concordances first.</text>
+  </g>
+  <g id="text_15">
+   <text style="fill: #64748b; font: 10.5px 'DejaVu Sans'; text-anchor: middle" x="432" y="472.878" transform="rotate(-0 432 472.878)">24 translations · 8 languages · equal-language mean · repaired-panel diagnostic · difference 95% CI: −0.11 to +7.47</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p82ee9d4d64">
+   <rect x="86.4" y="97.2" width="743.04" height="291.6"/>
+  </clipPath>
+ </defs>
+</svg>

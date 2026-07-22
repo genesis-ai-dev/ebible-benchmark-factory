@@ -73,6 +73,10 @@ retrieval replay. The evidence is therefore **promising, not confirmed**.
 
 ![Explore-before-translating benchmark result](../../docs/agentic-exploration-instruction.svg)
 
+A simplified team-facing comparison is available as
+[`PNG`](../../docs/luna-prompted-vs-agent.png) and
+[`SVG`](../../docs/luna-prompted-vs-agent.svg).
+
 ## Did Luna actually use more tools?
 
 Yes. On the repaired panel, deliberate sessions averaged 6.6 completed tool
