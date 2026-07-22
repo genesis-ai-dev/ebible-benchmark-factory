@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "languages": 12,
+  "language_families": 12,
+  "resource_tiers": {
+    "sparse": 8,
+    "moderate": 2,
+    "broad": 2
+  },
+  "shared_target_indices": [
+    27156,
+    27022,
+    24200
+  ],
+  "shared_verse_references": [
+    "ACT 5:29",
+    "ACT 2:5",
+    "MAT 27:3"
+  ],
+  "raw_trials": 36,
+  "reference_leaks": 0,
+  "retrieved_examples_per_trial": 10,
+  "plan_sha256": "16c501f62f83e6de1872c222b3801af3977d53fedbd137a985f42787c0f041ef",
+  "protocol_sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3",
+  "input_files": {
+    "source": {
+      "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "vref": {
+      "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+      "sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3"
+    },
+    "targets": {
+      "aii": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/aii-aii.txt",
+        "sha256": "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97"
+      },
+      "lif": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/lif-lifNT2.txt",
+        "sha256": "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf"
+      },
+      "gaq": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gaq-gaq.txt",
+        "sha256": "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa"
+      },
+      "usa": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/usa-usa.txt",
+        "sha256": "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb"
+      },
+      "mpj": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/mpj-mpj.txt",
+        "sha256": "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a"
+      },
+      "kgk": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/kgk-kgkNT.txt",
+        "sha256": "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70"
+      },
+      "tzo": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tzo-tzoZNT.txt",
+        "sha256": "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0"
+      },
+      "wbi": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/wbi-wbi.txt",
+        "sha256": "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      },
+      "hat": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/hat-hatbsa.txt",
+        "sha256": "182172fd057c7e7dab2360ff7ee21f3ccddb9b7deaa30c29c470113f9453e49e"
+      },
+      "tam": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tam-tam2017.txt",
+        "sha256": "e180532c30b50a63768522f80cd47b00c398ac7f8da1b6b65986e8a25f571fbb"
+      },
+      "fra": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/fra-frasbl.txt",
+        "sha256": "7e5f122d78563987986c9f19626898d6339c99870c214c548d61e62542b8a3d6"
+      },
+      "jpn": {
+        "path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/jpn-jpn1965.txt",
+        "sha256": "cd3d943012af14428239a38a990506006f3f7baa4bd0be616a7807523d36f189"
+      }
+    }
+  }
+}

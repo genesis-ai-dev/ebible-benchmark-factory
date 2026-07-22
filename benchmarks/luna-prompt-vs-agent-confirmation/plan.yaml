@@ -1,0 +1,87 @@
+schema_version: 1
+name: luna-prompt-vs-agent-confirmation
+question: "On fresh verses spanning written-resource tiers, does exact GPT-5.6 Luna translate better as an explore-first Codex agent than as a raw model receiving the same full-corpus top-ten examples?"
+decision: "Decide whether the explore-first agent workflow merits a larger bilingual evaluation instead of using raw Luna with deterministic retrieval alone."
+hypothesis: "The agent will improve equal-language mean chrF++ by at least 2 points over prompted Luna, with a positive 95% lower bound."
+
+frozen_panel:
+  selection_seed: 20260723
+  target_indices: [27156, 27022, 24200]
+  line_numbers: [27157, 27023, 24201]
+  verse_references: ["ACT 5:29", "ACT 2:5", "MAT 27:3"]
+  verse_length_bands: ["8-13 English tokens", "14-20 English tokens", "21-32 English tokens"]
+  historical_exclusion_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  current_profile_exclusion_file: ../luna-language-profile/data/evaluation_indices.json
+  selection_rule: "Within each length band, choose one shared NT row using Python random.Random(20260723) from rows with nonempty source and target text in all 12 languages after excluding every recorded historical benchmark index."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    aii: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    lif: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    gaq: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    usa: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    mpj: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    kgk: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    tzo: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    wbi: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+    hat: "${EBIBLE_CORPUS_DIR}/hat-hatbsa.txt"
+    tam: "${EBIBLE_CORPUS_DIR}/tam-tam2017.txt"
+    fra: "${EBIBLE_CORPUS_DIR}/fra-frasbl.txt"
+    jpn: "${EBIBLE_CORPUS_DIR}/jpn-jpn1965.txt"
+
+language_panel:
+  - {code: aii, name: "Assyrian Neo-Aramaic", script: Syriac, family: "Afro-Asiatic", resource_tier: sparse}
+  - {code: lif, name: Limbu, script: Devanagari, family: "Sino-Tibetan", resource_tier: sparse}
+  - {code: gaq, name: "Gata'", script: Odia, family: Austroasiatic, resource_tier: sparse}
+  - {code: usa, name: Usarufa, script: Latin, family: "Nuclear Trans New Guinea", resource_tier: sparse}
+  - {code: mpj, name: "Martu Wangka", script: Latin, family: "Pama-Nyungan", resource_tier: sparse}
+  - {code: kgk, name: "Kaiwá", script: Latin, family: Tupian, resource_tier: sparse}
+  - {code: tzo, name: Tzotzil, script: Latin, family: Mayan, resource_tier: sparse}
+  - {code: wbi, name: Vwanji, script: Latin, family: "Atlantic-Congo", resource_tier: sparse}
+  - {code: hat, name: "Haitian Creole", script: Latin, family: Creole, resource_tier: moderate}
+  - {code: tam, name: Tamil, script: Tamil, family: Dravidian, resource_tier: moderate}
+  - {code: fra, name: French, script: Latin, family: "Indo-European", resource_tier: broad}
+  - {code: jpn, name: Japanese, script: Japanese, family: Japonic, resource_tier: broad}
+
+resource_proxy:
+  allocation: {sparse: 8, moderate: 2, broad: 2}
+  selection: "All eight existing sparse-tier languages plus one Latin and one non-Latin language from each higher tier, selected outcome-blind with seed 20260723."
+  tier_rule: "Sparse: no dedicated Wikipedia edition in the frozen official-site matrix and absent from FLORES-200. Moderate: 25,000-250,000 Wikipedia content pages and present in FLORES-200. Broad: at least 750,000 content pages and present in FLORES-200. This is a written-resource proxy, not model training exposure."
+
+arms:
+  - key: prompted_luna
+    execution: "One raw OpenRouter call per verse using exact openai/gpt-5.6-luna, reasoning none, and the deterministic top ten from the same masked full corpus."
+  - key: agent_luna
+    execution: "One Codex/Luna session per language translating all three verses with the same masked full corpus and BranchingBM25 plus the frozen explore-first protocol, shell, and code tools."
+
+execution:
+  raw_model: "openai/gpt-5.6-luna"
+  agent_model: "gpt-5.6-luna"
+  model: "gpt-5.6-luna"
+  reasoning_effort: none
+  model_verbosity: low
+  raw_calls: 36
+  agent_sessions: 12
+  translations_per_language: 3
+  raw_workers: 12
+  agent_workers: 4
+  timeout_seconds: 1200
+  codex_version_preregistered: "0.144.0-alpha.4"
+  automatic_retry: "Retry an agent session exactly once only for timeout, nonzero process exit, or invalid final schema. Never retry based on translation content, metric score, tool count, or evidence-file compliance. Use the first structurally valid attempt; if neither is valid, score the session as zero."
+  isolation: "Ephemeral project-only Codex sessions; network, web, user rules/config, apps, plugins, memories, and multi-agent delegation disabled."
+
+inference:
+  primary_metric: chrf
+  primary_estimand: "equal-language mean paired chrF++ difference, agent_luna minus prompted_luna"
+  method: "hierarchical paired bootstrap over 12 languages and the three shared verse slots"
+  confirmation_rule: "+2.0 chrF++ with a positive 95% lower bound"
+  secondary:
+    - "tier-specific paired effects for sparse, moderate, and broad written-resource groups; higher tiers are descriptive because n=2"
+    - "language-level win count, TER, failures, script compliance, tool use, elapsed time, and reported tokens/cost"
+  interpretation: "This is a system comparison between raw prompting and the complete agent workflow. It does not isolate individual agent tools. chrF++ measures single-reference agreement, not bilingual acceptability."
+
+stopping_rule:
+  smoke: "Run three raw calls and one agent session for Assyrian. Continue only if all six translations parse, raw and agent inputs contain no held-out reference, the agent performs all three required searches and writes valid evidence, and no mutation or policy violation occurs."
+  full: "After a passing smoke, run all 36 raw calls and 12 agent sessions with no design changes. Apply only the frozen structural retry policy."
