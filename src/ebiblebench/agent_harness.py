@@ -179,7 +179,7 @@ def summarize_codex_events(events: Sequence[Mapping[str, object]]) -> dict[str, 
         ):
             usage = dict(event["usage"])
         item = event.get("item")
-        if isinstance(item, Mapping):
+        if isinstance(item, Mapping) and event_type == "item.completed":
             item_type = str(item.get("type", ""))
             if item_type in {
                 "command_execution",
@@ -190,7 +190,6 @@ def summarize_codex_events(events: Sequence[Mapping[str, object]]) -> dict[str, 
             }:
                 tool_items.append(
                     {
-                        "event": event_type,
                         "type": item_type,
                         "command": item.get("command"),
                         "status": item.get("status"),

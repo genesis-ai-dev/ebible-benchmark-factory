@@ -16,6 +16,15 @@ def load_rows(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
+def completed_searches(row: dict) -> int:
+    calls = row.get("trace_summary", {}).get("tool_calls", [])
+    return sum(
+        str(call.get("command") or "").count("search_examples.py")
+        for call in calls
+        if call.get("event") in {None, "item.completed"}
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
@@ -27,8 +36,12 @@ def main() -> None:
         raise ValueError("Plan changed after execution")
     rows = load_rows(run / "sessions.jsonl")
     smoke = manifest.get("smoke_language")
-    expected_codes = {smoke} if smoke else {row["code"] for row in plan["language_panel"]}
-    expected = {(arm, code) for code in expected_codes for arm in ARMS}
+    diagnostic = manifest.get("diagnostic_sessions", [])
+    if diagnostic:
+        expected = {tuple(value.split(":", 1)) for value in diagnostic}
+    else:
+        expected_codes = {smoke} if smoke else {row["code"] for row in plan["language_panel"]}
+        expected = {(arm, code) for code in expected_codes for arm in ARMS}
     observed = {(row["arm"], row["language_code"]) for row in rows}
     if observed != expected or len(rows) != len(expected):
         raise ValueError("Session allocation changed")
@@ -42,17 +55,18 @@ def main() -> None:
             issues.append(f"{row['session_id']}: command policy violation")
         if len(row.get("translations", [])) != 3:
             issues.append(f"{row['session_id']}: not three translations")
-        if row["arm"] == "codex_project" and row.get("search_invocations", 0) < 3:
+        if row["arm"] == "codex_project" and completed_searches(row) < 3:
             issues.append(f"{row['session_id']}: fewer than three required searches")
     payload = {
         "status": "passed" if not issues else "failed",
         "run_id": manifest["run_id"],
         "smoke": bool(smoke),
+        "diagnostic": bool(diagnostic),
         "sessions": len(rows),
         "translations": sum(len(row.get("translations", [])) for row in rows),
         "failed_sessions": sum(bool(row.get("failure")) for row in rows),
         "project_search_invocations": sum(
-            row.get("search_invocations", 0)
+            completed_searches(row)
             for row in rows
             if row["arm"] == "codex_project"
         ),
@@ -62,7 +76,14 @@ def main() -> None:
         ),
         "issues": issues,
     }
-    path = run / ("smoke_gate.json" if smoke else "integrity_audit.json")
+    audit_name = (
+        "smoke_gate.json"
+        if smoke
+        else "diagnostic_audit.json"
+        if diagnostic
+        else "integrity_audit.json"
+    )
+    path = run / audit_name
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
     if issues:

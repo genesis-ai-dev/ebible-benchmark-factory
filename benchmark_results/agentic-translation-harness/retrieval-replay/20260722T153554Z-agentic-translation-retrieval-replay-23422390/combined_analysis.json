@@ -1,0 +1,328 @@
+{
+  "status": "complete",
+  "analysis_type": "post-hoc retrieval replay decomposition",
+  "does_not_replace_primary": true,
+  "cells": {
+    "codex_project": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 43.746858082971016,
+      "per_language_mean_chrf": {
+        "aii": 63.986714179864975,
+        "gaq": 36.7855933824544,
+        "kgk": 34.400336329831816,
+        "lif": 46.56835942434222,
+        "mpj": 27.589174053782788,
+        "tzo": 37.92313043034635,
+        "usa": 33.953713458886234,
+        "wbi": 68.76784340425935
+      },
+      "mean_prompt_tokens": 90883.0,
+      "mean_completion_tokens": 1045.25,
+      "reported_cost_usd": null,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "codex_static": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.653557607173205,
+      "per_language_mean_chrf": {
+        "aii": 50.31059291194089,
+        "gaq": 36.747416867432655,
+        "kgk": 29.784198382047936,
+        "lif": 41.66471796126737,
+        "mpj": 25.69861065626765,
+        "tzo": 33.65428584500307,
+        "usa": 25.91325161791754,
+        "wbi": 41.45538661550852
+      },
+      "mean_prompt_tokens": 46453.75,
+      "mean_completion_tokens": 813.125,
+      "reported_cost_usd": null,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "retrieval_replay": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 42.806039333953095,
+      "per_language_mean_chrf": {
+        "aii": 57.898569010667835,
+        "gaq": 38.24849726759397,
+        "kgk": 25.22382198864165,
+        "lif": 66.19558201226313,
+        "mpj": 25.851130889710664,
+        "tzo": 35.134489721478076,
+        "usa": 31.779319635206303,
+        "wbi": 62.1169041460631
+      },
+      "mean_prompt_tokens": 1505.9583333333333,
+      "mean_completion_tokens": 110.08333333333333,
+      "reported_cost_usd": 0.060428499999999996,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.74933431226611,
+      "per_language_mean_chrf": {
+        "aii": 50.81447876235912,
+        "gaq": 35.67463321304212,
+        "kgk": 27.638973596218204,
+        "lif": 45.62141387907923,
+        "mpj": 23.85094316805481,
+        "tzo": 30.237351177268238,
+        "usa": 27.839905992308502,
+        "wbi": 44.31697470979861
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 112.33333333333333,
+      "reported_cost_usd": 0.0519362,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "fable": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 38.09538048586876,
+      "per_language_mean_chrf": {
+        "aii": 57.29471515810258,
+        "gaq": 39.8682504833045,
+        "kgk": 26.451035679263395,
+        "lif": 48.70632564867275,
+        "mpj": 13.830014994888296,
+        "tzo": 35.405712726212506,
+        "usa": 16.2582617659658,
+        "wbi": 66.94872743054023
+      },
+      "mean_prompt_tokens": 2263.375,
+      "mean_completion_tokens": 166.16666666666666,
+      "reported_cost_usd": 0.74261,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 29.55374224504189,
+      "per_language_mean_chrf": {
+        "aii": 45.5783086896809,
+        "gaq": 27.435328488771876,
+        "kgk": 21.469363896998413,
+        "lif": 40.65153015442534,
+        "mpj": 11.146628674876615,
+        "tzo": 30.81258533813201,
+        "usa": 18.938965898915217,
+        "wbi": 40.39722681853474
+      },
+      "mean_prompt_tokens": 1941.9166666666667,
+      "mean_completion_tokens": 207.66666666666666,
+      "reported_cost_usd": 0.214578,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    }
+  },
+  "effects": {
+    "project_minus_replay": {
+      "treatment": "codex_project",
+      "baseline": "retrieval_replay",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 6.088145169197143,
+        "gaq": -1.4629038851395688,
+        "kgk": 9.176514341190163,
+        "lif": -19.627222587920905,
+        "mpj": 1.7380431640721234,
+        "tzo": 2.7886407088682716,
+        "usa": 2.174393823679933,
+        "wbi": 6.650939258196253
+      },
+      "mean_difference": 0.9408187490179267,
+      "sd_across_language_means": 8.954815580458975,
+      "standard_error_across_languages": 3.1660054106087454,
+      "ci_low": -6.843517599943641,
+      "ci_high": 6.489463990419738,
+      "bootstrap_two_sided_p": 0.7069646517674116,
+      "probability_mean_leq_zero": 0.35345,
+      "probability_within_practical_band": 0.38885,
+      "observed_language_level_mde_80pct_power": 8.864815149704485
+    },
+    "replay_minus_raw_luna": {
+      "treatment": "retrieval_replay",
+      "baseline": "luna56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 7.084090248308712,
+        "gaq": 2.5738640545518465,
+        "kgk": -2.4151516075765507,
+        "lif": 20.57416813318389,
+        "mpj": 2.000187721655862,
+        "tzo": 4.897138544209841,
+        "usa": 3.9394136428977995,
+        "wbi": 17.79992943626449
+      },
+      "mean_difference": 7.056705021686986,
+      "sd_across_language_means": 7.999115674352206,
+      "standard_error_across_languages": 2.828114468415024,
+      "ci_low": 1.0515323118091753,
+      "ci_high": 14.651473616087728,
+      "bootstrap_two_sided_p": 0.0143992800359982,
+      "probability_mean_leq_zero": 0.00715,
+      "probability_within_practical_band": 0.059,
+      "observed_language_level_mde_80pct_power": 7.918720511562066
+    },
+    "project_minus_static": {
+      "treatment": "codex_project",
+      "baseline": "codex_static",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 13.676121267924088,
+        "gaq": 0.03817651502174376,
+        "kgk": 4.616137947783876,
+        "lif": 4.903641463074844,
+        "mpj": 1.8905633975151375,
+        "tzo": 4.268844585343274,
+        "usa": 8.040461840968694,
+        "wbi": 27.312456788750826
+      },
+      "mean_difference": 8.093300475797811,
+      "sd_across_language_means": 8.78957714981234,
+      "standard_error_across_languages": 3.107584803197316,
+      "ci_low": 0.40757712977468574,
+      "ci_high": 16.72630439297827,
+      "bootstrap_two_sided_p": 0.03929803509824509,
+      "probability_mean_leq_zero": 0.0196,
+      "probability_within_practical_band": 0.0579,
+      "observed_language_level_mde_80pct_power": 8.701237448952485
+    },
+    "static_minus_raw_luna": {
+      "treatment": "codex_static",
+      "baseline": "luna56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -0.5038858504182334,
+        "gaq": 1.072783654390534,
+        "kgk": 2.145224785829736,
+        "lif": -3.956695917811859,
+        "mpj": 1.847667488212848,
+        "tzo": 3.416934667734838,
+        "usa": -1.9266543743909612,
+        "wbi": -2.8615880942900844
+      },
+      "mean_difference": -0.09577670509289771,
+      "sd_across_language_means": 2.6343558019683027,
+      "standard_error_across_languages": 0.9313854258149562,
+      "ci_low": -2.4392450952795097,
+      "ci_high": 2.124156933351978,
+      "bootstrap_two_sided_p": 0.9496525173741313,
+      "probability_mean_leq_zero": 0.5252,
+      "probability_within_practical_band": 0.9143,
+      "observed_language_level_mde_80pct_power": 2.607879192281877
+    }
+  },
+  "replay": {
+    "failures": 0,
+    "reported_cost_usd": 0.060428499999999996,
+    "mean_example_overlap_with_original_ten": 0.4583333333333333,
+    "per_unit_example_overlap": {
+      "tzo|line-26388": 0,
+      "kgk|line-27180": 1,
+      "gaq|line-27203": 2,
+      "mpj|line-30963": 1,
+      "tzo|line-26419": 0,
+      "usa|line-29935": 0,
+      "wbi|line-31027": 1,
+      "mpj|line-24368": 1,
+      "lif|line-24682": 1,
+      "wbi|line-30875": 0,
+      "usa|line-27695": 1,
+      "lif|line-26242": 0,
+      "gaq|line-30715": 1,
+      "mpj|line-24353": 1,
+      "aii|line-26882": 0,
+      "aii|line-28538": 1,
+      "tzo|line-27082": 0,
+      "usa|line-30661": 0,
+      "wbi|line-23861": 0,
+      "kgk|line-29864": 0,
+      "lif|line-26800": 0,
+      "gaq|line-23232": 0,
+      "kgk|line-29689": 0,
+      "aii|line-24602": 0
+    }
+  }
+}

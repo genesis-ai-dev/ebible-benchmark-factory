@@ -85,6 +85,14 @@ class AgentHarnessTests(unittest.TestCase):
         events = [
             {"type": "thread.started", "thread_id": "thread-1"},
             {
+                "type": "item.started",
+                "item": {
+                    "type": "command_execution",
+                    "command": "python tools/search_examples.py",
+                    "status": "in_progress",
+                },
+            },
+            {
                 "type": "item.completed",
                 "item": {
                     "type": "command_execution",

@@ -1,0 +1,69 @@
+{
+  "arm": "codex_static",
+  "language": {
+    "code": "kgk",
+    "name": "Kaiwá",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "kgk|line-27180",
+      "line_number": 27180,
+      "target_index": 27179,
+      "verse_reference": "ACT 6:10",
+      "source_text": "But they were not able to stand against the wisdom and the Spirit with which Stephen spoke.",
+      "reference_sha256": "87c519825c063fb33c575acee0ab7738161f6cf245b0410036793f14841964be",
+      "raw_prompt_sha256": "9ed886fb792942a4ee4e98431d8a79a8b981780e443628623bd360ee0c7052eb"
+    },
+    {
+      "task_id": "kgk|line-29689",
+      "line_number": 29689,
+      "target_index": 29688,
+      "verse_reference": "1TH 5:1",
+      "source_text": "Now concerning the times and seasons, brothers, you have no need that anything be written to you.",
+      "reference_sha256": "c15db5af03afc5d6a2609ba6b90e4cd916a0d6b98719e5199c933eb420b8b554",
+      "raw_prompt_sha256": "2c32b7e908ea1932cf47eddfa2a75e94270f3e6ccb77b803315721ec2858687b"
+    },
+    {
+      "task_id": "kgk|line-29864",
+      "line_number": 29864,
+      "target_index": 29863,
+      "verse_reference": "1TI 6:9",
+      "source_text": "Now those who want to become wealthy fall into temptation, into a trap. They fall into many foolish and harmful passions, and into whatever else makes people sink into ruin and destruction.",
+      "reference_sha256": "9bf5f2766d46ec9fb7ca3cfa5e9fa329a704b344153bc8d414c8350e6ff281ed",
+      "raw_prompt_sha256": "c2ee9eb28c2243772eecf731a860ffb5faee6df8f412dd6680d84d16ecab9098"
+    }
+  ],
+  "corpus_provenance": null,
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 415,
+      "sha256": "cdbf58489f52a7a2aae669fc591166a9554eec282e17163ce1db24c94725e5db"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "prompts/line-27180.md": {
+      "bytes": 5526,
+      "sha256": "ac9620e5c8a3f27c4a0405bb6fabbfbb9cdc453347e6c7b346d67b26d46c9e14"
+    },
+    "prompts/line-29689.md": {
+      "bytes": 3491,
+      "sha256": "b4fa9d9e29083cc39d722f0c134c14445ba9ff716cd6aaaafafa045d43fc9efb"
+    },
+    "prompts/line-29864.md": {
+      "bytes": 4886,
+      "sha256": "a1d7f69cdb38cdb98c17893942fa3abd88bdb185f1e5e55f6aeed2fbe5315998"
+    },
+    "tasks.json": {
+      "bytes": 834,
+      "sha256": "edbca097957a4b31810c05cba4252c9539f1e6dd2183207f41c1316f5c6f2962"
+    }
+  }
+}

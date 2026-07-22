@@ -1,0 +1,69 @@
+{
+  "arm": "codex_static",
+  "language": {
+    "code": "mpj",
+    "name": "Martu Wangka",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "mpj|line-24353",
+      "line_number": 24353,
+      "target_index": 24352,
+      "verse_reference": "MRK 2:24",
+      "source_text": "The Pharisees said to him, “Look, why are they doing something that is not lawful on the Sabbath day?”",
+      "reference_sha256": "f828b8e28822442f987e9971c075d8ed67b28a1ae362600fc9262d70f5f34e37",
+      "raw_prompt_sha256": "6d95969732867b68a3f01b42a7609bed6240bade1dfd17d80029ca2a31e0c3e4"
+    },
+    {
+      "task_id": "mpj|line-24368",
+      "line_number": 24368,
+      "target_index": 24367,
+      "verse_reference": "MRK 3:11",
+      "source_text": "Whenever the unclean spirits saw him, they fell down before him and cried out, and they said, “You are the Son of God.”",
+      "reference_sha256": "ba02ae85f3612df8865215455c409faa3e20f150eec41c8253e510fb77316500",
+      "raw_prompt_sha256": "e0d602737e6dd20ba51ea82734493ca0eafcca0c5c8e2c421c79b416d2dbbd8a"
+    },
+    {
+      "task_id": "mpj|line-30963",
+      "line_number": 30963,
+      "target_index": 30962,
+      "verse_reference": "REV 12:4",
+      "source_text": "His tail swept away a third of the stars in heaven and hurled them down to the earth. The dragon stood before the woman who was about to give birth, so that when she gave birth, he would devour her child.",
+      "reference_sha256": "9f9b0e8881a958292b20d6be4986cd900b2172a400f917e7db4e12999c89f5a6",
+      "raw_prompt_sha256": "678c97cb78bc9b13081b0c90b637c42e04a5fa6b07eaee0aea33a1442fca34e3"
+    }
+  ],
+  "corpus_provenance": null,
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 427,
+      "sha256": "a71993765de6c2ff7cd94e1511afd4a325f8a68bc7be944821906b617d0327e6"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "prompts/line-24353.md": {
+      "bytes": 3637,
+      "sha256": "b997be9b324562b2ab865d8051dac79cba6d1eea43ae5e5185e6f2e2e714eb59"
+    },
+    "prompts/line-24368.md": {
+      "bytes": 4145,
+      "sha256": "05b271de786b8dfb3f9f2461d746655232c8c41357e9f62908eaf40c1ee65cbe"
+    },
+    "prompts/line-30963.md": {
+      "bytes": 4507,
+      "sha256": "8ad32b0d9ed97256120c6bdb28307a116164bca0db1ee9c14c9f521d07be3770"
+    },
+    "tasks.json": {
+      "bytes": 892,
+      "sha256": "9c3c1ccc266c88d5944836fc123c0a89ac9b8a3edb26631cef4561e7eed4eae3"
+    }
+  }
+}

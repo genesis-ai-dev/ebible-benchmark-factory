@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "run_id": "smoke-20260722T152028Z-codex-luna-agentic",
+  "smoke": true,
+  "sessions": 2,
+  "translations": 6,
+  "failed_sessions": 0,
+  "project_search_invocations": 6,
+  "input_mutations": 0,
+  "command_policy_violations": 0,
+  "issues": []
+}

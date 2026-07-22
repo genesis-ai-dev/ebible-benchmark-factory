@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "run_id": "20260722T152140Z-codex-luna-agentic",
+  "smoke": false,
+  "sessions": 16,
+  "translations": 48,
+  "failed_sessions": 2,
+  "project_search_invocations": 44,
+  "input_mutations": 0,
+  "command_policy_violations": 0,
+  "issues": [
+    "codex_project|wbi: invalid final payload: Unexpected line/reference pair: 1 1 Corinthians 14:40",
+    "codex_project|wbi: fewer than three required searches",
+    "codex_static|tzo: invalid final payload: Unexpected line/reference pair: 1 Genesis 1:1"
+  ]
+}

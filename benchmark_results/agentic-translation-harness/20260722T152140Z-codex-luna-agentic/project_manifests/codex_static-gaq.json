@@ -1,0 +1,69 @@
+{
+  "arm": "codex_static",
+  "language": {
+    "code": "gaq",
+    "name": "Gata'",
+    "script": "Odia"
+  },
+  "tasks": [
+    {
+      "task_id": "gaq|line-23232",
+      "line_number": 23232,
+      "target_index": 23231,
+      "verse_reference": "MAT 1:19",
+      "source_text": "Her husband, Joseph, was a righteous man, and he did not want to disgrace her publicly. So he decided to secretly end his engagement with her.",
+      "reference_sha256": "c77062a6d8d99e20584e39171b9b60b2dd4c8908bbf9c52b85195482e0b55c06",
+      "raw_prompt_sha256": "cc884ab547e0bf661b9be3025f2c2789fb094c1556cb0a0d35d38d14ecaa9712"
+    },
+    {
+      "task_id": "gaq|line-27203",
+      "line_number": 27203,
+      "target_index": 27202,
+      "verse_reference": "ACT 7:18",
+      "source_text": "until there arose another king over Egypt, a king who did not know about Joseph.",
+      "reference_sha256": "9e3eef15828baa93b64be85cc45d365435b7c2d6c80d165ac73d7896514a59bc",
+      "raw_prompt_sha256": "5bf12482e2bab939ff3d80e3bdbd856ee25f915027c82b2e2be9c4dc66fa9f9e"
+    },
+    {
+      "task_id": "gaq|line-30715",
+      "line_number": 30715,
+      "target_index": 30714,
+      "verse_reference": "2JN 1:3",
+      "source_text": "Grace, mercy, and peace will be with us from God the Father and from Jesus Christ, the Son of the Father, in truth and love.",
+      "reference_sha256": "33bb38a6a9a18df9c9d22df11ae186a1b45dd9cb6fc25378fe68852a869b965a",
+      "raw_prompt_sha256": "1501302287b22b1d15a61ea75658f7c4342aedd21521a1898d23942fb5c98b89"
+    }
+  ],
+  "corpus_provenance": null,
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 412,
+      "sha256": "42c009eea87a4044c6809f480273e08ae564f2e1570056452eb5d9bcd69e0876"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "prompts/line-23232.md": {
+      "bytes": 5452,
+      "sha256": "d4720d70e85f8226b908ecbf8945e50d3344ff637c51caff40b198924c9c92a5"
+    },
+    "prompts/line-27203.md": {
+      "bytes": 6183,
+      "sha256": "7ba3be677b4bd7630054b3ae5fdb46844acb555c48efc2acd05cab6e1d53f7e8"
+    },
+    "prompts/line-30715.md": {
+      "bytes": 5944,
+      "sha256": "30158fe07fb820d11ad984e79fa5ec64cf167b5656a7585f7b96b89947183514"
+    },
+    "tasks.json": {
+      "bytes": 804,
+      "sha256": "48bdd118596206f2f160768048b70fca85d73db28a3fd909efd61b8a1051b081"
+    }
+  }
+}

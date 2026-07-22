@@ -238,6 +238,15 @@ claims until executed on a frozen target language, model, and held-out set.
   language-centered interval crossed zero, so per-output calibration remains
   unconfirmed. Its raw responses and blocked analysis are preserved under
   [`benchmark_results/20260721T211432Z-luna-self-assessment-db6c270a`](benchmark_results/20260721T211432Z-luna-self-assessment-db6c270a).
+- [`agentic-translation-harness`](benchmarks/agentic-translation-harness) gives
+  one Codex/Luna session a whole three-verse language project. The primary run
+  was disrupted by one unrelated-output failure in each arm. Although a
+  one-time failure diagnostic put project above static by +8.09 chrF++, raw
+  Luna recovered nearly all of that gain when replayed with the project's
+  full-corpus search results: project minus replay was only +0.94
+  `[-6.84, +6.49]`. Better retrieval, not the agent harness, is the supported
+  intervention. The immutable primary, diagnostics, traces, and audits are under
+  [`benchmark_results/agentic-translation-harness`](benchmark_results/agentic-translation-harness).
 - The Usarufa structured-aid research line tested bare lexical hints,
   masked-context complete-form concordance, source semantic scaffolds,
   second-pass review, coverage gating, cross-aligner HMM filtering, and a
@@ -408,6 +417,25 @@ generally harder. The schema itself caused no measurable quality penalty
 (+1.33 chrF++, `[-0.74, +3.96]`). The exact contract, raw outputs, mismatch
 inspection, and follow-up recommendation are in the
 [`Luna self-assessment result`](benchmarks/luna-self-assessment/result.md).
+
+### Does a project-level translation agent help?
+
+![Codex project-level agentic translation benchmark](docs/agentic-translation-harness.svg)
+
+On the same 24 low-resource translations, the one-time failure-replacement
+diagnostic scored searchable Codex/Luna at 43.75 chrF++, static Codex/Luna at
+35.65, and stored raw Luna at 35.75. However, raw Luna reached 42.81 when given
+the full-corpus retriever's exact ten examples. Retrieval replay minus stored
+raw was +7.06 `[+1.05, +14.65]`; project agent minus replay was only +0.94
+`[-6.84, +6.49]`. The apparent agentic gain is therefore explained by the
+stronger evidence pool, not by a demonstrated harness effect.
+
+The preregistered intent-to-treat result remains +3.70
+`[-12.26, +18.49]` because one session in each arm returned obviously unrelated
+payloads and was scored as zero. Both exact one-time reruns succeeded. The full
+distinction, security boundary, retrieval confound, and properly matched next
+experiment are in
+the [`agentic translation result`](benchmarks/agentic-translation-harness/result.md).
 
 ## Run artifacts
 

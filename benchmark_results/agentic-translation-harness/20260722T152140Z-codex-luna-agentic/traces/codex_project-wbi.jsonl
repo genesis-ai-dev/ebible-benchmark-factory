@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"019f8a6b-5d60-7443-8e51-24d113a6feb4"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"translations\": [{\"line_number\": 1, \"verse_reference\": \"1 Corinthians 14:40\", \"translation\": \"But everything must be done properly and in an orderly way.\"}, {\"line_number\": 2, \"verse_reference\": \"1 John 4:2\", \"translation\": \"This is how you can recognize the Spirit of God: Every spirit that acknowledges that Jesus Christ has come in the flesh is from God.\"}, {\"line_number\": 3, \"verse_reference\": \"1 John 4:3\", \"translation\": \"But every spirit that does not acknowledge Jesus is not from God. This is the spirit of the antichrist, which you have heard is coming and now is already in the world.\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":8504,"cached_input_tokens":5888,"output_tokens":162,"reasoning_output_tokens":0}}

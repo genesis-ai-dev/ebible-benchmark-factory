@@ -76,8 +76,22 @@ def comparator_rows(plan: dict) -> list[dict]:
 
 def operational_summary(sessions: list[dict], arm: str) -> dict:
     selected = [row for row in sessions if row["arm"] == arm]
-    tool_counts = [row.get("trace_summary", {}).get("tool_call_count", 0) for row in selected]
-    searches = [row.get("search_invocations", 0) for row in selected]
+    completed_calls = [
+        [
+            call
+            for call in row.get("trace_summary", {}).get("tool_calls", [])
+            if call.get("event") in {None, "item.completed"}
+        ]
+        for row in selected
+    ]
+    tool_counts = [len(calls) for calls in completed_calls]
+    searches = [
+        sum(
+            str(call.get("command") or "").count("search_examples.py")
+            for call in calls
+        )
+        for calls in completed_calls
+    ]
     elapsed = [float(row.get("elapsed_seconds", 0)) for row in selected]
     input_tokens = [
         int(row.get("trace_summary", {}).get("usage", {}).get("input_tokens", 0) or 0)
@@ -140,6 +154,32 @@ def render_report(result: dict) -> str:
     lines.extend(
         [
             "",
+            "## Valid-session sensitivity (post-hoc)",
+            "",
+            (
+                "This excludes a whole language-arm session when Codex returned an "
+                "invalid or unrelated payload. It does not replace the primary "
+                "intent-to-treat result."
+            ),
+            "",
+            "| Contrast | Languages / verses | Effect (95% CI) |",
+            "|---|---:|---:|",
+        ]
+    )
+    for key, label in (
+        ("project_minus_static", "Project − static"),
+        ("static_minus_raw_luna", "Static − raw Luna"),
+        ("project_minus_raw_luna", "Project − raw Luna"),
+    ):
+        effect = result["successful_session_sensitivity"][key]
+        lines.append(
+            f"| {label} | {effect['languages']} / {effect['paired_verses']} | "
+            f"{effect['mean_difference']:+.2f} "
+            f"`[{effect['ci_low']:+.2f}, {effect['ci_high']:+.2f}]` |"
+        )
+    lines.extend(
+        [
+            "",
             "The primary project-minus-static rule requires at least +2 chrF++ and "
             "a positive lower confidence bound.",
             "",
@@ -182,6 +222,27 @@ def main() -> None:
         )
         for key, (treatment, baseline) in contrasts.items()
     }
+    sensitivity_contrasts = {
+        key: value
+        for key, value in contrasts.items()
+        if key
+        in {
+            "project_minus_static",
+            "static_minus_raw_luna",
+            "project_minus_raw_luna",
+        }
+    }
+    successful_session_sensitivity = {}
+    for key, (treatment, baseline) in sensitivity_contrasts.items():
+        successful = PANEL.successful_pair_rows(rows, treatment, baseline)
+        successful_session_sensitivity[key] = PANEL.hierarchical_effect(
+            successful,
+            treatment,
+            baseline,
+            samples=args.bootstrap_samples,
+            seed=stable_seed(20260722, "successful-session", key),
+            practical_margin=2.0,
+        )
     primary = effects["project_minus_static"]
     result = {
         "status": "complete",
@@ -189,6 +250,7 @@ def main() -> None:
         "question": plan["question"],
         "cells": cells,
         "effects": effects,
+        "successful_session_sensitivity": successful_session_sensitivity,
         "primary_rule_passed": primary["mean_difference"] >= 2.0 and primary["ci_low"] > 0,
         "operations": {
             arm: operational_summary(sessions, arm) for arm in ("codex_static", "codex_project")

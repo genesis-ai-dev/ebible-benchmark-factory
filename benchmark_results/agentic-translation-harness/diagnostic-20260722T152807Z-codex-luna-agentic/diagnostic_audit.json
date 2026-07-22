@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "run_id": "diagnostic-20260722T152807Z-codex-luna-agentic",
+  "smoke": false,
+  "diagnostic": true,
+  "sessions": 2,
+  "translations": 6,
+  "failed_sessions": 0,
+  "project_search_invocations": 3,
+  "input_mutations": 0,
+  "command_policy_violations": 0,
+  "issues": []
+}

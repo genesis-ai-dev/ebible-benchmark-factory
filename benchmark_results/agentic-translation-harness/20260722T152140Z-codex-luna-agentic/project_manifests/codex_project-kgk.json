@@ -1,0 +1,95 @@
+{
+  "arm": "codex_project",
+  "language": {
+    "code": "kgk",
+    "name": "Kaiwá",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "kgk|line-27180",
+      "line_number": 27180,
+      "target_index": 27179,
+      "verse_reference": "ACT 6:10",
+      "source_text": "But they were not able to stand against the wisdom and the Spirit with which Stephen spoke.",
+      "reference_sha256": "87c519825c063fb33c575acee0ab7738161f6cf245b0410036793f14841964be",
+      "raw_prompt_sha256": "9ed886fb792942a4ee4e98431d8a79a8b981780e443628623bd360ee0c7052eb"
+    },
+    {
+      "task_id": "kgk|line-29689",
+      "line_number": 29689,
+      "target_index": 29688,
+      "verse_reference": "1TH 5:1",
+      "source_text": "Now concerning the times and seasons, brothers, you have no need that anything be written to you.",
+      "reference_sha256": "c15db5af03afc5d6a2609ba6b90e4cd916a0d6b98719e5199c933eb420b8b554",
+      "raw_prompt_sha256": "2c32b7e908ea1932cf47eddfa2a75e94270f3e6ccb77b803315721ec2858687b"
+    },
+    {
+      "task_id": "kgk|line-29864",
+      "line_number": 29864,
+      "target_index": 29863,
+      "verse_reference": "1TI 6:9",
+      "source_text": "Now those who want to become wealthy fall into temptation, into a trap. They fall into many foolish and harmful passions, and into whatever else makes people sink into ruin and destruction.",
+      "reference_sha256": "9bf5f2766d46ec9fb7ca3cfa5e9fa329a704b344153bc8d414c8350e6ff281ed",
+      "raw_prompt_sha256": "c2ee9eb28c2243772eecf731a860ffb5faee6df8f412dd6680d84d16ecab9098"
+    }
+  ],
+  "corpus_provenance": {
+    "source_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+    "target_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/kgk-kgkNT.txt",
+    "target_sha256": "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+    "vref_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+    "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+    "line_count": 41899,
+    "visible_target_lines": 7954,
+    "additional_duplicate_lines_masked": []
+  },
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 613,
+      "sha256": "92fd9e04407cc2be8fb023171d0b6bd795d9b7b406b251f042b94df9ebec7a6d"
+    },
+    "corpus/source.txt": {
+      "bytes": 4080686,
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "corpus/target.masked.txt": {
+      "bytes": 1884800,
+      "sha256": "d2fc53b191fa4a5bc3db71e863e3f1abac055353a4c9134a6ce41f0be7982e57"
+    },
+    "corpus/vref.txt": {
+      "bytes": 389928,
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845"
+    },
+    "lib/ebiblebench/__init__.py": {
+      "bytes": 62,
+      "sha256": "9a4f13eb6e77b0a3dcfe4b12c114250094aee0d5bb7f8eae5031859e9255e872"
+    },
+    "lib/ebiblebench/corpus.py": {
+      "bytes": 4216,
+      "sha256": "5c27cf5c6d03acea2b7264b770268d533a38e16ccfcc9dc7ecd25b025ac0d29e"
+    },
+    "lib/ebiblebench/retrieval.py": {
+      "bytes": 8707,
+      "sha256": "9ddd094cb3822b1b1c08b8f51d308b096070821fe68fe5657e98b4b43de728c1"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "tasks.json": {
+      "bytes": 834,
+      "sha256": "edbca097957a4b31810c05cba4252c9539f1e6dd2183207f41c1316f5c6f2962"
+    },
+    "tools/search_examples.py": {
+      "bytes": 1565,
+      "sha256": "57d902363a92dd11cc2c9b2f42a432b4b0acd7bdca3780b95dcb949fa9fbc83e"
+    }
+  }
+}

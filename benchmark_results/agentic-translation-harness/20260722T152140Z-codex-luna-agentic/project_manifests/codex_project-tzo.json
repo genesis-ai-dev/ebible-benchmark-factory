@@ -1,0 +1,95 @@
+{
+  "arm": "codex_project",
+  "language": {
+    "code": "tzo",
+    "name": "Tzotzil",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "tzo|line-26388",
+      "line_number": 26388,
+      "target_index": 26387,
+      "verse_reference": "JHN 6:62",
+      "source_text": "Then what if you should see the Son of Man going up to where he was before?",
+      "reference_sha256": "451f1a63b6729edcd9a0b7b757f8ce32d2ef8326167bda181981f252fa50f37f",
+      "raw_prompt_sha256": "53f000a622cf3482863f943cbf724f2f3d3581a107b3ca4974b0e195c0d9eaf7"
+    },
+    {
+      "task_id": "tzo|line-26419",
+      "line_number": 26419,
+      "target_index": 26418,
+      "verse_reference": "JHN 7:22",
+      "source_text": "Moses gave you circumcision (not that it is from Moses, but from the ancestors), and on the Sabbath you circumcise a man.",
+      "reference_sha256": "0b40dfe7ab18d6d8a0b0eb7b06b8cb9d7c006d1d9a181ff86dfd8d28ab8eefc6",
+      "raw_prompt_sha256": "91faba30b1456805c2b3bb9eceba4e2072eabb226871e17bcf574f96228d9900"
+    },
+    {
+      "task_id": "tzo|line-27082",
+      "line_number": 27082,
+      "target_index": 27081,
+      "verse_reference": "ACT 3:17",
+      "source_text": "Now, brothers, I know that you acted in ignorance, as did also your rulers.",
+      "reference_sha256": "beec536d27c3b310ecb10d1d157ea30a94b7df8181f71be483cfefeecb039d73",
+      "raw_prompt_sha256": "8dcc05512cf22634e47aa50e5d9ca27a44e17ad302c8edf651d4f4dda9454ed5"
+    }
+  ],
+  "corpus_provenance": {
+    "source_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+    "target_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tzo-tzoZNT.txt",
+    "target_sha256": "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+    "vref_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+    "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+    "line_count": 41899,
+    "visible_target_lines": 7953,
+    "additional_duplicate_lines_masked": []
+  },
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 615,
+      "sha256": "413d7b910800e2816af77f4df78971549a2e7501746e2fdee4e820884faee6a9"
+    },
+    "corpus/source.txt": {
+      "bytes": 4080686,
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "corpus/target.masked.txt": {
+      "bytes": 1504542,
+      "sha256": "4de23b15cfe841ef61063bef8919b012233fd74ceac380108550dfe35fa34634"
+    },
+    "corpus/vref.txt": {
+      "bytes": 389928,
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845"
+    },
+    "lib/ebiblebench/__init__.py": {
+      "bytes": 62,
+      "sha256": "9a4f13eb6e77b0a3dcfe4b12c114250094aee0d5bb7f8eae5031859e9255e872"
+    },
+    "lib/ebiblebench/corpus.py": {
+      "bytes": 4216,
+      "sha256": "5c27cf5c6d03acea2b7264b770268d533a38e16ccfcc9dc7ecd25b025ac0d29e"
+    },
+    "lib/ebiblebench/retrieval.py": {
+      "bytes": 8707,
+      "sha256": "9ddd094cb3822b1b1c08b8f51d308b096070821fe68fe5657e98b4b43de728c1"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "tasks.json": {
+      "bytes": 730,
+      "sha256": "ba610ec278cb1fb1d041ea08293872194e8f0d3317be6f4226e716bc172dca2c"
+    },
+    "tools/search_examples.py": {
+      "bytes": 1565,
+      "sha256": "57d902363a92dd11cc2c9b2f42a432b4b0acd7bdca3780b95dcb949fa9fbc83e"
+    }
+  }
+}

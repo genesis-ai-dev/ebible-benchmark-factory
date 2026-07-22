@@ -1,0 +1,315 @@
+{
+  "status": "complete",
+  "analysis_type": "post-hoc one-time failure-replacement diagnostic",
+  "does_not_replace_primary": true,
+  "primary_run_id": "20260722T152140Z-codex-luna-agentic",
+  "diagnostic_run_id": "diagnostic-20260722T152807Z-codex-luna-agentic",
+  "replaced_session_ids": [
+    "codex_project|wbi",
+    "codex_static|tzo"
+  ],
+  "cells": {
+    "codex_project": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 43.746858082971016,
+      "per_language_mean_chrf": {
+        "aii": 63.986714179864975,
+        "gaq": 36.7855933824544,
+        "kgk": 34.400336329831816,
+        "lif": 46.56835942434222,
+        "mpj": 27.589174053782788,
+        "tzo": 37.92313043034635,
+        "usa": 33.953713458886234,
+        "wbi": 68.76784340425935
+      },
+      "mean_prompt_tokens": 90883.0,
+      "mean_completion_tokens": 1045.25,
+      "reported_cost_usd": null,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "codex_static": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.653557607173205,
+      "per_language_mean_chrf": {
+        "aii": 50.31059291194089,
+        "gaq": 36.747416867432655,
+        "kgk": 29.784198382047936,
+        "lif": 41.66471796126737,
+        "mpj": 25.69861065626765,
+        "tzo": 33.65428584500307,
+        "usa": 25.91325161791754,
+        "wbi": 41.45538661550852
+      },
+      "mean_prompt_tokens": 46453.75,
+      "mean_completion_tokens": 813.125,
+      "reported_cost_usd": null,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.74933431226611,
+      "per_language_mean_chrf": {
+        "aii": 50.81447876235912,
+        "gaq": 35.67463321304212,
+        "kgk": 27.638973596218204,
+        "lif": 45.62141387907923,
+        "mpj": 23.85094316805481,
+        "tzo": 30.237351177268238,
+        "usa": 27.839905992308502,
+        "wbi": 44.31697470979861
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 112.33333333333333,
+      "reported_cost_usd": 0.0519362,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "fable": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 38.09538048586876,
+      "per_language_mean_chrf": {
+        "aii": 57.29471515810258,
+        "gaq": 39.8682504833045,
+        "kgk": 26.451035679263395,
+        "lif": 48.70632564867275,
+        "mpj": 13.830014994888296,
+        "tzo": 35.405712726212506,
+        "usa": 16.2582617659658,
+        "wbi": 66.94872743054023
+      },
+      "mean_prompt_tokens": 2263.375,
+      "mean_completion_tokens": 166.16666666666666,
+      "reported_cost_usd": 0.74261,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 29.55374224504189,
+      "per_language_mean_chrf": {
+        "aii": 45.5783086896809,
+        "gaq": 27.435328488771876,
+        "kgk": 21.469363896998413,
+        "lif": 40.65153015442534,
+        "mpj": 11.146628674876615,
+        "tzo": 30.81258533813201,
+        "usa": 18.938965898915217,
+        "wbi": 40.39722681853474
+      },
+      "mean_prompt_tokens": 1941.9166666666667,
+      "mean_completion_tokens": 207.66666666666666,
+      "reported_cost_usd": 0.214578,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    }
+  },
+  "effects": {
+    "project_minus_static": {
+      "treatment": "codex_project",
+      "baseline": "codex_static",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 13.676121267924088,
+        "gaq": 0.03817651502174376,
+        "kgk": 4.616137947783876,
+        "lif": 4.903641463074844,
+        "mpj": 1.8905633975151375,
+        "tzo": 4.268844585343274,
+        "usa": 8.040461840968694,
+        "wbi": 27.312456788750826
+      },
+      "mean_difference": 8.093300475797811,
+      "sd_across_language_means": 8.78957714981234,
+      "standard_error_across_languages": 3.107584803197316,
+      "ci_low": 0.1930791852978634,
+      "ci_high": 16.891421618782225,
+      "bootstrap_two_sided_p": 0.04519774011299435,
+      "probability_mean_leq_zero": 0.02255,
+      "probability_within_practical_band": 0.0566,
+      "observed_language_level_mde_80pct_power": 8.701237448952485
+    },
+    "static_minus_raw_luna": {
+      "treatment": "codex_static",
+      "baseline": "luna56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -0.5038858504182334,
+        "gaq": 1.072783654390534,
+        "kgk": 2.145224785829736,
+        "lif": -3.956695917811859,
+        "mpj": 1.847667488212848,
+        "tzo": 3.416934667734838,
+        "usa": -1.9266543743909612,
+        "wbi": -2.8615880942900844
+      },
+      "mean_difference": -0.09577670509289771,
+      "sd_across_language_means": 2.6343558019683027,
+      "standard_error_across_languages": 0.9313854258149562,
+      "ci_low": -2.445219670863588,
+      "ci_high": 2.1346714997712986,
+      "bootstrap_two_sided_p": 0.9486525673716314,
+      "probability_mean_leq_zero": 0.5257,
+      "probability_within_practical_band": 0.9118,
+      "observed_language_level_mde_80pct_power": 2.607879192281877
+    },
+    "project_minus_raw_luna": {
+      "treatment": "codex_project",
+      "baseline": "luna56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 13.172235417505854,
+        "gaq": 1.1109601694122777,
+        "kgk": 6.761362733613613,
+        "lif": 0.9469455452629845,
+        "mpj": 3.7382308857279853,
+        "tzo": 7.685779253078112,
+        "usa": 6.113807466577732,
+        "wbi": 24.45086869446074
+      },
+      "mean_difference": 7.9975237707049125,
+      "sd_across_language_means": 7.726955167313283,
+      "standard_error_across_languages": 2.731891198365828,
+      "ci_low": -0.11894123941263345,
+      "ci_high": 15.787861430317392,
+      "bootstrap_two_sided_p": 0.05249737513124344,
+      "probability_mean_leq_zero": 0.0262,
+      "probability_within_practical_band": 0.0575,
+      "observed_language_level_mde_80pct_power": 7.649295355424318
+    },
+    "project_minus_fable": {
+      "treatment": "codex_project",
+      "baseline": "fable",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 6.691999021762392,
+        "gaq": -3.082657100850097,
+        "kgk": 7.949300650568418,
+        "lif": -2.1379662243305284,
+        "mpj": 13.759159058894495,
+        "tzo": 2.5174177041338432,
+        "usa": 17.695451692920436,
+        "wbi": 1.819115973719119
+      },
+      "mean_difference": 5.65147759710226,
+      "sd_across_language_means": 7.354535600772121,
+      "standard_error_across_languages": 2.600220997891923,
+      "ci_low": -2.7949222892469243,
+      "ci_high": 14.034476282057337,
+      "bootstrap_two_sided_p": 0.17649117544122794,
+      "probability_mean_leq_zero": 0.0882,
+      "probability_within_practical_band": 0.1502,
+      "observed_language_level_mde_80pct_power": 7.280618794097384
+    },
+    "project_minus_sonnet": {
+      "treatment": "codex_project",
+      "baseline": "sonnet",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 18.408405490184084,
+        "gaq": 9.35026489368252,
+        "kgk": 12.930972432833402,
+        "lif": 5.916829269916878,
+        "mpj": 16.442545378906175,
+        "tzo": 7.110545092214338,
+        "usa": 15.014747559971013,
+        "wbi": 28.370616585724605
+      },
+      "mean_difference": 14.193115837929128,
+      "sd_across_language_means": 7.252695510929185,
+      "standard_error_across_languages": 2.5642150888296293,
+      "ci_low": 6.27563871875417,
+      "ci_high": 21.9000038801918,
+      "bootstrap_two_sided_p": 0.0006999650017499125,
+      "probability_mean_leq_zero": 0.0003,
+      "probability_within_practical_band": 0.00205,
+      "observed_language_level_mde_80pct_power": 7.179802248722962
+    }
+  }
+}

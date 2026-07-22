@@ -1,0 +1,69 @@
+{
+  "arm": "codex_static",
+  "language": {
+    "code": "wbi",
+    "name": "Vwanji",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "wbi|line-23861",
+      "line_number": 23861,
+      "target_index": 23860,
+      "verse_reference": "MAT 19:30",
+      "source_text": "But many who are first will be last, and the last will be first.",
+      "reference_sha256": "31e92d173e448f188b656032ff619476e80cb6337fe2b0049ac84229a4a03358",
+      "raw_prompt_sha256": "f70828385c5ae4fe5c01dd90b3818391d2ef1a72209025ff8bbbcd6a7c5666bb"
+    },
+    {
+      "task_id": "wbi|line-30875",
+      "line_number": 30875,
+      "target_index": 30874,
+      "verse_reference": "REV 6:14",
+      "source_text": "The sky vanished like a scroll that was being rolled up. Every mountain and island was moved out of its place.",
+      "reference_sha256": "5351f5e202d023f20473bb2d0c96eba6e39b038bda36f5a9ce5cdb25aa3886b3",
+      "raw_prompt_sha256": "564c1db335d7a2e18bc5d9b27a6057dd25c863027b6c4e8663e2b3aee05f872c"
+    },
+    {
+      "task_id": "wbi|line-31027",
+      "line_number": 31027,
+      "target_index": 31026,
+      "verse_reference": "REV 16:4",
+      "source_text": "The third angel poured out his bowl into the rivers and the springs of water, and they became blood.",
+      "reference_sha256": "625df0170c39ac63b4b4e83366f1ddb88c4a65b7788f341738eb27da3d9bb5ce",
+      "raw_prompt_sha256": "e4074e02875f730c27ed8225ff96be527ff5ad39da4ae5572225e947d19f541b"
+    }
+  ],
+  "corpus_provenance": null,
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 415,
+      "sha256": "fdf68282a374bcce7b39f131377459653139a76d267df57ca3e0d5974aaa3db4"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "prompts/line-23861.md": {
+      "bytes": 3574,
+      "sha256": "7c3f6d5f8da729ce29a96d6be2707ae36161d54fa4b2922fb34370cf89e0eaeb"
+    },
+    "prompts/line-30875.md": {
+      "bytes": 3214,
+      "sha256": "d33e1ddd02dd67c3dede1f034cf482bdedb87813b49629bdf85d98c53794a69d"
+    },
+    "prompts/line-31027.md": {
+      "bytes": 3506,
+      "sha256": "6314335a86ebb663a37dccd8c09616a344eb504b9e831ca089c4f2e7709e6793"
+    },
+    "tasks.json": {
+      "bytes": 734,
+      "sha256": "395b780ae4da8de70ea72f69202f6e4d8281b2a60d728d6ae2941cac0b2e8173"
+    }
+  }
+}

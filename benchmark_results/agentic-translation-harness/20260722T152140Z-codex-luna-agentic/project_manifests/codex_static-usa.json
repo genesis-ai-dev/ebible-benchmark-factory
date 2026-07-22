@@ -1,0 +1,69 @@
+{
+  "arm": "codex_static",
+  "language": {
+    "code": "usa",
+    "name": "Usarufa",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "usa|line-27695",
+      "line_number": 27695,
+      "target_index": 27694,
+      "verse_reference": "ACT 20:1",
+      "source_text": "After the uproar was over, Paul sent for the disciples and after he encouraged them, he said farewell and left to go into Macedonia.",
+      "reference_sha256": "77104a6e15de481aadbed2c69ecc06c15894dc873315177defc16fc75ff1fd6e",
+      "raw_prompt_sha256": "88d4de21c11bce0e22ea226a607d0f62803a825c414e6f1454d22b1fbe5fcb0d"
+    },
+    {
+      "task_id": "usa|line-29935",
+      "line_number": 29935,
+      "target_index": 29934,
+      "verse_reference": "2TI 3:15",
+      "source_text": "You know that from childhood you have known the sacred writings. These are able to make you wise for salvation through faith in Christ Jesus.",
+      "reference_sha256": "38ef9418db5a67966c1090839370a7477ec7c95e87b5cf24bff4d9c2c5a75a63",
+      "raw_prompt_sha256": "b3cfa47bdf47f627907ec8383f73cc34ac8080b101e2b3398b4add2a2167eb00"
+    },
+    {
+      "task_id": "usa|line-30661",
+      "line_number": 30661,
+      "target_index": 30660,
+      "verse_reference": "1JN 3:15",
+      "source_text": "Anyone who hates his brother is a murderer. You know that no murderer has eternal life residing in him.",
+      "reference_sha256": "de25cb53faa44f15457de7ee48ae7baf79cf0a62bf394e200b773e5dd94ec6c1",
+      "raw_prompt_sha256": "d52f263d2d5b4b8b3ca2bd523aeaf00750d5fe245ffc82864a6e0cad6b607a63"
+    }
+  ],
+  "corpus_provenance": null,
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 417,
+      "sha256": "00c31594e4dc84dde493a9dc3720bbb675810d05314b0c805042b995146983b8"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "prompts/line-27695.md": {
+      "bytes": 4384,
+      "sha256": "12bcc81c8ee0dfd0f9aac0059510abc2f1b92977df067a0fe2bdc0389bcc66dc"
+    },
+    "prompts/line-29935.md": {
+      "bytes": 4649,
+      "sha256": "738e7a50187f39cb05378328b524fbe65744c4a85ebe09e61611e485c0f01d33"
+    },
+    "prompts/line-30661.md": {
+      "bytes": 4097,
+      "sha256": "9d8df08a6c5ab313890a82be99c75a8c1f3061f7f2d3f193b69a538ad6b95bca"
+    },
+    "tasks.json": {
+      "bytes": 835,
+      "sha256": "79bbb6e11bd102056541181e305b6ed74c99fe0d4f50aabdf019fb152f05938e"
+    }
+  }
+}

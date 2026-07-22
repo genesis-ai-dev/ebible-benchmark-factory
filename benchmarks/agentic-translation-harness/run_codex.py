@@ -285,6 +285,12 @@ def _version(codex: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke-language", choices=["aii", "lif", "gaq", "usa", "mpj", "kgk", "tzo", "wbi"])
+    parser.add_argument(
+        "--session",
+        action="append",
+        metavar="ARM:LANGUAGE",
+        help="Run a named post-hoc diagnostic session; may be repeated",
+    )
     parser.add_argument("--workers", type=int)
     parser.add_argument("--codex-bin")
     parser.add_argument("--results-root", type=Path, default=PROJECT_ROOT / "benchmark_results" / "agentic-translation-harness")
@@ -293,6 +299,8 @@ def main() -> None:
     args = parser.parse_args()
     if not args.yes:
         raise SystemExit("Refusing agent sessions without explicit --yes")
+    if args.smoke_language and args.session:
+        raise ValueError("--smoke-language and --session are mutually exclusive")
     plan = load_plan()
     tasks = frozen_tasks(plan)
     codex = _codex_binary(args.codex_bin)
@@ -300,10 +308,26 @@ def main() -> None:
     expected_version = plan["execution"]["codex_version_preregistered"]
     if expected_version not in version:
         raise ValueError(f"Codex CLI version changed: {version}")
-    codes = [args.smoke_language] if args.smoke_language else [
-        row["code"] for row in plan["language_panel"]
-    ]
-    prefix = "smoke-" if args.smoke_language else ""
+    language_codes = {row["code"] for row in plan["language_panel"]}
+    if args.session:
+        sessions = []
+        for value in args.session:
+            try:
+                arm, code = value.split(":", 1)
+            except ValueError as error:
+                raise ValueError(f"Invalid session selector: {value}") from error
+            if arm not in ARMS or code not in language_codes:
+                raise ValueError(f"Unknown session selector: {value}")
+            sessions.append((arm, code))
+        if len(sessions) != len(set(sessions)):
+            raise ValueError("Duplicate diagnostic session selector")
+        prefix = "diagnostic-"
+    else:
+        codes = [args.smoke_language] if args.smoke_language else [
+            row["code"] for row in plan["language_panel"]
+        ]
+        sessions = [(arm, code) for code in codes for arm in ARMS]
+        prefix = "smoke-" if args.smoke_language else ""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"{prefix}{stamp}-codex-luna-agentic"
     run_dir = args.results_root.expanduser().resolve() / run_id
@@ -314,13 +338,13 @@ def main() -> None:
         else Path("/private/tmp/ebible-agentic-translation-projects") / run_id
     )
     work_root.mkdir(parents=True, exist_ok=False)
-    sessions = [(arm, code) for code in codes for arm in ARMS]
     random.Random(stable_seed(20260722, run_id)).shuffle(sessions)
     manifest = {
         "status": "running",
         "run_id": run_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "smoke_language": args.smoke_language,
+        "diagnostic_sessions": args.session or [],
         "plan_sha256": sha256_file(BENCHMARK / "plan.yaml"),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),

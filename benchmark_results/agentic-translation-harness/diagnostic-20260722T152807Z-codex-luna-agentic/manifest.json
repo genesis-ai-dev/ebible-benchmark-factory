@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "run_id": "diagnostic-20260722T152807Z-codex-luna-agentic",
+  "created_at": "2026-07-22T15:28:07.521925+00:00",
+  "smoke_language": null,
+  "diagnostic_sessions": [
+    "codex_project:wbi",
+    "codex_static:tzo"
+  ],
+  "plan_sha256": "7768ae1dccabc660b8780acce27b2e9995f32f63a118b4f0b290d9298d4b8281",
+  "codex_binary": "/Applications/ChatGPT.app/Contents/Resources/codex",
+  "codex_binary_sha256": "ea2164f4728fea4049e3bf1eb882dc15c34597ac75544b47976a529feab3c7b4",
+  "codex_version": "codex-cli 0.144.0-alpha.4",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "sessions": [
+    {
+      "arm": "codex_static",
+      "language_code": "tzo"
+    },
+    {
+      "arm": "codex_project",
+      "language_code": "wbi"
+    }
+  ],
+  "work_root": "/private/tmp/ebible-agentic-translation-projects/diagnostic-20260722T152807Z-codex-luna-agentic",
+  "command_contract": {
+    "ephemeral": true,
+    "ignore_user_config": true,
+    "ignore_rules": true,
+    "permission_profile": ":workspace",
+    "network_and_web": "disabled",
+    "apps_plugins_memories_multi_agent": "disabled",
+    "shell_environment": "core only"
+  },
+  "completed_at": "2026-07-22T15:28:32.648592+00:00",
+  "completed_sessions": 2,
+  "failed_sessions": 0
+}

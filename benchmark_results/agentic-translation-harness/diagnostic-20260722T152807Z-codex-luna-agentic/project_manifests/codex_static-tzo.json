@@ -1,0 +1,69 @@
+{
+  "arm": "codex_static",
+  "language": {
+    "code": "tzo",
+    "name": "Tzotzil",
+    "script": "Latin"
+  },
+  "tasks": [
+    {
+      "task_id": "tzo|line-26388",
+      "line_number": 26388,
+      "target_index": 26387,
+      "verse_reference": "JHN 6:62",
+      "source_text": "Then what if you should see the Son of Man going up to where he was before?",
+      "reference_sha256": "451f1a63b6729edcd9a0b7b757f8ce32d2ef8326167bda181981f252fa50f37f",
+      "raw_prompt_sha256": "53f000a622cf3482863f943cbf724f2f3d3581a107b3ca4974b0e195c0d9eaf7"
+    },
+    {
+      "task_id": "tzo|line-26419",
+      "line_number": 26419,
+      "target_index": 26418,
+      "verse_reference": "JHN 7:22",
+      "source_text": "Moses gave you circumcision (not that it is from Moses, but from the ancestors), and on the Sabbath you circumcise a man.",
+      "reference_sha256": "0b40dfe7ab18d6d8a0b0eb7b06b8cb9d7c006d1d9a181ff86dfd8d28ab8eefc6",
+      "raw_prompt_sha256": "91faba30b1456805c2b3bb9eceba4e2072eabb226871e17bcf574f96228d9900"
+    },
+    {
+      "task_id": "tzo|line-27082",
+      "line_number": 27082,
+      "target_index": 27081,
+      "verse_reference": "ACT 3:17",
+      "source_text": "Now, brothers, I know that you acted in ignorance, as did also your rulers.",
+      "reference_sha256": "beec536d27c3b310ecb10d1d157ea30a94b7df8181f71be483cfefeecb039d73",
+      "raw_prompt_sha256": "8dcc05512cf22634e47aa50e5d9ca27a44e17ad302c8edf651d4f4dda9454ed5"
+    }
+  ],
+  "corpus_provenance": null,
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 417,
+      "sha256": "60ed30877bef09dc25e5d63479e2c8dbadb42e5e30643b4655e885bffbd81738"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "prompts/line-26388.md": {
+      "bytes": 3590,
+      "sha256": "ea6448c32a54178a420bf297735a7040e986bc7a3fb616ee4320bd9658202785"
+    },
+    "prompts/line-26419.md": {
+      "bytes": 4492,
+      "sha256": "fecd9044ee8babaecccaa312878ec82ff5eb471117fa4536a6653f0c3704fc6f"
+    },
+    "prompts/line-27082.md": {
+      "bytes": 3526,
+      "sha256": "918f4c6dbe8b74d854b5a9587ab444f728fac06a2f33afcf42d2cc11fee465cb"
+    },
+    "tasks.json": {
+      "bytes": 730,
+      "sha256": "ba610ec278cb1fb1d041ea08293872194e8f0d3317be6f4226e716bc172dca2c"
+    }
+  }
+}
