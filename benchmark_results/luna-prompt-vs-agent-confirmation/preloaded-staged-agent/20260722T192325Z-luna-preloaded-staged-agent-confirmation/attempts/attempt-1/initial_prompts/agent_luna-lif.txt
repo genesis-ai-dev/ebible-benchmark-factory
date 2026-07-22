@@ -1,0 +1,158 @@
+You are translating three English Bible verses into Limbu.
+
+The exact ordered top-ten approved examples used by the raw Luna comparator are included below for every verse. They are already in your context before your first tool call. Treat them as the strong baseline evidence you must equal or improve upon.
+
+Do not merely re-run retrieval and stop. Complete the research workflow in AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md using the full masked parallel corpus and local tools. Investigate immediate context, semantic parallels, and target-language concordances wherever they can make the eventual translations more faithful and idiomatic. This first turn is research only; do not translate or return translation JSON until the continuation turn.
+
+# Baseline evidence for ACT 5:29 (line 27157)
+
+Source verse, held for translation after exploration:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: कर पत्रुस नु युहुन्‍नारे़ नोगप् पिरुसि, “आल्‍ल निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ कुनिःमाओ खिनिॽ के़बाःत्तुम्‍बान् खे़म्‍मा नुःबाबि, निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ पाःत्तुबान् खे़म्‍मा नुःबाबि? खिनिॽए निङ्‌वाॽ इःत्ते़म्‍मे़ॽओ!
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: खे़ङ्‌हाॽ वेॽ मना इङ्‌ले़क् के़मे़प्‍पा, निङ्‌वाॽतादा के़जोःक्‍पा, आङ्‌दिङ्‌ङाङ् इङ्‌गाॽएःक् के़लॽबा मे़बोःङ्‌लो॥ खे़ङ्‌हाॽरे़ग निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ कुले़क्‌वा याम्‍दादा निङ्‌वाॽतादा चोःक्‍माए खुनिॽ सिराॽ थाङ्‌लो॥
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: खे़ल्‍ले़ चोगुल्‍ले़ खुम्‍दिङ् मे़ङ्‌घोःमा फाॽआङ्‌लक् मे़ःन्, कर आबाङे खासिङ्‌ङिल्‍ले़ अक्‍खे चोःक्‍मा नुःबा पोःङ् के़मे़त्तिबाल्‍ले़ चोगुल्‍ले़ सुहाङ्‌युक्‍पाहाॽरे़ खुनिॽ युक्‍को वये़म्‍मे़ॽओ॥
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: आत्तिन् मनाहाॽरे़ हे़क्‍क्‍याङ् खिनिॽलाम्‍बा आनिगे़ मिङ्‌सोधाःङ्‌सो के़जोगुम्‍नि, नारा के़भोःसुम्‍नि के़लॽबा निङ्‌वाॽ मे़जोगुम्‍बे़न्, हे़क्‍क्‍याङ् आनिगे़ग ख्रिस्‍तरे़ कुसेःक्‌युक्‍मिबा पोःक्‍खिगे़साङ् खिनिॽ यरिक् पाःन्‍हाॽ मे़नाःक्‍कासिगे़न्‍लो॥
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: पत्रुसरे़ नोगप् पिरु, “दाङ्‌बे, आनिगे़ग के़रे़क् पाःन्‍हाॽ ले़रुम्‍बे़, हे़क्‍क्‍याङ् खे़ने़ॽ तिम्‍मासिगे़आङ् वयिगे़रो॥ आनिगे़ग थे खोःसुम्‍बे़बाबे?”
+
+Example 6:
+Source: For am I now seeking the approval of men or God? Am I seeking to please men? If I am still trying to please men, I am not a servant of Christ.
+Translation: आल्‍ल इङ्‌गाॽ मनाहाॽरे़ खुनिॽ निङ्‌वाॽ ताःमा मे़ःन्, कर इङ्‌गाॽग निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ कुनिङ्‌वाॽ ताःमा पिमा कोःत्तुङ्‌लो॥ आल्‍लसाङ् इङ्‌गाॽ मनाहाॽरे़ खुनिॽ निङ्‌वाॽ ताःमा पिमासिरक् कोःत्तुङ्‌ने़ फाॽग्र इङ्‌गाॽग ख्रिस्‍तरे़ कुसेवारोबा मे़ःन्‍नाॽरो॥
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: वेॽहाॽरे़ खिनिॽलाम् कुभाॽ खोःमा युक् मे़गत्तुने़ फाॽग्र आनिगे़ग खे़ङ्‌हाॽनुःल्‍ले़आङ् यरिक् मे़गत्तुम्‍बे़न्‍बि? कर आनिगे़ग कन् युक्‍किन्‌ओगप् मे़जोगुम्‍बे़न्‍लो॥ खे़ल्‍ले़ कुले़क्‌वाग ख्रिस्‍तरे़ कुसुनाइङ्‌ङिन् खःमा मे़ःन् फाॽआङ् थेसाङ् थरुम्‍बे़रो॥
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: ये़सुरे़ खे़ङ्‌हाॽ याम्‍मो सेःन्‍दोसुसि, “कर खिनिॽग, इङ्‌गाॽ हाःत्‍आबे फाॽआङ् याप्‍मि के़मे़त्तिॽबे?” पत्रुसरे़ नोगप् पिरु, “खे़ने़ॽग निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ सेःन्‍दुबा ख्रिस्‍तने़ॽरो॥”
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: हे़क्‍क्‍याङ् कन् पाःन्‍निल्‍ले़न् तोःन्‍दिःङ्‌ग आनिगे़ वयिगे़रो, हे़क्‍क्‍याङ् निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ कुइङ्‌जाःङ् ते़न्‍दिङ् के़जोःक्‍पाहाॽ पिरुसिबा सेसेमाङ्‌ङिन्‍नाङ्‌तोःन्‍दि वाॽरो॥”
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: हे़क्‍केःल्‍ले़ खे़ङ्‌हाॽरे़ खुने़ॽ सेःन्‍मे़दोसु, “निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ आनिगे़ थे चोगुम्‍बे़बा निङ्‌वाॽ इःत्तुबे?”
+
+# Baseline evidence for ACT 2:5 (line 27023)
+
+Source verse, held for translation after exploration:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: इङ्‌गाॽ चुक्‍ताङ्‌ङाङ्धोए आबाङे आलाजेॽसाबालुम्‍मो नु यरुसले़म्‍मो वयाङ्‌ङिल्‍ले़ आहिङ्‌मन् आक्‍तङ्‌बा वये़ फाॽआङ् यहुदिहाॽरे़ मे़निःसुरो॥
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: आःन्‍छिङ्‌मा पिसे़ हिम्‍मो के़दाःबा यहुदिहाॽरे़ मरियम्‍मिन् हे़क्‍केलॽरिक् मुत्‍थ्रिक् पोगे़आङ् पेबा मे़निःसुआङ् से़क्‍खासाङ् खुने़ॽ कुन्‍साॽरे़ कुइप्‍पुङ्‌ङो मेरिङ् थक्‍से़ पेबाबिला फाॽआङ् निङ्‌वाॽ मे़इःत्तुआङ् खे़ङ्‌हाॽरे़ खुने़ॽ मे़दिम्‍दुरो॥
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: युहुन्‍नारे़ बप्‍तिस्‍मा पिमा कुयुक्‍किन् आत्तोलाम् त्‍ये़बाबे? निङ्‌वाॽफुमाङ्‌लाम् त्‍ये़बाबि, इ मनालाम्बि? आमे़त्ते़म्‍मे़ॽ!”
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: हे़क्‍केलॽरिक् साङ्‌ग्राम्‍पेदाङ्‌ङोबा नु खाम्‍बेःक्‍मोबा हे़क्‍क्‍याङ् इक्‍सादिङ् खाम्‍बेःक् सिगाङ् के़वाॽबाहाॽ के़रे़क्‍ले़ ये़सुरे़ कुमिङ्‌ङिन् मिङ्‌सो इङ्‌धाःङ् पिमारे़ लागि थुङ्‌बो मे़लेःत्तुॽरो॥
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: कर खे़ल्‍ले़ कुले़क्‌वा खुने़ॽ इङ्‌धाःङ् के़बिबा नु कुनिङ्‌वाॽ हे़क्‍के याःम्‍बक् के़जोःक्‍पा के़रे़क् मे़न्‍छाम् सुवाङ्‌हाॽ ताःक्‍तुसिबा पाःन्‍निङ्‌ग से़क्‍खाएरो॥
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: थिक्‍सिगेःक्‍पा कुहिङ्‌वे़त् पाथुङ्‌साःङ्‌ग थिरिङ्‌बान् हे़क्‍के लॽरे़॥ निसिगेःक्‍पे़न्‌पित्‌हे़क्‍के लॽरे़॥ सुम्‍सिगेःक्‍पाल्‍ले़ कुनाराःन् मे़न्‍छाम् याप्‍मि नारा हे़क्‍के लॽरे़॥ हे़क्‍क्‍याङ् लिसिगेःक्‍पाङ्‌ग के़बे़बार के़बप्‍पा मुया हे़क्‍तङ्‌बा चोगे़रो॥
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: ख्रिस्‍त ये़सुओ साम्‌योनिबा हिङ्‌मन्‍नो हिङ्‌मा निङ्‌वाॽ के़जोःक्‍पाङ्‌ग तुक्‍खे चाएरो॥
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: आल्‍ल कन् इक्‍सादिङ् खाम्‍बेःक्‍माल्‍ले़ कुघासे़न् पोःङ्‌मा ये़म् त्‍ये़आङ् वाॽरो, आल्‍ल इक्‍सादिङ् खाम्‍बेःक्‍मो हाङ्‌युक् के़जोःक्‍पाङ्‌ग लाःक्‍कात् लाप्‍फुरो॥
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: से़क्‍खाःल्‍ले़ यहुदि पोःङ्‌माल्‍ले़ के़रे़क् परिक्‍ले़न् नुःबा पाःन्‍हाॽ वाॽरो! काक्‍नुःल्‍ले़ के़ये़क्‍पा पाःन्‍निङ्‌ग निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ यहुदिहाॽ नासाॽरुसिआङ्‌कुबाःन्‍जाक्‍किल्‍ले़न्‌लक्‍पे़न्‌पिरुसिआङ् वाॽ॥
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: खुने़ॽए थिक् मे़न्‍छाम् याप्‍मिलाम् काक् मे़न्‍छाम् सुवाङ्‌हाॽ चोगुसिआङ् इक्‍सादिङ् खाम्‍बेःक्‍मो सिदाक् युङ्‌मा पाङ्‌घुसिबारो॥ खुने़ॽए खे़ङ्‌हाॽ आत्तो युङ्‌मा पोःङ् आप्‍फाल्‍ले़ युङ्‌मा पोःङ् फाॽआङ् तगिसा निङ्‌सेःक् चोगुआङ् वये़॥
+
+# Baseline evidence for MAT 27:3 (line 24201)
+
+Source verse, held for translation after exploration:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: कङ्‌ग माङ्‌निङ्‌वाॽपाःन् के़बाःप्‍पा यर्मियाःल्‍ले़ अक्‍खेलॽरिक् पाःत्तुबान् के़रे़बारो– “इस्राइलिहाॽरे़ मे़हे़न्‍दुबा कुमे़ल्‍लुङ् सुम्‍बोःङ् युप्‍पायाङ् मे़दाःक्‍तुरो,
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: कर तुम्निङ्‌वाॽफुसाम्‍बाहाॽ नु यहुदि तुम्‍लाम्‍लोःबाहाॽरे़ बरब्‍बासे़न ले़प्‍मा पाङ्‌मा हे़क्‍क्‍याङ् ये़सुःन् सिःमे़ल्‍ले़न् खुम्‍दिङ् पिमा पाङ्‌मा पोःङ् लॽरिक् मनाहाॽ मे़हुसुसिरो॥
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: ये़सुरे़ खे़न् मनाःन् खे़प्‍मो ने़स्‍से़बा निःसु हे़क्‍क्‍याङ् यरिक् तङ्‌बेआङ्धो तुक्‍काङ् ने़रो के़लॽबा निङ्‌वाॽ खोःसुआङ् सेःन्‍दोसु, “खे़ने़ॽ वेःप्‍मा के़सिराॽ थाङ्‌बि?”
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: खे़ङ्‌हाॽरे़ नोगप् मे़बिरु, “नासरतबा ये़सुःन्॥” ये़सुरे़ खे़ङ्‌हाॽ मे़त्तुसि, “खे़ङ्‌ग इङ्‌गाॽएरो॥” खे़न् ये़म्‍मो खुने़ॽ इङ्‌ले़क् के़मे़प्‍पा यहुदाःन्‍नाङ् खे़ङ्‌हाॽनु सोरिक् ये़बे़रो॥
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: खुने़ॽओ नसाःन् के़जोःक्‍पाहाॽरे़ग खुम्‍दिङ् मे़ङ्‌घोःसुन्‍लो कर खुने़ॽओ नसाःन् मे़न्‍जोःक्‍मनाहाॽरे़ङ्‌ग तगिए खासे़न् पोःक्‍खे़ चुरे़आङ् वाॽरो, थेआङ्‌भे़ल्‍ले़ खे़ङ्‌हाॽरे़ निङ्‌वाॽफुमाङ्‌ङिल्‍ले़ थिक्‍लक् कुस्‍साःओ नसाःन् मे़न्‍जोगुन्‍लो॥
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: मे़न्‍छाम्‍साःङ्‌ग साम्‌योसाप्‍लाओ साप्‍ते़बा कुइसिःक्‍के सिःमाए पोःङ्‌लो॥ कर मे़न्‍छाम्‍साःन् इङ्‌गे़ले़क्‍पे़ङ्‌ग चिःत्ते़ स्‍ये़रो! खे़ङ्‌ग सामे़वाःन्‍छिङ्‌ङिन्‍निल्‍ले़ नुरे़बारो॥”
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: हे़क्‍क्‍याङ् कुहुॽसाम्‍बाहाॽ साॽरिक् खुनिॽ सिक् समे़र खुने़ॽ सेवा मे़जोगुआङ् यरुसले़म्‍मो मे़नुःक्‍खे़ मे़बे,
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: हे़क्‍क्‍याङ् ये़सुरे़ तगि यरिक्‍तङ्‌बा निङ्‌वाॽ के़माबा याःम्‍बक्‍हाॽ चोगुबा ये़क्‌यक्‍हाॽ फे़ःक्‍मा हेःक्‍तुसि, थेआङ्‌भे़ल्‍ले़ खे़प्‍मोबा मनाहाॽ खुनिॽ लायोलाम् मे़न्‍हिन्‍दे़न्‍लो॥
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: हे़क्‍क्‍याङ् मासिःन् कुजाॽ थोःक्‍मा हेःक्‍ते़ल्‍ले़ माले़ःन्‍दोहाॽआङ् निःधाबे़रो॥
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: ये़सुःन् माङ्‌हिम्‍मो के़रे़आङ् मनाहाॽ निसाम् हुॽमा हेःक्‍तुसिल्‍ले़ तुम्निङ्‌वाॽफुसाम्‍बाहाॽ नु वेॽ यहुदि तुम्‍लाम्‍लोःबाहाॽ खे़प्‍मो मे़द्‌ये़आङ् खुने़ॽ सेःन्‍मे़दोसु, “खे़ने़ॽ थे़मा युक्‍किल्‍ले़ अक्‍तङ्‌बा याःम्‍बक्‍हाॽ के़जोगुर के़वाॽ? कन् युक्‍किन् हाःत्‍ले़ के़बिरे़?”
+
+# Phase one is mandatory: use the project before translating
+
+Do not return translation JSON yet. Begin by reading AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md, then run all three commands:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+Those commands only verify the supplied baseline. Continue beyond them with passage context, semantic parallels, and target-language concordances for every verse. Write `.runner/evidence.json` as required, then end this research turn without translating any verse. Reply only that the research phase is complete; the harness will resume this same session for the translations.

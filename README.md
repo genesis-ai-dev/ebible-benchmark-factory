@@ -183,7 +183,9 @@ objects directly while reusing `ExperimentContext` selections.
 - [`luna-prompt-vs-agent-confirmation`](benchmarks/luna-prompt-vs-agent-confirmation)
   is the fresh confirmation pattern: raw and agent Luna share full-corpus
   retrieval across a resource-stratified panel, with structural retries frozen
-  before execution and language-clustered inference.
+  before execution and language-clustered inference. Its follow-up demonstrates
+  a same-session staged harness that supplies the exact top ten at launch,
+  gates translation on completed research, and then resumes for translation.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -486,6 +488,24 @@ prompted Luna is therefore the default. The heterogeneous Vwanji and Tzotzil
 gains may motivate a prospectively gated fallback, but no reliable trigger is
 known. See the
 [`fresh confirmation result`](benchmarks/luna-prompt-vs-agent-confirmation/result.md).
+
+### What if the agent receives the top ten immediately, then must go beyond it?
+
+![Preloaded staged Luna agent follow-up](docs/luna-preloaded-staged-agent.svg)
+
+This corrected design produced a promising but inconclusive gain. The exact
+same top-ten pairs used by prompted Luna were placed directly in the agent's
+launch prompt. The harness then required a tool-based research turn and resumed
+that same session for structured translation only after its evidence file
+existed.
+
+The staged agent scored 51.70 chrF++ versus 49.91 for prompted Luna: +1.80
+`[-1.72, +5.74]`, with eight of twelve language means favoring the agent. Among
+the eight sparse-resource languages, seven improved and the mean effect was
++2.98 `[-0.52, +6.84]`. This is enough to motivate a larger sparse-focused
+replication, but not enough to claim a reliable general gain or justify the
+agent's roughly 370k reported input tokens per three-verse project. See the
+[`preloaded staged result`](benchmarks/luna-prompt-vs-agent-confirmation/preloaded_staged_result.md).
 
 ## Run artifacts
 

@@ -73,3 +73,5 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
 ```
 
 See [`preloaded_staged_followup.yaml`](preloaded_staged_followup.yaml).
+The completed result is in
+[`preloaded_staged_result.md`](preloaded_staged_result.md).

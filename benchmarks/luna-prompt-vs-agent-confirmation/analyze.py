@@ -172,7 +172,11 @@ def tier_descriptives(rows: list[dict], tier: str, arm: str) -> dict:
 def render_report(result: dict) -> str:
     effect = result["primary_effect"]
     lines = [
-        "# Prompted Luna versus explore-first Luna agent",
+        (
+            "# Prompted Luna versus preloaded staged Luna agent"
+            if result.get("staged_research")
+            else "# Prompted Luna versus explore-first Luna agent"
+        ),
         "",
         "Every overall mean gives each language equal weight.",
         "",
@@ -181,7 +185,7 @@ def render_report(result: dict) -> str:
     ]
     for arm, label in (
         (RAW_ARM, "Prompted Luna — full-corpus top ten"),
-        (AGENT_ARM, "Luna agent — explore-first project"),
+        (AGENT_ARM, result["agent_label"]),
     ):
         cell = result["cells"][arm]
         lines.append(
@@ -229,6 +233,10 @@ def main() -> None:
     plan = load_plan()
     raw = load_jsonl(raw_run / "trials.jsonl")
     sessions = load_jsonl(agent_run / "sessions.jsonl")
+    agent_manifest = json.loads(
+        (agent_run / "manifest.json").read_text(encoding="utf-8")
+    )
+    staged = bool(agent_manifest.get("staged_research"))
     if len(raw) != 36 or len(sessions) != 12:
         raise ValueError("Full analysis requires 36 raw trials and 12 agent sessions")
     rows = raw + agent_rows(sessions, plan)
@@ -266,7 +274,18 @@ def main() -> None:
         "status": "complete",
         "raw_run_id": raw_run.name,
         "agent_run_id": agent_run.name,
-        "question": plan["question"],
+        "question": (
+            "Does Luna improve when the exact raw top ten are supplied at "
+            "launch and translation is gated on same-session agent research?"
+            if staged
+            else plan["question"]
+        ),
+        "agent_label": (
+            "Luna agent — preloaded top ten plus staged research"
+            if staged
+            else "Luna agent — explore-first project"
+        ),
+        "staged_research": staged,
         "cells": cells,
         "primary_effect": primary,
         "confirmation_rule_passed": primary["mean_difference"] >= 2.0

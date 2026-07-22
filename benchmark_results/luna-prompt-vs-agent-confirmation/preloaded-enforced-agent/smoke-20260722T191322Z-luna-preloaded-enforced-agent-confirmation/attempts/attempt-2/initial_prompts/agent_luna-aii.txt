@@ -1,0 +1,158 @@
+You are translating three English Bible verses into Assyrian Neo-Aramaic.
+
+The exact ordered top-ten approved examples used by the raw Luna comparator are included below for every verse. They are already in your context before your first tool call. Treat them as the strong baseline evidence you must equal or improve upon.
+
+Do not merely re-run retrieval and stop. Complete the project in AGENTS.md and TASK.md, use the full masked parallel corpus and local tools to go above and beyond these supplied examples, and follow EXPLORATION_PROTOCOL.md. Investigate immediate context, semantic parallels, and target-language concordances wherever they can make the translations more faithful and idiomatic. Return all three translations in the required structured final response.
+
+# Baseline evidence for ACT 5:29 (line 27157)
+
+Source verse, held for translation after exploration:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: ܗ̇ܝܓܵܗ ܓ̰ܘܼܘܸܒ ܠܗܘܿܢ ܫܸܡܥܘܿܢ ܟܹܐܦܵܐ ܘܝܘܿܚܲܢܵܢ ܘܐܡܝܼܪܗܘܿܢ ܐܸܠܵܝܗ‌ܝ: ”ܐܲܚܬܘܿܢ ܕܘܼܢܘܼܢ ܐܸܢ ܫܲܪܝܼܪܬܵ‌ܐ ܝܠܵܗ̇ ܩܲܕܡ ܐܲܠܵܗܵܐ ܠܸܫܡܵܥܵܐ ܐܸܠܵܘܟ݂ܘܿܢ ܒܘܼܫ ܙܵܘܕܵܐ ܡ̣ܢ ܠܸܫܡܵܥܵܐ ܠܐܲܠܵܗܵܐ.
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: ܣܲܦܝܵܢܹ̈ܐ، ܡܲܠܝܸܙܵܢܹ̈ܐ، ܚܵܬܪ̈ܵܢܹܐ، ܡܲܚܸܒܵܢܹ̈ܐ ܕܒܘܼܣܵܡܹ̈ܐ ܒܘܼܫ ܡ̣ܢ ܕܡܲܚܸܒܝܼ ܠܐܲܠܵܗܵܐ؛
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: ܗܵܕܟ݂ܵܐ ܘܵܠܹܐ ܝܠܵܗ̇ ܕܗܵܘܲܚ ܫܵܠܡܵܢܹ̈ܐ، ܠܵܐ ܐܲܚܟ̰ܝܼ ܕܒܸܬ ܦܵܝܫܲܚ ܕܝܼܢܹܐ ܒܟܲܪܒܵܐ، ܐܝܼܢܵܐ ܐܘܼܦ ܒܘܼܬ ܐܸܢܝܲܬܲܢ.
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: ܘܠܵܐ ܛܥܹܐ ܠܲܢ ܚܸܩܪܵܐ ܡ̣ܢ ܒܢܲܝ̈ܢܵܫܵܐ، ܠܵܐ ܡܸܢܵܘܟ݂ܘܿܢ ܘܠܵܐ ܡ̣ܢ ܐܚܹܪ̈ܢܹܐ، ܐܘܼܦ ܐܸܢ ܐܲܝܟ݂ ܫܠܝܼܚܹ̈ܐ ܕܡܫܝܼܚܵܐ ܟܹܐ ܡܵܨܲܚ ܗܘܵܘ ܗܵܘܲܚ ܗܘܵܘ ܝܘܼܩܪܵܐ ܥܲܠܵܘܟ݂ܘܿܢ،
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: ܗ̇ܝܓܵܗ ܓ̰ܘܼܘܸܒ ܠܹܗ ܫܸܡܥܘܿܢ ܟܹܐܦܵܐ ܘܐܡܝܼܪܹܗ ܐܸܠܹܗ: ”ܗܵܐ ܐܲܚܢܲܢ ܫܒ݂ܝܼܩ ܠܲܢ ܟܠܔ ܡܸܢܕܝܼ ܘܐܬܹ‌ܐ ܠܲܢ ܒܵܬܪܘܼܟ݂. ܡܘܼܕܝܼ ܒܸܬ ܩܲܒܠܲܚ؟“
+
+Example 6:
+Source: They are free from the burdens of other men; they are not afflicted like other men.
+Translation: ܒܥܲܡܠܵܐ ܕܐܢܵܫܵܐ ܠܹܐ ܝܢܵܐ، ܘܒܡܲܚܘܵܬܹ̈‌ܐ ܕܒܲܪܢܵܫܵܐ ܠܹܐ ܦܵܝܫܝܼ ܡܸܚܝܹܐ.
+
+Example 7:
+Source: You love evil more than good and lying rather than speaking righteousness. Selah
+Translation: ܡܘܼܚܸܒ ܠܘܼܟ݂ ܒܝܼܫܬܵ‌ܐ ܒܘܼܫ ܡ̣ܢ ܛܵܒ݂ܬܵ‌ܐ، ܕܲܓܵܠܘܼܬܵ‌ܐ ܡ̣ܢ ܠܗܲܡܙܘܼܡܹܐ ܙܲܕܝܼܩܘܼܬܵ‌ܐ. ܣܹܠܵܗ
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: ܐܝܼܢܵܐ ܗ̇ܘ ܒܘܼܩܸܪܹܗ ܡܸܢܵܝܗ‌ܝ: ”ܘܐܲܚܬܘܿܢ، ܡܵܢܝܼ ܒܹܐܡܵܪܵܐ ܝܬܘܿܢ ܕܐܵܢܵܐ ܝܼܘܸܢ؟“ ܓ̰ܘܼܘܸܒ ܠܹܗ ܫܸܡܥܘܿܢ ܟܹܐܦܵܐ ܘܐܡܝܼܪܹܗ: ”ܐܲܢ݇ܬ ܝܼܘܸܬ ܡܫܝܼܚܵܐ ܕܐܲܠܵܗܵܐ.“
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: ”ܐܲܚܢܲܢ ܣܵܗܕܹ̈ܐ ܝܘܲܚ ܠܐܲܢܹܐ، ܘܗܵܕܟ݂ܵܐ ܝܠܹܗ ܐܘܼܦ ܪܘܼܚܵܐ ܕܩܘܼܕܫܵܐ ܕܝܘܼܗܒܹܠܔ ܠܹܗ ܐܲܠܵܗܵܐ ܠܐܵܢܝܼ ܕܫܵܡܥܝܼ ܐܸܠܹܗ.“
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: ܗ̇ܝܓܵܗ ܐܵܢܝܼ ܒܘܼܩܸܪܗܘܿܢ ܡܸܢܹܗ: ”ܡܘܼܕܝܼ ܥܵܒ݂ܕܲܚ ܕܦܵܠܚܲܚ ܦܘܼܠܚܵܢܹ̈ܐ ܕܐܲܠܵܗܵܐ؟“
+
+# Baseline evidence for ACT 2:5 (line 27023)
+
+Source verse, held for translation after exploration:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: ”ܟܠܵܝܗ‌ܝ ܝܗܘܼܕܵܝܹ̈ܐ ܟܹܐ ܝܵܕܥܝܼ ܕܵܐܟ݂ܝܼ ܚܝܹܐ ܠܝܼ ܗܵܐ ܡ̣ܢ ܝܵܠܕ݇ܘܼܬ‌ܝܼ ܓܵܘ ܥܲܡܵܐ ܕܓܵܢܝܼ ܘܐܘܼܦ ܠܲܐܟ݂ܵܐ ܓܵܘ ܐܘܿܪܸܫܠܸܡ.
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: ܘܝܗܘܼܕܵܝܹ̈ܐ ܕܝܼܗܘܵܘ ܥܲܡܘܼܗ̇ ܓܵܘ ܒܲܝܬܵ‌ܐ ܒܝܼܵܗܒ݂ܘܼܗ̇ ܠܸܒܵܐ ܟܲܕ ܚܙܹܐ ܠܗܘܿܢ ܠܡܲܪܝܲܡ ܕܩܝܼܡ ܠܵܗ̇ ܒܓ̰ܲܠܕܘܼܬܵ‌ܐ ܘܦܠܝܼܛ ܠܵܗ̇، ܦܠܝܼܛ ܠܗܘܿܢ ܒܵܬܪܘܼܗ̇ ܒܸܚܫܵܒ݂ܵܐ ܕܒܹܐܙܵܠܵܐ ܝܗܘܵܐ ܠܩܲܒ݂ܪܵܐ ܠܸܒܟ݂ܵܝܵܐ ܬܵܡܵܐ.
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: ”ܡܲܥܡܘܿܕܝܼܬܵ‌ܐ ܕܝܘܿܚܲܢܵܢ ܡ̣ܢ ܐܲܠܵܗܵܐ ܝܗܘܵܐ ܝܲܢ ܡ̣ܢ ܒܢܲܝ̈ܢܵܫܵܐ؟“
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: ܕܒܫܸܡܵܐ ܕܝܼܫܘܿܥ ܟܠܔ ܒܸܪܟܵܐ ܟܵܝܦܵܐ، ܒܫܡܲܝܵܐ ܘܒܐܲܪܥܵܐ ܘܕܠܬܸܚܬ ܡ̣ܢ ܐܲܪܥܵܐ،
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: ”ܐܸܠܵܐ ܟܠܵܝܗ‌ܝ ܐܸܡܘܵܬܹ̈‌ܐ ܕܙܵܕܥܝܼ ܡܸܢܹܗ ܘܦܵܠܚܝܼ ܙܲܕܝܼܩܘܼܬܵ‌ܐ، ܩܘܼܒܠܹܐ ܝܢܵܐ ܠܟܸܣܠܹܗ.
+
+Example 6:
+Source: Help, Yahweh, for the godly have disappeared; the faithful have vanished.
+Translation: ܦܲܪܸܩ، ܝܵܐ ܡܵܪܝܵܐ، ܒܗ̇ܝ ܕܬܝܼܡ ܠܹܗ ܙܲܕܝܼܩܵܐ، ܒܗ̇ܝ ܕܦܪܝܼܩ ܠܗܘܿܢ ܡܗܘܼܡܢܹ̈ܐ ܡ̣ܢ ܓܵܘ ܒܢܲܝ̈ܢܵܫܵܐ.
+
+Example 7:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: ܗ̇ܝ ܚܲܝܘܬܵ‌ܐ ܩܲܕܡܵܝܬܵ‌ܐ ܒܸܕܡܵܝܵܐ ܝܗܘܵܐ ܠܐܲܪܝܵܐ، ܘܗ̇ܝ ܬܪܲܝܵܢܝܼܬܵ‌ܐ ܠܡܘܼܓ̰ܵܐ، ܘܗ̇ܝ ܬܠܝܼܬܵܝܬܵ‌ܐ ܐܝܼܬ ܗܘܵܐ ܠܵܗ̇ ܦܵܬܵ‌ܐ ܐܲܝܟ݂ ܦܵܬܵ‌ܐ ܕܒܲܪܢܵܫܵܐ، ܘܗ̇ܝ ܪܒ݂ܝܼܥܵܝܬܵ‌ܐ ܒܸܕܡܵܝܵܐ ܝܗܘܵܐ ܠܢܸܫܪܵܐ ܦܵܪܘܿܚܵܐ.
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: ”ܐܵܕܝܼܵܐ ܝܠܵܗ̇ ܕܝܵܢܬܵ‌ܐ ܕܐܵܗܵܐ ܥܵܠܡܵܐ، ܐܵܕܝܼܵܐ ܓܘܼܪܵܐ ܕܐܵܗܵܐ ܥܵܠܡܵܐ ܒܸܬ ܦܵܐܹܫ ܪܘܼܦܝܵܐ ܠܒܲܕܲܪ.
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: ܪܵܒܵܐ ܒܟܠܔ ܐܘܼܪܚܵܐ، ܣܵܒܵܒ ܩܲܕܡܵܝܬܵ‌ܐ ܦܝܼܫ ܠܗܘܿܢ ܝܘܼܗܒܹܐ ܐܸܠܵܝܗ‌ܝ ܗܹܡܸܙܡܵܢܹ̈ܐ ܕܐܲܠܵܗܵܐ.
+
+Example 10:
+Source: from whom every family in heaven and on earth is named.
+Translation: ܗ̇ܘ ܕܡܸܢܹܗ ܟܠܵܗ̇ ܐܲܒ݂ܵܗܘܼܬܵ‌ܐ ܓܵܘ ܫܡܲܝܵܐ ܘܐܲܪܥܵܐ ܦܝܼܫܬܵ‌ܐ ܝܠܵܗ̇ ܪܫܝܼܡܬܵ‌ܐ،
+
+# Baseline evidence for MAT 27:3 (line 24201)
+
+Source verse, held for translation after exploration:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: ܗ̇ܝܓܵܗ ܦܝܼܫ ܠܹܗ ܬܘܼܡܸܡܵܐ ܡܸܢܕܝܼ ܕܐܡܝܼܪܵܐ ܝܗܘܵܐ ܒܝܲܕ ܐܹܪܲܡܝܵܐ ܢܒ݂ܝܼܵܐ ܕܐܡܝܼܪܹܗ: ܫܩܝܼܠܔ ܠܗܘܿܢ ܬܠܵܬ‌ܝܼ ܙܘܼܙܹ̈ܐ ܕܣܹܐܡܵܐ، ܛܝܼܡܵܐ ܕܡܘܼܬܒܹܐ ܝܗܘܵܘ ܥܲܠܘܼܗ‌ܝ ܒܢܲܝ̈ ܐܝܼܣܪܵܐܹܝܠܔ،
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: ܐܝܼܢܵܐ ܓܘܼܪ̈ܵܢܹܐ ܕܟܵܗ̈ܢܹܐ ܘܚܘܵܪ̈ܕܸܩܢܹܐ ܡܘܼܠܸܦ ܠܗܘܿܢ ܠܟܸܢܫܵܐ ܕܛܵܠܒܝܼ ܗܘܵܘ ܠܒܲܪ ܐܲܒܵܐ ܘܩܵܛܠܝܼ ܗܘܵܘ ܠܝܼܫܘܿܥ.
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: ܚܙܹܐ ܠܹܗ ܝܼܫܘܿܥ ܐܸܠܹܗ ܕܡܝܼܟ݂ܵܐ ܬܵܡܵܐ، ܝܕܝܼܥ ܠܹܗ ܕܙܲܒ݂ܢܵܐ ܝܲܪܝܼܟ݂ܵܐ ܡܪܝܼܥܵܐ ܝܗܘܵܐ، ܐܡܝܼܪܹܗ ܐܸܠܹܗ: ”ܒܵܥܹܝܬ ܕܦܵܝܫܹܬ ܒܘܼܣܡܵܐ؟“
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: ܓ̰ܘܼܘܸܒ ܠܗܘܿܢ: ”ܠܝܼܫܘܿܥ ܢܵܨܪܵܝܵܐ.“ ܐܡܝܼܪܹܗ ܐܸܠܵܝܗ‌ܝ: ”ܐܵܢܵܐ ܝܘܸܢ ܝܼܫܘܿܥ.“ ܐܘܼܦ ܝܼܗܘܼܕܵܐ ܣܲܦܝܵܢܵܐ ܟܸܠܝܵܐ ܝܗܘܵܐ ܬܵܡܵܐ ܥܲܡܵܝܗ‌ܝ.
+
+Example 5:
+Source: If I had said, “I will say these things,” then I would have betrayed this generation of your children.
+Translation: ܐܸܢ ܐܵܡܪܹܢ ܗܘܵܐ: ”ܒܸܬ ܗܲܩܹܝܢ ܗܵܕܟ݂ܵܐ،“ ܗܵܐ، ܠܬܵܘܠܲܕܬܵ‌ܐ ܕܒܢܘܿܢܘܼ̈ܟ݂ ܒܸܬ ܥܵܒ݂ܕܹܢ ܗܘܵܐ ܚܵܝܝܼܢܘܼܬܵ‌ܐ،
+
+Example 6:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: ܡ̇ܢ ܕܗܲܡܸܢ ܒܝܼܹܗ ܠܹܐ ܦܵܐܹܫ ܕܝܼܢܵܐ، ܘܡ̇ܢ ܕܠܵܐ ܗܲܡܸܢ ܡ̣ܢ ܓ̰ܲܠܕܹܐ ܦܝܼܫܵܐ ܝܠܹܗ ܕܝܼܢܵܐ، ܣܵܒܵܒ ܠܵܐ ܗܘܼܡܸܢܹܗ ܒܫܸܡܵܐ ܕܒܪܘܿܢܵܐ ܝܼܚܝܼܕܵܝܵܐ ܕܐܲܠܵܗܵܐ.
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: ܘܐܵܢܝܼ ܣܓ݂ܝܼܕ ܠܗܘܿܢ ܐܸܠܹܗ، ܘܕܝܼܪܗܘܿܢ ܠܐܘܿܪܸܫܠܸܡ ܒܚܲܕܘܼܬܵ‌ܐ ܓܘܼܪܬܵ‌ܐ.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: ܗ̇ܝܓܵܗ ܫܘܼܪܹܐ ܠܹܗ ܝܼܫܘܿܥ ܒܸܠܝܵܡܵܐ ܠܡܕܝܼܢܵܬܹ̈‌ܐ ܕܥܒ݂ܝܼܕ ܠܹܗ ܓܵܘܵܝܗ‌ܝ ܚܲܝ̈ܠܹܐ ܓܘܼܪܹ̈ܐ ܣܵܒܵܒ ܠܵܐ ܬܘܼܘܸܒ ܠܗܘܿܢ، ܘܐܡܝܼܪܹܗ:
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: ”ܐܝܼܢܵܐ ܐܝܼܡܲܢ ܕܡܘܼܓ̰ܝܸܢܹܗ ܝܸܩܢܵܐ، ܥܒ݂ܝܼܕ ܠܹܗ ܛܥܘܼܢܝܵܬܹ̈‌ܐ، ܗ̇ܝܓܵܗ ܦܝܼܫ ܠܗܘܿܢ ܚܸܙܝܹܐ ܐܘܼܦ ܙܝܼܘܵܢܹ̈ܐ.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: ܘܥܒ݂ܝܼܪܹܗ ܝܼܫܘܿܥ ܠܗܲܝܟܠܵܐ. ܘܟܲܕ ܡܲܠܘܼܦܹܐ ܝܗܘܵܐ، ܐܬܹ‌ܐ ܠܗܘܿܢ ܠܟܸܣܠܹܗ ܓܘܼܪ̈ܵܢܹܐ ܕܟܵܗ̈ܢܹܐ ܘܚܘܵܪ̈ܕܸܩܢܹܐ ܕܥܲܡܵܐ ܘܒܘܼܩܸܪܗܘܿܢ ܡܸܢܹܗ: ”ܒܐܲܝܢܝܼ ܫܘܼܠܛܵܢܵܐ ܒܸܥܒ݂ܵܕܵܐ ܝܘܸܬ ܐܲܢܹܐ؟ ܡܵܢܝܼ ܝܘܼܗܒܹܠܔ ܠܹܗ ܐܸܠܘܼܟ݂ ܐܵܗܵܐ ܫܘܼܠܛܵܢܵܐ؟“
+
+# Phase one is mandatory: use the project before translating
+
+Do not return translation JSON yet. Begin by reading AGENTS.md, TASK.md, and EXPLORATION_PROTOCOL.md, then run all three commands:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+Those commands only verify the supplied baseline. Continue beyond them with passage context, semantic parallels, and target-language concordances for every verse. Write `.runner/evidence.json` as required. Only after completing that tool-based exploration may you finalize all three translations.

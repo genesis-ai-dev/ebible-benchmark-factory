@@ -1,0 +1,146 @@
+You are translating three English Bible verses into Kaiwá.
+
+The exact ordered top-ten approved examples used by the raw Luna comparator are included below for every verse. They are already in your context before your first tool call. Treat them as the strong baseline evidence you must equal or improve upon.
+
+Do not merely re-run retrieval and stop. Complete the project in AGENTS.md and TASK.md, use the full masked parallel corpus and local tools to go above and beyond these supplied examples, and follow EXPLORATION_PROTOCOL.md. Investigate immediate context, semantic parallels, and target-language concordances wherever they can make the translations more faithful and idiomatic. Return all three translations in the required structured final response.
+
+# Baseline evidence for ACT 5:29 (line 27157)
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: Ohendu ramo inhe'ẽ, he'i mburuvixa kwéry-pe Pedro João ndive: —Iporã tipo orohendu pene nhe'ẽ orohendu e'ỹ hagwã Nhandejáry nhe'ẽ? he'i. —Aipo ramo mbava'e tipo he'i-ta Nhandejáry orohendu ramo pene nhe'ẽ? Pemombe'u katu ore-vy, he'i íxupe.
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: Gwapixa oikwaa uka rei va'erã ija'e'ỹha-pe. Ipy'agwasu va'erã. Onhemomba'egwasu ukase rei va'erã. Nhandejáry-pe ohayhu e'ỹ va'erã. Onhembysaraiha omomba'egwasu va'erã Nhandejáry-pe omboyke-vy.
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: Upéa-gwi aníke erehasa tekoha nhande ruvixa nhe'ẽ rendu e'ỹ-vy. Pehasa ramo tekoha pende rereko poxy arã. “Pehendu katu” he'i ave nde py'a-py onhe'ẽ va'e. Upéa-gwi pejapo katu nhande ruvixa nhe'ẽ.
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: Ore Cristo remimondo voi. Ha noronhemboete reiséiry. Noronhemboete rei ukaséiry peẽ-my. Noronhemboete rei ukaséiry avave-pe.
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: Upe ramo he'i Pedro: —Upe imba'e reta va'e, mba'eve voi novendéiry ne moirũ hagwã-rehe, he'i. —Ha ore katu opamba'e oroheja oromoirũ hagwã. Mbava'e tipo ombohekovia va'erã ore-vy? he'i íxupe Pedro oporandu-vy.
+
+Example 6:
+Source: For am I now seeking the approval of men or God? Am I seeking to please men? If I am still trying to please men, I am not a servant of Christ.
+Translation: Upéixa anhe'ẽ pohýi ramo, ma'erã he'i xe-rehe: “Paulo he'i upéa oipota hapixa kwéry omboete íxupe-gwi” he'i mo'ã xe-rehe. Ha anhetegwa va'e katu nomombe'úi. Anhemboete ukase ae Nhandejáry-pe. “Teko rei remimbota-rupi oiko Paulo” he'i mo'ã xe-rehe. Nomombe'u porãi xe rehegwa. Teko rei remimbota-rupi aiko vyteri ramo ra'e, ndaikói arã Cristo remimbota-rupi ra'e. Ndaikói arã ra'e a-rami Cristo rembigwái ramo.
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: Ambue kwéry-pe pehexakwaa peme'ẽ hagwã íxupe imba'erã hemikotevẽ. Iporã upéa. Ha ore tipo? Íxugwi oromombe'uve peẽ-my Nhandejáry nhe'ẽ. Hetave ore remimombe'u pehendu-ma. Iporãve ore-vy ore rexakwaa ave peme'ẽ hagwã ore remikotevẽ. Upe jave jepe ore orojerure e'ỹ-vy oroiko pende ha-py orohekombo'e-vy. Upéixa oroiko ani hagwã avave onhe'ẽ rei ore-rehe. Orohasa asy voi upe-py orombo'e oroiko-vy ramo. Ore rembiapo repy-rehe orojogwa va'ekwe ore remikotevẽ. “Xe mba'erã aipota ereme'ẽ xe-vy gwarã” nda'e mo'ãi avave-pe. Upéa-gwi ndaikatúi avave he'i xe-rehe “Nahenduséi Paulo nhe'ẽ. Omba'erã-rehe mate ombo'e Nhandejáry nhe'ẽ Paulo” ndikatúi ave xe-rehe.
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: —Ha nde katu, mbava'e ere xe-rehe? he'i ave oporandu-vy íxupe kwéry. Ha Pedro katu he'i: —Nde ko Cristo voi, he'i íxupe. —Nde ko Nhandejáry rembiporavokwe voi nde, he'i íxupe Pedro.
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: Ko'ã va'e ore oromombe'u voi orohexa-gwi. Ko'ã va'e Nhe'ẽ Marangatu tee va'e remimombe'u ave. Ha'e katu inhe'ẽ renduha-pe Nhandejáry remime'ẽgwe, he'i íxupe kwéry Pedro.
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: Upéi he'i íxupe hikwái: —Orojapose voi oipota va'e Nhandejáry orojapo va'erã. Mba'éixa tipo orojapo-ta hemimbota, he'i oporandu-vy íxupe hikwái.
+
+Translate this next source verse:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+# Baseline evidence for ACT 2:5 (line 27023)
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: —Xe mitã ramogware ãy peve xe rekokwe oikwaa porãmba judeu kwéry gwive. Ni peteĩ ndoikwaa e'ỹiry. Xe mitã ramo aiko va'ekwe xe re'ýi kwéry pa'ũ-rupi. Upe-py Jerusalém-my aiko ave va'ekwe.
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: Ha upéi katu ikypy'ýry Maria opu'ã osẽ pya'e oho iha-py. Ohexa ramo hupive oho ave judeu kwéry hóga-py oĩ va'e, omoirũ hagwã íxupe ou va'ekwe: —Oho-tama ijyta-py Maria ojahe'o hagwã upe-py, he'i mo'ã hese hikwái. Upéixa ramo oho hupive hikwái.
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: —Kiva'e nhe'ẽ-py va'ekwe João Batista amyrĩ oporomongarai oiko-vy va'ekwe? Nhandejáry nhe'ẽ-py para'e, teko rei nhe'ẽ-py para'e oporomongarai oiko-vy ha'e ae ho'arandu-rupi rei para'e ojapo? he'i. —Emombe'u ranhe katu xe-vy, he'i íxupe kwéry Hesu. Ha'e katu oikwaa-ma.
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: Hesu réry-py oipota enterove va'e onhesũ íxupe gwetypy'ã-rehe. Oipota onhesũ íxupe yváy pygwa gwive, yvypóry gwive, yvy pypía anháy gwive ave. Entéro yvygwy-py oĩ va'e gwive ave héry omboete-vy onhesũ va'erã.
+
+Example 5:
+Source: The beast was permitted to wage war with the saints and to conquer them. Also, authority was given to it over every tribe, people, language, and nation.
+Translation: He'i ave pe mymba vaigwasu ete-pe onhemomburuvixa hagwã entéro yvypóry kwéry-rehe. Hesu reroviaha kwéry gwive ipogwy-py jevy opyta hagwã. Ha Hesu reroviaha kwéry-pe orairõ va'erã voi ha ipu'aka ave arã hese kwéry. Enterove yvy ári oiko va'e gwive oiko arã ipogwy-py. Opa opa kente ambue mbue kwéry gwive, entéro ijypye pye va'e gwive, nhe'ẽ ambue mbue-py onhe'ẽ va'e kwéry gwive, opa opa-rupi yvy oho va'e rupigwa kwéry gwive oiko arã ipogwy-py.
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: Peteĩ va'e jagwaxaygwasu-rami tuvixa jepe ndaipoxýi oiko va'e. Ambue katu tóro-rami oiko va'e. Ambue katu kwimba'e rova-rami oiko va'e. Ambue katu tagwatogwasu oveve va'e-rami oiko va'e.
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: Ha entéro ogwerovia tee va'e peteĩxa omoirũse va'e katu Cristo Hesu-pe ojerereko asy va'erã.
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: —Ãy ogwahẽ-ma ãygwa óra. Yvypóry-pe ahexa uka-tama hekoha vaiha. Ha yvypóry ruvixa-pe amosẽ-tama imondo-vy, he'i anháy ruvixa-rehe.
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: Nahániry. Nanhande pe'a reíry va'ekwe Nhandejáry. Nanhanhepirekytĩ uka reíry va'ekwe. Ãy amombe'u ranhe-ta peẽ-my mba'éixa Nhandejáry nhande rovasa va'ekwe. Nhande kwéry-pete omonhangareko uka nhe'ẽ porã-rehe omombe'u hagwã.
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: —Yma ete va'ekwe ojapo va'ekwe peteĩ kwimba'e ypy-pe. Íxupe ranhe ojapo va'ekwe. Upe kwimba'e-gwi enterove va'e onhepyrũ hagwã. Ojapo oiko hagwã íxugwi entéro yvy-py oĩ va'e gwive oiko hagwã he'ýi he'ýi e'ỹ ave. Oiko e'ỹ jave yvypóry, Nhandejáry omoĩ va'ekwe peteĩ áry peteĩ teĩ oiko hagwã. Nhandejáry omombe'uha áry-py oiko va'ekwe. Upéi peteĩ teĩ-pe omombe'u va'ekwe hekwagwã kwéry.
+
+Translate this next source verse:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+# Baseline evidence for MAT 27:3 (line 24201)
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: Ko'a-rami ae yma gware Nhandejáry nhe'ẽ-py omombe'u va'ety Jeremias remimoĩgwe kwatia-rehe: “Oipyhy upe trinta prata gwigwa moeda oho ojogwa tuju-gwi mba'e ryru apohaty mba'ekwe. Nhandejáry xe-vy he'i hagwe-rami oho ojogwa. Kwimba'e repykwe voi trinta moeda, he'i Israel re'ýi kwéry.” Yma he'i hagwe-rami ãy oiko-ma.
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: Ha pa'i ruvixa kwéry judeu ruvixa ndive katu, ombo'e mbo'e ijaty jaty va'e-pe: —“Epoi katu Barrabás-gwi. Hesu ae katu tojejuka” peje katu, he'i ijaty va'e kwéry-pe ojojurupypa opo'ẽ-vy hikwái.
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: Ha upéi katu ohexa íxupe Hesu. Ohexa kwaa hese are hasyha. “Are-ma onheno-vy rei oiko upe-py” he'i ojéupe. Upe-ma ramo ha'e he'i: —Erekwerase tipo? he'i hasy va'e-pe oporandu-vy.
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: —Oroheka Nazaré pygwa Hesu-pe, he'i íxupe hikwái. —Xe voi ko ha'e, he'i onhemombe'u-vy soldado kwéry-pe. Ha Judas katu Hesu pyhyharã-pe omombe'uhare ou ave Hesu pyhyharã ndive. Onhembo'y ave oĩ-vy upe-py.
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: —Upéixa ramo jajerovia va'e gwive hese nhasẽ rei-ma nhane monhe'ẽ e'ỹ reheve. Ha jajerovia e'ỹ va'e gwive hese katu nhane mbohasa asy hagwã-ma voi. Ndajajeroviái-gwi Nhandejáry ra'y réry anho-rehe, nhane mbohasa asy va'erã.
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: —Xe Nhande Ryke'y tee va'e aha va'erã xe ajejuka uka hagwã-py, he'i. —Nhandejáry kwatia nhe'ẽ he'i hagwe-rami aha va'erã. Ha xe mombe'u va'erã katu xe pyhyharã-pe amboasy eterei íxupe. Ohasa asy eterei va'erã. Iporãve arã ra'e ndoikói ramo osyrã-pe ra'e, he'i gwemimbo'e kwéry-pe.
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: Aipo ramo inhirũgwe omondo ave onhe'ẽ Nhandejáry-pe omboete-vy. —Ore Ru, nde tuvixa voi. Nde pu'aka tee va'e voi katu, he'i omboete-vy. Upe rire oho jevy Jerusalém tetã-my. Ovy'a eterei hikwái oje'ói-vy.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: Ha upéi katu Hesu ndojohu porãi upe tetã mygwa inhe'ẽ rendu e'ỹ va'e-pe. Upe-py heta heroviapyrã-rupi hembiapo porã porã ramo jepe, ndogwerovái joty gwekoha. Nomboasýi gwembiapo vaikwe.
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: Henhói-ma upe trigo onhenhotĩ va'ekwe. Upéi hope-ma. Upe ramo henhói-ma ave upe kapi'i trigo rehegwa e'ỹ va'e.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: Ha upéi katu oike jevy Nhandejáry róga kakwaa-py oporombo'e hagwã. Oporombo'e jave ogwahẽ ou-vy iha-py pa'i ruvixa kwéry. Gwĩ judeu ruvixa kwéry ou ave. Hesu rembiapo ndojohu porãi hikwái: —Kiva'e nhe'ẽ-py tipo ereporombo'e a-rami? he'i íxupe. —“Iporã ereporombo'e a-rami” kiva'e tipo he'i nde-vy ra'e ereporombo'e hagwã a-rami? he'i oporandu-vy Hesu-pe hikwái.
+
+Translate this next source verse:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,

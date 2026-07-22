@@ -1,0 +1,146 @@
+You are translating three English Bible verses into Japanese.
+
+The exact ordered top-ten approved examples used by the raw Luna comparator are included below for every verse. They are already in your context before your first tool call. Treat them as the strong baseline evidence you must equal or improve upon.
+
+Do not merely re-run retrieval and stop. Complete the project in AGENTS.md and TASK.md, use the full masked parallel corpus and local tools to go above and beyond these supplied examples, and follow EXPLORATION_PROTOCOL.md. Investigate immediate context, semantic parallels, and target-language concordances wherever they can make the translations more faithful and idiomatic. Return all three translations in the required structured final response.
+
+# Baseline evidence for ACT 5:29 (line 27157)
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: ペテロとヨハネは彼らに答えて言った。「神に聞き従うより、あなたがたに聞き従うほうが、神の前に正しいかどうか、判断してください。
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: 裏切る者、向こう見ずな者、慢心する者、神よりも快楽を愛する者になり、
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: ですから、ただ怒りが恐ろしいからだけでなく、良心のためにも、従うべきです。
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: また、キリストの使徒たちとして権威を主張することもできたのですが、私たちは、あなたがたからも、ほかの人々からも、人からの名誉を受けようとはしませんでした。
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: そのとき、ペテロはイエスに答えて言った。「ご覧ください。私たちは、何もかも捨てて、あなたに従ってまいりました。私たちは何がいただけるでしょうか。」
+
+Example 6:
+Source: For am I now seeking the approval of men or God? Am I seeking to please men? If I am still trying to please men, I am not a servant of Christ.
+Translation: いま私は人に取り入ろうとしているのでしょうか。いや。神に、でしょう。あるいはまた、人の歓心を買おうと努めているのでしょうか。もし私がいまなお人の歓心を買おうとするようなら、私はキリストのしもべとは言えません。
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: もし、ほかの人々が、あなたがたに対する権利にあずかっているのなら、私たちはなおさらその権利を用いてよいはずではありませんか。それなのに、私たちはこの権利を用いませんでした。かえって、すべてのことについて耐え忍んでいます。それは、キリストの福音に少しの妨げも与えまいとしてなのです。
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: イエスは、彼らに言われた。「では、あなたがたは、わたしをだれだと言いますか。」ペテロが答えて言った。「神のキリストです。」
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: 私たちはそのことの証人です。神がご自分に従う者たちにお与えになった聖霊もそのことの証人です。」
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: すると彼らはイエスに言った。「私たちは、神のわざを行なうために、何をすべきでしょうか。」
+
+Translate this next source verse:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+# Baseline evidence for ACT 2:5 (line 27023)
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: では申し述べますが、私が最初から私の国民の中で、またエルサレムにおいて過ごした若い時からの生活ぶりは、すべてのユダヤ人の知っているところです。
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: マリヤとともに家にいて、彼女を慰めていたユダヤ人たちは、マリヤが急いで立ち上がって出て行くのを見て、マリヤが墓に泣きに行くのだろうと思い、彼女について行った。
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: ヨハネのバプテスマは、天から来たのですか、人から出たのですか。」
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: それは、イエスの御名によって、天にあるもの、地にあるもの、地の下にあるもののすべてが、ひざをかがめ、
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: どの国の人であっても、神を恐れかしこみ、正義を行なう人なら、神に受け入れられるのです。
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: 第一の生き物は、ししのようであり、第二の生き物は雄牛のようであり、第三の生き物は人間のような顔を持ち、第四の生き物は空飛ぶわしのようであった。
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: 確かに、キリスト・イエスにあって敬虔に生きようと願う者はみな、迫害を受けます。
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: 今がこの世のさばきです。今、この世を支配する者は追い出されるのです。
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: それは、あらゆる点から見て、大いにあります。第一に、彼らは神のいろいろなおことばをゆだねられています。
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: 神は、ひとりの人からすべての国の人々を造り出して、地の全面に住まわせ、それぞれに決められた時代と、その住まいの境界とをお定めになりました。
+
+Translate this next source verse:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+# Baseline evidence for MAT 27:3 (line 24201)
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: そのとき、預言者エレミヤを通して言われた事が成就した。「彼らは銀貨三十枚を取った。イスラエルの人々に値積もりされた人の値段である。
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: しかし、祭司長、長老たちは、バラバのほうを願うよう、そして、イエスを死刑にするよう、群衆を説きつけた。
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: イエスは彼が伏せっているのを見、それがもう長い間のことなのを知って、彼に言われた。「よくなりたいか。」
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: 彼らは、「ナザレ人イエスを。」と答えた。イエスは彼らに「それはわたしです。」と言われた。イエスを裏切ろうとしていたユダも彼らといっしょに立っていた。
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: 御子を信じる者はさばかれない。信じない者は神のひとり子の御名を信じなかったので、すでにさばかれている。
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: 確かに、人の子は、自分について書いてあるとおりに、去って行きます。しかし、人の子を裏切るような人間はのろわれます。そういう人は生まれなかったほうがよかったのです。」
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: 彼らは、非常な喜びを抱いてエルサレムに帰り、
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: それから、イエスは、数々の力あるわざの行なわれた町々が悔い改めなかったので、責め始められた。
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: 麦が芽ばえ、やがて実ったとき、毒麦も現われた。
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: それから、イエスが宮にはいって、教えておられると、祭司長、民の長老たちが、みもとに来て言った。「何の権威によって、これらのことをしておられるのですか。だれが、あなたにその権威を授けたのですか。」
+
+Translate this next source verse:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
