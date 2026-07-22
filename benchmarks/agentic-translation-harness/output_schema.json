@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["translations"],
+  "properties": {
+    "translations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["line_number", "verse_reference", "translation"],
+        "properties": {
+          "line_number": {"type": "integer"},
+          "verse_reference": {"type": "string"},
+          "translation": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

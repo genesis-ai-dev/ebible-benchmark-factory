@@ -172,6 +172,10 @@ objects directly while reusing `ExperimentContext` selections.
 - [`luna-self-assessment`](benchmarks/luna-self-assessment) asks exact GPT-5.6
   Luna to return a post-translation acceptance-probability score and review flag,
   then separates broad cross-language triage from within-language discrimination.
+- [`agentic-translation-harness`](benchmarks/agentic-translation-harness) is a
+  session-based pattern: one Codex agent translates a three-verse language
+  project using either the frozen ten examples or a masked parallel corpus with
+  local shell/code access and branching-BM25 search.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.

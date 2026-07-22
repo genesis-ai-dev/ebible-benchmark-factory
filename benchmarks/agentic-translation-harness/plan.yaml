@@ -1,0 +1,89 @@
+schema_version: 1
+name: agentic-translation-harness
+question: "Does a project-level Codex harness let the same GPT-5.6 Luna model translate low-resource languages better than a fixed ten-example prompt?"
+decision: "Decide whether a translation product should expose a masked project corpus and local retrieval/code tools to one persistent agent per language instead of issuing independent few-shot calls per verse."
+hypothesis: "The searchable project arm will improve equal-language mean chrF++ by at least 2 points over the static batch arm and the stored raw Luna ten-example baseline."
+
+frozen_panel:
+  original_run_id: 20260720T213551Z-low-resource-panel-5d4f3fd1
+  original_trials_file: ../../benchmark_results/low-resource-panel/20260720T213551Z-5d4f3fd1/trials.jsonl
+  original_trials_sha256: 047b40d64ff8dd13cb2df9620642838315fc3871f276b5344ed8f6460cddcde8
+  luna_run_id: 20260721T030758Z-low-resource-panel-luna-d4408a86
+  luna_trials_file: ../../benchmark_results/low-resource-panel-luna/20260721T030758Z-d4408a86/trials.jsonl
+  luna_trials_sha256: 2c0f9459352e165285edb6a799cfc190e49ad099ef66e065501c9be7ded57235
+  comparator_condition: "the 24 unique language/verse units at exactly ten approved gold examples"
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    aii: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    lif: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    gaq: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    usa: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    mpj: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    kgk: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    tzo: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    wbi: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+language_panel:
+  - {code: aii, name: "Assyrian Neo-Aramaic", script: Syriac}
+  - {code: lif, name: Limbu, script: Devanagari}
+  - {code: gaq, name: "Gata'", script: Odia}
+  - {code: usa, name: Usarufa, script: Latin}
+  - {code: mpj, name: "Martu Wangka", script: Latin}
+  - {code: kgk, name: "Kaiwá", script: Latin}
+  - {code: tzo, name: Tzotzil, script: Latin}
+  - {code: wbi, name: Vwanji, script: Latin}
+
+arms:
+  - key: codex_static
+    evidence: "The exact ten approved example pairs from each stored Luna prompt, grouped into one three-verse language project; no additional parallel corpus or retriever."
+  - key: codex_project
+    evidence: "The full aligned source, reference labels, and target translation file with the three assigned target lines masked, plus the exact factory BranchingBM25 implementation and ordinary local shell/code tools."
+
+execution:
+  agent: codex-cli
+  codex_version_preregistered: 0.144.0-alpha.4
+  model: gpt-5.6-luna
+  reasoning_effort: none
+  model_verbosity: low
+  sessions: 16
+  projects: 8
+  translations_per_session: 3
+  workers: 4
+  timeout_seconds: 1200
+  one_session_per_language_arm: true
+  ephemeral_sessions: true
+  user_config_ignored: true
+  approvals: never
+  permission_profile: ":workspace"
+  network_and_web_search: disabled
+  external_apps_plugins_memories: disabled
+  multi_agent: disabled
+  shell_environment: core_only
+
+inference:
+  primary_estimand: "equal-language mean paired chrF++ difference, codex_project minus codex_static, over the same 24 outputs"
+  primary_method: "hierarchical paired bootstrap over eight languages and then three verses"
+  primary_threshold: "+2.0 chrF++ with a positive 95% lower bound"
+  key_secondary:
+    - "codex_static minus stored raw GPT-5.6 Luna at ten examples"
+    - "codex_project minus stored raw GPT-5.6 Luna at ten examples"
+    - "codex_project against stored Fable and Sonnet ten-example anchors"
+    - "BLEU, TER, failures, script compliance, wall time, model tokens, and tool calls"
+  interpretation: "Project versus static is the closest estimate of searchable-project/tool value. Static versus raw also changes the Codex system harness, batching, and temporal/provider conditions. Project versus raw is a system-level comparison, not a pure harness effect. Automatic metrics measure single-reference agreement, not bilingual acceptability."
+
+leakage_controls:
+  held_out_target_lines_masked: true
+  exact_reference_scan_before_session: true
+  source_and_target_hashes_recorded: true
+  project_input_hashes_recorded_before_and_after: true
+  fail_on_input_mutation: true
+  internet_disabled: true
+  filesystem_scope: project_workspace_only
+  trace_commands_audited_for_external_paths_and_network_tools: true
+
+stopping_rule:
+  smoke: "Run both arms for one frozen language. Continue only if six outputs parse, target references are absent from inputs, at least one local tool call occurs in codex_project, no network/external-path attempt appears, and no input file changes."
+  full: "Run all remaining language-arm sessions only after the smoke passes without changing prompts, model, permissions, schema, or project construction."
