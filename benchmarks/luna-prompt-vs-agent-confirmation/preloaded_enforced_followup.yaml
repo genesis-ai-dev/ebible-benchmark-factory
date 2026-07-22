@@ -1,0 +1,9 @@
+schema_version: 1
+name: luna-preloaded-enforced-agent-followup
+reason_for_revision: "The first preloaded full run had only 9/12 treatment compliance: three sessions answered immediately with zero tools because the long launch prompt ended on the third source query. Its integrity audit failed, so that run is retained as an intent-to-treat diagnostic rather than accepted as the requested agent treatment."
+registered_changes:
+  - "Append a final mandatory instruction after all three example blocks: do not translate yet; inspect the project, use corpus tools, go beyond the top ten, and write the evidence record before finalizing."
+  - "Missing or invalid exploration evidence is a structural treatment-integrity retry trigger, eligible for exactly one retry. The trigger is independent of translation text and metric score."
+held_constant:
+  - "The exact launch-prompt top-ten blocks, model, reasoning setting, 12-language and 3-verse panel, raw comparator outputs, full masked corpus, retrieval implementation, tools, exploration protocol, metric, and paired analysis"
+validity_rule: "All 12 selected sessions must contain valid exploration evidence, cover the three required retrieval lines, and pass the existing leak, mutation, and command-policy audit. Otherwise the enforced follow-up is invalid and no confirmatory quality conclusion is drawn."

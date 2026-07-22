@@ -39,7 +39,12 @@ SYSTEM_TEMPLATE = """You are an expert Bible translator working from English int
 Use the approved example pairs to match the target translation's vocabulary, grammar, orthography, script, and style. Preserve every proposition, participant and semantic role, negation, number, quantity, time relation, quotation, and discourse relation. Do not explain your answer. Return exactly one translation wrapped in <translation> and </translation>."""
 
 
-def initial_agent_prompt(language: str, tasks: list[dict]) -> str:
+def initial_agent_prompt(
+    language: str,
+    tasks: list[dict],
+    *,
+    enforce_exploration: bool = False,
+) -> str:
     """Put each raw comparator's exact top-ten block in the launch prompt."""
 
     sections = [
@@ -69,6 +74,17 @@ def initial_agent_prompt(language: str, tasks: list[dict]) -> str:
         sections.append(
             f"# Baseline evidence for {task['verse_reference']} "
             f"(line {task['line_number']})\n\n{raw_user}"
+        )
+    if enforce_exploration:
+        sections.append(
+            "# Mandatory next action\n\n"
+            "Do not translate from the baseline blocks alone and do not return "
+            "the final JSON yet. Your next action must be to inspect AGENTS.md, "
+            "TASK.md, and EXPLORATION_PROTOCOL.md and then use the local corpus "
+            "tools. For every verse, verify the supplied top ten and go beyond "
+            "them with passage context, semantic parallels, and target-language "
+            "concordances. Write `.runner/evidence.json` as required. Only after "
+            "that exploration may you finalize all three translations."
         )
     return "\n\n".join(sections)
 

@@ -34,12 +34,16 @@ from study import (
 )
 
 
-def should_retry(result: dict) -> bool:
+def should_retry(result: dict, *, require_exploration: bool = False) -> bool:
     failure = str(result.get("failure") or "")
     return bool(
         result.get("timed_out")
         or result.get("returncode")
         or failure.startswith("invalid final payload:")
+        or (
+            require_exploration
+            and not result.get("exploration_evidence", {}).get("valid")
+        )
     )
 
 
@@ -52,6 +56,7 @@ def run_language(
     plan: dict,
     tasks_by_language: dict[str, list[dict]],
     preload_baseline: bool,
+    require_exploration: bool,
 ) -> dict:
     attempts = []
     selected = None
@@ -71,6 +76,7 @@ def run_language(
                 initial_agent_prompt(
                     tasks_by_language[code][0]["language_name"],
                     tasks_by_language[code],
+                    enforce_exploration=require_exploration,
                 )
                 if preload_baseline
                 else None
@@ -83,11 +89,11 @@ def run_language(
             tasks_by_language[code],
         )
         attempts.append(result)
-        if not should_retry(result):
+        if not should_retry(result, require_exploration=require_exploration):
             selected = result
             break
     if selected is None:
-        selected = attempts[0]
+        selected = attempts[-1] if require_exploration else attempts[0]
     selected = dict(selected)
     selected["attempts_executed"] = len(attempts)
     selected["selected_attempt"] = int(selected["attempt"])
@@ -98,6 +104,9 @@ def run_language(
             "returncode": row.get("returncode"),
             "timed_out": row.get("timed_out"),
             "trace_sha256": row.get("trace_sha256"),
+            "exploration_evidence_valid": bool(
+                row.get("exploration_evidence", {}).get("valid")
+            ),
         }
         for row in attempts
     ]
@@ -112,10 +121,15 @@ def main() -> None:
     parser.add_argument("--results-root", type=Path)
     parser.add_argument("--work-root", type=Path)
     parser.add_argument("--preload-baseline", action="store_true")
+    parser.add_argument("--require-exploration-compliance", action="store_true")
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args()
     if not args.yes:
         raise SystemExit("Refusing agent sessions without explicit --yes")
+    if args.require_exploration_compliance and not args.preload_baseline:
+        raise SystemExit(
+            "--require-exploration-compliance requires --preload-baseline"
+        )
     plan = load_plan()
     tasks = cached_tasks_with_prompts()
     languages = [row["code"] for row in plan["language_panel"]]
@@ -138,11 +152,12 @@ def main() -> None:
 
     prefix = "smoke-" if args.smoke_language else ""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    treatment = (
-        "luna-preloaded-agent-confirmation"
-        if args.preload_baseline
-        else "luna-agent-confirmation"
-    )
+    if args.require_exploration_compliance:
+        treatment = "luna-preloaded-enforced-agent-confirmation"
+    elif args.preload_baseline:
+        treatment = "luna-preloaded-agent-confirmation"
+    else:
+        treatment = "luna-agent-confirmation"
     run_id = f"{prefix}{stamp}-{treatment}"
     results_root = (
         args.results_root.expanduser().resolve()
@@ -150,7 +165,13 @@ def main() -> None:
         else PROJECT_ROOT
         / "benchmark_results"
         / "luna-prompt-vs-agent-confirmation"
-        / ("preloaded-agent" if args.preload_baseline else "agent")
+        / (
+            "preloaded-enforced-agent"
+            if args.require_exploration_compliance
+            else "preloaded-agent"
+            if args.preload_baseline
+            else "agent"
+        )
     )
     run_dir = results_root / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
@@ -179,6 +200,11 @@ def main() -> None:
             if args.preload_baseline
             else None
         ),
+        "preloaded_enforced_followup_sha256": (
+            sha256_file(HERE / "preloaded_enforced_followup.yaml")
+            if args.require_exploration_compliance
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": version,
@@ -191,6 +217,14 @@ def main() -> None:
             "exact ordered top ten embedded in initial launch prompt"
             if args.preload_baseline
             else "retrieved by agent after launch"
+        ),
+        "exploration_compliance_required": args.require_exploration_compliance,
+        "exploration_compliance_retry": (
+            "Retry once when .runner/evidence.json is missing or invalid; this "
+            "is a treatment-integrity retry and never depends on translation "
+            "content or metric score."
+            if args.require_exploration_compliance
+            else None
         ),
         "work_root": str(work_root),
         "command_contract": {
@@ -217,6 +251,7 @@ def main() -> None:
                 plan=plan,
                 tasks_by_language=tasks,
                 preload_baseline=args.preload_baseline,
+                require_exploration=args.require_exploration_compliance,
             ): code
             for code in languages
         }

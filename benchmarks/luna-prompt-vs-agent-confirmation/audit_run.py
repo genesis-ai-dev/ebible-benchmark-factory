@@ -41,6 +41,9 @@ def main() -> None:
     plan = load_plan()
     raw_manifest = json.loads((raw_run / "manifest.json").read_text(encoding="utf-8"))
     agent_manifest = json.loads((agent_run / "manifest.json").read_text(encoding="utf-8"))
+    exploration_compliance_required = bool(
+        agent_manifest.get("exploration_compliance_required")
+    )
     smoke = raw_manifest.get("smoke_language") or agent_manifest.get("smoke_language")
     if raw_manifest.get("smoke_language") != agent_manifest.get("smoke_language"):
         raise ValueError("Raw and agent runs differ on smoke/full status")
@@ -99,6 +102,10 @@ def main() -> None:
                 first.get("timed_out")
                 or first.get("returncode")
                 or failure.startswith("invalid final payload:")
+                or (
+                    exploration_compliance_required
+                    and not first.get("exploration_evidence_valid", False)
+                )
             )
             if not permitted:
                 issues.append(f"{session}: retry did not meet frozen trigger")

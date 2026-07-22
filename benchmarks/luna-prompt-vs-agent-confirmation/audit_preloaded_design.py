@@ -17,7 +17,11 @@ def main() -> None:
     rows = []
     for language in plan["language_panel"]:
         code = language["code"]
-        prompt = initial_agent_prompt(language["name"], tasks[code])
+        prompt = initial_agent_prompt(
+            language["name"],
+            tasks[code],
+            enforce_exploration=True,
+        )
         for task in tasks[code]:
             raw_user = next(
                 message["content"]
@@ -30,6 +34,10 @@ def main() -> None:
                 )
             if task["reference_text"] in prompt:
                 raise ValueError(f"Held-out reference leaked: {task['task_id']}")
+        if not prompt.endswith(
+            "Only after that exploration may you finalize all three translations."
+        ):
+            raise ValueError(f"Mandatory exploration footer missing for {code}")
         rows.append(
             {
                 "language_code": code,
@@ -47,7 +55,11 @@ def main() -> None:
             row["raw_top_ten_blocks_embedded"] for row in rows
         ),
         "reference_leaks": 0,
+        "mandatory_exploration_footers": len(rows),
         "followup_sha256": sha256_file(HERE / "preloaded_followup.yaml"),
+        "enforced_followup_sha256": sha256_file(
+            HERE / "preloaded_enforced_followup.yaml"
+        ),
         "prompts": rows,
     }
     path = HERE / "preloaded_design_audit.json"

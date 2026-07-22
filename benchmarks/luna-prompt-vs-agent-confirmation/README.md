@@ -45,3 +45,15 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
 
 The frozen delta is documented in
 [`preloaded_followup.yaml`](preloaded_followup.yaml).
+
+The initial full follow-up exposed prompt-recency noncompliance in three of
+twelve sessions. The enforced revision appends the exploration requirement
+after all example blocks and permits one treatment-integrity retry:
+
+```bash
+python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
+  --preload-baseline --require-exploration-compliance --yes
+```
+
+Its prospective delta and validity rule are frozen in
+[`preloaded_enforced_followup.yaml`](preloaded_enforced_followup.yaml).
