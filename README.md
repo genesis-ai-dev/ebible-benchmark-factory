@@ -520,6 +520,19 @@ mutation, and policy audit. Its 36 raw calls cost $0.17072; the Codex-app agent
 sessions had no incremental model charge under the test setup. See the
 [`Terra staged result`](benchmarks/luna-prompt-vs-agent-confirmation/terra_staged_result.md).
 
+### Can conservative draft-aware post-editing unlock the agent gain?
+
+![Conservative Terra post-edit result](docs/terra-conservative-postedit.svg)
+
+Not by itself. The no-tools reviewer and full-corpus Terra agent both retained
+all 36 frozen drafts byte-for-byte, so all three systems scored 51.54 chrF++.
+The draft-aware prompt eliminated the regressions seen under independent
+regeneration, but its strong “presumptively correct” framing anchored both
+reviewers into making zero revisions. This points toward a separate adversarial
+critic that must construct a minimal challenger, followed by a conservative
+judge that may still keep the draft. See the
+[`conservative post-edit result`](benchmarks/terra-conservative-postedit/result.md).
+
 ## Run artifacts
 
 Every run receives an immutable directory:

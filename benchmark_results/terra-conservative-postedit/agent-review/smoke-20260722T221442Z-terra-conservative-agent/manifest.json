@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "run_id": "smoke-20260722T221442Z-terra-conservative-agent",
+  "created_at": "2026-07-22T22:14:42.750249+00:00",
+  "arm": "conservative_agent_terra",
+  "smoke_language": "aii",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "none",
+  "plan_sha256": "263cc38c3a91bcb0b525214a4d14f729a52a37201c3a7d831564a2184ab44aba",
+  "protocol_sha256": "217c8eeaab3c116008d06c2559b7edff9e6c7cb7e3306ce6b769b63a232154ca",
+  "baseline_trials": "/private/tmp/ebible-factory-agentic-harness/benchmark_results/luna-prompt-vs-agent-confirmation/terra-raw/20260722T210307Z-luna-prompt-vs-agent-confirmation-terra-raw-8975a5bd/trials.jsonl",
+  "baseline_trials_sha256": "cc5444252835229ba1490fbc74a5b066f953885862a31ddca2ddae652c2ba5d4",
+  "prompt_signature": "6bec78f8bc10f9573316b238e81cfbb41898c0f5c5a7c0a530185c94ee2ec514",
+  "codex_binary": "/Applications/ChatGPT.app/Contents/Resources/codex",
+  "codex_binary_sha256": "ea2164f4728fea4049e3bf1eb882dc15c34597ac75544b47976a529feab3c7b4",
+  "codex_version": "codex-cli 0.144.0-alpha.4",
+  "languages": [
+    "aii"
+  ],
+  "workers": 1,
+  "work_root": "/private/tmp/ebible-terra-conservative-postedit/smoke-20260722T221442Z-terra-conservative-agent",
+  "retry_policy": "Retry once only for structural failure, invalid evidence, or keep/revise-output inconsistency; never for translation score or content quality.",
+  "completed_at": "2026-07-22T22:16:25.634045+00:00",
+  "completed_sessions": 1,
+  "failed_sessions": 0,
+  "retried_sessions": 0
+}

@@ -22,3 +22,6 @@ python3 benchmarks/terra-conservative-postedit/run_agent.py \
 
 See [`plan.yaml`](plan.yaml) and [`POSTEDIT_PROTOCOL.md`](POSTEDIT_PROTOCOL.md)
 for the frozen design and conservative decision contract.
+
+The completed result is in [`result.md`](result.md): both review arms retained
+all 36 drafts byte-for-byte, producing exactly zero quality change.
