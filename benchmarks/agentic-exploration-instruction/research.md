@@ -25,3 +25,19 @@ already been observed. A positive result would require confirmation on fresh
 languages and verses, ideally with bilingual accept/revise judgments. A null
 result would reject this particular forced-exploration protocol, not all
 possible agentic translation workflows.
+
+## Outcome
+
+The behavioral manipulation worked: in the repaired eight-language diagnostic,
+the treatment averaged 6.6 completed tools versus 3.4 for standard and 52.8
+versus 26.1 seconds. It also produced a promising +6.90 chrF++ over standard
+`[-0.69, +15.81]` and +3.64 over raw full-corpus retrieval replay
+`[-0.11, +7.47]`. Six of eight language means favored treatment in both
+contrasts.
+
+The frozen primary rule did not pass because one session failed in each arm in
+different languages. Excluding both affected language pairs gives +10.03
+`[+1.31, +20.24]` over six languages; the exact one-time retry gives the
+eight-language values above. Both are labeled sensitivities rather than a new
+primary result. See [`result.md`](result.md) for the complete interpretation,
+manual inspection, and next-study recommendation.

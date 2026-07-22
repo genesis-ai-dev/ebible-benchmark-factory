@@ -42,10 +42,14 @@ def main() -> None:
     rows = load_rows(run / "sessions.jsonl")
     plan = study_plan()
     smoke = manifest.get("smoke_language")
-    codes = {smoke} if smoke else {
-        "aii", "lif", "gaq", "usa", "mpj", "kgk", "tzo", "wbi"
-    }
-    expected = {(arm, code) for code in codes for arm in ARMS}
+    diagnostic = manifest.get("diagnostic_sessions", [])
+    if diagnostic:
+        expected = {tuple(value.split(":", 1)) for value in diagnostic}
+    else:
+        codes = {smoke} if smoke else {
+            "aii", "lif", "gaq", "usa", "mpj", "kgk", "tzo", "wbi"
+        }
+        expected = {(arm, code) for code in codes for arm in ARMS}
     observed = {(row["arm"], row["language_code"]) for row in rows}
     issues = []
     if observed != expected or len(rows) != len(expected):
@@ -70,6 +74,7 @@ def main() -> None:
         "status": "passed" if not issues else "failed",
         "run_id": manifest["run_id"],
         "smoke": bool(smoke),
+        "diagnostic": bool(diagnostic),
         "sessions": len(rows),
         "translations": sum(len(row.get("translations", [])) for row in rows),
         "failed_sessions": sum(bool(row.get("failure")) for row in rows),
@@ -93,7 +98,13 @@ def main() -> None:
         "issues": issues,
         "stopping_rule": plan["stopping_rule"],
     }
-    name = "smoke_gate.json" if smoke else "integrity_audit.json"
+    name = (
+        "smoke_gate.json"
+        if smoke
+        else "diagnostic_audit.json"
+        if diagnostic
+        else "integrity_audit.json"
+    )
     (run / name).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
     if issues:

@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "run_id": "smoke-20260722T154938Z-codex-luna-exploration",
+  "created_at": "2026-07-22T15:49:38.841473+00:00",
+  "smoke_language": "aii",
+  "study_plan_sha256": "3c9545ddbf2b80786c3975f0654ca68899351846873afeb09416dc8f7e2c3155",
+  "base_plan_sha256": "7768ae1dccabc660b8780acce27b2e9995f32f63a118b4f0b290d9298d4b8281",
+  "protocol_sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3",
+  "codex_binary": "/Applications/ChatGPT.app/Contents/Resources/codex",
+  "codex_binary_sha256": "ea2164f4728fea4049e3bf1eb882dc15c34597ac75544b47976a529feab3c7b4",
+  "codex_version": "codex-cli 0.144.0-alpha.4",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "sessions": [
+    {
+      "arm": "deliberate_exploration",
+      "language_code": "aii"
+    },
+    {
+      "arm": "standard_project",
+      "language_code": "aii"
+    }
+  ],
+  "work_root": "/private/tmp/ebible-agentic-exploration-projects/smoke-20260722T154938Z-codex-luna-exploration",
+  "command_contract": {
+    "ephemeral": true,
+    "ignore_user_config": true,
+    "ignore_rules": true,
+    "permission_profile": ":workspace",
+    "network_and_web": "disabled",
+    "apps_plugins_memories_multi_agent": "disabled",
+    "shell_environment": "core only"
+  },
+  "completed_at": "2026-07-22T15:50:59.879662+00:00",
+  "completed_sessions": 2,
+  "failed_sessions": 0
+}

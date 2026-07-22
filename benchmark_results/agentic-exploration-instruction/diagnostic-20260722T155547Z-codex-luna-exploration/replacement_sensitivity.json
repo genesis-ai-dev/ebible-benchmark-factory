@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "analysis_type": "post-hoc one-time failure-replacement diagnostic",
+  "does_not_replace_primary": true,
+  "primary_run_id": "20260722T155120Z-codex-luna-exploration",
+  "diagnostic_run_id": "diagnostic-20260722T155547Z-codex-luna-exploration",
+  "replaced_session_ids": [
+    "deliberate_exploration|lif",
+    "standard_project|wbi"
+  ],
+  "cells": {
+    "standard_project": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 39.54672833810346,
+      "per_language_mean_chrf": {
+        "aii": 56.77038600826197,
+        "gaq": 26.165191438442765,
+        "kgk": 16.31796789570296,
+        "lif": 68.3169872391487,
+        "mpj": 33.9009907013296,
+        "tzo": 14.847123839298497,
+        "usa": 34.321349315340555,
+        "wbi": 65.73383026730268
+      },
+      "mean_prompt_tokens": 65343.75,
+      "mean_completion_tokens": 962.0,
+      "reported_cost_usd": null,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "deliberate_exploration": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 46.445530157083354,
+      "per_language_mean_chrf": {
+        "aii": 65.02930638405834,
+        "gaq": 36.14808685291467,
+        "kgk": 30.572951830161127,
+        "lif": 62.87258920853929,
+        "mpj": 29.8026776838211,
+        "tzo": 43.703739493929184,
+        "usa": 37.221429691650904,
+        "wbi": 66.21346011159225
+      },
+      "mean_prompt_tokens": 183379.0,
+      "mean_completion_tokens": 2124.125,
+      "reported_cost_usd": null,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "retrieval_replay": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 42.806039333953095,
+      "per_language_mean_chrf": {
+        "aii": 57.898569010667835,
+        "gaq": 38.24849726759397,
+        "kgk": 25.22382198864165,
+        "lif": 66.19558201226313,
+        "mpj": 25.851130889710664,
+        "tzo": 35.134489721478076,
+        "usa": 31.779319635206303,
+        "wbi": 62.1169041460631
+      },
+      "mean_prompt_tokens": 1505.9583333333333,
+      "mean_completion_tokens": 110.08333333333333,
+      "reported_cost_usd": 0.060428499999999996,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    }
+  },
+  "effects": {
+    "deliberate_minus_standard": {
+      "treatment": "deliberate_exploration",
+      "baseline": "standard_project",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 8.258920375796365,
+        "gaq": 9.982895414471907,
+        "kgk": 14.254983934458167,
+        "lif": -5.444398030609406,
+        "mpj": -4.098313017508501,
+        "tzo": 28.856615654630684,
+        "usa": 2.900080376310344,
+        "wbi": 0.4796298442895761
+      },
+      "mean_difference": 6.898801818979892,
+      "sd_across_language_means": 11.20017358808119,
+      "standard_error_across_languages": 3.959859347299337,
+      "ci_low": -0.6910666056483141,
+      "ci_high": 15.806861261606535,
+      "bootstrap_two_sided_p": 0.08249587520623969,
+      "probability_mean_leq_zero": 0.0412,
+      "probability_within_practical_band": 0.11015,
+      "observed_language_level_mde_80pct_power": 11.087606172438143
+    },
+    "deliberate_minus_replay": {
+      "treatment": "deliberate_exploration",
+      "baseline": "retrieval_replay",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 7.130737373390507,
+        "gaq": -2.100410414679297,
+        "kgk": 5.349129841519475,
+        "lif": -3.322992803723833,
+        "mpj": 3.95154679411043,
+        "tzo": 8.569249772451103,
+        "usa": 5.4421100564446006,
+        "wbi": 4.096555965529163
+      },
+      "mean_difference": 3.6394908231302687,
+      "sd_across_language_means": 4.215491149050575,
+      "standard_error_across_languages": 1.4904011887627662,
+      "ci_low": -0.10911008135366665,
+      "ci_high": 7.4746603706743215,
+      "bootstrap_two_sided_p": 0.056597170141492924,
+      "probability_mean_leq_zero": 0.02825,
+      "probability_within_practical_band": 0.1949,
+      "observed_language_level_mde_80pct_power": 4.173123328535745
+    },
+    "standard_minus_replay": {
+      "treatment": "standard_project",
+      "baseline": "retrieval_replay",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -1.1281830024058574,
+        "gaq": -12.083305829151206,
+        "kgk": -8.905854092938693,
+        "lif": 2.121405226885573,
+        "mpj": 8.049859811618932,
+        "tzo": -20.287365882179582,
+        "usa": 2.542029680134256,
+        "wbi": 3.6169261212395867
+      },
+      "mean_difference": -3.2593109958496234,
+      "sd_across_language_means": 9.57698383367337,
+      "standard_error_across_languages": 3.3859751060521894,
+      "ci_low": -10.257609961284459,
+      "ci_high": 2.877250523086668,
+      "bootstrap_two_sided_p": 0.34138293085345733,
+      "probability_mean_leq_zero": 0.82935,
+      "probability_within_practical_band": 0.3119,
+      "observed_language_level_mde_80pct_power": 9.48073029694613
+    }
+  },
+  "operations": {
+    "standard_project": {
+      "sessions": 8,
+      "failed_sessions": 0,
+      "mean_elapsed_seconds": 26.109689682375006,
+      "mean_completed_tool_calls": 3.375,
+      "mean_input_tokens": 65343.75,
+      "evidence_compliance": 0.0
+    },
+    "deliberate_exploration": {
+      "sessions": 8,
+      "failed_sessions": 0,
+      "mean_elapsed_seconds": 52.84884092725008,
+      "mean_completed_tool_calls": 6.625,
+      "mean_input_tokens": 183379.0,
+      "evidence_compliance": 0.875
+    }
+  }
+}

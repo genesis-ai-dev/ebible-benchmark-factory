@@ -1,0 +1,34 @@
+{
+  "status": "failed",
+  "run_id": "20260722T155120Z-codex-luna-exploration",
+  "smoke": false,
+  "diagnostic": false,
+  "sessions": 16,
+  "translations": 48,
+  "failed_sessions": 2,
+  "input_mutations": 0,
+  "command_policy_violations": 0,
+  "searches_by_arm": {
+    "standard_project": 16,
+    "deliberate_exploration": 21
+  },
+  "mean_completed_tool_calls_by_arm": {
+    "standard_project": 3.0,
+    "deliberate_exploration": 5.75
+  },
+  "valid_evidence_records": 6,
+  "issues": [
+    "deliberate_exploration|lif: invalid final payload: Unexpected line/reference pair: 0 ",
+    "deliberate_exploration|lif: fewer than three required BM25 searches",
+    "deliberate_exploration|lif: invalid exploration evidence",
+    "standard_project|kgk: fewer than three required BM25 searches",
+    "deliberate_exploration|mpj: invalid exploration evidence",
+    "standard_project|tzo: fewer than three required BM25 searches",
+    "standard_project|wbi: invalid final payload: Unexpected line/reference pair: 0 ",
+    "standard_project|wbi: fewer than three required BM25 searches"
+  ],
+  "stopping_rule": {
+    "smoke": "Run both arms on Assyrian. Continue only if all six translations parse, both arms use the required search, the treatment writes a valid evidence record, and no leakage, input mutation, network, or external-path violation occurs.",
+    "full": "After a passing smoke, run all 16 sessions with no instruction, model, tool, permission, or analysis changes. Failed sessions remain zero in intent-to-treat analysis."
+  }
+}

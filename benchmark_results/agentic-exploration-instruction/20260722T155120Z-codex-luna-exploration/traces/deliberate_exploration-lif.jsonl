@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"019f8a86-3cec-7501-b829-733564872f14"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"translations\": [{\"line_number\": 0, \"verse_reference\": \"\", \"translation\": \"Unable to inspect project files in this environment.\"}, {\"line_number\": 0, \"verse_reference\": \"\", \"translation\": \"Unable to inspect project files in this environment.\"}, {\"line_number\": 0, \"verse_reference\": \"\", \"translation\": \"Unable to inspect project files in this environment.\"}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":8544,"cached_input_tokens":0,"output_tokens":92,"reasoning_output_tokens":0}}

@@ -176,6 +176,10 @@ objects directly while reusing `ExperimentContext` selections.
   session-based pattern: one Codex agent translates a three-verse language
   project using either the frozen ten examples or a masked parallel corpus with
   local shell/code access and branching-BM25 search.
+- [`agentic-exploration-instruction`](benchmarks/agentic-exploration-instruction)
+  holds that project, model, corpus, and tools fixed while testing whether a
+  mandatory passage, parallel, concordance, and completeness protocol changes
+  agent behavior and translation quality.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -247,6 +251,15 @@ claims until executed on a frozen target language, model, and held-out set.
   `[-6.84, +6.49]`. Better retrieval, not the agent harness, is the supported
   intervention. The immutable primary, diagnostics, traces, and audits are under
   [`benchmark_results/agentic-translation-harness`](benchmark_results/agentic-translation-harness).
+- [`agentic-exploration-instruction`](benchmarks/agentic-exploration-instruction)
+  directly tests the stronger explore-before-translating instruction. The
+  repaired-panel diagnostic gained +6.90 chrF++ over the standard agent
+  `[-0.69, +15.81]` and +3.64 over raw Luna with the same full-corpus retrieval
+  `[-0.11, +7.47]`; both intervals narrowly cross zero. Tool use nearly doubled,
+  so this is the first promising evidence of an agentic gain beyond few-shot
+  retrieval, but it needs fresh-panel confirmation. All primary failures,
+  exact retries, traces, and audits are under
+  [`benchmark_results/agentic-exploration-instruction`](benchmark_results/agentic-exploration-instruction).
 - The Usarufa structured-aid research line tested bare lexical hints,
   masked-context complete-form concordance, source semantic scaffolds,
   second-pass review, coverage gating, cross-aligner HMM filtering, and a
@@ -436,6 +449,32 @@ payloads and was scored as zero. Both exact one-time reruns succeeded. The full
 distinction, security boundary, retrieval confound, and properly matched next
 experiment are in
 the [`agentic translation result`](benchmarks/agentic-translation-harness/result.md).
+
+### Does forcing the agent to explore first help?
+
+![Explore-before-translating benchmark](docs/agentic-exploration-instruction.svg)
+
+Yes behaviorally, and possibly in translation quality. The standard Codex/Luna
+sessions averaged 3.4 completed tool calls; a mandatory protocol covering
+passage context, biblical parallels, target-language concordances, cross-task
+comparison, and a semantic completeness check raised that to 6.6. It also
+doubled elapsed time and raised reported input tokens by about 2.8×.
+
+The preregistered intent-to-treat comparison was disrupted by one
+infrastructure failure in each arm. An exact one-time failure diagnostic scored
+deliberate exploration at 46.45 chrF++, raw Luna with full-corpus top-ten
+retrieval at 42.81, and the standard project instruction at 39.55. Deliberate
+minus standard was +6.90 `[-0.69, +15.81]`; deliberate minus raw replay was
++3.64 `[-0.11, +7.47]`. Both lower bounds narrowly cross zero, while a
+six-language successful-session sensitivity was +10.03 `[+1.31, +20.24]`.
+
+This is promising evidence that agent-directed exploration can add something
+beyond few-shot retrieval, not confirmation. The verses were reused from the
+prior study, the clean panel is post-hoc, and manual inspection found at least
+one case where chrF++ rewards matching an expanded reference rather than
+directly translating the requested source. The design, traces, qualitative
+inspection, and fresh-panel recommendation are in the
+[`exploration-instruction result`](benchmarks/agentic-exploration-instruction/result.md).
 
 ## Run artifacts
 

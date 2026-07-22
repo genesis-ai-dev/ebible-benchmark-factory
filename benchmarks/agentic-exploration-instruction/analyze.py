@@ -114,6 +114,7 @@ def operational(sessions: list[dict], arm: str) -> dict:
 
 def render_report(result: dict) -> str:
     primary = result["effects"]["deliberate_minus_standard"]
+    successful = result["successful_session_sensitivity"]
     lines = [
         "# Explore-before-translating instruction result",
         "",
@@ -142,6 +143,12 @@ def render_report(result: dict) -> str:
             f"`[{primary['ci_low']:+.2f}, {primary['ci_high']:+.2f}]`.",
             "",
             "The frozen rule requires at least +2 chrF++ and a positive lower bound.",
+            "",
+            f"Successful-session sensitivity (six languages): "
+            f"{successful['mean_difference']:+.2f} "
+            f"`[{successful['ci_low']:+.2f}, {successful['ci_high']:+.2f}]`. "
+            "This excludes the two languages whose opposite arms suffered "
+            "session-level infrastructure failures and is not the primary result.",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -188,6 +195,19 @@ def main() -> None:
         )
         for key, (treatment, baseline) in contrasts.items()
     }
+    successful = BASE.PANEL.successful_pair_rows(
+        rows,
+        "deliberate_exploration",
+        "standard_project",
+    )
+    successful_session_sensitivity = BASE.PANEL.hierarchical_effect(
+        successful,
+        "deliberate_exploration",
+        "standard_project",
+        samples=args.bootstrap_samples,
+        seed=stable_seed(20260722, "exploration", "successful-session"),
+        practical_margin=2.0,
+    )
     primary = effects["deliberate_minus_standard"]
     result = {
         "status": "complete",
@@ -195,6 +215,7 @@ def main() -> None:
         "question": plan["question"],
         "cells": cells,
         "effects": effects,
+        "successful_session_sensitivity": successful_session_sensitivity,
         "primary_rule_passed": primary["mean_difference"] >= 2.0
         and primary["ci_low"] > 0,
         "operations": {arm: operational(sessions, arm) for arm in ARMS},

@@ -1,0 +1,103 @@
+{
+  "arm": "deliberate_exploration",
+  "language": {
+    "code": "lif",
+    "name": "Limbu",
+    "script": "Devanagari"
+  },
+  "tasks": [
+    {
+      "task_id": "lif|line-24682",
+      "line_number": 24682,
+      "target_index": 24681,
+      "verse_reference": "MRK 10:25",
+      "source_text": "It is easier for a camel to go through the eye of a needle than for a rich person to enter the kingdom of God.”",
+      "reference_sha256": "939904ee6f30e90ea25286a5ec70a60dad4378b587f27a2a0616e41737422fe8",
+      "raw_prompt_sha256": "1cdb509ca225737e2dce9b2990868e67553fa2dc1762514990baad36f0964377"
+    },
+    {
+      "task_id": "lif|line-26242",
+      "line_number": 26242,
+      "target_index": 26241,
+      "verse_reference": "JHN 4:17",
+      "source_text": "The woman answered and said to him, “I do not have a husband.” Jesus replied, “You are right in saying, 'I have no husband,'",
+      "reference_sha256": "2dc4e61145485c4b6378aa880977687beceddd1eb78b21b15d37fcd0fc1faa3f",
+      "raw_prompt_sha256": "890986f1c516a868fd0feacf9e5c96c3ad59efad5f89a52e4a594c9406e91e2f"
+    },
+    {
+      "task_id": "lif|line-26800",
+      "line_number": 26800,
+      "target_index": 26799,
+      "verse_reference": "JHN 16:5",
+      "source_text": "But now I go to him who sent me, yet none of you asks me, 'Where are you going?'",
+      "reference_sha256": "3949879961af22f5d06f6b0a9b940e4fa2e70c1c580d4e8b0a058499c1b35574",
+      "raw_prompt_sha256": "0430d4f7acae192051579b0e64cda9a8f36d057c9f559b546f8040a3b9e547ac"
+    }
+  ],
+  "corpus_provenance": {
+    "source_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+    "target_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/lif-lifNT2.txt",
+    "target_sha256": "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+    "vref_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+    "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+    "line_count": 41899,
+    "visible_target_lines": 7954,
+    "additional_duplicate_lines_masked": [
+      23855
+    ]
+  },
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "EXPLORATION_PROTOCOL.md": {
+      "bytes": 1775,
+      "sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3"
+    },
+    "TASK.md": {
+      "bytes": 753,
+      "sha256": "8a4df08236029ccbc3fa142c51dbf8e36cf1b45c249622b7b6228bf8fb1f84f1"
+    },
+    "corpus/source.txt": {
+      "bytes": 4080686,
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "corpus/target.masked.txt": {
+      "bytes": 4206387,
+      "sha256": "25832210cf47cc04baefdaab6fdb6519db8bf94e9aad236b5300bc6e26fef4ad"
+    },
+    "corpus/vref.txt": {
+      "bytes": 389928,
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845"
+    },
+    "lib/ebiblebench/__init__.py": {
+      "bytes": 62,
+      "sha256": "9a4f13eb6e77b0a3dcfe4b12c114250094aee0d5bb7f8eae5031859e9255e872"
+    },
+    "lib/ebiblebench/corpus.py": {
+      "bytes": 4216,
+      "sha256": "5c27cf5c6d03acea2b7264b770268d533a38e16ccfcc9dc7ecd25b025ac0d29e"
+    },
+    "lib/ebiblebench/retrieval.py": {
+      "bytes": 8707,
+      "sha256": "9ddd094cb3822b1b1c08b8f51d308b096070821fe68fe5657e98b4b43de728c1"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "tasks.json": {
+      "bytes": 783,
+      "sha256": "317051f50187f3afcf43fa0948a4a0a04e8076b3b47e97687f6e57027719be1c"
+    },
+    "tools/search_examples.py": {
+      "bytes": 1565,
+      "sha256": "57d902363a92dd11cc2c9b2f42a432b4b0acd7bdca3780b95dcb949fa9fbc83e"
+    }
+  },
+  "base_project_arm": "codex_project",
+  "instruction_protocol_sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3"
+}

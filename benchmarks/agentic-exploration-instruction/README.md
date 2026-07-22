@@ -16,6 +16,14 @@ python3 benchmarks/agentic-exploration-instruction/audit_run.py <smoke-run>
 python3 benchmarks/agentic-exploration-instruction/run_codex.py --yes
 python3 benchmarks/agentic-exploration-instruction/audit_run.py <full-run>
 python3 benchmarks/agentic-exploration-instruction/analyze.py <full-run>
+
+# Optional labeled diagnostic: retry exactly the primary session failures once.
+python3 benchmarks/agentic-exploration-instruction/run_codex.py \
+  --session deliberate_exploration:lif \
+  --session standard_project:wbi --yes
+python3 benchmarks/agentic-exploration-instruction/analyze_diagnostic.py \
+  <full-run> <diagnostic-run>
 ```
 
-See [`research.md`](research.md) for the frozen claim boundary.
+See [`research.md`](research.md) for the frozen claim boundary and
+[`result.md`](result.md) for the completed result.

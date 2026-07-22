@@ -1,0 +1,97 @@
+{
+  "arm": "standard_project",
+  "language": {
+    "code": "gaq",
+    "name": "Gata'",
+    "script": "Odia"
+  },
+  "tasks": [
+    {
+      "task_id": "gaq|line-23232",
+      "line_number": 23232,
+      "target_index": 23231,
+      "verse_reference": "MAT 1:19",
+      "source_text": "Her husband, Joseph, was a righteous man, and he did not want to disgrace her publicly. So he decided to secretly end his engagement with her.",
+      "reference_sha256": "c77062a6d8d99e20584e39171b9b60b2dd4c8908bbf9c52b85195482e0b55c06",
+      "raw_prompt_sha256": "cc884ab547e0bf661b9be3025f2c2789fb094c1556cb0a0d35d38d14ecaa9712"
+    },
+    {
+      "task_id": "gaq|line-27203",
+      "line_number": 27203,
+      "target_index": 27202,
+      "verse_reference": "ACT 7:18",
+      "source_text": "until there arose another king over Egypt, a king who did not know about Joseph.",
+      "reference_sha256": "9e3eef15828baa93b64be85cc45d365435b7c2d6c80d165ac73d7896514a59bc",
+      "raw_prompt_sha256": "5bf12482e2bab939ff3d80e3bdbd856ee25f915027c82b2e2be9c4dc66fa9f9e"
+    },
+    {
+      "task_id": "gaq|line-30715",
+      "line_number": 30715,
+      "target_index": 30714,
+      "verse_reference": "2JN 1:3",
+      "source_text": "Grace, mercy, and peace will be with us from God the Father and from Jesus Christ, the Son of the Father, in truth and love.",
+      "reference_sha256": "33bb38a6a9a18df9c9d22df11ae186a1b45dd9cb6fc25378fe68852a869b965a",
+      "raw_prompt_sha256": "1501302287b22b1d15a61ea75658f7c4342aedd21521a1898d23942fb5c98b89"
+    }
+  ],
+  "corpus_provenance": {
+    "source_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+    "target_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gaq-gaq.txt",
+    "target_sha256": "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+    "vref_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+    "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+    "line_count": 41899,
+    "visible_target_lines": 7954,
+    "additional_duplicate_lines_masked": []
+  },
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "TASK.md": {
+      "bytes": 610,
+      "sha256": "c6aec85c182991dce3c7b2fa599a53320929c3b208924764ac18ac2df7f71aea"
+    },
+    "corpus/source.txt": {
+      "bytes": 4080686,
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "corpus/target.masked.txt": {
+      "bytes": 3270749,
+      "sha256": "a1f110885480ce763624366c869cbb8a4c99cce114e147d25294929265d1e0da"
+    },
+    "corpus/vref.txt": {
+      "bytes": 389928,
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845"
+    },
+    "lib/ebiblebench/__init__.py": {
+      "bytes": 62,
+      "sha256": "9a4f13eb6e77b0a3dcfe4b12c114250094aee0d5bb7f8eae5031859e9255e872"
+    },
+    "lib/ebiblebench/corpus.py": {
+      "bytes": 4216,
+      "sha256": "5c27cf5c6d03acea2b7264b770268d533a38e16ccfcc9dc7ecd25b025ac0d29e"
+    },
+    "lib/ebiblebench/retrieval.py": {
+      "bytes": 8707,
+      "sha256": "9ddd094cb3822b1b1c08b8f51d308b096070821fe68fe5657e98b4b43de728c1"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "tasks.json": {
+      "bytes": 804,
+      "sha256": "48bdd118596206f2f160768048b70fca85d73db28a3fd909efd61b8a1051b081"
+    },
+    "tools/search_examples.py": {
+      "bytes": 1565,
+      "sha256": "57d902363a92dd11cc2c9b2f42a432b4b0acd7bdca3780b95dcb949fa9fbc83e"
+    }
+  },
+  "base_project_arm": "codex_project",
+  "instruction_protocol_sha256": null
+}
