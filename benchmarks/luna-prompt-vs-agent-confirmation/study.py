@@ -37,6 +37,19 @@ AGENT_ARM = "agent_luna"
 PROTOCOL = EXPLORATION / "templates" / "EXPLORATION_PROTOCOL.md"
 SYSTEM_TEMPLATE = """You are an expert Bible translator working from English into {language}.
 Use the approved example pairs to match the target translation's vocabulary, grammar, orthography, script, and style. Preserve every proposition, participant and semantic role, negation, number, quantity, time relation, quotation, and discourse relation. Do not explain your answer. Return exactly one translation wrapped in <translation> and </translation>."""
+RAW_QUERY_SEPARATOR = "\n\nTranslate this next source verse:\n"
+
+
+def raw_comparator_example_block(task: dict) -> str:
+    raw_user = next(
+        message["content"]
+        for message in task["static_messages"]
+        if message["role"] == "user"
+    )
+    examples, source = raw_user.rsplit(RAW_QUERY_SEPARATOR, 1)
+    if source.strip() != task["source_text"].strip():
+        raise ValueError(f"Raw comparator query changed for {task['task_id']}")
+    return examples
 
 
 def initial_agent_prompt(
@@ -66,25 +79,29 @@ def initial_agent_prompt(
         ),
     ]
     for task in tasks:
-        raw_user = next(
-            message["content"]
-            for message in task["static_messages"]
-            if message["role"] == "user"
-        )
+        examples = raw_comparator_example_block(task)
         sections.append(
             f"# Baseline evidence for {task['verse_reference']} "
-            f"(line {task['line_number']})\n\n{raw_user}"
+            f"(line {task['line_number']})\n\n"
+            f"Source verse, held for translation after exploration:\n"
+            f"{task['source_text']}\n\n{examples}"
         )
     if enforce_exploration:
+        commands = "\n".join(
+            f"python3 tools/search_examples.py --line-number "
+            f"{task['line_number']} --top-k 10"
+            for task in tasks
+        )
         sections.append(
-            "# Mandatory next action\n\n"
-            "Do not translate from the baseline blocks alone and do not return "
-            "the final JSON yet. Your next action must be to inspect AGENTS.md, "
-            "TASK.md, and EXPLORATION_PROTOCOL.md and then use the local corpus "
-            "tools. For every verse, verify the supplied top ten and go beyond "
+            "# Phase one is mandatory: use the project before translating\n\n"
+            "Do not return translation JSON yet. Begin by reading AGENTS.md, "
+            "TASK.md, and EXPLORATION_PROTOCOL.md, then run all three commands:\n\n"
+            f"```bash\n{commands}\n```\n\n"
+            "Those commands only verify the supplied baseline. Continue beyond "
             "them with passage context, semantic parallels, and target-language "
-            "concordances. Write `.runner/evidence.json` as required. Only after "
-            "that exploration may you finalize all three translations."
+            "concordances for every verse. Write `.runner/evidence.json` as "
+            "required. Only after completing that tool-based exploration may "
+            "you finalize all three translations."
         )
     return "\n\n".join(sections)
 

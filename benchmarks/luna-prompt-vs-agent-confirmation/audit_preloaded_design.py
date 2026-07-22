@@ -8,7 +8,13 @@ import json
 
 from ebiblebench.agent_harness import sha256_file
 
-from study import HERE, cached_tasks_with_prompts, initial_agent_prompt, load_plan
+from study import (
+    HERE,
+    cached_tasks_with_prompts,
+    initial_agent_prompt,
+    load_plan,
+    raw_comparator_example_block,
+)
 
 
 def main() -> None:
@@ -23,19 +29,17 @@ def main() -> None:
             enforce_exploration=True,
         )
         for task in tasks[code]:
-            raw_user = next(
-                message["content"]
-                for message in task["static_messages"]
-                if message["role"] == "user"
-            )
-            if prompt.count(raw_user) != 1:
+            example_block = raw_comparator_example_block(task)
+            if prompt.count(example_block) != 1:
                 raise ValueError(
-                    f"Raw comparator block not embedded exactly once: {task['task_id']}"
+                    f"Raw example block not embedded exactly once: {task['task_id']}"
                 )
+            if "Example 10:" not in example_block:
+                raise ValueError(f"Incomplete raw top ten: {task['task_id']}")
             if task["reference_text"] in prompt:
                 raise ValueError(f"Held-out reference leaked: {task['task_id']}")
         if not prompt.endswith(
-            "Only after that exploration may you finalize all three translations."
+            "you finalize all three translations."
         ):
             raise ValueError(f"Mandatory exploration footer missing for {code}")
         rows.append(
@@ -59,6 +63,9 @@ def main() -> None:
         "followup_sha256": sha256_file(HERE / "preloaded_followup.yaml"),
         "enforced_followup_sha256": sha256_file(
             HERE / "preloaded_enforced_followup.yaml"
+        ),
+        "phase_separated_followup_sha256": sha256_file(
+            HERE / "preloaded_phase_separated_followup.yaml"
         ),
         "prompts": rows,
     }

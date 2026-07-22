@@ -205,6 +205,11 @@ def main() -> None:
             if args.require_exploration_compliance
             else None
         ),
+        "preloaded_phase_separated_followup_sha256": (
+            sha256_file(HERE / "preloaded_phase_separated_followup.yaml")
+            if args.require_exploration_compliance
+            else None
+        ),
         "codex_binary": str(codex),
         "codex_binary_sha256": sha256_file(codex),
         "codex_version": version,

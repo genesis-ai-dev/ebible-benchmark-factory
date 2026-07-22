@@ -57,3 +57,8 @@ python3 benchmarks/luna-prompt-vs-agent-confirmation/run_agent.py \
 
 Its prospective delta and validity rule are frozen in
 [`preloaded_enforced_followup.yaml`](preloaded_enforced_followup.yaml).
+
+After that revision still failed the smoke by answering directly, the final
+prompt construction separates the exact example pairs from the deferred source
+queries and makes the three corpus commands the mandatory first phase. See
+[`preloaded_phase_separated_followup.yaml`](preloaded_phase_separated_followup.yaml).

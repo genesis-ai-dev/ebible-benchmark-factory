@@ -1,0 +1,8 @@
+schema_version: 1
+name: luna-preloaded-phase-separated-agent-followup
+reason_for_revision: "The enforced-footer Assyrian smoke still answered immediately with zero tools on both allowed attempts. The likely prompt-level cause was that each embedded raw comparator block ended with an imperative to translate its source, making the long launch prompt resemble three concatenated one-shot requests. The smoke failed, so no full calls were made."
+registered_change: "Preserve all exact ordered source/translation example pairs in the launch prompt but separate them from the translation request. Label each source as held until after exploration, omit the raw block's repeated 'Translate this next source verse' line, and end the launch prompt with the three literal required search commands as phase one."
+held_constant:
+  - "Every one of the 30 ordered example pairs visible at launch"
+  - "The three source verses, model, reasoning setting, frozen language panel and references, raw outputs, corpus, tools, exploration protocol, compliance retry, metric, and analysis"
+validity_rule: "The smoke and full run retain the enforced follow-up's complete treatment-integrity requirement."
