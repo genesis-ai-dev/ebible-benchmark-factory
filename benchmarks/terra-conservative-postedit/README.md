@@ -54,3 +54,7 @@ The final raw run still had one exact-copy noncompliance. The frozen
 [`forced_analysis_policy.yaml`](forced_analysis_policy.yaml) therefore keeps
 that failure visible but scores the assignment effect using the unchanged
 provider output rather than the harness's empty failure sentinel.
+
+The completed extension is in [`forced_result.md`](forced_result.md): forced
+raw review was -0.50 chrF++ and the forced corpus agent was -0.49 versus the
+original drafts, with no detectable agent advantage.

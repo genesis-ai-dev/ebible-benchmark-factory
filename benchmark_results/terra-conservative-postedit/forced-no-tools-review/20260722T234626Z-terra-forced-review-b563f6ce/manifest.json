@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "plan": {
+    "schema_version": 1,
+    "name": "terra-conservative-postedit",
+    "question": "Can conservative draft-aware post-editing improve frozen GPT-5.6 Terra translations, and does corpus research add value beyond a no-tools second pass?",
+    "status": "prospective exploratory same-panel extension",
+    "baseline": {
+      "run": "../../benchmark_results/luna-prompt-vs-agent-confirmation/terra-raw/20260722T210307Z-luna-prompt-vs-agent-confirmation-terra-raw-8975a5bd",
+      "trials_sha256": "cc5444252835229ba1490fbc74a5b066f953885862a31ddca2ddae652c2ba5d4",
+      "calls": 36,
+      "languages": 12,
+      "verses_per_language": 3
+    },
+    "arms": [
+      {
+        "key": "prompted_terra",
+        "description": "The immutable existing one-pass top-ten draft."
+      },
+      {
+        "key": "conservative_review_terra",
+        "description": "One raw Terra post-edit call per verse with the source, exact top ten, and exact baseline draft; no tools."
+      },
+      {
+        "key": "conservative_agent_terra",
+        "description": "One Codex/Terra project per language with all three drafts, exact top tens, full masked corpus, and a gated conservative defect-evidence workflow."
+      }
+    ],
+    "models": {
+      "raw_review": "openai/gpt-5.6-terra",
+      "agent_review": "gpt-5.6-terra",
+      "reasoning_effort": "none"
+    },
+    "frozen_prompt_policy": [
+      "Treat each baseline draft as presumptively correct.",
+      "Change text only to repair a concrete semantic, grammatical, orthographic, or corpus-consistency defect.",
+      "Do not replace attested wording merely for stylistic variety.",
+      "Return the draft byte-for-byte when no supported defect is found."
+    ],
+    "agent_gate": "Before translation, write .runner/postedit_evidence.json with a keep/revise decision, source-grounded defect list, and supporting corpus lines for every task. A keep decision must produce the unchanged draft; a revise decision must cite at least one defect and corpus line.",
+    "primary_estimands": [
+      "Equal-language mean paired chrF++ difference, conservative_agent_terra minus prompted_terra.",
+      "Research-specific difference, conservative_agent_terra minus conservative_review_terra."
+    ],
+    "secondary_estimands": [
+      "No-tools review minus prompted baseline.",
+      "Language wins, sparse-tier effects, draft retention, changed-output effects, failures, latency, tool use, and tokens/cost."
+    ],
+    "inference": "Paired hierarchical bootstrap over 12 languages and three shared verses per language; 30,000 samples.",
+    "interpretation": "This panel and its prior outcomes motivated the prompt, so results are exploratory and not an independent confirmation. chrF++ measures single-reference agreement, not bilingual acceptance.",
+    "stopping_rule": "Run both new arms on Assyrian only. Continue if all six outputs parse, the agent searches all three required lines, evidence and keep/revise behavior validate, and there is no reference leak, input mutation, or command-policy violation. Then run all 36 no-tools calls and 12 agent sessions unchanged.",
+    "primary_metric": "chrf",
+    "execution": {
+      "model": "openai/gpt-5.6-terra",
+      "reasoning_effort": "none"
+    }
+  },
+  "arm": "forced_review_terra",
+  "smoke_language": null,
+  "model": "openai/gpt-5.6-terra",
+  "reasoning_effort": "none",
+  "plan_sha256": "263cc38c3a91bcb0b525214a4d14f729a52a37201c3a7d831564a2184ab44aba",
+  "baseline_trials": "/private/tmp/ebible-factory-agentic-harness/benchmark_results/luna-prompt-vs-agent-confirmation/terra-raw/20260722T210307Z-luna-prompt-vs-agent-confirmation-terra-raw-8975a5bd/trials.jsonl",
+  "baseline_trials_sha256": "cc5444252835229ba1490fbc74a5b066f953885862a31ddca2ddae652c2ba5d4",
+  "prompt_signature": "84b097f087fd80f1a4e96aae90d6e2451fc3458c5257783fe9604192ee05d3e5",
+  "forced_revision_extension_sha256": "4e3982eb449840c5a984f1b109d6d36e90e584090954f6e612b2a7c3f172f692",
+  "forced_revision_enforcement_sha256": "24430150c34bff0a38f443e31538dc2abb319e0ee427857bea992d2ba3132103",
+  "mandatory_revision_retry_policy": "One score-blind corrective continuation only when the first parsed output is byte-identical to the frozen draft; never retry based on quality.",
+  "trial_count": 36,
+  "workers": 12,
+  "run_id": "20260722T234626Z-terra-forced-review-b563f6ce",
+  "created_at": "2026-07-22T23:46:26.105993+00:00",
+  "completed_at": "2026-07-22T23:46:35.373149+00:00"
+}

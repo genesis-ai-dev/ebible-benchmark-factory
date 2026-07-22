@@ -1,0 +1,178 @@
+You are improving three existing Tzotzil Bible translations.
+
+Every supplied draft is guaranteed not to be perfect. You must improve every draft, and each final string must differ from its baseline. Preserve correct material and find the smallest concrete semantic, grammatical, orthographic, or corpus-consistency repair supported by the English and target corpus. Do not use arbitrary stylistic novelty merely to differ.
+
+This first turn is research only. Read AGENTS.md, TASK.md, EXPLORATION_PROTOCOL.md, and FORCED_POSTEDIT_PROTOCOL.md. Run all three baseline searches, then investigate the weakest span in each draft using passage context and target concordances:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+For every task, write `decision: "revise"`, a specific defect, and supporting corpus lines to `.runner/postedit_evidence.json`. Do not return translations in this turn. Reply only that the mandatory-revision research phase is complete.
+
+## ACT 5:29 (line 27157)
+
+Source:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Imperfect baseline draft (must be improved):
+―Más persa ta jchꞌunticotic cꞌusi yaloj ti Rioxe, maꞌuc cꞌusi chal ti crixchanoetique ―xiic la li Pedroe xchiꞌuc li apoxtoletique.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: ―Alic cꞌusi jtosucal ti persa ta jchꞌunticotique. ¿Mi jaꞌ ta jchꞌunticotic li cꞌusi chavalique, o mi jaꞌ ta jchꞌunticotic cꞌusi yaloj ti Rioxe?
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: Ta sloꞌlo xchiꞌilic. Mu snopic lec ti cꞌusi ta spasique. Jtoybailetic tajmec. Jaꞌ noꞌox ta yoꞌonic spasel li cꞌusitic chal yoꞌonique; maꞌuc tspasic cꞌusi lec chil ti Rioxe.
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: Yechꞌo un acꞌu jchꞌunbetic li cꞌusi chalique. Maꞌuc noꞌox yoꞌ mu xiyacꞌbotic o casticoe; jaꞌ yoꞌ mu cꞌusi xal o coꞌontique.
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: Muc jcꞌanticotic ichꞌel ta mucꞌ yuꞌun crixchanoetic, mi jaꞌuc voꞌoxuc, mi jaꞌuc yan crixchano. Muc bu icacꞌticotic avocolic ti chavacꞌboticotic ti cꞌusi chtun cuꞌunticotique. Ti ijcꞌanticoticuque, xuꞌ, yuꞌun jaꞌ yajꞌapoxtoloticotic ti Cristoe. Pero mu jcꞌanticotic yech.
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: ―Li voꞌoticotique jcomtsanojticotic xa li cꞌusuc cuꞌunticotique. Jnapꞌletaojoticotic xa. ¿Cꞌusi chquichꞌticotic li voꞌoticotique cheꞌe? ―xi li Pedroe.
+
+Example 6:
+Source: For am I now seeking the approval of men or God? Am I seeking to please men? If I am still trying to please men, I am not a servant of Christ.
+Translation: Ti jaꞌuc ta jcꞌan ti lec chiyil li crixchanoetique, maꞌuc yech lacalbeic ti yechuque. Ti jaꞌuc ta jcꞌane cheꞌe, yuꞌun mu jchꞌun cꞌusi chiyalbe ti Jesucristoe. Lavie jaꞌ ta jcꞌan ti lec chiyil ti Rioxe, yechꞌo ti jaꞌ yech lacalbeique.
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: Li yan apoxtoletique jaꞌ tscꞌanic ti chamacꞌlinique. Li voꞌone más to xuꞌ xamacꞌlinicon yaꞌel ti yechuque. Pero mu jcꞌan ti chamacꞌlinicone. Ti mu jcꞌane, oy bu vocol ta jta jveꞌel pero ta jtsꞌic, naca me voꞌonicon ta jmul ti mu xavichꞌic ta mucꞌ ti Cristoe.
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: ―Li voꞌoxuque ¿cꞌusi cabtel ti avalojique? ―xꞌutatic la. ―Voꞌot Cristoot ti yaloj Riox chapasoticotic ta mantale ―xi la li Pedroe.
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: Voꞌoticotic rexticooticotic ti acꞌbil yabtel yuꞌun Riox ti Jesuse. Jaꞌ rextico ti Chꞌul Espíritu uque. Yuꞌun iꞌacꞌbat xa xchiꞌinic yuꞌun ti Rioxe ti muchꞌutic yichꞌojic xa ta mucꞌ ti Cajvaltic Jesuse ―xiic la.
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: ―¿Cꞌusi tscꞌan Riox ti ta jpasticotique? ―xutic ti Jesuse.
+
+Translate this next source verse:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+## ACT 2:5 (line 27023)
+
+Source:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Imperfect baseline draft (must be improved):
+Te oy jchiꞌilticotic ta Jerusalén, jun jujun crixchanoetic ti ta xichꞌic ta muqꞌue ti Rioxe, talemic ta jujun balamilal ta yolon vinajel.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: ’Scotol jchiꞌiltactic snaꞌojic cꞌu xꞌelan lichꞌi, cꞌu xꞌelan lichanubtasat ta Jerusalene.
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: Ti jchiꞌilticotic tey tspatbeic yoꞌon ti Maríae, cꞌalal iyilic ti ilocꞌ ta anile, tijilic tal uc. ―Yuꞌun nan chba ocꞌuc ta smuquenal ti scremale ―xiic la.
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: ¿Muchꞌu ta smantal ti iyacꞌ ichꞌvoꞌ ti Juane? ¿Mi Riox, o mi crixchano? ―xꞌutatic la yuꞌun ti Jesuse.
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: Ta sta yora ti ta jquejletatic jcotoltic ti Jesuse, acꞌu mi cuxulotic toꞌox, acꞌu mi chamemotic xaꞌox, cꞌalal ta anjeletic, cꞌalal ta pucujetic.
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: Buuc noꞌox balamilal lec ta xꞌileic yuꞌun Riox ti muchꞌutic ta xichꞌ ta muqꞌue, ti ta spasic cꞌusi lec chile.
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: Li june coꞌol xchiꞌuc león. Li june coꞌol xchiꞌuc becerro. Li june coꞌol xchiꞌuc sat crixchano li sate. Li june coꞌol xchiꞌuc xic, chvil xa yilel.
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: Ti muchꞌutic ta xtunic yuꞌun ti Cajvaltic Jesucristoe ta onox staic ilbajinel.
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: Yuꞌun ista xa yora ti ta jchꞌaybe syuꞌel ti pucuje ti jaꞌ chꞌunbil smantal liꞌ ta sba balamile.
+
+Example 9:
+Source: For there are eunuchs who were that way from their mother's womb, and there are eunuchs who were made eunuchs by men, and there are eunuchs who made themselves eunuchs for the sake of the kingdom of heaven. He who is able to receive this teaching, let him receive it.”
+Translation: Oy viniquetic ti stalel mu saꞌ yajnilique. Oy viniquetic ti pasbilic ta capone. Oy viniquetic ti mu saꞌ yajnilique yoꞌ xtunic o más yuꞌun ti Rioxe. Ti muchꞌutic yeche, mi chaꞌiic ti yech tscꞌan ti Rioxe, acꞌu spasic ―xiyutoticotic ti Jesuse.
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: ’Ti cꞌalal imeltsaj li balamile, ti Rioxe ispas jun vinic xchiꞌuc jun ants. Yechꞌo ti ipꞌol li crixchanoetic liꞌ ta sba balamile, ep xa ta tos. Pero jun noꞌox jtot jmeꞌtic jcotoltic. Ti Rioxe isaꞌ bu chinaquiotic jutos ta sjunlej balamil. Snopoj onox cꞌusi ora chlic nacluc liꞌ ta sba balamil li jutos crixchanoetique. Snopoj ti bu chacꞌbe yosil jutose, xchiꞌuc ti cꞌu sjalil tspasic mantale.
+
+Translate this next source verse:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+## MAT 27:3 (line 24201)
+
+Source:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Imperfect baseline draft (must be improved):
+Ti cꞌalal iyil ti Judas, jaꞌ ti muchꞌu iyacꞌ entrucal ti Jesuse, ti chba yichꞌ casticoe, xicta sba. Isutes ti treinta platae ta stojol ti totil paleetique xchiꞌuc ti cajmeltsanejcꞌoptique.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: Jaꞌ icꞌot ti cꞌusi iyal ti Jeremías yajꞌalcꞌop Riox ti ta voꞌnee: “Tsutesbat li treinta platae, jaꞌ stojol ti muchꞌu mu scꞌanic ti tspasvan ta mantale, yuꞌun jaꞌ yech yepal tstojic ti muchꞌu chacꞌ entrucale.
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: Ti totil paleetique xchiꞌuc ti cajmeltsanejcꞌoptique ispꞌijubtasic ti crixchanoetique ti jaꞌ acꞌu scꞌanic loqꞌuesbel ti Barrabase, ti jaꞌ acꞌu yalic ti acꞌu yichꞌ milel ti Jesuse.
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: Ti Jesuse iyil ti tey puchꞌule. Snaꞌoj onox ti oy xa sjabilal ip ti vinique. ―¿Mi chacꞌan ch-echꞌ lachamele? ―xut.
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: ―Jaꞌ ta jsaꞌticotic ti Jesus Nazarete ―xiic. ―Voꞌon ―xꞌutatic yuꞌun ti Jesuse. Tey ti Judas uque, jaꞌ ti muchꞌu iyacꞌ entrucale.
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: Ti muchꞌutic ta xchꞌunic ti jaꞌ itojbon li smulique, mu xba yichꞌic castico. Yan ti muchꞌutic mu xchꞌunique jmoj scꞌoplal ti chba yichꞌic casticoe, jaꞌ ti mu xchꞌunic ti jaꞌ itojbon smulic yuꞌun ti junjun Xchꞌamal ti Rioxe.
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: Ta melel voꞌon ti coꞌol crixchanootique chquichꞌ milel chac cꞌu chaꞌal tsꞌibabil onox ta scꞌop Rioxe. Abol sba li muchꞌu chiyacꞌ entrucale. Más lec ti manchuc iꞌayane ―xi ti Jesuse.
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: Ti cꞌalal iyilic ti imuye, más to la iyichꞌic ta mucꞌ. Xmuyubajic xa la sutel ta Jerusalén.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: Ti Jesuse iyalbe scꞌoplal ti jchiꞌiltactic ta israelal ta jteclumetic yoꞌ bu iyacꞌulan iluc slequilal syuꞌelale yuꞌun muc xictaic spasel li cꞌusitic chopole.
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: Ichꞌi li trigoe, ibeqꞌuin. Jaꞌto ivinaj li jobele.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: Ti Jesuse cꞌalal iyul ta tiꞌ mucꞌta templo liꞌ ta Jerusalene, lic chanubtasvanuc. Tey icꞌotic ti totil paleetique xchiꞌuc ti cajmeltsanejcꞌoptique. ―¿Muchꞌu layalbe ti xꞌelan chapase? ―xutic ti Jesuse.
+
+Translate this next source verse:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,

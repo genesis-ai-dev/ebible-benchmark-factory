@@ -533,6 +533,20 @@ critic that must construct a minimal challenger, followed by a conservative
 judge that may still keep the draft. See the
 [`conservative post-edit result`](benchmarks/terra-conservative-postedit/result.md).
 
+### What if every draft is guaranteed imperfect and must be changed?
+
+![Mandatory Terra revision result](docs/terra-forced-postedit.svg)
+
+That breaks the anchoring, but it does not improve measured quality. The forced
+raw reviewer changed 35/36 drafts and scored -0.50 chrF++
+`[-2.36, +1.52]` versus the originals. The gated corpus agent changed all 36
+and scored -0.49 `[-3.06, +2.06]`. The agent-minus-raw assignment effect was
+only +0.01 `[-1.89, +1.65]`; both systems harmed reference agreement on 22 of
+36 items. One raw Martu Wangka item resisted five mandatory-edit prompts, so
+the full raw arm missed its compliance gate; the unchanged provider output is
+retained transparently in the assignment analysis. See the
+[`mandatory-revision result`](benchmarks/terra-conservative-postedit/forced_result.md).
+
 ## Run artifacts
 
 Every run receives an immutable directory:

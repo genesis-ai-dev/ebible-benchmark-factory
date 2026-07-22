@@ -1,0 +1,107 @@
+{
+  "arm": "forced_agent_terra",
+  "language": {
+    "code": "wbi",
+    "name": "Vwanji",
+    "script": "Latin",
+    "family": "Atlantic-Congo",
+    "resource_tier": "sparse"
+  },
+  "tasks": [
+    {
+      "task_id": "wbi|line-27157",
+      "line_number": 27157,
+      "target_index": 27156,
+      "verse_reference": "ACT 5:29",
+      "source_text": "But Peter and the apostles answered, “We must obey God rather than men.",
+      "reference_sha256": "b3be25322107acf96d912f9eb77a715a653d753467a4198e9f9d21b752ca29bb",
+      "raw_prompt_sha256": "1382e651e7a3a5bdbd5837d3dcc7b9a3d61fc850baa7751599936c119bafed8c"
+    },
+    {
+      "task_id": "wbi|line-27023",
+      "line_number": 27023,
+      "target_index": 27022,
+      "verse_reference": "ACT 2:5",
+      "source_text": "Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.",
+      "reference_sha256": "4404aa42afd931688ce27aefd3b8f32f6f83498f77f8032ea485be947b2f131d",
+      "raw_prompt_sha256": "61d2961eccd7a3a05752de47f7494187c099bb534c706009fe17308c0dac8fcf"
+    },
+    {
+      "task_id": "wbi|line-24201",
+      "line_number": 24201,
+      "target_index": 24200,
+      "verse_reference": "MAT 27:3",
+      "source_text": "Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,",
+      "reference_sha256": "9f19149de2944171e05201df064d196b487d906de6df758421b4c94d59460082",
+      "raw_prompt_sha256": "9bb22402a3f2b0a21cf65c1edda3bc101a7c483cc9eb371ce5426b2ea341a04f"
+    }
+  ],
+  "corpus_provenance": {
+    "source_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+    "target_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/wbi-wbi.txt",
+    "target_sha256": "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8",
+    "vref_path": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/vref.txt",
+    "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+    "line_count": 41899,
+    "visible_target_lines": 7949,
+    "additional_duplicate_lines_masked": []
+  },
+  "reference_leaks": [],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 1201,
+      "sha256": "21624175fa0e202619301eac9e4e2ecb72bc3c66754128ebe92ae8ffdb88239f"
+    },
+    "EXPLORATION_PROTOCOL.md": {
+      "bytes": 1775,
+      "sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3"
+    },
+    "FORCED_POSTEDIT_PROTOCOL.md": {
+      "bytes": 1284,
+      "sha256": "cc4a8e6ebde508c752c0c35ee430faf58689ee84b7c42aff43783284e60e2c1c"
+    },
+    "TASK.md": {
+      "bytes": 1188,
+      "sha256": "7c9dbb9ad5814aac309079eb17d943c9d8f4cca496bd6c3415abe8df79a69662"
+    },
+    "corpus/source.txt": {
+      "bytes": 4080686,
+      "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+    },
+    "corpus/target.masked.txt": {
+      "bytes": 1099464,
+      "sha256": "d7f2065df9019ed68af41ad2356fdb19adf731169d03bcd800ec4905b9858cbf"
+    },
+    "corpus/vref.txt": {
+      "bytes": 389928,
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845"
+    },
+    "lib/ebiblebench/__init__.py": {
+      "bytes": 62,
+      "sha256": "9a4f13eb6e77b0a3dcfe4b12c114250094aee0d5bb7f8eae5031859e9255e872"
+    },
+    "lib/ebiblebench/corpus.py": {
+      "bytes": 4216,
+      "sha256": "5c27cf5c6d03acea2b7264b770268d533a38e16ccfcc9dc7ecd25b025ac0d29e"
+    },
+    "lib/ebiblebench/retrieval.py": {
+      "bytes": 8707,
+      "sha256": "9ddd094cb3822b1b1c08b8f51d308b096070821fe68fe5657e98b4b43de728c1"
+    },
+    "output_schema.json": {
+      "bytes": 615,
+      "sha256": "ee2a2ce7a5fa4c9cbcd337835880c68086a6793a8cd42dcedd0749ea8fc4ea6f"
+    },
+    "tasks.json": {
+      "bytes": 782,
+      "sha256": "be4eb48ad6707526933119b2ccb8dde3443925539e907dc455af6ff572de182e"
+    },
+    "tools/search_examples.py": {
+      "bytes": 1565,
+      "sha256": "57d902363a92dd11cc2c9b2f42a432b4b0acd7bdca3780b95dcb949fa9fbc83e"
+    }
+  },
+  "base_project_arm": "agent_terra",
+  "instruction_protocol_sha256": "c15d6e483cf1bcf4e67c8ad3bf8f50fd02ccd7aea8b3e0f64b11581be52202f3"
+}

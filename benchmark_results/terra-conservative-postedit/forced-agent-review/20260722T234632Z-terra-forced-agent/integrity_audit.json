@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "smoke": false,
+  "forced_revision": true,
+  "review_run_id": "20260722T235235Z-terra-forced-review-b563f6ce",
+  "agent_run_id": "20260722T234632Z-terra-forced-agent",
+  "languages": 12,
+  "review_translations": 36,
+  "agent_translations": 36,
+  "review_failures": 1,
+  "agent_failed_sessions": 0,
+  "agent_retried_sessions": 2,
+  "valid_evidence_records": 12,
+  "keep_decisions": 0,
+  "revise_decisions": 36,
+  "issues": [
+    "review failure: mpj|line-27157",
+    "mandatory review did not change draft: mpj|line-27157"
+  ]
+}

@@ -1,0 +1,178 @@
+You are improving three existing Vwanji Bible translations.
+
+Every supplied draft is guaranteed not to be perfect. You must improve every draft, and each final string must differ from its baseline. Preserve correct material and find the smallest concrete semantic, grammatical, orthographic, or corpus-consistency repair supported by the English and target corpus. Do not use arbitrary stylistic novelty merely to differ.
+
+This first turn is research only. Read AGENTS.md, TASK.md, EXPLORATION_PROTOCOL.md, and FORCED_POSTEDIT_PROTOCOL.md. Run all three baseline searches, then investigate the weakest span in each draft using passage context and target concordances:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+For every task, write `decision: "revise"`, a specific defect, and supporting corpus lines to `.runner/postedit_evidence.json`. Do not return translations in this turn. Reply only that the mandatory-revision research phase is complete.
+
+## ACT 5:29 (line 27157)
+
+Source:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Imperfect baseline draft (must be improved):
+Loli uPeteli nhu vasung'wa vakamula vakati, “Tukunoghile kumwitika uNguluve kukila avaanhu.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: Loli uPetro nhu Yohana vakavamula name pikuvavula, “Nave lunofu pa Maso gha Nguluve pikuvapulikisia umwe kukila uNguluve, umue mhuhighaghe jumue.
+
+Example 2:
+Source: They will be betrayers, reckless, conceited, lovers of pleasure rather than lovers of God.
+Translation: Vilekanagha, veeti, avanya kuvoona vavuo nhu vanovivomba uvumalaya kukila kukumughara u Nguluve.
+
+Example 3:
+Source: Therefore you must obey, not only because of the wrath, but also because of conscience.
+Translation: pe jitunoghile uvwitiki, nakwekuti ku ng'alasi jene, looli vwimila uvufumbue.
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: kange natukalondile uvwimike ku vanhu, nambe kuhuma kulyumue au kuwange. twale tuwesia kudaja kughanika ndavule/hene vasung'wa va Kilisite.
+
+Example 5:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: Pe pano u Peteli akam'buula akati,”Lolagha, Usue tufilekile fyoni tukukuvingilila uve. Pe tuvumbulila kiiki?
+
+Example 6:
+Source: For am I now seeking the approval of men or God? Am I seeking to please men? If I am still trying to please men, I am not a servant of Christ.
+Translation: pe lino nilonda kuhakikisia ku vaanhu au uNguluve. nilonda kukuvahovosia avaanhu? ndeve nighendelela kughelasia kukuvahovosia avaanhu, une nanili nsung'ua ghwa Kilisite.
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: Nave avange valyakavili ulu kuhuma kulyumue, vuli! usue natunoghole kughina? Nambe vulevule, natukahimbile ulwakyang'haani ulu. Pa uluo, tukagwila sooni isio kuleka kuuva kikuvasio kya livangili lya Kilisite.
+
+Example 8:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: akavavula,” neke umue muti nene veni? akamula uPeteli akati, “Kilisite kuhuma kwa Nguluve”.
+
+Example 9:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: Usue tulivolesi va isio nhu Mhepo Mwimike, juno u Nguluve akantavwile kuvano vikumwitika.”
+
+Example 10:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: Pe aveene vakamposia vakati, “Tukite kiki neke tuvombe imbombo sino ikeela uNguluve?”
+
+Translate this next source verse:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+## ACT 2:5 (line 27023)
+
+Source:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Imperfect baseline draft (must be improved):
+Lino ku Yerusalemu vakalyale avayahudi avaanhu ava kukufunya, kuhuma mu fisina fyooni fino fili pasi pa kyanya.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: Kyang'haani, ava Yahudi vooni vakagwile pene nilyale nikukala kuvujelela vwango mukisina kyango kula ku Yerusalemu.
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: Pepano aVayahudi vano valyale munyumba nu Maliamu palikimo na vaanhu vano vakalutile kukuvahungilila, ye vamwaghile ivuuka ng'haning'haani ihuma kunji, vakam'bingilila ulwakuva vakava visaagha kuuti iluta kulila kumbiipa.
+
+Example 3:
+Source: The baptism of John: was it from heaven or from men?”
+Translation: ulwofugho lwa Yonani pe lukahumile ku kyanya au kuvaaahu?'
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: alyavombile uluo kuuti mulitavua lya Yesu ilifundo lya lyoni livaghile pifughama. amafundo ghavano vali muiisi nava paasi pa iisi.
+
+Example 5:
+Source: Instead, in every nation anyone who worships and does righteous deeds is acceptable to him.
+Translation: Pauluo kila kisina umunhu ghweni junoikufunya nakuvomba isavwakyang'ani ikwitisivua kwamwene.
+
+Example 6:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: Ikipelua ikyakwasia ikinya vwumi kilyale heene nyalupala, ikipelua kya vuvili ikinyavwumi kilyale heene ngwada, ikipelua ikya vutatu ikinyavwumi kilyalebni sura heene ja muunhu, ghwopebjula umunya vwumi ghwa vuune jilyale heene masimula jino jitogha ku kyanya.
+
+Example 7:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: Vooni vanovilonda kukukaala mu vukalonu vwa kukufunya mwa kilisite u Yesu vipumusivwagha.
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: Lino ghufikile unsiki ughwa Nguluve kuhigha avaanhu mu iisi iji, na kukun'daga uSetano umbaha ghwa iisi iji.
+
+Example 9:
+Source: It is great in every way. First of all, the Jews were entrusted with revelation from God.
+Translation: lwe lunono kyongo ku sila sooni. muvutengulilo vwa ghoni avayahudi vkapelilue ulusyetulilo kuhuma kwa Nguluve.
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: Kuhumila u munhu jumo, aalyavombile mukisina kyooni ikya vanhu vano vikukalapamaso agha iisi, pe akavavikila amasiki nu vusililo uvwa fisala fino fikukala.
+
+Translate this next source verse:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+## MAT 27:3 (line 24201)
+
+Source:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Imperfect baseline draft (must be improved):
+Pe uYuda umwohesi, we akagha uYesu ahighilue, akalatilila inyivi jaake na kugomisila indalama ifijigho fitatu ku avavaha va vatekesi na vagoyo,
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: Mu uluo likava likwilanisivue ilisio lino um'bili uYeremia alyalembile kuuti,”Valyatolile indalama ifijigho fitatu, sino a Vaisilaeli valyiting'hiine kuuti indalama isio sikwiline kughulila umuunhu ujuo.
+
+Example 2:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: Neke avavaha va vatekesi na vagoyo vakavahonga avaanhu kuuti vansuume u Pilato an'dindule u Balaba na kukumhigha u Yesu kuuti abadue.
+
+Example 3:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: UYesu akamwagha umuunhu ujuo aghonile pala alyakagwile kuuti umuunhu ujuo inhamu jaake ja maaka minga, akamposia akati, “Asi ghulonda kusooka?”
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: Pe aveene vakamwamula vakati, “Tukumulonda uYesu uMunasaleti.” UYesu akavavuula akati, “Neene” UYuda umwohesi alyimimile palikimo na vaanhu avuo.
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: Juno ikumwitika umwene, naihighua, Juno naikumwitika ahighilue ulwakuva naikumwitika umwana ghwa Nguluve juno ali jumo mwene.
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: Une ne Mwana ghwa Muunhu nifua ndavule lilembilue mu Malembe aMimike. Neke iga, umuunhu ujo juno ikunyohela ne Mwana ghwa Muunhu! Kiba umuunhu ujuo, ngale naaholwagha.”
+
+Example 7:
+Source: So they worshiped him, and returned to Jerusalem with great joy.
+Translation: pe vakamfunya nu lukelo ulukome, na kugomoka ku Yelusalemu.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: Pepano uYesu akatengula pikughadalikila amakaaja muno akavombile ifidegho finga, ulwakuva avaanhu mu makaaja aghuo navalyalatile inyivi saave. Akavavuula, akati,
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: Pambele fyoni fikamela. Ingano yajipongola, ilisoli likatengula pikuvonesia.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: U Yesu akingila kange mu nyumba inyimike ija kufunyila, ye ivulanisia avaanhu avavaha va vatekesi na vagoyo va Vayahudi vakaluta pa mwene vakamposia vakati,”Ghuvomba isi mu vutavulilua vwani? Ghwe veeni juno akupeliile uvutavulilua uvuo?
+
+Translate this next source verse:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,

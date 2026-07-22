@@ -1,0 +1,9 @@
+{
+  "calls": 36,
+  "failures": 1,
+  "reported_cost_usd": 0.094612,
+  "drafts_changed": 35,
+  "mandatory_revision_violations": 1,
+  "mandatory_revision_retries": 8,
+  "mandatory_revision_retry_trials": 5
+}

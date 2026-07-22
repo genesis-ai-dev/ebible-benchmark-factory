@@ -1,0 +1,178 @@
+You are improving three existing Martu Wangka Bible translations.
+
+Every supplied draft is guaranteed not to be perfect. You must improve every draft, and each final string must differ from its baseline. Preserve correct material and find the smallest concrete semantic, grammatical, orthographic, or corpus-consistency repair supported by the English and target corpus. Do not use arbitrary stylistic novelty merely to differ.
+
+This first turn is research only. Read AGENTS.md, TASK.md, EXPLORATION_PROTOCOL.md, and FORCED_POSTEDIT_PROTOCOL.md. Run all three baseline searches, then investigate the weakest span in each draft using passage context and target concordances:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+For every task, write `decision: "revise"`, a specific defect, and supporting corpus lines to `.runner/postedit_evidence.json`. Do not return translations in this turn. Reply only that the mandatory-revision research phase is complete.
+
+## ACT 5:29 (line 27157)
+
+Source:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Imperfect baseline draft (must be improved):
+Piijalulu palumili wangka-nintikajalu wajarnu, “Mamamili wangka kulira palyalkulalaju. Martumili wangka kulira palyalkulalaju mirtalaju. Mamamili wangka kurranyilu kulira palyalkulalaju.”
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: Piijalupula Jaanju wajarnu, “Ngananyurra kulirni, nyuntunju? Wanyjalpa Mama ngarnawarrapurluka pukurlarriku? Mayitpiliju nyuntumili wangkaliju kulira palyalku. Mayitpi jiiku pukurlarriku Mama? Mayitpiliju Mamamili wangka kulira palyalku. Mayitpi jiiku Mama pukurlarriku? Kuranjunyurra kulilkura.
+
+Example 2:
+Source: This is the reason for the judgment: The light has come into the world, and men loved the darkness rather than the light because their deeds were evil.
+Translation: Wangka ngaanyaya kulila! Yiipi martukajanyurra jilanya nyinaku, Mamalu-nyurranya ngula kuutja wajalku kurtingku. Mamalurni kurtingu parna ngaakutu, layitiyururna-nyurrampa nyininpa. Martukajaya kujungkarrini layitingka mungajarra, palunyayururninyurra layitiyurungka martukaja kujungkarriku, ngayumili wangkanyurra kulilkuraku. Martu karlkilunyurra mirta ngayumili wangka kulirni. Mungangkayurunyurra nyininpa, mirtanyurra layitikarti yankura kujungkarrini. Mungangkayurunyurra nyinamalpa jumajinyurra, walykunyurra wulu ngapirni.
+
+Example 3:
+Source: Then they said to him, “What must we do, so that we may do the works of God?”
+Translation: Japirnuraya, “Wanyjalpalaju Mamaku junga nyinaku? Nganalara Mamaku junga ngapilku?”
+
+Example 4:
+Source: We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
+Translation: Jiijajpa yilta wankarringu mitujanu. Nyangulaju kalaju-nyurranya jakurljuninpa. Mamamili Kuurtilulurrju nyanguka kulini. Mamalu jarrpajuninpa Kuurti martukajangka, jampala Mamamili wangka jungalu kulilku.”
+
+Example 5:
+Source: Then he appeared to James, then to all the apostles.
+Translation: Palujanu Jayimijjalu wituka yutirringu, kayila-jananya wituka yutirringu palumili wangka-nintikajangka, palumili jakurlpurlukakajangka.
+
+Example 6:
+Source: He answered, “What did Moses command you?”
+Translation: Jiijajju-jananya puntajilu japirnu, “Ngana-janampa julyju wajarnu Muujajju, nyupararrapula nyinara?”
+
+Example 7:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: Nintipurluka kujupaluntaya kuwarrilu mirrkakamu mani mankuni. Ka-lanyajuyan julyjulyu manikamu mirrka yungkungara, jumajilajuntaya kurranyilu Jiijajmili wangka parra wajalpayi. Mirtalaju kulilpayi manikamu mirrkalajuntaya mankuraku, paki, junkupayilaju, jilanyanyurra nyurnimankujakungkamarra, “Puulmapju-lanyajuya wangka nintijuninpa, maniwiyaju-lanyajuya mankuraku.” Palunyangkamarralajuntaya karrpuparakungkakamu karrpungka warrkamurripayi, mirrkalaju mankuraku. Kalajuntaya Jiijajmili wangka parra jakurljulpayi, kulirakanyurra palumili walyjarriraku.
+
+Example 8:
+Source: Then Peter answered and said to him, “See, we have left everything and followed you. What then will we have?”
+Translation: Ka Piijalura wajarnu, “Ngayurtinjulaju wartakamu mayalurrju, ka martu walyjakajalurrju junu yanu. Kalajunta nyuntungka kujungkarringu nyininpa. Yaalurrikulaju?”
+
+Example 9:
+Source: Also, this is the commandment we have from him: Whoever loves God must also love his own brother.
+Translation: Julyju Mamalu-lampa wajarnu, palukulara layikamurrira nyinara, ka martu kujupakajakula-janampa layikamurrira nyinara.
+
+Example 10:
+Source: Here is a call for the patient endurance of the saints, those who obey the commandments of God and faith in Jesus.”
+Translation: Walykukajalu-nyurranyaya warrkiraka pungkumalpa, karanyurra wulu junga nyinamalpa, Jiijajku.
+
+Translate this next source verse:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+## ACT 2:5 (line 27023)
+
+Source:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Imperfect baseline draft (must be improved):
+Kuwarri Juwukaja Jarujalumungka nyinapayi, martu Mamamili walyjakaja, parna wulikajamartaja ngarnawarrapurlukajanu.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: “Ngayurna jiji nyinapayi ngayuku ngurra walyjangka. Palujanurna Jarujalumungka nyinapayi, jilanyakujuya Juwukaja ninti nyininpa.
+
+Example 2:
+Source: So when the Jews, who were with her in the house and who were comforting her, saw Mary getting up quickly and going out, they followed her, thinking that she was going to the tomb to weep there.
+Translation: Miirimililu walyjakajaluya kujungka yulapayi. Palukajaluya nyanguka wanarnu kulilpayiya, “Mayitpi ngaa pirnkikarti yankuni, jiingka yulakuraku.”
+
+Example 3:
+Source: The baptism of John, was it from heaven or from men? Answer me.”
+Translation: Ngangkulaya wangka ngaanya! Jaanju-jananya kalyungka jarrpajunkupayi. Maajalulu nganalu Jaanja wajarnu?, martukaja jarrpajunkuraku, mayitpi Mama ngarnawarrapurlukalu, mayitpi martulu, maajalu?”
+
+Example 4:
+Source: He did this so that in the name of Jesus every knee should bend, the knees of those in heaven and on earth and under the earth.
+Translation: Maaja jiinyala wulikajalu pupatiku, ka marninypungkula. Wulikajalula pupatiku marninypungku, ngarnkamartajilukamu parnamartajilu, malpukajalulurrju.
+
+Example 5:
+Source: The beast was permitted to wage war with the saints and to conquer them. Also, authority was given to it over every tribe, people, language, and nation.
+Translation: Martu karlki kujupa-jananya Mamamili walyjakaja jiilu jurtawartalu pungkura kurtingkupayi, ka mirta Mamalu jiinya marrkulpayi, paki, junu maaja maju-janampa nyinakura, martu wulikajaku parnapurlukakajaku, wangka kujupa kujupawintikajaku.
+
+Example 6:
+Source: All those who want to live in a godly manner in Christ Jesus will be persecuted.
+Translation: Yilta, jampaya martu junga nyinaku Jiijajku, palunyajanu-jananyaya karlki kujupalu warrkira ka pungkumalpa.
+
+Example 7:
+Source: The first living creature was like a lion, the second living creature was like a calf, the third living creature had a face like a man, and the fourth living creature was like a flying eagle.
+Translation: Jiingka kuju layinyuru yikipayi, kayilapanga kujupanga pulukuyuru yikipayi, kayilapa kujupa martu ngumpayuru yikipayi, kayilapa kujupanga yikulyuru paarrangkaninpa.
+
+Example 8:
+Source: Now is the judgment of this world: Now will the ruler of this world be thrown out.
+Translation: Kuwarri-nyurranya martu wulikaja kuutja wajalku, jumajinyurra walykukaja ngapilpayi. Malpuku maajalu-nyurranya muunpunginpa, kuwarri palunyanga payilku kurtingku, Mama ngarnawarrapurlukalu.
+
+Example 9:
+Source: For there are eunuchs who were that way from their mother's womb, and there are eunuchs who were made eunuchs by men, and there are eunuchs who made themselves eunuchs for the sake of the kingdom of heaven. He who is able to receive this teaching, let him receive it.”
+Translation: Karlkinjuya purtu kulini nyupa mankuraku, jumajiya-jananya kurlurrpa mankura warningkupayi. Karlkin kujupaluya purtu kulini nyupa mankuraku, jumajiya kurlurrpa walykurringu. Karlkin kujupaya nyupaparni nyininpa Mamamili wangkaya parra wajalkura, martu yarnngaluya kulilkuraku, kaya Jiijajmili walyjarriraku. Yiipi martulu kulini Mamamili warrkamu ngapilkuraku kunyjunyu nyupaparni nyinaraku.”
+
+Example 10:
+Source: From one man he made every nation of people to live on the surface of the earth, having determined their appointed seasons and the boundaries of their living areas,
+Translation: Palunyalu yirna kuju ngapirnu, palunyajanuya martuya laltu yarnngarringu. Martuya laltu wangka kujupa kujupa-jananya ngapirnu, nyinajunu parlparri. Mamalu-jananya karlki parna kujupa kujupangka nyinajulpayi, ngurra walyjangka, warrarn kujupangka. Mamalu-janampa kurtingkuni kalyu tayimungka, palunyajanu-janampa yukuri pakarni, mirrka wartangka. Mamalu-janampa tayimpa kanyirni.
+
+Translate this next source verse:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+## MAT 27:3 (line 24201)
+
+Source:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Imperfect baseline draft (must be improved):
+Palujanu Juutajpa, jiinyalu Jiijajpa jakurljurnu, nyangu Jiijajpa kuutja wajarnu kurtingu. Ka palu wanalpayi, manu karlkilu jiinya mani jilpakaja, jaarti wulikaja, yatily majukajaku yirnakajaku yungkurnu.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: Julyjulu Mamamili wangka jakurlpurlukalu yini Jirimayalu jilanya wajarnu, “Yijurilmartajiluya wangkapungu. Kaya-jananya yungkukijalu martu jilpakaja, jaarti wulikaja. Palunyajanuya manu karlkilu jiinya mani jilpakaja. Palunyajanuya maniwintilu jaartiwintilu payamunu paatiki. Kalyupintiya ngapinma jiingka paatikingka karlkilu. Jilanyangulyurni wajarnu Mama ngarnawarrapurlukalu.” Palunyangkayila yiltarringu Jirimayamili wangka.
+
+Example 2:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: Jiijajju palunya yirna ngarntawinti nyangu ka kulirnu, “Ngaanya rawa yilta ngarripayi, ngarntawinti.” Kara japirnu, “Kulirnin nyuntulu wankarriraku?”
+
+Example 3:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: Payilatju-jananya wangka paluku, japirnu jilanya “Nganakuranyurra wangkani?” Palunyangka yatilyparakulukamu yirnakajalu-jananyaya parra yanu martukajangka muunpungkupayi, “Parapajpaya wajala!, mirta Jiijajpa. Jiijajpangaya mitu pungkuraku.” Jilanyalu-jananyaya muunpungkupayi martukaja.
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: Karaya wajarnu, “Jiijajku, Najarijmartajiku.” Juutajpa jii-jananya kujungkarringu ngarapayi. Ka-janampa Jiijajju wajarnu, “Ngaarna ngayu ngarinpa.”
+
+Example 5:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: Yiipi martulurninyurra palumili kaja kulilku, mirta-nyurranya Mamalu kuutja wajalku kurtingku. Yiipi martulurninyurra wululu kulira junku, Mamalu jiiyuru kuwarri kulilku junku, ka ngula kuutja wajalku kurtingku, jumajirni ngayu palumili kaja kujuwiyaju mirta kulirni.
+
+Example 6:
+Source: The Son of Man will go, just as it is written about him. But woe to that man by whom the Son of Man is betrayed! It would be better for that man if he had not been born.”
+Translation: Ngayurna-nyurrampa puntu yarnngaku marlpa nyininpa. Yiltarniya kuwarri miturntanku. Jilanya Mamamili wangka jakurlpurlukalu julyju mirlimirlingka wakarnu. Martu palunyalu-jananya yanku wajalku ngayurniya mankuraku. Yilta-jananya ngayuku jakurljunku. Palunyangka wirla walyku nyinaku, mirta pukurlpa. Palunyangka Mamalu palu martu warrkilku yiyalku ngulampa, mirta Mamamilingka ngurrangka kurrungku.” Palujanu Jiijajju-janampa yarrarnu palumili wangka-nintikajaku wajarnu jilanya, “Palunga yilta walyku nyinaku. Palya nyinangara jii martu jakurljunkuparni. Juku miturringara palunyangka Mamalu katingara ngurrakarti, palumilikarti.”
+
+Example 7:
+Source: The apostles returned to Jesus and told him all that they had done and taught.
+Translation: Jiijajmili wangka-nintikajalu-jananyaya wankalpayi yarnngangka tawunja. Nintijunkupayi-jananyaya Mamamili wangka, kaya palunyamili wangka-nintikaja marlakurringu. Jiikajangala-jananya wajani yini kujupa, Jiijajmili jakurlpurlukakaja. Jiikajaya yanurni kaluya Jiijajja jakurljunkupayi.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: Tawun kujupa kujupangka-jananya Jiijajju parra wajalpayi Mamamili wangka, ngarntakaja-jananya wankalpayi. Ka tawun jiikajangka martukajaluya ngangkuraka junkupayi, mirtaya wanalpayi. Palujanu-jananya tawun jiimartajikaja martukaja-jananya Jiijajju nyurnimanu.
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: Ka-jananya kaatanmayapurlukalu kurlunga wajalku kurtingku martu kujupakajangka yankuraya nyakuraku mirrkawintirringuya, karaya yiltalu yanku nyaku. Nyaku-jananyaya kunyjunyukajangka walykukajaluya pakarnu mirrkapunajakaja.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: Palujanu Jiijajpa Jarujalumungka kurrungu, ka yanu jaaji majukarti, ka martukaja-jananya palungka nintilpayi. Kayilaparaya yatily majukajalukamu maajakajalu, yirnakajalu yanurni Jiijajpa japirnu, “Maaja nganalunta wajarnu martukaja-jananyan nintilkuraku?, kamu wankalkuraku?”
+
+Translate this next source verse:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,

@@ -1,0 +1,178 @@
+You are improving three existing Haitian Creole Bible translations.
+
+Every supplied draft is guaranteed not to be perfect. You must improve every draft, and each final string must differ from its baseline. Preserve correct material and find the smallest concrete semantic, grammatical, orthographic, or corpus-consistency repair supported by the English and target corpus. Do not use arbitrary stylistic novelty merely to differ.
+
+This first turn is research only. Read AGENTS.md, TASK.md, EXPLORATION_PROTOCOL.md, and FORCED_POSTEDIT_PROTOCOL.md. Run all three baseline searches, then investigate the weakest span in each draft using passage context and target concordances:
+
+```bash
+python3 tools/search_examples.py --line-number 27157 --top-k 10
+python3 tools/search_examples.py --line-number 27023 --top-k 10
+python3 tools/search_examples.py --line-number 24201 --top-k 10
+```
+
+For every task, write `decision: "revise"`, a specific defect, and supporting corpus lines to `.runner/postedit_evidence.json`. Do not return translations in this turn. Reply only that the mandatory-revision research phase is complete.
+
+## ACT 5:29 (line 27157)
+
+Source:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+Imperfect baseline draft (must be improved):
+Men Pierre avèk apot yo te reponn e te di: “Nou dwe obeyi Bondye olye lòm.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: But Peter and John answered and said to them, “Whether it is right in the sight of God to obey you rather than him, you judge.
+Translation: Men Pierre avèk Jean te reponn yo e te di: “Si li bon devan Bondye pou obeyi a nou menm olye a Bondye, nou mèt jije.
+
+Example 2:
+Source: Acquire my instruction rather than silver; acquire knowledge rather than pure gold.
+Translation: Pran konsèy mwen olye ajan, e konesans olye pi chwa nan lò pi.
+
+Example 3:
+Source: Whether it is good or if it is bad, we will obey the voice of Yahweh our God, to whom we are sending you, so that it may be well with us when we obey the voice of Yahweh our God.”
+Translation: Kit li dous, kit li pa dous, nou va koute vwa SENYÈ a sou sila nou ap voye ou a, pou sa kapab ale byen pou nou lè nou koute vwa SENYÈ a, Bondye nou an.”
+
+Example 4:
+Source: Nor did we seek glory from people, either from you or from others. We could have claimed privileges as apostles of Christ.
+Translation: ni nou pa t chache glwa ki sòti nan lòm, ni nan nou menm, ni nan lòt yo, menmsi kòm apot a Kris, nou ta dwe montre otorite nou.
+
+Example 5:
+Source: We must pay silver for the water we drink, and we must pay silver to get our own wood.
+Translation: Nou oblije achte dlo pou nou bwè. Bwa nou se pou vann, yo vann nou li.
+
+Example 6:
+Source: Some of the scribes answered, “Teacher, you have answered well.”
+Translation: Kèk nan skrib yo te reponn e te di: “Mèt, Ou pale byen.”
+
+Example 7:
+Source: Take wise men, understanding men, and men of good repute from each tribe, and I will make them heads over you.'
+Translation: Chwazi moun ki saj, ki gen disènman avèk eksperyans nan pwòp tribi nou yo e mwen vaapwente yo kòm chèf nou.’
+
+Example 8:
+Source: If others exercised this right from you, do we not have even more? But we did not claim this right. Instead we endured everything rather than be a hindrance to the gospel of Christ.
+Translation: Si lòt yo gen dwa sou nou, èske nou menm pa gen plis? Sepandan nou pa t itilize dwa sa a, men nou te sipòte tout bagay pou nou pa anpeche levanjil a Kris la.
+
+Example 9:
+Source: Then he said to them, “But who do you say that I am?” Peter answered, “The Christ of God.”
+Translation: Li te mande yo: “Men kilès nou menm, nou di ke Mwen ye”? Pierre te reponn. Li te di: “Kris la a Bondye a.”
+
+Example 10:
+Source: You must therefore obey the voice of Yahweh your God and obey his commandments and statutes that I am commanding you today.”
+Translation: Pou sa, nou va obeyi SENYÈ a, Bondye nou an, e nou va fè kòmandman Li yo avèk règleman Li yo ke mwen te kòmande nou jodi a.”
+
+Translate this next source verse:
+But Peter and the apostles answered, “We must obey God rather than men.
+
+## ACT 2:5 (line 27023)
+
+Source:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+Imperfect baseline draft (must be improved):
+Alò te gen Jwif ki t ap rete Jérusalem, moun ki gen lakrentif pou Bondye, ki sòti nan tout nasyon anba syèl la.
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: From the Ephraimites there were 20,800 fighting men, men who were famous in their fathers' houses.
+Translation: Nan fis Éphraïm yo, ven-mil-ui-san mesye pwisan avèk anpil kouraj, byen koni lakay zansèt pa yo.
+
+Example 2:
+Source: Truly, all the Jews know how I lived from my youth in my own nation and at Jerusalem.
+Translation: “Alò konsa, tout Jwif yo konnen kalite vi mwen depi nan jenès mwen, ki soti nan kòmansman an ki te pase pami pwòp nasyon mwen, ak nan Jérusalem.
+
+Example 3:
+Source: Let me alone, so that I may destroy them and blot out their name from under heaven, and I will make of you a nation mightier and greater than they.'
+Translation: Kite Mwen sèl pou M kapab detwi yo, e efase non yo soti anba syèl la; Mwen va fè a ou menm yon nasyon pi pwisan e pi gran ke yo.’
+
+Example 4:
+Source: Those who were living in Sidon and Arvad were your rowers; the sages of Tyre were within you; they were your pilots.
+Translation: mesye Sidon yo ak Arvad t ap bourade zaviwon ou yo. Mesye saj ou yo, O Tyr, te nan ou. Se yo ki te pilòt yo.
+
+Example 5:
+Source: The Lord knows how to rescue godly men out of trials, and how to hold unrighteous men for punishment at the day of judgment.
+Translation: Alò Senyè a konnen kijan pou Li delivre moun Li yo de tantasyon, e pou kenbe mechan an anba pinisyon pou jou jijman an.
+
+Example 6:
+Source: Then they will go there and remove every detestable thing and every abomination from that place.
+Translation: “‘Lè yo vini la, yo va retire tout bagay abominab li yo ak tout abominasyon li yo sòti ladann.
+
+Example 7:
+Source: Then the chief priests of the Jews said to Pilate, “Do not write, 'The King of the Jews,' but rather, 'This one said, “I am King of the Jews.”'”
+Translation: Epi chèf prèt yo t ap di a Pilate: “Pa ekri ‘Wa Jwif yo’, men ke ‘Li te di: “Mwen se Wa Jwif yo.”’
+
+Example 8:
+Source: “Now will I arise,” says Yahweh; “now I will be lifted up; now I will be elevated.
+Translation: “Koulye a, Mwen va leve”, SENYÈ a di: “Koulye a Mwen va egzalte. Koulye a Mwen va leve wo.
+
+Example 9:
+Source: that one of my brothers, Hanani, came with some people from Judah, and I asked them about the Jews who had escaped, the remnant of the Jews who were there, and about Jerusalem.
+Translation: ke Hanani, youn nan frè mwen yo, e kèk nan mesye ki soti Juda yo te vini. Mwen te mande yo sou Jwif yo ki te chape, e ki te reziste malgre kaptivite a, epi sou Jérusalem.
+
+Example 10:
+Source: Every bird of the heavens nested in its branches, while every living thing of the field gave birth to its young under its foliage. All of the many nations lived under its shade.
+Translation: Tout zwazo syèl yo te fè nich nan branch li yo. Anba branch sila yo, tout bèt chan yo te vin fè pitit. Tout gran nasyon yo te vin rete anba lonbraj li.
+
+Translate this next source verse:
+Now there were Jews who were living in Jerusalem, godly men, from every nation under heaven.
+
+## MAT 27:3 (line 24201)
+
+Source:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
+
+Imperfect baseline draft (must be improved):
+Lè sa a, Judas, sila ki te trayi Li a, lè li te wè ke Jésus te kondane, li te repanti e li te retounen trant pyès ajan yo bay chèf prèt yo ak lansyen yo,
+
+Exact baseline prompt and approved top-ten evidence:
+
+Relevant approved translation examples:
+
+Example 1:
+Source: Then that which had been spoken by Jeremiah the prophet was fulfilled, saying, “They took the thirty pieces of silver, the price set on him by the people of Israel,
+Translation: Epi sa ki te pale pa pwofèt Jérémie a te akonpli, sa ki te di: “Yo te pran trant pyès ajan, pri sou Sila a ke yo te etabli yon pri; ke kèk nan fis Israël te etabli,
+
+Example 2:
+Source: When Jesus saw him lying there, and after he realized that he had been there a long time, he said to him, “Do you want to be healthy?”
+Translation: Lè Jésus te wè l kouche la, epi te konnen ke li te konsa depi anpil tan, Li te di l “Èske ou ta renmen geri?”
+
+Example 3:
+Source: Now the chief priests and the elders persuaded the crowd to ask for Barabbas, and have Jesus killed.
+Translation: Men chèf prèt yo avèk lansyen yo te konvenk yo pou mande pou Barabbas, e pou mete Jésus a lanmò.
+
+Example 4:
+Source: They answered him, “Jesus of Nazareth.” Jesus said to them, “I am.” Judas, who betrayed him, was also standing with the soldiers.
+Translation: Yo te reponn Li: “Jésus, Nazareyen an.” Li te di yo: “Mwen menm se Li”. Judas osi ki t ap trayi Li a, te kanpe avèk yo.
+
+Example 5:
+Source: If I had said, “I will say these things,” then I would have betrayed this generation of your children.
+Translation: Si mwen te di: “Mwen va pale konsa,” gade byen, mwen ta trayi jenerasyon pitit Ou yo.
+
+Example 6:
+Source: He who believes in him is not condemned, but he who does not believe is already condemned because he has not believed in the name of the one and only Son of God.
+Translation: “Sila ki kwè nan Li p ap jije. Men li menm ki pa kwè nan Li gen tan jije deja, paske Li pa t kwè nan non a sèl Fis inik a Bondye a.
+
+Example 7:
+Source: Then all the people returned to their homes, and David returned to bless his own household.
+Translation: Epi tout pèp la te pati, yo chak lakay yo e David te retounen pou beni lakay pa li a.
+
+Example 8:
+Source: Then Jesus began to rebuke the cities in which most of his mighty deeds were done, because they had not repented.
+Translation: Li te kòmanse repwoche vil kote pi fò mirak yo te fèt yo, paske yo pa t repanti.
+
+Example 9:
+Source: When the blades sprouted and then produced their crop, then the weeds appeared also.
+Translation: Men lè ble a te vin leve e fòme tèt grenn, zèb pikan yo te parèt tou.
+
+Example 10:
+Source: When Jesus had come into the temple, the chief priests and the elders of the people came to him as he was teaching and said, “By what authority do you do these things, and who gave you this authority?”
+Translation: Lè Li te fin antre nan tanp lan, chèf prèt yo avèk lansyen pami pèp la te vin kote L pandan Li t ap enstwi pou mande L: “Pa ki otorite Ou fè bagay sa yo? Se kilès ki te bay ou otorite sila a?”
+
+Translate this next source verse:
+Then when Judas, who had betrayed him, saw that Jesus had been condemned, he repented and returned the thirty pieces of silver to the chief priests and elders,
