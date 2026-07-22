@@ -1,0 +1,43 @@
+schema_version: 1
+name: agentic-exploration-instruction
+question: "Does a mandatory explore-before-translating protocol improve project-level Codex/Luna translation when corpus access, tools, tasks, and model are held fixed?"
+decision: "Decide whether an agentic translation harness should require deliberate passage, parallel, and concordance exploration before accepting a translation."
+hypothesis: "The deliberate-exploration arm will improve equal-language mean chrF++ by at least 2 points over the standard project instruction."
+
+parent:
+  benchmark: ../agentic-translation-harness
+  primary_run: ../../benchmark_results/agentic-translation-harness/20260722T152140Z-codex-luna-agentic
+  retrieval_replay_run: ../../benchmark_results/agentic-translation-harness/retrieval-replay/20260722T153554Z-agentic-translation-retrieval-replay-23422390
+  frozen_tasks: "The same 24 held-out verses across the same eight languages."
+
+arms:
+  - key: standard_project
+    instruction: "The existing project instruction: run BranchingBM25 for every task, then inspect any additional evidence judged useful."
+  - key: deliberate_exploration
+    instruction: "A mandatory evidence protocol requires passage context, likely biblical parallels, target-language concordance, cross-task comparison, and a semantic completeness check before finalizing."
+
+execution:
+  model: gpt-5.6-luna
+  reasoning_effort: none
+  codex_version: 0.144.0-alpha.4
+  languages: 8
+  translations_per_session: 3
+  sessions: 16
+  workers: 4
+  timeout_seconds: 1200
+  network_and_web: disabled
+  project_only_filesystem: true
+  apps_plugins_memories_multi_agent: disabled
+
+inference:
+  primary_estimand: "equal-language mean paired chrF++ difference, deliberate_exploration minus standard_project"
+  method: "hierarchical paired bootstrap over eight languages and then three verses"
+  practical_threshold: "+2.0 chrF++ with a positive 95% lower bound"
+  secondary:
+    - "each agent arm minus raw Luna with the full-corpus retrieval replay"
+    - "tool calls, search commands, evidence-file compliance, elapsed time, failures, and model tokens"
+  interpretation: "This isolates the exploration instruction and resulting agent behavior. It does not isolate any individual exploration step. Automatic metrics measure single-reference agreement, not bilingual acceptability."
+
+stopping_rule:
+  smoke: "Run both arms on Assyrian. Continue only if all six translations parse, both arms use the required search, the treatment writes a valid evidence record, and no leakage, input mutation, network, or external-path violation occurs."
+  full: "After a passing smoke, run all 16 sessions with no instruction, model, tool, permission, or analysis changes. Failed sessions remain zero in intent-to-treat analysis."
