@@ -445,107 +445,235 @@ generally harder. The schema itself caused no measurable quality penalty
 inspection, and follow-up recommendation are in the
 [`Luna self-assessment result`](benchmarks/luna-self-assessment/result.md).
 
-### Does a project-level translation agent help?
+## Agent scaffolding versus few-shot prompting
+
+### Bottom line
+
+Across this research line, an agent scaffold has **not yet demonstrated a
+reliable general translation-quality advantage** over a strong raw model given
+the same retrieved examples. The most convincing early gain disappeared when
+we replayed the agent's better retrieval directly through raw Luna. A fresh
+twelve-language confirmation then favored prompting. The strongest remaining
+lead is a carefully staged Luna agent on sparse-resource languages, but its
+confidence interval still crosses zero and its operational footprint is much
+larger.
+
+The practical default is therefore:
+
+1. retrieve from the full masked parallel corpus;
+2. put the best examples directly in the model's prompt; and
+3. use an agent only as an experimental fallback, not as the default
+   translation path.
+
+“Agent” here means one isolated Codex project per language and translation
+batch. The model could read the English corpus, a target corpus with evaluation
+lines redacted, verse references, and the same BranchingBM25 search tool used
+by the benchmark. It also had ordinary local shell and code tools. Depending on
+the experiment, it translated three verses after searching, inspecting passage
+context and concordances, writing an evidence file, or reviewing an existing
+draft. Web access, external network access, memories, plugins, and delegation
+were disabled. Held-out target references were never available to the agent.
+This synthesis covers those tool-using project agents. Source-only semantic
+decompositions, alignment hints, lexical aids, and MBR candidate selection are
+separate prompt or decoding methods and are not counted as agent scaffolds here.
+
+### The complete result ladder
+
+The table distinguishes preregistered results from labeled post-hoc diagnostics.
+All effects are treatment minus comparator in equal-language mean chrF++ with
+95% bootstrap intervals.
+
+| Experiment | Agent treatment and comparator | Effect | What it established |
+|---|---|---:|---|
+| Static Codex control | Luna in Codex with stored top ten vs raw Luna with the same stored top ten | -0.10 `[-2.45, +2.13]`* | Batching inside Codex did not itself improve translation. |
+| Searchable project | Codex/Luna with full-corpus search vs raw Luna with the older stored retrieval pool | +8.00 `[-0.12, +15.79]`* | Initially looked strong, but changed both the harness and retrieval pool. |
+| Retrieval replay | Searchable Codex/Luna vs raw Luna given the agent retriever's exact full-corpus top ten | +0.94 `[-6.84, +6.49]`* | Raw Luna recovered almost all of the gain. Better retrieval—not agency—was the demonstrated improvement. |
+| Deliberate exploration | Required passage, parallel, concordance, and semantic checks vs ordinary project exploration | +6.90 `[-0.69, +15.81]`* | More explicit instructions changed tool behavior and produced a promising reused-panel diagnostic. |
+| Deliberate agent vs prompt | Explore-first Codex/Luna vs raw Luna with full-corpus top ten | +3.64 `[-0.11, +7.47]`* | Promising, but post-hoc and not independently confirmed. |
+| Fresh Luna confirmation | Explore-first Codex/Luna vs prompted Luna on 36 fresh translations | **-1.78 `[-5.00, +1.54]`** | The earlier apparent gain did not replicate; prompted Luna won 9/12 language means. |
+| Preloaded staged Luna | Exact top ten at launch, gated research turn, then same-session translation vs prompted Luna | **+1.80 `[-1.72, +5.74]`** | Best overall lead, but inconclusive. Sparse languages were +2.98 `[-0.52, +6.84]`. |
+| Preloaded staged Terra | Same staged scaffold with Terra vs prompted Terra | **+0.16 `[-3.32, +3.72]`** | A larger model did not receive a larger agent benefit. |
+| Conservative Terra post-edit | Corpus agent reviewing the exact draft vs original prompted Terra | **0.00 `[0.00, 0.00]`** | Draft awareness became complete inaction: 36/36 drafts were retained. |
+| Mandatory Terra post-edit | Corpus agent required to revise every draft vs original prompted Terra | **-0.49 `[-3.06, +2.06]`** | Breaking the anchoring did not help: 22/36 edits reduced reference agreement. |
+| Agent research within mandatory editing | Forced corpus agent vs forced no-tools reviewer | **+0.01 `[-1.89, +1.65]`** | Full-corpus exploration did not rescue forced post-editing. |
+
+`*` These values come from the frozen one-time failure-replacement diagnostic,
+not the original intent-to-treat estimate. The original project benchmark had
+one unrelated-output session in each arm; the deliberate-instruction benchmark
+also had opposite-arm infrastructure failures. Both primary analyses preserve
+those failures: project minus static was +3.70 `[-12.26, +18.49]`, and
+deliberate minus standard was +7.26 `[-19.01, +31.05]`. They are retained in
+the linked research records rather than silently replaced.
+
+### 1. The first “agent win” was mostly retrieval
 
 ![Codex project-level agentic translation benchmark](docs/agentic-translation-harness.svg)
 
-On the same 24 low-resource translations, the one-time failure-replacement
-diagnostic scored searchable Codex/Luna at 43.75 chrF++, static Codex/Luna at
-35.65, and stored raw Luna at 35.75. However, raw Luna reached 42.81 when given
-the full-corpus retriever's exact ten examples. Retrieval replay minus stored
-raw was +7.06 `[+1.05, +14.65]`; project agent minus replay was only +0.94
-`[-6.84, +6.49]`. The apparent agentic gain is therefore explained by the
-stronger evidence pool, not by a demonstrated harness effect.
+The first project benchmark used 24 held-out translations in eight languages.
+Its static Codex arm received the ten examples from the earlier 600-row
+approved pool. Its project arm could search the entire masked target corpus.
+After the two prespecified diagnostic reruns, the searchable project scored
+43.75 chrF++, compared with 35.65 for static Codex and 35.75 for stored-prompt
+raw Luna.
 
-The preregistered intent-to-treat result remains +3.70
-`[-12.26, +18.49]` because one session in each arm returned obviously unrelated
-payloads and was scored as zero. Both exact one-time reruns succeeded. The full
-distinction, security boundary, retrieval confound, and properly matched next
-experiment are in
-the [`agentic translation result`](benchmarks/agentic-translation-harness/result.md).
+That was not a clean agent effect. The project and stored prompt shared fewer
+than one of ten examples per verse on average. When raw Luna received the exact
+full-corpus examples found by the project search, it reached 42.81. Full-corpus
+retrieval improved on stored retrieval by +7.06 `[+1.05, +14.65]`; the remaining
+project-minus-replay difference was only +0.94 `[-6.84, +6.49]`.
 
-### Does forcing the agent to explore first help?
+This was the most important correction in the research line: **never compare an
+agent with better evidence access against a prompt with weaker retrieval and
+call the difference “agency.”** See the
+[`project-agent result`](benchmarks/agentic-translation-harness/result.md).
 
-![Fresh prompted-versus-agent confirmation](docs/luna-prompt-vs-agent-confirmation.svg)
+### 2. Better exploration instructions changed behavior, not yet the conclusion
 
-Not reliably. The initial reused-verse diagnostic suggested +3.64 chrF++ for
-deliberate exploration over raw Luna with matching retrieval
-`[-0.11, +7.47]`. A preregistered confirmation then tested three fresh shared
-verses in twelve languages—eight sparse-resource, two moderate, and two broad.
-It did not replicate the gain.
+The next harness required the agent to search all tasks, inspect immediate
+passage context and likely biblical parallels, use the target corpus as a
+concordance, reconcile evidence across the batch, check semantic roles, and
+write an auditable evidence record before translating. On the repaired reused
+panel, deliberate exploration scored +6.90 over the standard agent and +3.64
+over raw full-corpus Luna. It also increased completed tool calls from 3.4 to
+6.6 per project.
 
-Prompted Luna scored 49.91 chrF++ versus 48.12 for the explore-first agent.
-Agent minus prompted was -1.78 `[-5.00, +1.54]`, and prompted won nine of
-twelve language means. Among the eight sparse-resource languages alone, the
-systems were effectively tied at +0.45 `[-2.76, +3.93]`. All agent sessions
-completed, all required searches and evidence records were present, and there
-were no leakage or policy violations, so shallow tool use does not explain the
-null.
+That was a worthwhile lead, but it was a post-hoc diagnostic on an exposed
+panel. A preregistered confirmation used three new verses across twelve
+languages from twelve families: eight sparse, two moderate, and two broad.
+Prompted Luna scored 49.91 versus 48.12 for the agent, an effect of -1.78
+`[-5.00, +1.54]`. Prompting won nine language means. The eight sparse languages
+were essentially tied at +0.45 `[-2.76, +3.93]`.
 
-The agent averaged 7.2 completed tools and 189k reported input tokens per
-three-verse project; the 36 prompted calls cost $0.0691 total. Full-corpus
-prompted Luna is therefore the default. The heterogeneous Vwanji and Tzotzil
-gains may motivate a prospectively gated fallback, but no reliable trigger is
-known. See the
-[`fresh confirmation result`](benchmarks/luna-prompt-vs-agent-confirmation/result.md).
+The treatment manipulation definitely worked: all required searches and
+evidence records were present, and the agent averaged 7.2 tools. It simply did
+not improve the average output. See the
+[`instruction experiment`](benchmarks/agentic-exploration-instruction/result.md)
+and [`fresh confirmation`](benchmarks/luna-prompt-vs-agent-confirmation/result.md).
 
-### What if the agent receives the top ten immediately, then must go beyond it?
+### 3. Preloading the exact few-shot evidence was the fairest agent test
 
 ![Preloaded staged Luna agent follow-up](docs/luna-preloaded-staged-agent.svg)
 
-This corrected design produced a promising but inconclusive gain. The exact
-same top-ten pairs used by prompted Luna were placed directly in the agent's
-launch prompt. The harness then required a tool-based research turn and resumed
-that same session for structured translation only after its evidence file
-existed.
+The fresh confirmation revealed another design weakness: raw Luna saw its top
+ten immediately, while the agent had to decide to retrieve them. The corrected
+scaffold placed the comparator's exact 30 ordered example pairs—ten for each of
+three tasks—in the initial agent prompt. It then mechanically separated the
+workflow into two turns:
 
-The staged agent scored 51.70 chrF++ versus 49.91 for prompted Luna: +1.80
-`[-1.72, +5.74]`, with eight of twelve language means favoring the agent. Among
-the eight sparse-resource languages, seven improved and the mean effect was
-+2.98 `[-0.52, +6.84]`. This is enough to motivate a larger sparse-focused
-replication, but not enough to claim a reliable general gain or justify the
-agent's roughly 370k reported input tokens per three-verse project. See the
-[`preloaded staged result`](benchmarks/luna-prompt-vs-agent-confirmation/preloaded_staged_result.md).
+1. research with the full masked corpus and write `.runner/evidence.json`; and
+2. only after that gate passed, resume the same session and request the three
+   translations.
 
-### Does Terra gain more from the same agent harness?
+This is the cleanest test of “strong few-shot prompt plus additional agentic
+research.” With Luna it produced +1.80 `[-1.72, +5.74]`, with 8/12 language
+means favoring the agent. Seven of eight sparse languages improved, for +2.98
+`[-0.52, +6.84]`. That pattern justifies a larger fresh sparse-language
+replication, but it does not establish a general gain because both intervals
+cross zero. See the
+[`preloaded staged Luna result`](benchmarks/luna-prompt-vs-agent-confirmation/preloaded_staged_result.md).
+
+### 4. Terra did not amplify the harness effect
 
 ![Luna and Terra staged-agent comparison](docs/terra-luna-agent-interaction.svg)
 
-No. On the same 36 translations, prompted Terra scored 51.54 chrF++ and the
-staged Terra agent scored 51.70: +0.16 `[-3.32, +3.72]`. Luna's corresponding
-gain was +1.80 `[-1.72, +5.74]`; the preregistered Terra-minus-Luna interaction
-was -1.64 `[-6.46, +2.66]`. Terra therefore did not show a larger benefit from
-agentic research. The full Terra run passed every evidence, search, leakage,
-mutation, and policy audit. Its 36 raw calls cost $0.17072; the Codex-app agent
-sessions had no incremental model charge under the test setup. See the
-[`Terra staged result`](benchmarks/luna-prompt-vs-agent-confirmation/terra_staged_result.md).
+We repeated the exact staged design with GPT-5.6 Terra while holding the panel,
+ordered examples, tools, prompts, gate, reasoning setting, and analysis fixed.
+Prompted Terra started above prompted Luna, 51.54 versus 49.91, but staged Terra
+finished at 51.70 for only +0.16 `[-3.32, +3.72]`. The Terra-minus-Luna
+interaction in agent gain was -1.64 `[-6.46, +2.66]`, not evidence that larger
+models benefit more from the harness.
 
-### Can conservative draft-aware post-editing unlock the agent gain?
+Terra's sparse slice was +2.04 `[-2.31, +6.34]`, again suggestive but
+heterogeneous and inconclusive. See the
+[`staged Terra result`](benchmarks/luna-prompt-vs-agent-confirmation/terra_staged_result.md).
+
+### 5. Draft-aware agents exposed an anchoring tradeoff
 
 ![Conservative Terra post-edit result](docs/terra-conservative-postedit.svg)
 
-Not by itself. The no-tools reviewer and full-corpus Terra agent both retained
-all 36 frozen drafts byte-for-byte, so all three systems scored 51.54 chrF++.
-The draft-aware prompt eliminated the regressions seen under independent
-regeneration, but its strong “presumptively correct” framing anchored both
-reviewers into making zero revisions. This points toward a separate adversarial
-critic that must construct a minimal challenger, followed by a conservative
-judge that may still keep the draft. See the
-[`conservative post-edit result`](benchmarks/terra-conservative-postedit/result.md).
+The independent staged agents sometimes replaced reasonable drafts with
+different wording that scored worse against a single reference. We therefore
+gave Terra the exact existing draft and top ten at the final turn and instructed
+it to change only a concrete, source- and corpus-supported defect. A no-tools
+Terra reviewer served as the control.
 
-### What if every draft is guaranteed imperfect and must be changed?
+Both systems kept every draft byte-for-byte. Original, no-tools review, and
+corpus-agent review all scored 51.54. The agent generated semantic checks and
+cited corpus lines, but recorded 36 `keep` and zero `revise` decisions. The
+conservative policy eliminated regressions by eliminating all revisions. See
+the [`conservative post-edit result`](benchmarks/terra-conservative-postedit/result.md).
+
+The opposite instruction—every draft is guaranteed imperfect and must be
+changed—broke that anchoring but did not help. The corpus agent revised all 36
+drafts and scored -0.49 `[-3.06, +2.06]` versus the originals; 14 edits improved
+chrF++ and 22 harmed it. A forced no-tools reviewer was nearly identical at
+-0.50 `[-2.36, +1.52]`; the corpus-agent-minus-review effect was +0.01
+`[-1.89, +1.65]`. One raw Martu Wangka item still resisted five mandatory-edit
+prompts, which is recorded as treatment noncompliance rather than hidden. See
+the [`mandatory-revision result`](benchmarks/terra-conservative-postedit/forced_result.md).
 
 ![Mandatory Terra revision result](docs/terra-forced-postedit.svg)
 
-That breaks the anchoring, but it does not improve measured quality. The forced
-raw reviewer changed 35/36 drafts and scored -0.50 chrF++
-`[-2.36, +1.52]` versus the originals. The gated corpus agent changed all 36
-and scored -0.49 `[-3.06, +2.06]`. The agent-minus-raw assignment effect was
-only +0.01 `[-1.89, +1.65]`; both systems harmed reference agreement on 22 of
-36 items. One raw Martu Wangka item resisted five mandatory-edit prompts, so
-the full raw arm missed its compliance gate; the unchanged provider output is
-retained transparently in the assignment analysis. See the
-[`mandatory-revision result`](benchmarks/terra-conservative-postedit/forced_result.md).
+Together, the post-edit experiments show a real tension:
+
+- “presume the draft is correct” anchors the model into doing nothing;
+- “the draft is wrong, so change it” pressures the model into unsupported
+  edits; and
+- corpus exploration alone did not distinguish good edits from bad ones.
+
+The best next design is a separated critic and judge. The critic must construct
+one minimal, evidence-backed challenger for every draft. A separate judge may
+then keep the original or select the challenger. This forces defect discovery
+without forcing the final translation to change.
+
+### Operational cost and reliability
+
+The agent runs were not failures of tool use. The accepted full runs covered
+every required retrieval line, wrote valid evidence, and passed leak, mutation,
+and command-policy audits. The difference is operational scale:
+
+| System | Work unit | Mean reported input tokens | Mean tools | Mean latency | Paid comparator cost |
+|---|---|---:|---:|---:|---:|
+| Prompted Luna | One verse | 1,377 | — | — | $0.0691 / 36 calls |
+| Fresh explore-first Luna | Three-verse language project | 189,113 | 7.2 | 87.2 s | Codex run unmetered |
+| Preloaded staged Luna | Three-verse language project | 370,240 | 8.25 | 72.6 s | Codex run unmetered |
+| Prompted Terra | One verse | 1,377 | — | — | $0.17072 / 36 calls |
+| Preloaded staged Terra | Three-verse language project | 410,170 | 8.92 | 91.5 s | Codex run unmetered |
+| Conservative Terra agent | Three-verse language project | 261,575 | 6.83 | 62.2 s | Codex run unmetered |
+| Mandatory-edit Terra agent | Three-verse language project | 336,518 | 7.58 | 67.3 s | Codex run unmetered |
+
+The Codex-app sessions had no incremental model charge under this test setup,
+so this table does not claim that agents are universally free or assign them a
+dollar cost. It does show roughly 46–100 times as many reported input tokens per
+three translations as three raw prompted calls, plus about a minute of latency
+per language project. Any future quality gain needs to justify that overhead.
+
+### Scientific conclusions and production recommendation
+
+1. **Retrieval is the strongest proven intervention.** Full-corpus examples
+   produced a clear gain, and raw Luna could exploit them without an agent.
+2. **Harnessing alone is not enough.** Static Codex reproduced raw prompting;
+   ordinary search and stronger exploration both lacked a replicated general
+   advantage.
+3. **Evidence must be held exactly constant.** The preloaded staged design is
+   the correct comparator because it gives the agent the raw prompt's exact
+   examples before allowing additional research.
+4. **Behavioral compliance is not translation improvement.** More searches,
+   evidence files, staged turns, and mandatory revisions all changed agent
+   behavior; none alone proved better output.
+5. **The sparse-language lead remains open.** Preloaded staged Luna gained
+   +2.98 on eight sparse languages, but the interval crossed zero and the
+   pattern needs a larger fresh replication with no further prompt tuning.
+6. **Single-reference metrics are only a screen.** French, Japanese, and Martu
+   Wangka examples show that chrF++ can penalize plausible paraphrases or reward
+   reference imitation. The largest disagreements require blinded bilingual
+   accept/revise judgments.
+
+For production today, use **raw Luna or Terra with deterministic full-corpus
+few-shot retrieval**. If agent research continues, freeze the preloaded staged
+scaffold, test it on more fresh sparse-resource languages, add bilingual human
+review, meter actual agent cost, and preregister any fallback trigger. Do not
+select languages or verses from the outcomes above and call that confirmation.
 
 ## Run artifacts
 
