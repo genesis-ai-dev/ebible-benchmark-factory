@@ -1,0 +1,246 @@
+{
+  "seed": 20260814,
+  "common_nt_count": 7935,
+  "verses": [
+    {
+      "index": 24906,
+      "verse_id": "MRK 15:12",
+      "stratum": "gospels",
+      "source": "Pilate answered them again and said, “What then should I do with the King of the Jews?”"
+    },
+    {
+      "index": 26754,
+      "verse_id": "JHN 14:18",
+      "stratum": "gospels",
+      "source": "I will not leave you alone; I will come back to you."
+    },
+    {
+      "index": 25244,
+      "verse_id": "LUK 6:30",
+      "stratum": "gospels",
+      "source": "Give to everyone who asks you. If someone takes away something that belongs to you, do not ask him to give it back to you."
+    },
+    {
+      "index": 26539,
+      "verse_id": "JHN 9:31",
+      "stratum": "gospels",
+      "source": "We know that God does not listen to sinners, but if someone is devout and does his will, he listens to him."
+    },
+    {
+      "index": 24110,
+      "verse_id": "MAT 25:34",
+      "stratum": "gospels",
+      "source": "Then the King will say to those on his right hand, 'Come, you who have been blessed by my Father, inherit the kingdom prepared for you from the foundation of the world."
+    },
+    {
+      "index": 23218,
+      "verse_id": "MAT 1:6",
+      "stratum": "gospels",
+      "source": "Jesse was the father of David the king, David the father of Solomon by the wife of Uriah."
+    },
+    {
+      "index": 24084,
+      "verse_id": "MAT 25:8",
+      "stratum": "gospels",
+      "source": "The foolish said to the wise, 'Give us some of your oil because our lamps are going out.'"
+    },
+    {
+      "index": 24745,
+      "verse_id": "MRK 12:4",
+      "stratum": "gospels",
+      "source": "Again he sent to them another servant, and they wounded him in the head and treated him shamefully."
+    },
+    {
+      "index": 27021,
+      "verse_id": "ACT 2:4",
+      "stratum": "acts",
+      "source": "They were all filled with the Holy Spirit and began to speak with other languages, as the Spirit gave them to speak."
+    },
+    {
+      "index": 27669,
+      "verse_id": "ACT 19:16",
+      "stratum": "acts",
+      "source": "The evil spirit in the man leaped on the exorcists and overpowered them and beat them up. Then they fled out of that house naked and wounded."
+    },
+    {
+      "index": 27470,
+      "verse_id": "ACT 13:40",
+      "stratum": "acts",
+      "source": "So then be careful that the thing the prophets spoke about does not happen to you:"
+    },
+    {
+      "index": 27588,
+      "verse_id": "ACT 16:37",
+      "stratum": "acts",
+      "source": "But Paul said to them, “They have publicly beaten us without a trial, even through we are Romans citizens—and they threw us into prison. Do they now want to send us away secretly? No! Let them come themselves and lead us out.”"
+    },
+    {
+      "index": 27274,
+      "verse_id": "ACT 8:30",
+      "stratum": "acts",
+      "source": "So Philip ran to him, and heard him reading Isaiah the prophet, and said, “Do you understand what you are reading?”"
+    },
+    {
+      "index": 27815,
+      "verse_id": "ACT 23:14",
+      "stratum": "acts",
+      "source": "They went to the chief priests and the elders and said, “We have put ourselves under a great curse, to eat nothing until we have killed Paul."
+    },
+    {
+      "index": 27235,
+      "verse_id": "ACT 7:51",
+      "stratum": "acts",
+      "source": "You people who are stiff-necked and uncircumcised in heart and ears, you always resist the Holy Spirit; you act just as your fathers acted."
+    },
+    {
+      "index": 27715,
+      "verse_id": "ACT 20:22",
+      "stratum": "acts",
+      "source": "Now look, I am going to Jerusalem, compelled by the Spirit, not knowing what will happen to me there,"
+    },
+    {
+      "index": 29441,
+      "verse_id": "PHP 1:14",
+      "stratum": "pauline",
+      "source": "Most of the brothers have far more confidence in the Lord because of my chains, and they have courage to fearlessly speak the word."
+    },
+    {
+      "index": 28455,
+      "verse_id": "1CO 1:25",
+      "stratum": "pauline",
+      "source": "For the foolishness of God is wiser than people, and the weakness of God is stronger than people."
+    },
+    {
+      "index": 28005,
+      "verse_id": "ROM 1:8",
+      "stratum": "pauline",
+      "source": "First, I thank my God through Jesus Christ for all of you, because your faith is proclaimed throughout the whole world."
+    },
+    {
+      "index": 29454,
+      "verse_id": "PHP 1:27",
+      "stratum": "pauline",
+      "source": "Only conduct yourselves in a manner worthy of the gospel of Christ, so that whether I come to see you or am absent, I may hear about you, that you are standing firm in one spirit, with one mind striving together for the faith of the gospel."
+    },
+    {
+      "index": 29909,
+      "verse_id": "2TI 2:16",
+      "stratum": "pauline",
+      "source": "Avoid profane talk, which leads to more and more godlessness."
+    },
+    {
+      "index": 29147,
+      "verse_id": "GAL 1:24",
+      "stratum": "pauline",
+      "source": "So they glorified God because of me."
+    },
+    {
+      "index": 29984,
+      "verse_id": "TIT 2:10",
+      "stratum": "pauline",
+      "source": "to not steal from them, but instead to demonstrate all good faith, so that in every way they may bring credit to the teaching about God our Savior."
+    },
+    {
+      "index": 29540,
+      "verse_id": "COL 1:9",
+      "stratum": "pauline",
+      "source": "Because of this love, from the day we heard this we have not stopped praying for you. We have been asking that you will be filled with the knowledge of his will in all wisdom and spiritual understanding."
+    },
+    {
+      "index": 30643,
+      "verse_id": "1JN 2:27",
+      "stratum": "general_epistles",
+      "source": "As for you, the anointing that you received from him remains in you, and you do not need anyone to teach you. But as his anointing teaches you everything and is true and is not a lie, and just as it has taught you, remain in him."
+    },
+    {
+      "index": 30154,
+      "verse_id": "HEB 7:24",
+      "stratum": "general_epistles",
+      "source": "But because Jesus continues to live forever, he has a permanent priesthood."
+    },
+    {
+      "index": 30338,
+      "verse_id": "JAS 1:6",
+      "stratum": "general_epistles",
+      "source": "But let him ask in faith, doubting nothing. For anyone who doubts is like a wave in the sea that is driven by the wind and tossed around."
+    },
+    {
+      "index": 30609,
+      "verse_id": "1JN 1:3",
+      "stratum": "general_epistles",
+      "source": "That which we have seen and heard we declare also to you, so you also will have fellowship with us. Our fellowship is with the Father and with his Son, Jesus Christ."
+    },
+    {
+      "index": 30079,
+      "verse_id": "HEB 3:18",
+      "stratum": "general_epistles",
+      "source": "To whom did he swear that they would not enter his rest, if it was not to those who disobeyed him?"
+    },
+    {
+      "index": 30267,
+      "verse_id": "HEB 11:29",
+      "stratum": "general_epistles",
+      "source": "It was by faith that they passed through the Sea of Reeds as if over dry land. When the Egyptians tried to do this, they were swallowed up."
+    },
+    {
+      "index": 30356,
+      "verse_id": "JAS 1:24",
+      "stratum": "general_epistles",
+      "source": "He examines himself and then goes away and immediately forgets what he was like."
+    },
+    {
+      "index": 30659,
+      "verse_id": "1JN 3:14",
+      "stratum": "general_epistles",
+      "source": "We know that we have passed out of death into life, because we love the brothers. Anyone who does not love remains in death."
+    },
+    {
+      "index": 30921,
+      "verse_id": "REV 9:14",
+      "stratum": "revelation",
+      "source": "The voice said to the sixth angel who had the trumpet, “Release the four angels who are bound at the great Euphrates River.”"
+    },
+    {
+      "index": 31029,
+      "verse_id": "REV 16:7",
+      "stratum": "revelation",
+      "source": "I heard the altar reply, “Yes, Lord God Almighty, your judgments are true and righteous.”"
+    },
+    {
+      "index": 30971,
+      "verse_id": "REV 12:13",
+      "stratum": "revelation",
+      "source": "When the dragon realized he had been thrown down to the earth, he pursued the woman who had given birth to the male child."
+    },
+    {
+      "index": 31146,
+      "verse_id": "REV 21:25",
+      "stratum": "revelation",
+      "source": "Its gates will not be shut during the day, and there will be no night there."
+    },
+    {
+      "index": 31141,
+      "verse_id": "REV 21:20",
+      "stratum": "revelation",
+      "source": "the fifth was onyx, the sixth was carnelian, the seventh was chrysolite, the eighth was beryl, the ninth was topaz, the tenth was chrysoprase, the eleventh was jacinth, and the twelfth was amethyst."
+    },
+    {
+      "index": 30982,
+      "verse_id": "REV 13:6",
+      "stratum": "revelation",
+      "source": "So the beast opened its mouth to speak blasphemies against God—blaspheming his name, the place where he lives, and those who live in heaven."
+    },
+    {
+      "index": 30858,
+      "verse_id": "REV 5:12",
+      "stratum": "revelation",
+      "source": "They said in a loud voice, “Worthy is the Lamb who has been slaughtered to receive power, wealth, wisdom, strength, honor, glory, and praise.”"
+    },
+    {
+      "index": 30813,
+      "verse_id": "REV 2:29",
+      "stratum": "revelation",
+      "source": "Let the one who has an ear listen to what the Spirit is saying to the churches.”'”"
+    }
+  ]
+}

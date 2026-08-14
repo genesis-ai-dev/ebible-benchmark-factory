@@ -1,0 +1,45 @@
+{
+  "status": "frozen before any model calls",
+  "panel": "english-nt-complete-v1",
+  "corpus_dir": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus",
+  "source_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+  "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+  "vref_sha256": "924e3f756c7f39f956f9feece9f2ba32377261a75e3ac5ce7a230b249becc9f3",
+  "external": {
+    "glottolog-languages.csv": {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/panels/english-nt-complete-v1/external/glottolog-languages.csv",
+      "sha256": "1a50a393bc81568b656f9522be18aa4f80f38e94309ba6c863d583234adfbb89"
+    },
+    "sitematrix.json": {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/panels/english-nt-complete-v1/external/sitematrix.json",
+      "sha256": "3afd6f35130bfd40b497bf1194925d7ee5952d0bfc9ac369ce95daaf3c44c3cb"
+    },
+    "iso-639-3.tab": {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/panels/english-nt-complete-v1/external/iso-639-3.tab",
+      "sha256": "7a5ac370703ea0897356a8c383f2147865caf479e41c1c7bd96cc4c5f65e6907"
+    },
+    "flores200_iso_codes.json": {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/panels/english-nt-complete-v1/external/flores200_iso_codes.json",
+      "sha256": "f74393e957ae56b73dede66ae263d86b2069f78deb363a17351b0af8f0e5ba56"
+    }
+  },
+  "sources": {
+    "flores200": "https://github.com/facebookresearch/flores/blob/main/flores200/README.md",
+    "glottolog": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/languages.csv",
+    "wikimedia_sitematrix": "https://meta.wikimedia.org/w/api.php?action=sitematrix&format=json&smlimit=max",
+    "iso639_3": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab"
+  },
+  "high_resource_isos": [
+    "deu",
+    "spa",
+    "hin"
+  ],
+  "counts": {
+    "complete_nt": 694,
+    "glottolog_complete": 687,
+    "sparse_eligible": 613,
+    "selected": 18,
+    "selected_sparse": 15,
+    "selected_high": 3
+  }
+}

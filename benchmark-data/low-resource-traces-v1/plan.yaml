@@ -1,0 +1,63 @@
+schema_version: 1
+name: english-low-resource-traces-v1
+question: "How do 10-shot model drafts of the same English verse change as more of the parallel gold corpus is randomly redacted from retrieval memory?"
+decision: "Build a reusable trace set for anomaly-detection research, starting with three sparse NT-complete languages."
+hypothesis: "The same 10-shot format will still shift toward project style as a larger random slice of gold cells remains visible."
+
+source:
+  iso: eng
+  file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+# Sparse panel languages: FLORES-absent, no Wikipedia, NT-complete.
+# Chosen to differ by family, macroarea, and script.
+languages:
+  - code: aii
+    name: Assyrian Neo-Aramaic
+    target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    family: Afro-Asiatic
+    macroarea: Eurasia
+    script: Syriac
+  - code: sus
+    name: Susu
+    target_file: "${EBIBLE_CORPUS_DIR}/sus-susa.txt"
+    family: Mande
+    macroarea: Africa
+    script: Arabic
+  - code: gun
+    name: Mbyá Guaraní
+    target_file: "${EBIBLE_CORPUS_DIR}/gun-gun.txt"
+    family: Tupian
+    macroarea: South America
+    script: Latin
+
+sampling:
+  sample_size: 40
+  seed: 20260814
+  minimum_source_words: 4
+  strata:
+    gospels: 8
+    acts: 8
+    pauline: 8
+    general_epistles: 8
+    revelation: 8
+
+generation:
+  # Fraction of other gold cells still visible. Every call retrieves 10
+  # examples from that remaining slice. Zero-shot is not a condition.
+  keep_fractions: [0.25, 0.5, 0.75, 1.0]
+  retrieved_examples: 10
+  retrieval_strategy: branching
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  workers: 8
+  retries: 4
+
+cost_control:
+  planned_languages: 3
+  planned_verses: 40
+  planned_rates: 4
+  planned_api_calls: 480
+  confirmation_required: true

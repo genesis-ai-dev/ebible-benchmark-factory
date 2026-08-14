@@ -31,12 +31,15 @@ class BM25Index:
         self.b = b
         self.doc_lengths: dict[int, int] = {}
         self.term_frequencies: dict[int, Counter[str]] = {}
+        self.doc_token_sets: dict[int, set[str]] = {}
         self.document_frequencies: Counter[str] = Counter()
         for index in corpus.valid_indices:
             tokens = normalize_text(corpus.source_lines[index]).split()
+            token_set = set(tokens)
             self.doc_lengths[index] = len(tokens)
             self.term_frequencies[index] = Counter(tokens)
-            self.document_frequencies.update(set(tokens))
+            self.doc_token_sets[index] = token_set
+            self.document_frequencies.update(token_set)
         self.document_count = len(self.doc_lengths)
         self.average_length = sum(self.doc_lengths.values()) / self.document_count
 
@@ -61,10 +64,19 @@ class BM25Index:
         return total
 
 
+def _token_coverage(query_tokens: set[str], document_tokens: set[str]) -> float:
+    return (
+        len(query_tokens.intersection(document_tokens)) / len(query_tokens)
+        if query_tokens
+        else 0.0
+    )
+
+
 def _coverage(query: str, document: str) -> float:
-    query_tokens = set(normalize_text(query).split())
-    document_tokens = set(normalize_text(document).split())
-    return len(query_tokens.intersection(document_tokens)) / len(query_tokens) if query_tokens else 0.0
+    return _token_coverage(
+        set(normalize_text(query).split()),
+        set(normalize_text(document).split()),
+    )
 
 
 def _longest_covered_substring(query: str, document: str) -> str:
@@ -170,10 +182,13 @@ class BranchingBM25(BM25Retriever):
             best: tuple[float, int, int] | None = None
             for branch_number, branch in enumerate(branches):
                 tokens = branch.split()
+                branch_tokens = set(tokens)
                 for index in candidates:
                     if index in used:
                         continue
-                    coverage = _coverage(branch, self.corpus.source_lines[index])
+                    coverage = _token_coverage(
+                        branch_tokens, self.index.doc_token_sets[index]
+                    )
                     score = self.index.score(tokens, index) * (
                         1 + self.coverage_weight * coverage
                     )
@@ -195,7 +210,9 @@ class BranchingBM25(BM25Retriever):
                     source=source,
                     target=self.corpus.target_lines[index].strip(),
                     score=score,
-                    coverage=_coverage(query, source),
+                    coverage=_token_coverage(
+                        set(original.split()), self.index.doc_token_sets[index]
+                    ),
                     branch_query=branch,
                     covered_substring=covered,
                 )

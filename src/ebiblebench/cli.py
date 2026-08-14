@@ -5,17 +5,23 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import sys
+import tempfile
 from pathlib import Path
 
 from . import __version__
 from .corpus import CorpusPair
-from .experiment import load_experiment, validate_trials
 from .factory import scaffold_benchmark
-from .providers import OpenRouterProvider
-from .runner import BenchmarkRunner
-from .storage import ResultRegistry, RunStore
+from .language_panel import select_and_write
+from .language_resources import (
+    GLOTTOLOG_LANGUAGES_URL,
+    ISO639_3_URL,
+    WIKIMEDIA_SITEMATRIX_URL,
+)
+from .storage import ResultRegistry
+from .traces import generate_traces, sample_gold
 
 
 def _print_validation(report: dict) -> None:
@@ -37,6 +43,8 @@ def command_new(args) -> int:
 
 
 def command_validate(args) -> int:
+    from .experiment import load_experiment, validate_trials
+
     _, context, trials = load_experiment(args.benchmark)
     report = validate_trials(context, trials)
     _print_validation(report)
@@ -59,6 +67,11 @@ def _trial_signature(
 
 
 def command_run(args) -> int:
+    from .experiment import load_experiment, validate_trials
+    from .providers import OpenRouterProvider
+    from .runner import BenchmarkRunner
+    from .storage import RunStore
+
     if not args.yes:
         print("Refusing paid model calls without --yes. Run validate first and obtain cost approval.")
         return 2
@@ -140,6 +153,50 @@ def command_runs(args) -> int:
     return 0
 
 
+def _download(url: str, destination: Path) -> Path:
+    import urllib.request
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(url) as response:
+        destination.write_bytes(response.read())
+    return destination
+
+
+def command_select_panel(args) -> int:
+    if not args.corpus_dir:
+        raise ValueError("Set EBIBLE_CORPUS_DIR or pass --corpus-dir")
+    cache = Path(tempfile.mkdtemp(prefix="ebible-panel-"))
+    glottolog = args.glottolog or _download(
+        GLOTTOLOG_LANGUAGES_URL, cache / "glottolog-languages.csv"
+    )
+    sitematrix = args.sitematrix or _download(
+        WIKIMEDIA_SITEMATRIX_URL, cache / "sitematrix.json"
+    )
+    iso639 = args.iso639 or _download(ISO639_3_URL, cache / "iso-639-3.tab")
+    selected = select_and_write(
+        args.corpus_dir,
+        args.output,
+        glottolog_path=glottolog,
+        sitematrix_path=sitematrix,
+        iso639_path=iso639,
+    )
+    print(json.dumps(selected["counts"], indent=2))
+    print(f"Panel written to {args.output}")
+    return 0
+
+
+def command_traces_sample(args) -> int:
+    result = sample_gold(args.dataset, force=args.force)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def command_traces_generate(args) -> int:
+    result = generate_traces(args.dataset, yes=args.yes, dry_run=args.dry_run)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def command_inspect_corpus(args) -> int:
     corpus = CorpusPair.load(args.source, args.target, args.vrefs)
     print(
@@ -203,6 +260,52 @@ def build_parser() -> argparse.ArgumentParser:
     inspect.add_argument("target", type=Path)
     inspect.add_argument("--vrefs", type=Path)
     inspect.set_defaults(function=command_inspect_corpus)
+
+    panel = commands.add_parser(
+        "select-panel",
+        help="freeze an NT-complete, family-diverse language panel",
+    )
+    panel.add_argument(
+        "--corpus-dir",
+        type=Path,
+        default=os.environ.get("EBIBLE_CORPUS_DIR"),
+    )
+    panel.add_argument("--output", type=Path, default=Path("panels/english-nt-complete-v1"))
+    panel.add_argument("--glottolog", type=Path)
+    panel.add_argument("--sitematrix", type=Path)
+    panel.add_argument("--iso639", type=Path)
+    panel.set_defaults(function=command_select_panel)
+
+    traces_sample = commands.add_parser(
+        "traces-sample",
+        help="freeze shared verses and gold extracts for a traces dataset",
+    )
+    traces_sample.add_argument(
+        "dataset",
+        type=Path,
+        nargs="?",
+        default=Path("benchmark-data/low-resource-traces-v1"),
+    )
+    traces_sample.add_argument(
+        "--force",
+        action="store_true",
+        help="overwrite frozen verses.json",
+    )
+    traces_sample.set_defaults(function=command_traces_sample)
+
+    traces_generate = commands.add_parser(
+        "traces-generate",
+        help="generate 10-shot drafts under redacted gold memory",
+    )
+    traces_generate.add_argument(
+        "dataset",
+        type=Path,
+        nargs="?",
+        default=Path("benchmark-data/low-resource-traces-v1"),
+    )
+    traces_generate.add_argument("--dry-run", action="store_true")
+    traces_generate.add_argument("--yes", action="store_true", help="confirm paid model calls")
+    traces_generate.set_defaults(function=command_traces_generate)
     return parser
 
 

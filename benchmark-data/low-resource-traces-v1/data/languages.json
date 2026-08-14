@@ -1,0 +1,42 @@
+{
+  "source": {
+    "iso": "eng",
+    "file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+  },
+  "languages": [
+    {
+      "code": "aii",
+      "name": "Assyrian Neo-Aramaic",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/aii-aii.txt",
+      "family": "Afro-Asiatic",
+      "macroarea": "Eurasia",
+      "script": "Syriac",
+      "valid_pair_count": 10402,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97"
+    },
+    {
+      "code": "sus",
+      "name": "Susu",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/sus-susa.txt",
+      "family": "Mande",
+      "macroarea": "Africa",
+      "script": "Arabic",
+      "valid_pair_count": 30946,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "7443c8720402894e84cbf1141ef7b46737c7a15d2ca3ddd135dc91fef48b765e"
+    },
+    {
+      "code": "gun",
+      "name": "Mbyá Guaraní",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gun-gun.txt",
+      "family": "Tupian",
+      "macroarea": "South America",
+      "script": "Latin",
+      "valid_pair_count": 30951,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "b37216744a3d8fc1747f51bf4030e7183496058c89489d7dc37fd5bea2ac5b67"
+    }
+  ]
+}

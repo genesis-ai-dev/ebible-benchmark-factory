@@ -38,7 +38,12 @@ precise single-pair result from being mistaken for multilingual evidence.
   observed MDE, equivalence-band diagnostics, and Holm correction;
 - immutable run manifests, reports, and a searchable SQLite registry;
 - an agent workflow for creating a new benchmark without bypassing leakage and
-  inference guardrails.
+  inference guardrails;
+- a frozen English-source language panel that jointly gates NT completeness,
+  FLORES/Wikipedia resource, and Glottolog family diversity. See
+  [`panels/english-nt-complete-v1`](panels/english-nt-complete-v1);
+- reusable gold extracts and 10-shot drafts under
+  [`benchmark-data/`](benchmark-data), starting with three sparse languages.
 
 Novel research logic stays in a small benchmark module. Infrastructure and
 scientific bookkeeping stay in the library.
@@ -75,6 +80,21 @@ ebiblebench inspect-corpus \
   "$EBIBLE_CORPUS_DIR/eng-engULB.txt" \
   "$EBIBLE_CORPUS_DIR/swh-swhulb.txt" \
   --vrefs "$EBIBLE_CORPUS_DIR/vref.txt"
+```
+
+Select or reproduce a language panel without model calls:
+
+```bash
+ebiblebench select-panel --corpus-dir "$EBIBLE_CORPUS_DIR"
+```
+
+Freeze or generate a traces dataset. Gold sampling is offline; drafts require
+`--yes` after a dry run:
+
+```bash
+ebiblebench traces-sample benchmark-data/low-resource-traces-v1
+ebiblebench traces-generate benchmark-data/low-resource-traces-v1 --dry-run
+ebiblebench traces-generate benchmark-data/low-resource-traces-v1 --yes
 ```
 
 Validate a bundled benchmark without making API calls:

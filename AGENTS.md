@@ -22,6 +22,7 @@ the reusable runner stable while making new research questions easy to express.
 - Put reusable mechanics in `src/ebiblebench/` with unit tests.
 - Put question-specific logic in `benchmarks/<name>/benchmark.py`.
 - Put frozen research choices in `plan.yaml` and conclusions in `research.md`.
+- Put reusable gold extracts and model traces in `benchmark-data/<name>/`.
 - Keep the Codex workflow concise in
   `skills/benchmark-ebible-translations/SKILL.md`; put detail in its references.
 
