@@ -95,6 +95,7 @@ Freeze or generate a traces dataset. Gold sampling is offline; drafts require
 ebiblebench traces-sample benchmark-data/low-resource-traces-v1
 ebiblebench traces-generate benchmark-data/low-resource-traces-v1 --dry-run
 ebiblebench traces-generate benchmark-data/low-resource-traces-v1 --yes
+ebiblebench traces-enrich benchmark-data/low-resource-traces-v1
 ```
 
 Validate a bundled benchmark without making API calls:

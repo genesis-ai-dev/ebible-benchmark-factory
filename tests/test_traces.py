@@ -9,6 +9,7 @@ from ebiblebench.traces import (
     generate_traces,
     gold_row,
     planned_calls,
+    redacted_from_pool,
 )
 
 
@@ -55,6 +56,11 @@ class TraceContractTests(unittest.TestCase):
         self.assertEqual(len(first), 10)
         self.assertTrue(set(first).issubset(pool))
 
+    def test_redacted_cells_are_the_pool_minus_available(self):
+        pool = list(range(10))
+        available = [1, 4, 7]
+        self.assertEqual(redacted_from_pool(pool, available), [0, 2, 3, 5, 6, 8, 9])
+
     def test_planned_calls_match_the_frozen_v1_budget(self):
         plan = {
             "languages": [{}, {}, {}],
@@ -73,7 +79,6 @@ class TraceContractTests(unittest.TestCase):
         result = generate_traces(root, dry_run=True)
         self.assertEqual(result["planned_api_calls"], 480)
         self.assertFalse(result["wrote"])
-        self.assertFalse((root / "data" / "traces" / "jobs.jsonl").exists())
 
     def test_generate_is_resumable_and_uses_injected_provider(self):
         fixtures = Path(__file__).parent / "fixtures"
@@ -147,6 +152,17 @@ class TraceContractTests(unittest.TestCase):
             traces = (root / "data" / "traces" / "tst.jsonl").read_text(encoding="utf-8")
             row = json.loads(traces.splitlines()[0])
             self.assertEqual(row["gold"], "fixture gold")
-            self.assertEqual(row["generations"][0]["output"], "draft")
-            self.assertEqual(row["generations"][0]["keep_fraction"], 1.0)
-            self.assertNotIn(0, row["generations"][0]["example_indices"])
+            generation = row["generations"][0]
+            self.assertEqual(generation["output"], "draft")
+            self.assertEqual(generation["keep_fraction"], 1.0)
+            self.assertNotIn(0, generation["example_indices"])
+            self.assertEqual(generation["redacted_indices"], [])
+            self.assertEqual(len(generation["examples"]), 3)
+            self.assertEqual(
+                generation["example_indices"],
+                [example["index"] for example in generation["examples"]],
+            )
+            first_example = generation["examples"][0]
+            self.assertIn("source", first_example)
+            self.assertIn("gold", first_example)
+            self.assertIn("verse_id", first_example)

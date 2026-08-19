@@ -1,0 +1,56 @@
+schema_version: 1
+name: gold-corruption-v1
+question: "Can a detector flag a broken gold copy and leave the human verse alone?"
+decision: "Score detectors by accuracy against that label, averaged across break types so one easy error cannot run the number."
+hypothesis: "A detector that only notices surface typicality will sit near chance on this label."
+fitness: |
+  should_flag is False on the human verse and True on every broken copy.
+  fitness is (accuracy on humans + mean accuracy on each break type) / 2.
+
+source:
+  iso: eng
+  file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+# Frozen 18-language NT-complete panel. No model calls.
+languages:
+  - {code: deu, name: German, role: high, target_file: "${EBIBLE_CORPUS_DIR}/deu-deuelo.txt"}
+  - {code: spa, name: Spanish, role: high, target_file: "${EBIBLE_CORPUS_DIR}/spa-spabes.txt"}
+  - {code: hin, name: Hindi, role: high, target_file: "${EBIBLE_CORPUS_DIR}/hin-hin2017.txt"}
+  - {code: vid, name: Vidunda, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/vid-vid.txt"}
+  - {code: dif, name: Dieri, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/dif-dif.txt"}
+  - {code: hlt, name: Nga La, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/hlt-hltmcsb.txt"}
+  - {code: vmy, name: Ayautla Mazatec, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/vmy-vmyNT.txt"}
+  - {code: kue, name: Kuman, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/kue-kue.txt"}
+  - {code: gun, name: Mbyá Guaraní, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/gun-gun.txt"}
+  - {code: aii, name: Assyrian Neo-Aramaic, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"}
+  - {code: nlx, name: Nahali-Baglani, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/nlx-nlx.txt"}
+  - {code: juy, name: Juray, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/juy-juy.txt"}
+  - {code: sus, name: Susu, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/sus-susa.txt"}
+  - {code: cuk, name: San Blas Kuna, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/cuk-cuk.txt"}
+  - {code: ttc, name: Tektiteko, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/ttc-ttcNT.txt"}
+  - {code: att, name: Pamplona Atta, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/att-att.txt"}
+  - {code: bvr, name: Burarra, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/bvr-bvr.txt"}
+  - {code: ter, name: Terena-Kinikinao-Chane, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/ter-terNT.txt"}
+
+sampling:
+  sample_size: 80
+  seed: 20260814
+  minimum_source_words: 4
+  restrict_to_nt: true
+  strata:
+    gospels: 16
+    acts: 16
+    pauline: 16
+    general_epistles: 16
+    revelation: 16
+
+corruption:
+  error_kinds:
+    - wrong_verse
+    - omit
+    - neighbor_graft
+    - name_number
+    - char_edit
+  aligner_sentence_cap: 1600
+  donor_pool: "valid NT verses minus the 80 evaluation verses"

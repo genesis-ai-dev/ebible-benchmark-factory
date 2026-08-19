@@ -19,6 +19,9 @@ For each frozen verse:
 | `source` | English ULB |
 | `gold` | human eBible target |
 | `generations[keep]` | one 10-shot draft after a random `1 - keep` slice of other gold cells is hidden |
+| `available_indices` | gold cells still visible to retrieval |
+| `redacted_indices` | gold cells hidden at that keep rate |
+| `examples` | the 10 retrieved pairs: `index`, `verse_id`, `source`, `gold` |
 
 Every call is 10-shot. What changes is the parallel corpus the retriever may
 see: 25%, 50%, 75%, or 100% of the other gold cells remain. The evaluation
@@ -44,6 +47,7 @@ Drafts are written only after `--yes`.
 ebiblebench traces-sample benchmark-data/low-resource-traces-v1
 ebiblebench traces-generate benchmark-data/low-resource-traces-v1 --dry-run
 ebiblebench traces-generate benchmark-data/low-resource-traces-v1 --yes
+ebiblebench traces-enrich benchmark-data/low-resource-traces-v1
 ```
 
 `traces-sample` refuses to overwrite frozen verses unless `--force` is passed.

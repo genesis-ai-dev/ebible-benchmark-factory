@@ -1,0 +1,56 @@
+{
+  "languages": [
+    "deu",
+    "spa",
+    "hin",
+    "vid",
+    "dif",
+    "hlt",
+    "vmy",
+    "kue",
+    "gun",
+    "aii",
+    "nlx",
+    "juy",
+    "sus",
+    "cuk",
+    "ttc",
+    "att",
+    "bvr",
+    "ter"
+  ],
+  "verse_count": 80,
+  "row_count": 6220,
+  "error_kinds": {
+    "wrong_verse": 1423,
+    "omit": 1440,
+    "neighbor_graft": 1430,
+    "char_edit": 1440,
+    "name_number": 487
+  },
+  "skipped": {
+    "name_number": 953,
+    "wrong_verse": 17,
+    "neighbor_graft": 10
+  },
+  "rows_per_language": {
+    "deu": 349,
+    "spa": 357,
+    "hin": 358,
+    "vid": 351,
+    "dif": 336,
+    "hlt": 357,
+    "vmy": 348,
+    "kue": 352,
+    "gun": 344,
+    "aii": 343,
+    "nlx": 337,
+    "juy": 356,
+    "sus": 319,
+    "cuk": 330,
+    "ttc": 343,
+    "att": 350,
+    "bvr": 353,
+    "ter": 337
+  }
+}

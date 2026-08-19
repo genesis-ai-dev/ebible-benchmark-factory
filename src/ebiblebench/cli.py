@@ -21,7 +21,9 @@ from .language_resources import (
     WIKIMEDIA_SITEMATRIX_URL,
 )
 from .storage import ResultRegistry
-from .traces import generate_traces, sample_gold
+from .corruption_fitness import score_artifact
+from .corruptions import generate_corruptions
+from .traces import enrich_traces, generate_traces, sample_gold
 
 
 def _print_validation(report: dict) -> None:
@@ -197,6 +199,24 @@ def command_traces_generate(args) -> int:
     return 0
 
 
+def command_traces_enrich(args) -> int:
+    result = enrich_traces(args.dataset)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def command_corruptions_generate(args) -> int:
+    result = generate_corruptions(args.dataset, force=args.force)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def command_corruptions_score(args) -> int:
+    result = score_artifact(args.artifact, args.dataset)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def command_inspect_corpus(args) -> int:
     corpus = CorpusPair.load(args.source, args.target, args.vrefs)
     print(
@@ -306,6 +326,48 @@ def build_parser() -> argparse.ArgumentParser:
     traces_generate.add_argument("--dry-run", action="store_true")
     traces_generate.add_argument("--yes", action="store_true", help="confirm paid model calls")
     traces_generate.set_defaults(function=command_traces_generate)
+
+    traces_enrich = commands.add_parser(
+        "traces-enrich",
+        help="add redacted cells and example texts to existing traces",
+    )
+    traces_enrich.add_argument(
+        "dataset",
+        type=Path,
+        nargs="?",
+        default=Path("benchmark-data/low-resource-traces-v1"),
+    )
+    traces_enrich.set_defaults(function=command_traces_enrich)
+
+    corruptions = commands.add_parser(
+        "corruptions-generate",
+        help="write labeled gold-target corruptions (no model calls)",
+    )
+    corruptions.add_argument(
+        "dataset",
+        type=Path,
+        nargs="?",
+        default=Path("benchmark-data/gold-corruption-v1"),
+    )
+    corruptions.add_argument(
+        "--force",
+        action="store_true",
+        help="overwrite existing corruption jsonl files",
+    )
+    corruptions.set_defaults(function=command_corruptions_generate)
+
+    score = commands.add_parser(
+        "corruptions-score",
+        help="score a flag() artifact on labeled gold corruptions",
+    )
+    score.add_argument("artifact", type=Path)
+    score.add_argument(
+        "dataset",
+        type=Path,
+        nargs="?",
+        default=Path("benchmark-data/gold-corruption-v1"),
+    )
+    score.set_defaults(function=command_corruptions_score)
     return parser
 
 

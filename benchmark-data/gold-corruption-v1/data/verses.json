@@ -1,0 +1,486 @@
+{
+  "seed": 20260814,
+  "verse_count": 80,
+  "verses": [
+    {
+      "index": 24911,
+      "verse_id": "MRK 15:17",
+      "stratum": "gospels",
+      "source": "They put a purple robe on Jesus, and they twisted together a crown of thorns and put it on him."
+    },
+    {
+      "index": 26769,
+      "verse_id": "JHN 15:2",
+      "stratum": "gospels",
+      "source": "He takes away every branch in me that does not bear fruit, and he prunes every branch that bears fruit so that it will bear more fruit."
+    },
+    {
+      "index": 25250,
+      "verse_id": "LUK 6:36",
+      "stratum": "gospels",
+      "source": "Be merciful, just as your Father is merciful."
+    },
+    {
+      "index": 26554,
+      "verse_id": "JHN 10:5",
+      "stratum": "gospels",
+      "source": "They will not follow a stranger but instead they will avoid him, for they do not know the voice of strangers.”"
+    },
+    {
+      "index": 24111,
+      "verse_id": "MAT 25:35",
+      "stratum": "gospels",
+      "source": "For I was hungry and you gave me food; I was thirsty and you gave me a drink; I was a stranger and you took me in;"
+    },
+    {
+      "index": 23218,
+      "verse_id": "MAT 1:6",
+      "stratum": "gospels",
+      "source": "Jesse was the father of David the king, David the father of Solomon by the wife of Uriah."
+    },
+    {
+      "index": 24085,
+      "verse_id": "MAT 25:9",
+      "stratum": "gospels",
+      "source": "But the wise answered and said, 'Since there will not be enough for us and you, go instead to those who sell and buy some for yourselves.'"
+    },
+    {
+      "index": 24750,
+      "verse_id": "MRK 12:9",
+      "stratum": "gospels",
+      "source": "Therefore, what will the owner of the vineyard do? He will come and destroy the vine growers and will give the vineyard to others."
+    },
+    {
+      "index": 24819,
+      "verse_id": "MRK 13:34",
+      "stratum": "gospels",
+      "source": "It is like a man who goes on a journey—he leaves his house and puts his servants in charge of the house, each one with his work, and he commands the watchman to stay awake."
+    },
+    {
+      "index": 23843,
+      "verse_id": "MAT 19:13",
+      "stratum": "gospels",
+      "source": "Then some little children were brought to him so that he would lay his hands on them and pray, but the disciples rebuked them."
+    },
+    {
+      "index": 24186,
+      "verse_id": "MAT 26:64",
+      "stratum": "gospels",
+      "source": "Jesus replied to him, “You have said it yourself. But I tell you, from now on you will see the Son of Man sitting at the right hand of Power, and coming on the clouds of heaven.”"
+    },
+    {
+      "index": 25946,
+      "verse_id": "LUK 22:14",
+      "stratum": "gospels",
+      "source": "When the time came, he sat down with the apostles."
+    },
+    {
+      "index": 25659,
+      "verse_id": "LUK 15:3",
+      "stratum": "gospels",
+      "source": "Jesus spoke this parable to them, saying,"
+    },
+    {
+      "index": 24284,
+      "verse_id": "MRK 1:1",
+      "stratum": "gospels",
+      "source": "This is the beginning of the gospel of Jesus Christ, the Son of God."
+    },
+    {
+      "index": 24796,
+      "verse_id": "MRK 13:11",
+      "stratum": "gospels",
+      "source": "When they arrest you and hand you over, do not worry about what you should say. For in that hour, what you should say will be given to you; it will not be you who speak, but the Holy Spirit."
+    },
+    {
+      "index": 26573,
+      "verse_id": "JHN 10:24",
+      "stratum": "gospels",
+      "source": "Then the Jews surrounded him and said to him, “How long will you hold us doubting? If you are the Christ, tell us openly.”"
+    },
+    {
+      "index": 27021,
+      "verse_id": "ACT 2:4",
+      "stratum": "acts",
+      "source": "They were all filled with the Holy Spirit and began to speak with other languages, as the Spirit gave them to speak."
+    },
+    {
+      "index": 27671,
+      "verse_id": "ACT 19:18",
+      "stratum": "acts",
+      "source": "Also, many of the believers came and confessed and admitted the evil things they had done."
+    },
+    {
+      "index": 27472,
+      "verse_id": "ACT 13:42",
+      "stratum": "acts",
+      "source": "As Paul and Barnabas left, the people begged them that they might speak these same words again the next Sabbath."
+    },
+    {
+      "index": 27590,
+      "verse_id": "ACT 16:39",
+      "stratum": "acts",
+      "source": "The magistrates came and apologized to them and brought them out, asking them them to go away from the city."
+    },
+    {
+      "index": 27275,
+      "verse_id": "ACT 8:31",
+      "stratum": "acts",
+      "source": "The Cushite said, “How can I, unless someone guides me?” He begged Philip to come up into the chariot and sit with him."
+    },
+    {
+      "index": 27818,
+      "verse_id": "ACT 23:17",
+      "stratum": "acts",
+      "source": "Paul called one of the centurions and said, “Take this young man to the chief captain, for he has something to tell him.”"
+    },
+    {
+      "index": 27236,
+      "verse_id": "ACT 7:52",
+      "stratum": "acts",
+      "source": "Which of the prophets did your fathers not persecute? They killed the prophets who appeared in advance of the coming of the Righteous One; and you have now become the betrayers and murderers of him also,"
+    },
+    {
+      "index": 27717,
+      "verse_id": "ACT 20:24",
+      "stratum": "acts",
+      "source": "But I do not consider my life is valuable to myself, if only I may finish the race and complete the ministry that I received from the Lord Jesus, to testify to the gospel of the grace of God."
+    },
+    {
+      "index": 27975,
+      "verse_id": "ACT 28:9",
+      "stratum": "acts",
+      "source": "After this happened, the rest of the people on the island who were sick also came and were healed."
+    },
+    {
+      "index": 27505,
+      "verse_id": "ACT 14:23",
+      "stratum": "acts",
+      "source": "When they had appointed for them elders in every church, and had prayed with fasting, they entrusted them to the Lord, in whom they had believed."
+    },
+    {
+      "index": 27040,
+      "verse_id": "ACT 2:23",
+      "stratum": "acts",
+      "source": "This man was handed over by God's predetermined plan and foreknowledge; and you, by the hand of lawless men, put him to death by nailing him to a cross."
+    },
+    {
+      "index": 27805,
+      "verse_id": "ACT 23:4",
+      "stratum": "acts",
+      "source": "Those who stood by said, “Is this how you insult God's high priest?”"
+    },
+    {
+      "index": 27220,
+      "verse_id": "ACT 7:36",
+      "stratum": "acts",
+      "source": "Moses led them out of Egypt, after doing miracles and signs in Egypt and at the Sea of Reeds, and in the wilderness during forty years."
+    },
+    {
+      "index": 27088,
+      "verse_id": "ACT 3:24",
+      "stratum": "acts",
+      "source": "Yes, and all the prophets from Samuel and those who came after him, they spoke out and announced these days."
+    },
+    {
+      "index": 27326,
+      "verse_id": "ACT 9:42",
+      "stratum": "acts",
+      "source": "This matter became known throughout all Joppa, and many people believed on the Lord."
+    },
+    {
+      "index": 27904,
+      "verse_id": "ACT 26:14",
+      "stratum": "acts",
+      "source": "When we all fell to the ground, I heard a voice speaking to me that said in the Hebrew language, 'Saul, Saul, why do you persecute me? It is hard for you to kick a goad.'"
+    },
+    {
+      "index": 29448,
+      "verse_id": "PHP 1:21",
+      "stratum": "pauline",
+      "source": "For to me to live is Christ and to die is gain."
+    },
+    {
+      "index": 28457,
+      "verse_id": "1CO 1:27",
+      "stratum": "pauline",
+      "source": "But God chose the foolish things of the world to shame the wise. God chose what is weak in the world to shame what is strong."
+    },
+    {
+      "index": 28005,
+      "verse_id": "ROM 1:8",
+      "stratum": "pauline",
+      "source": "First, I thank my God through Jesus Christ for all of you, because your faith is proclaimed throughout the whole world."
+    },
+    {
+      "index": 29461,
+      "verse_id": "PHP 2:4",
+      "stratum": "pauline",
+      "source": "Each of you should take care not only for your own needs, but also for the needs of others."
+    },
+    {
+      "index": 29918,
+      "verse_id": "2TI 2:25",
+      "stratum": "pauline",
+      "source": "He must in meekness educate those who oppose him. God may perhaps give them repentance for the knowledge of the truth."
+    },
+    {
+      "index": 29152,
+      "verse_id": "GAL 2:5",
+      "stratum": "pauline",
+      "source": "but we did not yield in submission to them for a moment, so that the truth of the gospel would remain with you."
+    },
+    {
+      "index": 29993,
+      "verse_id": "TIT 3:4",
+      "stratum": "pauline",
+      "source": "But when the kindness of God our savior and his love for mankind appeared,"
+    },
+    {
+      "index": 29547,
+      "verse_id": "COL 1:16",
+      "stratum": "pauline",
+      "source": "For by him all things were created, those in the heavens and those on the earth, the visible and the invisible things. Whether thrones or dominions or governments or authorities, all things were created by him and for him."
+    },
+    {
+      "index": 29725,
+      "verse_id": "2TH 1:10",
+      "stratum": "pauline",
+      "source": "He will do this when he comes on that day to be glorified by his people and to be marveled at by all those who believed. For our testimony to you was believed."
+    },
+    {
+      "index": 28933,
+      "verse_id": "2CO 4:7",
+      "stratum": "pauline",
+      "source": "But we have this treasure in jars of clay, so that it is clear that the exceedingly great power belongs to God and not to us."
+    },
+    {
+      "index": 28113,
+      "verse_id": "ROM 4:24",
+      "stratum": "pauline",
+      "source": "It was written also for us, for whom it will be counted, we who believe in him who raised Jesus our Lord from the dead."
+    },
+    {
+      "index": 29476,
+      "verse_id": "PHP 2:19",
+      "stratum": "pauline",
+      "source": "But I have hope in the Lord Jesus to send Timothy to you soon, so that I may also be encouraged when I know the things about you."
+    },
+    {
+      "index": 28399,
+      "verse_id": "ROM 15:29",
+      "stratum": "pauline",
+      "source": "I know that when I come to you I will come in the fullness of the blessing of Christ."
+    },
+    {
+      "index": 29934,
+      "verse_id": "2TI 3:15",
+      "stratum": "pauline",
+      "source": "You know that from childhood you have known the sacred writings. These are able to make you wise for salvation through faith in Christ Jesus."
+    },
+    {
+      "index": 29717,
+      "verse_id": "2TH 1:2",
+      "stratum": "pauline",
+      "source": "May grace be to you and peace from God our Father and the Lord Jesus Christ."
+    },
+    {
+      "index": 28805,
+      "verse_id": "1CO 15:20",
+      "stratum": "pauline",
+      "source": "But now Christ, who is the firstfruits of those who died, has been raised from the dead."
+    },
+    {
+      "index": 30645,
+      "verse_id": "1JN 2:29",
+      "stratum": "general_epistles",
+      "source": "If you know that he is righteous, you know that everyone who does what is right has been born from him."
+    },
+    {
+      "index": 30154,
+      "verse_id": "HEB 7:24",
+      "stratum": "general_epistles",
+      "source": "But because Jesus continues to live forever, he has a permanent priesthood."
+    },
+    {
+      "index": 30339,
+      "verse_id": "JAS 1:7",
+      "stratum": "general_epistles",
+      "source": "For that person must not think that he will receive anything from the Lord."
+    },
+    {
+      "index": 30611,
+      "verse_id": "1JN 1:5",
+      "stratum": "general_epistles",
+      "source": "This is the message that we have heard from him and are announcing to you: God is light, and in him there is no darkness at all."
+    },
+    {
+      "index": 30079,
+      "verse_id": "HEB 3:18",
+      "stratum": "general_epistles",
+      "source": "To whom did he swear that they would not enter his rest, if it was not to those who disobeyed him?"
+    },
+    {
+      "index": 30267,
+      "verse_id": "HEB 11:29",
+      "stratum": "general_epistles",
+      "source": "It was by faith that they passed through the Sea of Reeds as if over dry land. When the Egyptians tried to do this, they were swallowed up."
+    },
+    {
+      "index": 30357,
+      "verse_id": "JAS 1:25",
+      "stratum": "general_epistles",
+      "source": "But the person who looks carefully into the perfect law of freedom, and continues to do so, not just being a hearer who forgets, this man will be blessed in his actions."
+    },
+    {
+      "index": 30661,
+      "verse_id": "1JN 3:16",
+      "stratum": "general_epistles",
+      "source": "By this we know love, because Christ laid down his life for us. We also ought to lay down our lives for the brothers."
+    },
+    {
+      "index": 30333,
+      "verse_id": "JAS 1:1",
+      "stratum": "general_epistles",
+      "source": "James, a servant of God and of the Lord Jesus Christ, to the twelve tribes in the dispersion: Greetings!"
+    },
+    {
+      "index": 30180,
+      "verse_id": "HEB 9:9",
+      "stratum": "general_epistles",
+      "source": "This was an illustration for the present time. Both the gifts and sacrifices that are now being offered are not able to perfect the worshiper's conscience."
+    },
+    {
+      "index": 30527,
+      "verse_id": "1PE 4:15",
+      "stratum": "general_epistles",
+      "source": "But let none of you suffer as a murderer, a thief, an evildoer, or a meddler."
+    },
+    {
+      "index": 30032,
+      "verse_id": "HEB 1:3",
+      "stratum": "general_epistles",
+      "source": "He is the brightness of God's glory, the exact representation of his being. He even holds everything together by the word of his power. After he had made cleansing for sins, he sat down at the right hand of the Majesty on high."
+    },
+    {
+      "index": 30420,
+      "verse_id": "JAS 4:17",
+      "stratum": "general_epistles",
+      "source": "So for anyone who knows to do good but does not do it, for him it is sin."
+    },
+    {
+      "index": 30238,
+      "verse_id": "HEB 10:39",
+      "stratum": "general_epistles",
+      "source": "But we are not any of those who turn back to destruction. Instead, we are some of those who have faith for keeping our soul."
+    },
+    {
+      "index": 30044,
+      "verse_id": "HEB 2:1",
+      "stratum": "general_epistles",
+      "source": "Therefore we must give far more attention to what we have heard, so that we do not drift away from it."
+    },
+    {
+      "index": 30108,
+      "verse_id": "HEB 5:12",
+      "stratum": "general_epistles",
+      "source": "For though by this time you should be teachers, you still have need for someone to teach you the basic principles of God's messages. You need milk, not solid food!"
+    },
+    {
+      "index": 30921,
+      "verse_id": "REV 9:14",
+      "stratum": "revelation",
+      "source": "The voice said to the sixth angel who had the trumpet, “Release the four angels who are bound at the great Euphrates River.”"
+    },
+    {
+      "index": 31030,
+      "verse_id": "REV 16:8",
+      "stratum": "revelation",
+      "source": "The fourth angel poured out his bowl on the sun, and it was given permission to scorch the people with fire."
+    },
+    {
+      "index": 30971,
+      "verse_id": "REV 12:13",
+      "stratum": "revelation",
+      "source": "When the dragon realized he had been thrown down to the earth, he pursued the woman who had given birth to the male child."
+    },
+    {
+      "index": 31147,
+      "verse_id": "REV 21:26",
+      "stratum": "revelation",
+      "source": "They will bring the splendor and the honor of the nations into it,"
+    },
+    {
+      "index": 31142,
+      "verse_id": "REV 21:21",
+      "stratum": "revelation",
+      "source": "The twelve gates were twelve pearls; each of the gates was made from a single pearl. The streets of the city were pure gold, like transparent glass."
+    },
+    {
+      "index": 30983,
+      "verse_id": "REV 13:7",
+      "stratum": "revelation",
+      "source": "The beast was permitted to wage war with the saints and to conquer them. Also, authority was given to it over every tribe, people, language, and nation."
+    },
+    {
+      "index": 30858,
+      "verse_id": "REV 5:12",
+      "stratum": "revelation",
+      "source": "They said in a loud voice, “Worthy is the Lamb who has been slaughtered to receive power, wealth, wisdom, strength, honor, glory, and praise.”"
+    },
+    {
+      "index": 30813,
+      "verse_id": "REV 2:29",
+      "stratum": "revelation",
+      "source": "Let the one who has an ear listen to what the Spirit is saying to the churches.”'”"
+    },
+    {
+      "index": 31122,
+      "verse_id": "REV 21:1",
+      "stratum": "revelation",
+      "source": "Then I saw a new heaven and a new earth, for the first heaven and the first earth had passed away, and the sea was no more."
+    },
+    {
+      "index": 30849,
+      "verse_id": "REV 5:3",
+      "stratum": "revelation",
+      "source": "No one in heaven or on the earth or under the earth was able to open the scroll or to read it."
+    },
+    {
+      "index": 30898,
+      "verse_id": "REV 8:4",
+      "stratum": "revelation",
+      "source": "The smoke of the incense, with the prayers of the saints, rose up before God from the angel's hand."
+    },
+    {
+      "index": 31166,
+      "verse_id": "REV 22:18",
+      "stratum": "revelation",
+      "source": "I testify to everyone who hears the words of the prophecy of this book: If anyone adds to them, God will add to him the plagues that are written about in this book."
+    },
+    {
+      "index": 30952,
+      "verse_id": "REV 11:13",
+      "stratum": "revelation",
+      "source": "At that hour there will be a major earthquake, and a tenth part of the city will collapse. Seven thousand people will be killed in the earthquake, and the survivors will be terrified and give glory to the God of heaven."
+    },
+    {
+      "index": 31164,
+      "verse_id": "REV 22:16",
+      "stratum": "revelation",
+      "source": "I, Jesus, have sent my angel to testify to you about these things for the churches. I am the root and the descendant of David, the bright morning star.”"
+    },
+    {
+      "index": 31010,
+      "verse_id": "REV 14:16",
+      "stratum": "revelation",
+      "source": "Then the one who was sitting on the cloud swung his sickle over the earth, and the earth was harvested."
+    },
+    {
+      "index": 30820,
+      "verse_id": "REV 3:7",
+      "stratum": "revelation",
+      "source": "“To the angel of the church in Philadelphia write: 'The words of the one who is holy and true— he holds the key of David, he opens and no one shuts, he shuts and no one can open."
+    }
+  ]
+}

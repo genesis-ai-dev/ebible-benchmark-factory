@@ -97,11 +97,27 @@ def gold_row(*, language: str, index: int, verse_id: str, source: str, gold: str
     }
 
 
+def example_payload(corpus: CorpusPair, index: int) -> dict:
+    record = corpus.record(index)
+    return {
+        "index": record.index,
+        "verse_id": record.verse_reference,
+        "source": record.source,
+        "gold": record.target,
+    }
+
+
+def redacted_from_pool(pool: list[int], available: list[int]) -> list[int]:
+    kept = set(available)
+    return [index for index in pool if index not in kept]
+
+
 def generation_row(
     *,
     keep_fraction: float,
     available_indices: list[int],
-    example_indices: list[int],
+    redacted_indices: list[int],
+    examples: list[dict],
     output: str,
     model: str,
     prompt_hash: str,
@@ -112,11 +128,32 @@ def generation_row(
         "redacted_fraction": round(1.0 - keep_fraction, 4),
         "available_count": len(available_indices),
         "available_indices": available_indices,
-        "example_indices": example_indices,
+        "redacted_count": len(redacted_indices),
+        "redacted_indices": redacted_indices,
+        "example_indices": [example["index"] for example in examples],
+        "examples": examples,
         "output": output,
         "model": model,
         "prompt_hash": prompt_hash,
         "error": error,
+    }
+
+
+def enrich_generation(generation: dict, *, corpus: CorpusPair, pool: list[int]) -> dict:
+    available = [int(index) for index in generation.get("available_indices", [])]
+    hidden = redacted_from_pool(pool, available)
+    if generation.get("examples"):
+        example_ids = [int(example["index"]) for example in generation["examples"]]
+    else:
+        example_ids = [int(index) for index in generation.get("example_indices", [])]
+    return {
+        **generation,
+        "available_count": len(available),
+        "available_indices": available,
+        "redacted_count": len(hidden),
+        "redacted_indices": hidden,
+        "example_indices": example_ids,
+        "examples": [example_payload(corpus, index) for index in example_ids],
     }
 
 
@@ -309,6 +346,54 @@ def _complete_with_retries(
     )()
 
 
+def _memory_pool(corpus: CorpusPair, eval_indices: set[int]) -> list[int]:
+    return [index for index in corpus.valid_indices if index not in eval_indices]
+
+
+def enrich_traces(dataset: str | Path) -> dict:
+    root = Path(dataset).expanduser().resolve()
+    plan = load_dataset_plan(root)
+    verses = json.loads((root / "data" / "verses.json").read_text(encoding="utf-8"))
+    eval_indices = {verse["index"] for verse in verses["verses"]}
+    jobs_path = root / "data" / "traces" / "jobs.jsonl"
+    jobs = read_jsonl(jobs_path)
+    if not jobs:
+        raise FileNotFoundError(f"No checkpointed jobs to enrich: {jobs_path}")
+
+    source = Path(plan["source"]["file"])
+    references = Path(plan["source"]["verse_reference_file"])
+    gold_by_language = {}
+    corpora: dict[str, CorpusPair] = {}
+    pools: dict[str, list[int]] = {}
+    for language in plan["languages"]:
+        code = language["code"]
+        gold_by_language[code] = read_jsonl(root / "data" / "gold" / f"{code}.jsonl")
+        corpus = CorpusPair.load(source, Path(language["target_file"]), references)
+        corpora[code] = corpus
+        pools[code] = _memory_pool(corpus, eval_indices)
+
+    enriched = [
+        {
+            **job,
+            "generation": enrich_generation(
+                job["generation"],
+                corpus=corpora[job["language"]],
+                pool=pools[job["language"]],
+            ),
+        }
+        for job in jobs
+    ]
+    write_jsonl(jobs_path, enriched)
+    written = []
+    for language in plan["languages"]:
+        path = root / "data" / "traces" / f"{language['code']}.jsonl"
+        _materialize_language_traces(
+            root, language["code"], gold_by_language[language["code"]], enriched
+        )
+        written.append(str(path))
+    return {"jobs": len(enriched), "wrote": written}
+
+
 def _materialize_language_traces(
     root: Path, language: str, gold_rows: list[dict], jobs: list[dict]
 ) -> None:
@@ -361,6 +446,8 @@ def generate_traces(
     lock = threading.Lock()
     pending = []
     gold_by_language = {}
+    corpora: dict[str, CorpusPair] = {}
+    pools: dict[str, list[int]] = {}
     for language in plan["languages"]:
         print(f"Indexing {language['code']} retrieval memory...", flush=True)
         gold_by_language[language["code"]] = read_jsonl(
@@ -368,7 +455,9 @@ def generate_traces(
         )
         corpus = CorpusPair.load(source, Path(language["target_file"]), references)
         retriever = BranchingBM25(corpus, max_restarts=32)
-        pool = [index for index in corpus.valid_indices if index not in eval_indices]
+        pool = _memory_pool(corpus, eval_indices)
+        corpora[language["code"]] = corpus
+        pools[language["code"]] = pool
         for verse in verses["verses"]:
             for rate in generation["keep_fractions"]:
                 key = _job_key(language["code"], verse["index"], float(rate))
@@ -412,7 +501,8 @@ def generate_traces(
                 "generation": generation_row(
                     keep_fraction=rate,
                     available_indices=[],
-                    example_indices=[],
+                    redacted_indices=[],
+                    examples=[],
                     output="",
                     model=str(generation["model"]),
                     prompt_hash="",
@@ -486,7 +576,8 @@ def generate_traces(
             "generation": generation_row(
                 keep_fraction=rate,
                 available_indices=available,
-                example_indices=[example.index for example in examples],
+                redacted_indices=redacted_from_pool(pool, available),
+                examples=[example_payload(corpus, example.index) for example in examples],
                 output=output,
                 model=completion.actual_model or completion.requested_model,
                 prompt_hash=_prompt_hash(messages),
@@ -512,7 +603,18 @@ def generate_traces(
                     flush=True,
                 )
 
-    all_jobs = read_jsonl(jobs_path)
+    all_jobs = [
+        {
+            **job,
+            "generation": enrich_generation(
+                job["generation"],
+                corpus=corpora[job["language"]],
+                pool=pools[job["language"]],
+            ),
+        }
+        for job in read_jsonl(jobs_path)
+    ]
+    write_jsonl(jobs_path, all_jobs)
     written = []
     for language in plan["languages"]:
         path = root / "data" / "traces" / f"{language['code']}.jsonl"
