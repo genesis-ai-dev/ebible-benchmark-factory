@@ -1,0 +1,180 @@
+{
+  "source": {
+    "iso": "eng",
+    "file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+    "sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef"
+  },
+  "languages": [
+    {
+      "code": "fra",
+      "name": "French",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/fra-fraLSG.txt",
+      "valid_pair_count": 30945,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "238a9d145d1ffcc7b4aed63d27dd351c2ff0b7a31a7f2b2514507d094af4a271"
+    },
+    {
+      "code": "ukr",
+      "name": "Ukrainian",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/ukr-ukronpu.txt",
+      "valid_pair_count": 9646,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "df2346630877125d33a6357400b43ebb371f1c332c6b9384610a06ad8349961f"
+    },
+    {
+      "code": "guj",
+      "name": "Gujarati",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/guj-guj2017.txt",
+      "valid_pair_count": 30952,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "66c4b5d1f190c18c1236a4075b5fc036135b86803ee2dadb27894af3a45b24b8"
+    },
+    {
+      "code": "tgl",
+      "name": "Tagalog",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tgl-tglulb.txt",
+      "valid_pair_count": 30951,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "9c701436562f7135cf9b7f5083f0c531af6c69dae26905d5e489891974201fed"
+    },
+    {
+      "code": "hau",
+      "name": "Hausa",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/hau-hauulb.txt",
+      "valid_pair_count": 7941,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "a890cc7483cbd8689ae09370b77d24d6d3fad79a3354420d1520e58d11e3f2ee"
+    },
+    {
+      "code": "ckb",
+      "name": "Central Kurdish",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/ckb-ckb.txt",
+      "valid_pair_count": 30951,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "632230f8c087627b29d3d7dfc3e514bc5253df4603623fd9713879da051940c3"
+    },
+    {
+      "code": "ces",
+      "name": "Czech",
+      "role": "high",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/ces-ces1613.txt",
+      "valid_pair_count": 30947,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "6a8642b795363cf8c779f7f32670f953b3e0d331a50feef762f7bebe9fd897ea"
+    },
+    {
+      "code": "spy",
+      "name": "Sabaot",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/spy-spyNT.txt",
+      "valid_pair_count": 7841,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "1a5d7a2ef037bc76b64551ae620417a0207437b642b44c61135a6e7e2c292202"
+    },
+    {
+      "code": "nuy",
+      "name": "Wubuy",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/nuy-nuy.txt",
+      "valid_pair_count": 8263,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "9fd39b3e60bc36280084152af29bacf8055064ab8fbc12b1239576a60d40a2b9"
+    },
+    {
+      "code": "hoy",
+      "name": "Holiya",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/hoy-hoy.txt",
+      "valid_pair_count": 7940,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "a5b1ff62e0839c88258a718fe78cad2705583ba7606ead0424f522d412d2604c"
+    },
+    {
+      "code": "esk",
+      "name": "Seward Alaska Inupiatun",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/esk-eskNT.txt",
+      "valid_pair_count": 7910,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "11ba15f1bf18e16a077f007390ff5a18d44bf8e4e8a0abc41371e67e6c6207a8"
+    },
+    {
+      "code": "apw",
+      "name": "Western Apache",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/apw-apwNT.txt",
+      "valid_pair_count": 7936,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "279f18558cbaac7795cadb66ff49beeaf115e1f70d3f16106b8996df6ae481cd"
+    },
+    {
+      "code": "kto",
+      "name": "Kuot",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/kto-kto.txt",
+      "valid_pair_count": 7807,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "889bae59e4564b2d0eacd2decd0fd165d7ca8101c9fca733571b50469957c2a9"
+    },
+    {
+      "code": "ian",
+      "name": "Iatmul",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/ian-ian.txt",
+      "valid_pair_count": 7667,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "6b3a997a19386124973d0894bbd708f8b6f9c8b0100046a83ea01653b3360f6c"
+    },
+    {
+      "code": "agr",
+      "name": "Aguaruna",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/agr-agr.txt",
+      "valid_pair_count": 16874,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "4e687d6bcfdca0b72fba2acc8b47ee47905b75a286227a7a9955f2bc38edded3"
+    },
+    {
+      "code": "qve",
+      "name": "Eastern Apurímac Quechua",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/qve-qveNT.txt",
+      "valid_pair_count": 7941,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "7e842cab2d7123fa7d1cc3878e7506a5674a40f14647e4c4ec30018f8c8c2206"
+    },
+    {
+      "code": "shp",
+      "name": "Shipibo-Conibo",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/shp-shpNTpo.txt",
+      "valid_pair_count": 9762,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "b95569162edcd43caf4751c069a856151ca2d5b563c8d61b439053ab9839cd62"
+    },
+    {
+      "code": "amf",
+      "name": "Hamer-Banna",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/amf-amf.txt",
+      "valid_pair_count": 7825,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "4ce9bfb9c1ba7a7f9851cfd322193dfc952871bf45076f27d978e3762bda4b04"
+    },
+    {
+      "code": "mxq",
+      "name": "Juquila Mixe",
+      "role": "sparse",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/mxq-mxqNT.txt",
+      "valid_pair_count": 7940,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "c608053c66ee5e64c409d48e1f1654b8baa345e87e9941206f437bbc4431044c"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+schema_version: 1
+name: luna-oracle-best-of-n
+question: "Does the gold-best of N independent Luna translations improve with N across the sparse eight-language panel?"
+decision: "Decide whether a better draft exists in a multi-sample pool often enough to justify later picker research."
+hypothesis: "Independent exact-prompt Luna draws are diverse enough that the gold-best of N rises with N on most sparse-panel languages, with diminishing returns."
+baseline_arm: candidate_1
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+languages:
+  source: English
+
+language_panel:
+  - {code: aii, name: Assyrian Neo-Aramaic, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt", family: Afro-Asiatic, macroarea: Eurasia, script: Syriac, resource_tier: sparse}
+  - {code: lif, name: Limbu, target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt", family: Sino-Tibetan, macroarea: Eurasia, script: Devanagari, resource_tier: sparse}
+  - {code: gaq, name: Gata', target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt", family: Austroasiatic, macroarea: Eurasia, script: Odia, resource_tier: sparse}
+  - {code: usa, name: Usarufa, target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt", family: Nuclear Trans New Guinea, macroarea: Papunesia, script: Latin, resource_tier: sparse}
+  - {code: mpj, name: Martu Wangka, target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt", family: Pama-Nyungan, macroarea: Australia, script: Latin, resource_tier: sparse}
+  - {code: kgk, name: Kaiwá, target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt", family: Tupian, macroarea: South America, script: Latin, resource_tier: sparse}
+  - {code: tzo, name: Tzotzil, target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt", family: Mayan, macroarea: North America, script: Latin, resource_tier: sparse}
+  - {code: wbi, name: Vwanji, target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt", family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: sparse}
+
+sampling:
+  sample_size: 5
+  languages: 8
+  shared_verses: 5
+  candidates_per_unit: 8
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260819
+  history_length: 0
+  minimum_source_words: 4
+  genre_strata: [gospels, acts, pauline, general_epistles, revelation]
+  selection: source_only_genre_stratified_shared_across_panel
+
+retrieval:
+  strategy: branching
+  examples: 20
+  max_examples: 20
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+selection:
+  method: gold_chrf_oracle
+  n_values: [1, 2, 4, 8]
+  continuity_n: 3
+  estimator: combinatorial_expected_max_over_n_subsets
+  gold_reference_used_for_selection: true
+  production_picker: false
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 256
+  non_latin_max_tokens: 768
+  workers: 32
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  seed: 20260819
+  top_level_sampling_unit: language
+  within_language_unit: shared_held_out_verse
+  primary_estimand: equal-language-weighted mean of oracle-best-of-8 sentence chrF minus the within-unit expected single draw
+  curve_estimands: the same contrast at N=2 and N=4, plus N=3 for continuity with prior three-draw work
+  method: hierarchical bootstrap resampling languages, then the five shared verses within language
+  interpretation: development screen of the oracle ceiling; a positive curve does not identify a shippable picker
+  promising_rule: "Pursue a real picker if the language-weighted oracle@8 gain is at least +1.0 chrF, its 95% language-blocked bootstrap interval is entirely positive, and at least 6 of 8 languages have a positive @8 gain. If the gain is concentrated in one or two languages, label the ceiling language-specific."
+
+frozen_inputs:
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: 30b2a47d4b053426835b13843257d8b11dfaaeb3b1e05172de0c653861671de1
+  historical_evaluation_indices:
+    file: data/historical_evaluation_indices.json
+    sha256: a92a2c0bdf0885dbe19a7d4ddfb0834306a809c4ae479502ec87d1559584f69d
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  selection_implementation:
+    file: ../../src/ebiblebench/selection.py
+    sha256: 18d7c0f51ebce42cab6be2dbcd21d919aff8950688077f33f7b1640b6e0aff63
+
+cost_control:
+  planned_languages: 8
+  planned_shared_verses: 5
+  planned_candidates_per_unit: 8
+  planned_api_calls: 320
+  planned_smoke_units: 3
+  planned_smoke_calls: 24
+  planned_calls_including_smoke: 344
+  estimated_full_cost_usd: 1.20
+  conservative_stop_and_review_usd: 2.50
+  estimate_basis: "Stored Luna k=20 mean was about $0.0032/call, with extra allowance for Syriac, Devanagari, and Odia completions."

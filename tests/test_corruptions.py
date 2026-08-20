@@ -6,6 +6,7 @@ from pathlib import Path
 from ebiblebench.alignment import IBM1LexicalAligner
 from ebiblebench.corpus import CorpusPair
 from ebiblebench.corruptions import (
+    _excluded_verse_ids,
     corrupt_char_edit,
     corrupt_name_number,
     corrupt_neighbor_graft,
@@ -162,3 +163,17 @@ corruption:
 
     def test_sampling_seed_is_stable(self):
         self.assertEqual(stable_seed("spa", 3, "omit"), stable_seed("spa", 3, "omit"))
+
+    def test_exclude_verse_files_are_relative_to_the_dataset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blocked = root / "blocked.json"
+            blocked.write_text(
+                json.dumps({"verses": [{"verse_id": "MAT 1:1"}, {"verse_id": "REV 1:1"}]}),
+                encoding="utf-8",
+            )
+            ids = _excluded_verse_ids(
+                {"sampling": {"exclude_verse_files": [str(blocked.name)]}},
+                root,
+            )
+            self.assertEqual(ids, {"MAT 1:1", "REV 1:1"})

@@ -1,0 +1,492 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1650" role="img" aria-labelledby="title description">
+  <title id="title">L0003 gold-corruption detector across 37 languages</title>
+  <desc id="description">Score on the first 18-language extract and on 19 unused languages. Chance is 0.50. Diamonds are the language score. Circles are leave-real, missing-word, pasted-neighbor, name/number, and typo accuracy.</desc>
+  <style>
+    .background { fill: #ffffff; }
+    .title, .subtitle, .tier-title, .tier-summary, .language, .code, .score, .tick, .note, .panel { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f; }
+    .title { font-size: 25px; font-weight: 500; }
+    .subtitle, .tier-summary, .code, .tick, .note { font-size: 13px; fill: #57606a; }
+    .panel { font-size: 17px; font-weight: 500; }
+    .tier-title { font-size: 15px; font-weight: 500; }
+    .language { font-size: 14px; }
+    .score { font-size: 12px; font-weight: 500; }
+    .grid { stroke: #d8dee4; stroke-width: 1; }
+    .chance { stroke: #cf222e; stroke-width: 1; stroke-dasharray: 4 3; }
+    .row-guide { stroke: #eaeef2; stroke-width: 1; }
+    .divider { stroke: #d0d7de; stroke-width: 1; }
+    .dot { opacity: .52; }
+    .mean { stroke-width: 1.5; }
+    .first .dot, .first .mean { fill: #8250df; stroke: #8250df; }
+    .new .dot, .new .mean { fill: #1a7f37; stroke: #1a7f37; }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0d1117; }
+      .title, .panel, .tier-title, .language, .score { fill: #f0f6fc; }
+      .subtitle, .tier-summary, .code, .tick, .note { fill: #8c959f; }
+      .grid { stroke: #30363d; }
+      .row-guide, .divider { stroke: #21262d; }
+      .chance { stroke: #f85149; }
+      .first .dot, .first .mean { fill: #d2a8ff; stroke: #d2a8ff; }
+      .new .dot, .new .mean { fill: #3fb950; stroke: #3fb950; }
+    }
+  </style>
+  <rect class="background" width="1200" height="1650" rx="10"/>
+  <text class="title" x="58" y="42">Does the detector still work on languages it never saw?</text>
+  <text class="subtitle" x="58" y="69">37 languages · diamond is the language score · circles are leave-real, missing word, pasted neighbor, name/number, typo · chance is 0.50</text>
+  <g><line class="grid" x1="300.0" y1="100" x2="300.0" y2="1610"/><text class="tick" x="300.0" y="92" text-anchor="middle">0.00</text></g>
+  <g><line class="grid" x1="500.0" y1="100" x2="500.0" y2="1610"/><text class="tick" x="500.0" y="92" text-anchor="middle">0.25</text></g>
+  <g><line class="grid" x1="700.0" y1="100" x2="700.0" y2="1610"/><text class="tick" x="700.0" y="92" text-anchor="middle">0.50</text></g>
+  <g><line class="grid" x1="900.0" y1="100" x2="900.0" y2="1610"/><text class="tick" x="900.0" y="92" text-anchor="middle">0.75</text></g>
+  <g><line class="grid" x1="1100.0" y1="100" x2="1100.0" y2="1610"/><text class="tick" x="1100.0" y="92" text-anchor="middle">1.00</text></g>
+  <line class="chance" x1="700.0" y1="100" x2="700.0" y2="1610"/>
+  <text class="panel" x="58" y="108">First extract</text><text class="tier-summary" x="1100" y="108" text-anchor="end">score 0.753 · 18 languages · 80 shared NT verses · used to pick the detector</text>
+  <g><text class="tier-title" x="58" y="136">Higher-resource</text><text class="tier-summary" x="1100" y="136" text-anchor="end">mean 0.713 · 3 languages</text></g>
+  <g class="language-row first" role="group" aria-label="Hindi (hin), score 0.805">
+    <text class="language" x="58" y="172">Hindi</text>
+    <text class="code" x="270" y="172" text-anchor="end">hin</text>
+    <line class="row-guide" x1="300" y1="167" x2="1100" y2="167"/>
+    <circle class="dot" cx="1050.0" cy="159.0" r="4"/>
+    <circle class="dot" cx="900.0" cy="163.0" r="4"/>
+    <circle class="dot" cx="710.0" cy="167.0" r="4"/>
+    <circle class="dot" cx="648.7" cy="171.0" r="4"/>
+    <circle class="dot" cx="830.0" cy="175.0" r="4"/>
+    <path class="mean" d="M 943.9 160.0 L 950.9 167.0 L 943.9 174.0 L 936.9 167.0 Z"/>
+    <text class="score" x="955.9" y="172">0.805</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="German (deu), score 0.674">
+    <text class="language" x="58" y="206">German</text>
+    <text class="code" x="270" y="206" text-anchor="end">deu</text>
+    <line class="row-guide" x1="300" y1="201" x2="1100" y2="201"/>
+    <circle class="dot" cx="1000.0" cy="193.0" r="4"/>
+    <circle class="dot" cx="480.0" cy="197.0" r="4"/>
+    <circle class="dot" cx="510.0" cy="201.0" r="4"/>
+    <circle class="dot" cx="532.3" cy="205.0" r="4"/>
+    <circle class="dot" cx="770.0" cy="209.0" r="4"/>
+    <path class="mean" d="M 839.2 194.0 L 846.2 201.0 L 839.2 208.0 L 832.2 201.0 Z"/>
+    <text class="score" x="851.2" y="206">0.674</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Spanish (spa), score 0.660">
+    <text class="language" x="58" y="240">Spanish</text>
+    <text class="code" x="270" y="240" text-anchor="end">spa</text>
+    <line class="row-guide" x1="300" y1="235" x2="1100" y2="235"/>
+    <circle class="dot" cx="1000.0" cy="227.0" r="4"/>
+    <circle class="dot" cx="430.0" cy="231.0" r="4"/>
+    <circle class="dot" cx="470.0" cy="235.0" r="4"/>
+    <circle class="dot" cx="489.5" cy="239.0" r="4"/>
+    <circle class="dot" cx="790.0" cy="243.0" r="4"/>
+    <path class="mean" d="M 827.9 228.0 L 834.9 235.0 L 827.9 242.0 L 820.9 235.0 Z"/>
+    <text class="score" x="839.9" y="240">0.660</text>
+  </g>
+  <g><text class="tier-title" x="58" y="274">Sparse</text><text class="tier-summary" x="1100" y="274" text-anchor="end">mean 0.762 · 15 languages</text></g>
+  <g class="language-row first" role="group" aria-label="Nahali-Baglani (nlx), score 0.856">
+    <text class="language" x="58" y="310">Nahali-Baglani</text>
+    <text class="code" x="270" y="310" text-anchor="end">nlx</text>
+    <line class="row-guide" x1="300" y1="305" x2="1100" y2="305"/>
+    <circle class="dot" cx="1030.0" cy="297.0" r="4"/>
+    <circle class="dot" cx="930.0" cy="301.0" r="4"/>
+    <circle class="dot" cx="917.7" cy="305.0" r="4"/>
+    <circle class="dot" cx="973.7" cy="309.0" r="4"/>
+    <circle class="dot" cx="780.0" cy="313.0" r="4"/>
+    <path class="mean" d="M 985.1 298.0 L 992.1 305.0 L 985.1 312.0 L 978.1 305.0 Z"/>
+    <text class="score" x="997.1" y="310">0.856</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Assyrian Neo-Aramaic (aii), score 0.845">
+    <text class="language" x="58" y="344">Assyrian Neo-Aramaic</text>
+    <text class="code" x="270" y="344" text-anchor="end">aii</text>
+    <line class="row-guide" x1="300" y1="339" x2="1100" y2="339"/>
+    <circle class="dot" cx="1040.0" cy="331.0" r="4"/>
+    <circle class="dot" cx="1070.0" cy="335.0" r="4"/>
+    <circle class="dot" cx="900.0" cy="339.0" r="4"/>
+    <circle class="dot" cx="633.3" cy="343.0" r="4"/>
+    <circle class="dot" cx="860.0" cy="347.0" r="4"/>
+    <path class="mean" d="M 976.3 332.0 L 983.3 339.0 L 976.3 346.0 L 969.3 339.0 Z"/>
+    <text class="score" x="988.3" y="344">0.845</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Juray (juy), score 0.834">
+    <text class="language" x="58" y="378">Juray</text>
+    <text class="code" x="270" y="378" text-anchor="end">juy</text>
+    <line class="row-guide" x1="300" y1="373" x2="1100" y2="373"/>
+    <circle class="dot" cx="990.0" cy="365.0" r="4"/>
+    <circle class="dot" cx="1050.0" cy="369.0" r="4"/>
+    <circle class="dot" cx="870.0" cy="373.0" r="4"/>
+    <circle class="dot" cx="862.2" cy="377.0" r="4"/>
+    <circle class="dot" cx="850.0" cy="381.0" r="4"/>
+    <path class="mean" d="M 967.2 366.0 L 974.2 373.0 L 967.2 380.0 L 960.2 373.0 Z"/>
+    <text class="score" x="979.2" y="378">0.834</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Susu (sus), score 0.830">
+    <text class="language" x="58" y="412">Susu</text>
+    <text class="code" x="270" y="412" text-anchor="end">sus</text>
+    <line class="row-guide" x1="300" y1="407" x2="1100" y2="407"/>
+    <circle class="dot" cx="1090.0" cy="399.0" r="4"/>
+    <circle class="dot" cx="1060.0" cy="403.0" r="4"/>
+    <circle class="dot" cx="667.6" cy="407.0" r="4"/>
+    <circle class="dot" cx="620.0" cy="411.0" r="4"/>
+    <circle class="dot" cx="750.0" cy="415.0" r="4"/>
+    <path class="mean" d="M 963.8 400.0 L 970.8 407.0 L 963.8 414.0 L 956.8 407.0 Z"/>
+    <text class="score" x="975.8" y="412">0.830</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Terena-Kinikinao-Chane (ter), score 0.795">
+    <text class="language" x="58" y="446">Terena-Kinikinao-Chane</text>
+    <text class="code" x="270" y="446" text-anchor="end">ter</text>
+    <line class="row-guide" x1="300" y1="441" x2="1100" y2="441"/>
+    <circle class="dot" cx="1030.0" cy="433.0" r="4"/>
+    <circle class="dot" cx="650.0" cy="437.0" r="4"/>
+    <circle class="dot" cx="624.1" cy="441.0" r="4"/>
+    <circle class="dot" cx="973.7" cy="445.0" r="4"/>
+    <circle class="dot" cx="870.0" cy="449.0" r="4"/>
+    <path class="mean" d="M 935.8 434.0 L 942.8 441.0 L 935.8 448.0 L 928.8 441.0 Z"/>
+    <text class="score" x="947.8" y="446">0.795</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Burarra (bvr), score 0.790">
+    <text class="language" x="58" y="480">Burarra</text>
+    <text class="code" x="270" y="480" text-anchor="end">bvr</text>
+    <line class="row-guide" x1="300" y1="475" x2="1100" y2="475"/>
+    <circle class="dot" cx="1000.0" cy="467.0" r="4"/>
+    <circle class="dot" cx="830.0" cy="471.0" r="4"/>
+    <circle class="dot" cx="654.4" cy="475.0" r="4"/>
+    <circle class="dot" cx="825.7" cy="479.0" r="4"/>
+    <circle class="dot" cx="910.0" cy="483.0" r="4"/>
+    <path class="mean" d="M 932.0 468.0 L 939.0 475.0 L 932.0 482.0 L 925.0 475.0 Z"/>
+    <text class="score" x="944.0" y="480">0.790</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="San Blas Kuna (cuk), score 0.772">
+    <text class="language" x="58" y="514">San Blas Kuna</text>
+    <text class="code" x="270" y="514" text-anchor="end">cuk</text>
+    <line class="row-guide" x1="300" y1="509" x2="1100" y2="509"/>
+    <circle class="dot" cx="1080.0" cy="501.0" r="4"/>
+    <circle class="dot" cx="860.0" cy="505.0" r="4"/>
+    <circle class="dot" cx="440.0" cy="509.0" r="4"/>
+    <circle class="dot" cx="663.6" cy="513.0" r="4"/>
+    <circle class="dot" cx="710.0" cy="517.0" r="4"/>
+    <path class="mean" d="M 917.4 502.0 L 924.4 509.0 L 917.4 516.0 L 910.4 509.0 Z"/>
+    <text class="score" x="929.4" y="514">0.772</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Kuman (kue), score 0.743">
+    <text class="language" x="58" y="548">Kuman</text>
+    <text class="code" x="270" y="548" text-anchor="end">kue</text>
+    <line class="row-guide" x1="300" y1="543" x2="1100" y2="543"/>
+    <circle class="dot" cx="1010.0" cy="535.0" r="4"/>
+    <circle class="dot" cx="470.0" cy="539.0" r="4"/>
+    <circle class="dot" cx="620.0" cy="543.0" r="4"/>
+    <circle class="dot" cx="784.8" cy="547.0" r="4"/>
+    <circle class="dot" cx="920.0" cy="551.0" r="4"/>
+    <path class="mean" d="M 894.5 536.0 L 901.5 543.0 L 894.5 550.0 L 887.5 543.0 Z"/>
+    <text class="score" x="906.5" y="548">0.743</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Pamplona Atta (att), score 0.731">
+    <text class="language" x="58" y="582">Pamplona Atta</text>
+    <text class="code" x="270" y="582" text-anchor="end">att</text>
+    <line class="row-guide" x1="300" y1="577" x2="1100" y2="577"/>
+    <circle class="dot" cx="1030.0" cy="569.0" r="4"/>
+    <circle class="dot" cx="560.0" cy="573.0" r="4"/>
+    <circle class="dot" cx="500.0" cy="577.0" r="4"/>
+    <circle class="dot" cx="661.3" cy="581.0" r="4"/>
+    <circle class="dot" cx="880.0" cy="585.0" r="4"/>
+    <path class="mean" d="M 885.1 570.0 L 892.1 577.0 L 885.1 584.0 L 878.1 577.0 Z"/>
+    <text class="score" x="897.1" y="582">0.731</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Tektiteko (ttc), score 0.725">
+    <text class="language" x="58" y="616">Tektiteko</text>
+    <text class="code" x="270" y="616" text-anchor="end">ttc</text>
+    <line class="row-guide" x1="300" y1="611" x2="1100" y2="611"/>
+    <circle class="dot" cx="1000.0" cy="603.0" r="4"/>
+    <circle class="dot" cx="720.0" cy="607.0" r="4"/>
+    <circle class="dot" cx="600.0" cy="611.0" r="4"/>
+    <circle class="dot" cx="533.3" cy="615.0" r="4"/>
+    <circle class="dot" cx="850.0" cy="619.0" r="4"/>
+    <path class="mean" d="M 880.3 604.0 L 887.3 611.0 L 880.3 618.0 L 873.3 611.0 Z"/>
+    <text class="score" x="892.3" y="616">0.725</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Mbyá Guaraní (gun), score 0.718">
+    <text class="language" x="58" y="650">Mbyá Guaraní</text>
+    <text class="code" x="270" y="650" text-anchor="end">gun</text>
+    <line class="row-guide" x1="300" y1="645" x2="1100" y2="645"/>
+    <circle class="dot" cx="1010.0" cy="637.0" r="4"/>
+    <circle class="dot" cx="530.0" cy="641.0" r="4"/>
+    <circle class="dot" cx="603.8" cy="645.0" r="4"/>
+    <circle class="dot" cx="669.2" cy="649.0" r="4"/>
+    <circle class="dot" cx="790.0" cy="653.0" r="4"/>
+    <path class="mean" d="M 874.3 638.0 L 881.3 645.0 L 874.3 652.0 L 867.3 645.0 Z"/>
+    <text class="score" x="886.3" y="650">0.718</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Dieri (dif), score 0.708">
+    <text class="language" x="58" y="684">Dieri</text>
+    <text class="code" x="270" y="684" text-anchor="end">dif</text>
+    <line class="row-guide" x1="300" y1="679" x2="1100" y2="679"/>
+    <circle class="dot" cx="1010.0" cy="671.0" r="4"/>
+    <circle class="dot" cx="550.0" cy="675.0" r="4"/>
+    <circle class="dot" cx="450.0" cy="679.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="683.0" r="4"/>
+    <circle class="dot" cx="810.0" cy="687.0" r="4"/>
+    <path class="mean" d="M 866.0 672.0 L 873.0 679.0 L 866.0 686.0 L 859.0 679.0 Z"/>
+    <text class="score" x="878.0" y="684">0.708</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Vidunda (vid), score 0.706">
+    <text class="language" x="58" y="718">Vidunda</text>
+    <text class="code" x="270" y="718" text-anchor="end">vid</text>
+    <line class="row-guide" x1="300" y1="713" x2="1100" y2="713"/>
+    <circle class="dot" cx="1030.0" cy="705.0" r="4"/>
+    <circle class="dot" cx="490.0" cy="709.0" r="4"/>
+    <circle class="dot" cx="480.0" cy="713.0" r="4"/>
+    <circle class="dot" cx="609.7" cy="717.0" r="4"/>
+    <circle class="dot" cx="830.0" cy="721.0" r="4"/>
+    <path class="mean" d="M 865.0 706.0 L 872.0 713.0 L 865.0 720.0 L 858.0 713.0 Z"/>
+    <text class="score" x="877.0" y="718">0.706</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Ayautla Mazatec (vmy), score 0.697">
+    <text class="language" x="58" y="752">Ayautla Mazatec</text>
+    <text class="code" x="270" y="752" text-anchor="end">vmy</text>
+    <line class="row-guide" x1="300" y1="747" x2="1100" y2="747"/>
+    <circle class="dot" cx="1020.0" cy="739.0" r="4"/>
+    <circle class="dot" cx="510.0" cy="743.0" r="4"/>
+    <circle class="dot" cx="470.0" cy="747.0" r="4"/>
+    <circle class="dot" cx="566.7" cy="751.0" r="4"/>
+    <circle class="dot" cx="830.0" cy="755.0" r="4"/>
+    <path class="mean" d="M 857.7 740.0 L 864.7 747.0 L 857.7 754.0 L 850.7 747.0 Z"/>
+    <text class="score" x="869.7" y="752">0.697</text>
+  </g>
+  <g class="language-row first" role="group" aria-label="Nga La (hlt), score 0.676">
+    <text class="language" x="58" y="786">Nga La</text>
+    <text class="code" x="270" y="786" text-anchor="end">hlt</text>
+    <line class="row-guide" x1="300" y1="781" x2="1100" y2="781"/>
+    <circle class="dot" cx="980.0" cy="773.0" r="4"/>
+    <circle class="dot" cx="440.0" cy="777.0" r="4"/>
+    <circle class="dot" cx="570.0" cy="781.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="785.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="789.0" r="4"/>
+    <path class="mean" d="M 841.0 774.0 L 848.0 781.0 L 841.0 788.0 L 834.0 781.0 Z"/>
+    <text class="score" x="853.0" y="786">0.676</text>
+  </g>
+  <text class="panel" x="58" y="838">New languages</text><text class="tier-summary" x="1100" y="838" text-anchor="end">score 0.700 · 19 languages · 40 new NT verses · never used to pick</text>
+  <g><text class="tier-title" x="58" y="866">Higher-resource</text><text class="tier-summary" x="1100" y="866" text-anchor="end">mean 0.701 · 7 languages</text></g>
+  <g class="language-row new" role="group" aria-label="Gujarati (guj), score 0.845">
+    <text class="language" x="58" y="902">Gujarati</text>
+    <text class="code" x="270" y="902" text-anchor="end">guj</text>
+    <line class="row-guide" x1="300" y1="897" x2="1100" y2="897"/>
+    <circle class="dot" cx="1020.0" cy="889.0" r="4"/>
+    <circle class="dot" cx="1020.0" cy="893.0" r="4"/>
+    <circle class="dot" cx="800.0" cy="897.0" r="4"/>
+    <circle class="dot" cx="900.0" cy="901.0" r="4"/>
+    <circle class="dot" cx="840.0" cy="905.0" r="4"/>
+    <path class="mean" d="M 976.0 890.0 L 983.0 897.0 L 976.0 904.0 L 969.0 897.0 Z"/>
+    <text class="score" x="988.0" y="902">0.845</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Hausa (hau), score 0.702">
+    <text class="language" x="58" y="936">Hausa</text>
+    <text class="code" x="270" y="936" text-anchor="end">hau</text>
+    <line class="row-guide" x1="300" y1="931" x2="1100" y2="931"/>
+    <circle class="dot" cx="1000.0" cy="923.0" r="4"/>
+    <circle class="dot" cx="460.0" cy="927.0" r="4"/>
+    <circle class="dot" cx="540.0" cy="931.0" r="4"/>
+    <circle class="dot" cx="594.7" cy="935.0" r="4"/>
+    <circle class="dot" cx="920.0" cy="939.0" r="4"/>
+    <path class="mean" d="M 861.5 924.0 L 868.5 931.0 L 861.5 938.0 L 854.5 931.0 Z"/>
+    <text class="score" x="873.5" y="936">0.702</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="French (fra), score 0.695">
+    <text class="language" x="58" y="970">French</text>
+    <text class="code" x="270" y="970" text-anchor="end">fra</text>
+    <line class="row-guide" x1="300" y1="965" x2="1100" y2="965"/>
+    <circle class="dot" cx="980.0" cy="957.0" r="4"/>
+    <circle class="dot" cx="500.0" cy="961.0" r="4"/>
+    <circle class="dot" cx="540.0" cy="965.0" r="4"/>
+    <circle class="dot" cx="681.0" cy="969.0" r="4"/>
+    <circle class="dot" cx="840.0" cy="973.0" r="4"/>
+    <path class="mean" d="M 856.1 958.0 L 863.1 965.0 L 856.1 972.0 L 849.1 965.0 Z"/>
+    <text class="score" x="868.1" y="970">0.695</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Tagalog (tgl), score 0.681">
+    <text class="language" x="58" y="1004">Tagalog</text>
+    <text class="code" x="270" y="1004" text-anchor="end">tgl</text>
+    <line class="row-guide" x1="300" y1="999" x2="1100" y2="999"/>
+    <circle class="dot" cx="1040.0" cy="991.0" r="4"/>
+    <circle class="dot" cx="540.0" cy="995.0" r="4"/>
+    <circle class="dot" cx="440.0" cy="999.0" r="4"/>
+    <circle class="dot" cx="466.7" cy="1003.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="1007.0" r="4"/>
+    <path class="mean" d="M 844.7 992.0 L 851.7 999.0 L 844.7 1006.0 L 837.7 999.0 Z"/>
+    <text class="score" x="856.7" y="1004">0.681</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Ukrainian (ukr), score 0.676">
+    <text class="language" x="58" y="1038">Ukrainian</text>
+    <text class="code" x="270" y="1038" text-anchor="end">ukr</text>
+    <line class="row-guide" x1="300" y1="1033" x2="1100" y2="1033"/>
+    <circle class="dot" cx="1000.0" cy="1025.0" r="4"/>
+    <circle class="dot" cx="500.0" cy="1029.0" r="4"/>
+    <circle class="dot" cx="440.0" cy="1033.0" r="4"/>
+    <circle class="dot" cx="566.7" cy="1037.0" r="4"/>
+    <circle class="dot" cx="800.0" cy="1041.0" r="4"/>
+    <path class="mean" d="M 840.7 1026.0 L 847.7 1033.0 L 840.7 1040.0 L 833.7 1033.0 Z"/>
+    <text class="score" x="852.7" y="1038">0.676</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Czech (ces), score 0.657">
+    <text class="language" x="58" y="1072">Czech</text>
+    <text class="code" x="270" y="1072" text-anchor="end">ces</text>
+    <line class="row-guide" x1="300" y1="1067" x2="1100" y2="1067"/>
+    <circle class="dot" cx="1040.0" cy="1059.0" r="4"/>
+    <circle class="dot" cx="480.0" cy="1063.0" r="4"/>
+    <circle class="dot" cx="360.0" cy="1067.0" r="4"/>
+    <circle class="dot" cx="300.0" cy="1071.0" r="4"/>
+    <circle class="dot" cx="820.0" cy="1075.0" r="4"/>
+    <path class="mean" d="M 826.0 1060.0 L 833.0 1067.0 L 826.0 1074.0 L 819.0 1067.0 Z"/>
+    <text class="score" x="838.0" y="1072">0.657</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Central Kurdish (ckb), score 0.653">
+    <text class="language" x="58" y="1106">Central Kurdish</text>
+    <text class="code" x="270" y="1106" text-anchor="end">ckb</text>
+    <line class="row-guide" x1="300" y1="1101" x2="1100" y2="1101"/>
+    <circle class="dot" cx="1020.0" cy="1093.0" r="4"/>
+    <circle class="dot" cx="500.0" cy="1097.0" r="4"/>
+    <circle class="dot" cx="360.0" cy="1101.0" r="4"/>
+    <circle class="dot" cx="423.1" cy="1105.0" r="4"/>
+    <circle class="dot" cx="740.0" cy="1109.0" r="4"/>
+    <path class="mean" d="M 822.3 1094.0 L 829.3 1101.0 L 822.3 1108.0 L 815.3 1101.0 Z"/>
+    <text class="score" x="834.3" y="1106">0.653</text>
+  </g>
+  <g><text class="tier-title" x="58" y="1140">Sparse</text><text class="tier-summary" x="1100" y="1140" text-anchor="end">mean 0.705 · 12 languages</text></g>
+  <g class="language-row new" role="group" aria-label="Holiya (hoy), score 0.835">
+    <text class="language" x="58" y="1176">Holiya</text>
+    <text class="code" x="270" y="1176" text-anchor="end">hoy</text>
+    <line class="row-guide" x1="300" y1="1171" x2="1100" y2="1171"/>
+    <circle class="dot" cx="980.0" cy="1163.0" r="4"/>
+    <circle class="dot" cx="980.0" cy="1167.0" r="4"/>
+    <circle class="dot" cx="820.0" cy="1171.0" r="4"/>
+    <circle class="dot" cx="1000.0" cy="1175.0" r="4"/>
+    <circle class="dot" cx="880.0" cy="1179.0" r="4"/>
+    <path class="mean" d="M 968.0 1164.0 L 975.0 1171.0 L 968.0 1178.0 L 961.0 1171.0 Z"/>
+    <text class="score" x="980.0" y="1176">0.835</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Western Apache (apw), score 0.758">
+    <text class="language" x="58" y="1210">Western Apache</text>
+    <text class="code" x="270" y="1210" text-anchor="end">apw</text>
+    <line class="row-guide" x1="300" y1="1205" x2="1100" y2="1205"/>
+    <circle class="dot" cx="940.0" cy="1197.0" r="4"/>
+    <circle class="dot" cx="800.0" cy="1201.0" r="4"/>
+    <circle class="dot" cx="640.0" cy="1205.0" r="4"/>
+    <circle class="dot" cx="966.7" cy="1209.0" r="4"/>
+    <circle class="dot" cx="860.0" cy="1213.0" r="4"/>
+    <path class="mean" d="M 906.7 1198.0 L 913.7 1205.0 L 906.7 1212.0 L 899.7 1205.0 Z"/>
+    <text class="score" x="918.7" y="1210">0.758</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Seward Alaska Inupiatun (esk), score 0.757">
+    <text class="language" x="58" y="1244">Seward Alaska Inupiatun</text>
+    <text class="code" x="270" y="1244" text-anchor="end">esk</text>
+    <line class="row-guide" x1="300" y1="1239" x2="1100" y2="1239"/>
+    <circle class="dot" cx="1020.0" cy="1231.0" r="4"/>
+    <circle class="dot" cx="720.0" cy="1235.0" r="4"/>
+    <circle class="dot" cx="600.0" cy="1239.0" r="4"/>
+    <circle class="dot" cx="833.3" cy="1243.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="1247.0" r="4"/>
+    <path class="mean" d="M 905.3 1232.0 L 912.3 1239.0 L 905.3 1246.0 L 898.3 1239.0 Z"/>
+    <text class="score" x="917.3" y="1244">0.757</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Wubuy (nuy), score 0.733">
+    <text class="language" x="58" y="1278">Wubuy</text>
+    <text class="code" x="270" y="1278" text-anchor="end">nuy</text>
+    <line class="row-guide" x1="300" y1="1273" x2="1100" y2="1273"/>
+    <circle class="dot" cx="820.0" cy="1265.0" r="4"/>
+    <circle class="dot" cx="1020.0" cy="1269.0" r="4"/>
+    <circle class="dot" cx="640.0" cy="1273.0" r="4"/>
+    <circle class="dot" cx="1100.0" cy="1277.0" r="4"/>
+    <circle class="dot" cx="900.0" cy="1281.0" r="4"/>
+    <path class="mean" d="M 886.0 1266.0 L 893.0 1273.0 L 886.0 1280.0 L 879.0 1273.0 Z"/>
+    <text class="score" x="898.0" y="1278">0.733</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Juquila Mixe (mxq), score 0.728">
+    <text class="language" x="58" y="1312">Juquila Mixe</text>
+    <text class="code" x="270" y="1312" text-anchor="end">mxq</text>
+    <line class="row-guide" x1="300" y1="1307" x2="1100" y2="1307"/>
+    <circle class="dot" cx="980.0" cy="1299.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="1303.0" r="4"/>
+    <circle class="dot" cx="640.0" cy="1307.0" r="4"/>
+    <circle class="dot" cx="566.7" cy="1311.0" r="4"/>
+    <circle class="dot" cx="920.0" cy="1315.0" r="4"/>
+    <path class="mean" d="M 882.7 1300.0 L 889.7 1307.0 L 882.7 1314.0 L 875.7 1307.0 Z"/>
+    <text class="score" x="894.7" y="1312">0.728</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Aguaruna (agr), score 0.690">
+    <text class="language" x="58" y="1346">Aguaruna</text>
+    <text class="code" x="270" y="1346" text-anchor="end">agr</text>
+    <line class="row-guide" x1="300" y1="1341" x2="1100" y2="1341"/>
+    <circle class="dot" cx="1040.0" cy="1333.0" r="4"/>
+    <circle class="dot" cx="520.0" cy="1337.0" r="4"/>
+    <circle class="dot" cx="400.0" cy="1341.0" r="4"/>
+    <circle class="dot" cx="600.0" cy="1345.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="1349.0" r="4"/>
+    <path class="mean" d="M 852.0 1334.0 L 859.0 1341.0 L 852.0 1348.0 L 845.0 1341.0 Z"/>
+    <text class="score" x="864.0" y="1346">0.690</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Sabaot (spy), score 0.685">
+    <text class="language" x="58" y="1380">Sabaot</text>
+    <text class="code" x="270" y="1380" text-anchor="end">spy</text>
+    <line class="row-guide" x1="300" y1="1375" x2="1100" y2="1375"/>
+    <circle class="dot" cx="1000.0" cy="1367.0" r="4"/>
+    <circle class="dot" cx="620.0" cy="1371.0" r="4"/>
+    <circle class="dot" cx="464.1" cy="1375.0" r="4"/>
+    <circle class="dot" cx="433.3" cy="1379.0" r="4"/>
+    <circle class="dot" cx="860.0" cy="1383.0" r="4"/>
+    <path class="mean" d="M 847.7 1368.0 L 854.7 1375.0 L 847.7 1382.0 L 840.7 1375.0 Z"/>
+    <text class="score" x="859.7" y="1380">0.685</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Shipibo-Conibo (shp), score 0.672">
+    <text class="language" x="58" y="1414">Shipibo-Conibo</text>
+    <text class="code" x="270" y="1414" text-anchor="end">shp</text>
+    <line class="row-guide" x1="300" y1="1409" x2="1100" y2="1409"/>
+    <circle class="dot" cx="1060.0" cy="1401.0" r="4"/>
+    <circle class="dot" cx="480.0" cy="1405.0" r="4"/>
+    <circle class="dot" cx="400.0" cy="1409.0" r="4"/>
+    <circle class="dot" cx="414.3" cy="1413.0" r="4"/>
+    <circle class="dot" cx="680.0" cy="1417.0" r="4"/>
+    <path class="mean" d="M 837.4 1402.0 L 844.4 1409.0 L 837.4 1416.0 L 830.4 1409.0 Z"/>
+    <text class="score" x="849.4" y="1414">0.672</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Kuot (kto), score 0.666">
+    <text class="language" x="58" y="1448">Kuot</text>
+    <text class="code" x="270" y="1448" text-anchor="end">kto</text>
+    <line class="row-guide" x1="300" y1="1443" x2="1100" y2="1443"/>
+    <circle class="dot" cx="960.0" cy="1435.0" r="4"/>
+    <circle class="dot" cx="640.0" cy="1439.0" r="4"/>
+    <circle class="dot" cx="600.0" cy="1443.0" r="4"/>
+    <circle class="dot" cx="550.0" cy="1447.0" r="4"/>
+    <circle class="dot" cx="640.0" cy="1451.0" r="4"/>
+    <path class="mean" d="M 833.0 1436.0 L 840.0 1443.0 L 833.0 1450.0 L 826.0 1443.0 Z"/>
+    <text class="score" x="845.0" y="1448">0.666</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Hamer-Banna (amf), score 0.666">
+    <text class="language" x="58" y="1482">Hamer-Banna</text>
+    <text class="code" x="270" y="1482" text-anchor="end">amf</text>
+    <line class="row-guide" x1="300" y1="1477" x2="1100" y2="1477"/>
+    <circle class="dot" cx="980.0" cy="1469.0" r="4"/>
+    <circle class="dot" cx="480.0" cy="1473.0" r="4"/>
+    <circle class="dot" cx="400.0" cy="1477.0" r="4"/>
+    <circle class="dot" cx="744.4" cy="1481.0" r="4"/>
+    <circle class="dot" cx="700.0" cy="1485.0" r="4"/>
+    <path class="mean" d="M 832.4 1470.0 L 839.4 1477.0 L 832.4 1484.0 L 825.4 1477.0 Z"/>
+    <text class="score" x="844.4" y="1482">0.666</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Eastern Apurímac Quechua (qve), score 0.656">
+    <text class="language" x="58" y="1516">Eastern Apurímac Quechua</text>
+    <text class="code" x="270" y="1516" text-anchor="end">qve</text>
+    <line class="row-guide" x1="300" y1="1511" x2="1100" y2="1511"/>
+    <circle class="dot" cx="900.0" cy="1503.0" r="4"/>
+    <circle class="dot" cx="620.0" cy="1507.0" r="4"/>
+    <circle class="dot" cx="580.0" cy="1511.0" r="4"/>
+    <circle class="dot" cx="566.7" cy="1515.0" r="4"/>
+    <circle class="dot" cx="880.0" cy="1519.0" r="4"/>
+    <path class="mean" d="M 824.7 1504.0 L 831.7 1511.0 L 824.7 1518.0 L 817.7 1511.0 Z"/>
+    <text class="score" x="836.7" y="1516">0.656</text>
+  </g>
+  <g class="language-row new" role="group" aria-label="Iatmul (ian), score 0.616">
+    <text class="language" x="58" y="1550">Iatmul</text>
+    <text class="code" x="270" y="1550" text-anchor="end">ian</text>
+    <line class="row-guide" x1="300" y1="1545" x2="1100" y2="1545"/>
+    <circle class="dot" cx="840.0" cy="1537.0" r="4"/>
+    <circle class="dot" cx="660.0" cy="1541.0" r="4"/>
+    <circle class="dot" cx="620.0" cy="1545.0" r="4"/>
+    <circle class="dot" cx="546.2" cy="1549.0" r="4"/>
+    <circle class="dot" cx="800.0" cy="1553.0" r="4"/>
+    <path class="mean" d="M 792.6 1538.0 L 799.6 1545.0 L 792.6 1552.0 L 785.6 1545.0 Z"/>
+    <text class="score" x="804.6" y="1550">0.616</text>
+  </g>
+  <text class="note" x="58" y="1630">Purple is the first extract. Green is new languages. The red dashed line is chance (always-flag or never-flag). Wrong-verse copies are omitted from the dots because they are essentially always caught.</text>
+</svg>

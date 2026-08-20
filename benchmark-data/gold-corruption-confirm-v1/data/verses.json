@@ -1,0 +1,246 @@
+{
+  "seed": 20260819,
+  "verse_count": 40,
+  "verses": [
+    {
+      "index": 25941,
+      "verse_id": "LUK 22:9",
+      "stratum": "gospels",
+      "source": "They said to him, “Where do you want us to make preparations?”"
+    },
+    {
+      "index": 23518,
+      "verse_id": "MAT 10:33",
+      "stratum": "gospels",
+      "source": "But he who denies me before men, I will also deny before my Father who is in heaven."
+    },
+    {
+      "index": 24806,
+      "verse_id": "MRK 13:21",
+      "stratum": "gospels",
+      "source": "Then if anyone says to you, 'Look, here is the Christ!' or 'Look, there he is!' do not believe it."
+    },
+    {
+      "index": 25451,
+      "verse_id": "LUK 10:20",
+      "stratum": "gospels",
+      "source": "Nevertheless do not rejoice only in this, that the spirits submit to you, but rejoice even more that your names are engraved in heaven.”"
+    },
+    {
+      "index": 24323,
+      "verse_id": "MRK 1:40",
+      "stratum": "gospels",
+      "source": "A leper came to him. He was begging him; he knelt down and said to him, “If you are willing, you can make me clean.”"
+    },
+    {
+      "index": 25438,
+      "verse_id": "LUK 10:7",
+      "stratum": "gospels",
+      "source": "Remain in that same house, eating and drinking what they provide, for the laborer is worthy of his wages. Do not move around from house to house."
+    },
+    {
+      "index": 23707,
+      "verse_id": "MAT 15:6",
+      "stratum": "gospels",
+      "source": "that person does not need to honor his father. In this way you have made void the word of God for the sake of your traditions."
+    },
+    {
+      "index": 23574,
+      "verse_id": "MAT 12:17",
+      "stratum": "gospels",
+      "source": "that it might come true, what had been said through Isaiah the prophet, saying,"
+    },
+    {
+      "index": 26998,
+      "verse_id": "ACT 1:7",
+      "stratum": "acts",
+      "source": "He said to them, “It is not for you to know the times or the seasons which the Father has determined by his own authority."
+    },
+    {
+      "index": 27706,
+      "verse_id": "ACT 20:13",
+      "stratum": "acts",
+      "source": "We ourselves went ahead of Paul by ship and sailed away to Assos, where we planned to take Paul on board. This is what he himself desired to do, because he planned to go by land."
+    },
+    {
+      "index": 27355,
+      "verse_id": "ACT 10:28",
+      "stratum": "acts",
+      "source": "He said to them, “You yourselves know that it is not lawful for a Jewish man to associate with or to visit someone from another nation. But God has shown me that I should not call any man defiled or unclean."
+    },
+    {
+      "index": 27906,
+      "verse_id": "ACT 26:16",
+      "stratum": "acts",
+      "source": "Now get up and stand on your feet; because for this purpose I appeared to you, to appoint you to be a servant and a witness concerning the things that you know about me now and the things that I will show to you later;"
+    },
+    {
+      "index": 27923,
+      "verse_id": "ACT 27:1",
+      "stratum": "acts",
+      "source": "When it was decided that we should sail for Italy, they put Paul and some other prisoners under the charge of a centurion named Julius of the Imperial Regiment."
+    },
+    {
+      "index": 27141,
+      "verse_id": "ACT 5:14",
+      "stratum": "acts",
+      "source": "Still more believers were being added to the Lord, multitudes of men and women,"
+    },
+    {
+      "index": 27251,
+      "verse_id": "ACT 8:7",
+      "stratum": "acts",
+      "source": "Unclean spirits came out of many who were possessed, crying out with a loud voice, and many who were paralyzed and lame were healed."
+    },
+    {
+      "index": 27662,
+      "verse_id": "ACT 19:9",
+      "stratum": "acts",
+      "source": "But when some Jews were hardened and disobedient, they began to speak evil of the Way before the crowd. So Paul left them and took the disciples from him, reasoning with them every day in the lecture hall of Tyrannus."
+    },
+    {
+      "index": 29408,
+      "verse_id": "EPH 6:5",
+      "stratum": "pauline",
+      "source": "Slaves, be obedient to your human masters with deep respect and trembling, in the honesty of your heart. Be obedient to them as you would be obedient to Christ."
+    },
+    {
+      "index": 29700,
+      "verse_id": "1TH 5:13",
+      "stratum": "pauline",
+      "source": "We also ask you to regard them highly in love because of their work. Be at peace among yourselves."
+    },
+    {
+      "index": 28401,
+      "verse_id": "ROM 15:31",
+      "stratum": "pauline",
+      "source": "Pray that I may be rescued from those who are disobedient in Judea, and that my service for Jerusalem may be acceptable to the believers."
+    },
+    {
+      "index": 28177,
+      "verse_id": "ROM 7:19",
+      "stratum": "pauline",
+      "source": "For the good that I want I do not do, but the evil that I do not want, that I do."
+    },
+    {
+      "index": 29394,
+      "verse_id": "EPH 5:24",
+      "stratum": "pauline",
+      "source": "But as the church submits to Christ, so also wives must submit to their husbands in everything."
+    },
+    {
+      "index": 28874,
+      "verse_id": "2CO 1:7",
+      "stratum": "pauline",
+      "source": "Our expectation concerning you is unshaken, for we know that as you share the sufferings, you also share our comfort."
+    },
+    {
+      "index": 29749,
+      "verse_id": "2TH 3:5",
+      "stratum": "pauline",
+      "source": "May the Lord direct your hearts to the love of God and to the endurance of Christ."
+    },
+    {
+      "index": 29060,
+      "verse_id": "2CO 11:4",
+      "stratum": "pauline",
+      "source": "For suppose that someone comes and proclaims another Jesus than the one we preached. Or suppose that you receive a different spirit than what you received. Or suppose that you receive a different gospel than the one you received. You put up with these things well enough!"
+    },
+    {
+      "index": 30483,
+      "verse_id": "1PE 2:18",
+      "stratum": "general_epistles",
+      "source": "Servants, be subject to your masters with all respect. Be subject not only to the good and gentle masters, but also to the malicious ones."
+    },
+    {
+      "index": 30113,
+      "verse_id": "HEB 6:3",
+      "stratum": "general_epistles",
+      "source": "We will also do this if God permits."
+    },
+    {
+      "index": 30102,
+      "verse_id": "HEB 5:6",
+      "stratum": "general_epistles",
+      "source": "It is just as he also says in another place, “You are a priest forever after the manner of Melchizedek.”"
+    },
+    {
+      "index": 30174,
+      "verse_id": "HEB 9:3",
+      "stratum": "general_epistles",
+      "source": "Behind the second curtain was another room, called the most holy place."
+    },
+    {
+      "index": 30189,
+      "verse_id": "HEB 9:18",
+      "stratum": "general_epistles",
+      "source": "So not even the first covenant was established without blood."
+    },
+    {
+      "index": 30332,
+      "verse_id": "HEB 13:25",
+      "stratum": "general_epistles",
+      "source": "May grace be with you all."
+    },
+    {
+      "index": 30600,
+      "verse_id": "2PE 3:12",
+      "stratum": "general_epistles",
+      "source": "You should expect and hasten the coming of the day of God. On that day, the heavens will be destroyed by fire, and the elements will be melted in great heat."
+    },
+    {
+      "index": 30084,
+      "verse_id": "HEB 4:4",
+      "stratum": "general_epistles",
+      "source": "For he has somewhere spoken about the seventh day: “And God rested on the seventh day from all his works.”"
+    },
+    {
+      "index": 30922,
+      "verse_id": "REV 9:15",
+      "stratum": "revelation",
+      "source": "The four angels who had been prepared for that hour, that day, that month, and that year, were released to kill a third of mankind."
+    },
+    {
+      "index": 31034,
+      "verse_id": "REV 16:12",
+      "stratum": "revelation",
+      "source": "The sixth angel poured out his bowl into the great river, the Euphrates. Its water was dried up in order to prepare the way for the kings that would come from the east."
+    },
+    {
+      "index": 31145,
+      "verse_id": "REV 21:24",
+      "stratum": "revelation",
+      "source": "The nations will walk by the light of that city. The kings of the earth will bring their splendor into it."
+    },
+    {
+      "index": 30855,
+      "verse_id": "REV 5:9",
+      "stratum": "revelation",
+      "source": "They sang a new song: “You are worthy to take the scroll and to open its seals. For you were slaughtered, and with your blood you purchased people for God from every tribe, language, people, and nation."
+    },
+    {
+      "index": 31141,
+      "verse_id": "REV 21:20",
+      "stratum": "revelation",
+      "source": "the fifth was onyx, the sixth was carnelian, the seventh was chrysolite, the eighth was beryl, the ninth was topaz, the tenth was chrysoprase, the eleventh was jacinth, and the twelfth was amethyst."
+    },
+    {
+      "index": 30935,
+      "verse_id": "REV 10:7",
+      "stratum": "revelation",
+      "source": "But on the day when the seventh angel is about to sound his trumpet, then the mystery of God will be accomplished, just as he proclaimed to his servants the prophets.”"
+    },
+    {
+      "index": 31033,
+      "verse_id": "REV 16:11",
+      "stratum": "revelation",
+      "source": "They blasphemed the God of heaven because of their pain and sores, and they still refused to repent of what they had done."
+    },
+    {
+      "index": 31166,
+      "verse_id": "REV 22:18",
+      "stratum": "revelation",
+      "source": "I testify to everyone who hears the words of the prophecy of this book: If anyone adds to them, God will add to him the plagues that are written about in this book."
+    }
+  ]
+}

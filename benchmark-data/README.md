@@ -9,3 +9,8 @@ still live under `panels/`.
   gold cells hidden from retrieval.
 - [`gold-corruption-v1`](gold-corruption-v1): labeled gold-target corruptions
   across the 18-language NT-complete panel. No model calls.
+- [`gold-corruption-confirm-v1`](gold-corruption-confirm-v1): the same
+  operators on 19 unused languages and a new 40-verse NT sample. Used to
+  score the frozen L0003 detector, not to retrain it.
+- [`gold-corruption-v3`](gold-corruption-v3): all 37 languages, new 80-verse
+  sample. Practice decides keep for the next search.

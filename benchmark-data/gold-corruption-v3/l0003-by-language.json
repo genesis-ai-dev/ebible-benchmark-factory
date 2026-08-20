@@ -1,0 +1,729 @@
+{
+  "artifact": "benchmark-data/gold-corruption-v1/saved/l0003.py",
+  "dataset": "benchmark-data/gold-corruption-v3",
+  "elapsed_s": 65.35627603530884,
+  "by_language": {
+    "agr": {
+      "fitness": 0.6740310427968655,
+      "accuracy_by_break_type": {
+        "human": 0.9125,
+        "wrong_verse": 1.0,
+        "omit": 0.2125,
+        "neighbor_graft": 0.17721518987341772,
+        "name_number": 0.23809523809523808,
+        "char_edit": 0.55
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 21,
+        "char_edit": 80
+      }
+    },
+    "aii": {
+      "fitness": 0.8514191401134876,
+      "accuracy_by_break_type": {
+        "human": 0.925,
+        "wrong_verse": 1.0,
+        "omit": 0.925,
+        "neighbor_graft": 0.7215189873417721,
+        "name_number": 0.6551724137931034,
+        "char_edit": 0.5875
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 29,
+        "char_edit": 80
+      }
+    },
+    "amf": {
+      "fitness": 0.7171428571428571,
+      "accuracy_by_break_type": {
+        "human": 0.8625,
+        "wrong_verse": 1.0,
+        "omit": 0.2625,
+        "neighbor_graft": 0.325,
+        "name_number": 0.5714285714285714,
+        "char_edit": 0.7
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 21,
+        "char_edit": 80
+      }
+    },
+    "apw": {
+      "fitness": 0.7497727272727273,
+      "accuracy_by_break_type": {
+        "human": 0.775,
+        "wrong_verse": 1.0,
+        "omit": 0.6375,
+        "neighbor_graft": 0.5125,
+        "name_number": 0.7727272727272727,
+        "char_edit": 0.7
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 22,
+        "char_edit": 80
+      }
+    },
+    "att": {
+      "fitness": 0.7240878378378379,
+      "accuracy_by_break_type": {
+        "human": 0.9,
+        "wrong_verse": 1.0,
+        "omit": 0.3375,
+        "neighbor_graft": 0.25,
+        "name_number": 0.3783783783783784,
+        "char_edit": 0.775
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 37,
+        "char_edit": 80
+      }
+    },
+    "bvr": {
+      "fitness": 0.797482511658894,
+      "accuracy_by_break_type": {
+        "human": 0.8875,
+        "wrong_verse": 1.0,
+        "omit": 0.75,
+        "neighbor_graft": 0.35443037974683544,
+        "name_number": 0.6578947368421053,
+        "char_edit": 0.775
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 38,
+        "char_edit": 80
+      }
+    },
+    "ces": {
+      "fitness": 0.696891288160834,
+      "accuracy_by_break_type": {
+        "human": 0.95,
+        "wrong_verse": 1.0,
+        "omit": 0.3375,
+        "neighbor_graft": 0.10126582278481013,
+        "name_number": 0.11764705882352941,
+        "char_edit": 0.6625
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 79,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 17,
+        "char_edit": 80
+      }
+    },
+    "ckb": {
+      "fitness": 0.6383306962025317,
+      "accuracy_by_break_type": {
+        "human": 0.8625,
+        "wrong_verse": 1.0,
+        "omit": 0.25,
+        "neighbor_graft": 0.16455696202531644,
+        "name_number": 0.15625,
+        "char_edit": 0.5
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 32,
+        "char_edit": 80
+      }
+    },
+    "cuk": {
+      "fitness": 0.7601638123603872,
+      "accuracy_by_break_type": {
+        "human": 0.925,
+        "wrong_verse": 1.0,
+        "omit": 0.7875,
+        "neighbor_graft": 0.189873417721519,
+        "name_number": 0.4117647058823529,
+        "char_edit": 0.5875
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 17,
+        "char_edit": 80
+      }
+    },
+    "deu": {
+      "fitness": 0.7125,
+      "accuracy_by_break_type": {
+        "human": 0.9375,
+        "wrong_verse": 1.0,
+        "omit": 0.275,
+        "neighbor_graft": 0.1875,
+        "name_number": 0.425,
+        "char_edit": 0.55
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 40,
+        "char_edit": 80
+      }
+    },
+    "dif": {
+      "fitness": 0.6897282608695652,
+      "accuracy_by_break_type": {
+        "human": 0.825,
+        "wrong_verse": 1.0,
+        "omit": 0.325,
+        "neighbor_graft": 0.275,
+        "name_number": 0.43478260869565216,
+        "char_edit": 0.7375
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 23,
+        "char_edit": 80
+      }
+    },
+    "esk": {
+      "fitness": 0.7541666666666667,
+      "accuracy_by_break_type": {
+        "human": 0.875,
+        "wrong_verse": 1.0,
+        "omit": 0.4125,
+        "neighbor_graft": 0.4375,
+        "name_number": 0.6666666666666666,
+        "char_edit": 0.65
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 18,
+        "char_edit": 80
+      }
+    },
+    "fra": {
+      "fitness": 0.74875,
+      "accuracy_by_break_type": {
+        "human": 0.9,
+        "wrong_verse": 1.0,
+        "omit": 0.3625,
+        "neighbor_graft": 0.3,
+        "name_number": 0.6,
+        "char_edit": 0.725
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 79,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 40,
+        "char_edit": 80
+      }
+    },
+    "guj": {
+      "fitness": 0.844338456901748,
+      "accuracy_by_break_type": {
+        "human": 0.8875,
+        "wrong_verse": 1.0,
+        "omit": 0.925,
+        "neighbor_graft": 0.7088607594936709,
+        "name_number": 0.8095238095238095,
+        "char_edit": 0.5625
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 42,
+        "char_edit": 80
+      }
+    },
+    "gun": {
+      "fitness": 0.7735368577810872,
+      "accuracy_by_break_type": {
+        "human": 0.9375,
+        "wrong_verse": 1.0,
+        "omit": 0.375,
+        "neighbor_graft": 0.4177215189873418,
+        "name_number": 0.6176470588235294,
+        "char_edit": 0.6375
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 79,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 34,
+        "char_edit": 80
+      }
+    },
+    "hau": {
+      "fitness": 0.7045639534883721,
+      "accuracy_by_break_type": {
+        "human": 0.7875,
+        "wrong_verse": 1.0,
+        "omit": 0.3125,
+        "neighbor_graft": 0.425,
+        "name_number": 0.5581395348837209,
+        "char_edit": 0.8125
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 43,
+        "char_edit": 80
+      }
+    },
+    "hin": {
+      "fitness": 0.7998809523809524,
+      "accuracy_by_break_type": {
+        "human": 0.9125,
+        "wrong_verse": 1.0,
+        "omit": 0.75,
+        "neighbor_graft": 0.5625,
+        "name_number": 0.5238095238095238,
+        "char_edit": 0.6
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 42,
+        "char_edit": 80
+      }
+    },
+    "hlt": {
+      "fitness": 0.6929545454545455,
+      "accuracy_by_break_type": {
+        "human": 0.925,
+        "wrong_verse": 1.0,
+        "omit": 0.1125,
+        "neighbor_graft": 0.275,
+        "name_number": 0.45454545454545453,
+        "char_edit": 0.4625
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 33,
+        "char_edit": 80
+      }
+    },
+    "hoy": {
+      "fitness": 0.8130338107928048,
+      "accuracy_by_break_type": {
+        "human": 0.75,
+        "wrong_verse": 1.0,
+        "omit": 0.8875,
+        "neighbor_graft": 0.8481012658227848,
+        "name_number": 0.8947368421052632,
+        "char_edit": 0.75
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 38,
+        "char_edit": 80
+      }
+    },
+    "ian": {
+      "fitness": 0.6591666666666667,
+      "accuracy_by_break_type": {
+        "human": 0.7125,
+        "wrong_verse": 1.0,
+        "omit": 0.3375,
+        "neighbor_graft": 0.3875,
+        "name_number": 0.5666666666666667,
+        "char_edit": 0.7375
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 30,
+        "char_edit": 80
+      }
+    },
+    "juy": {
+      "fitness": 0.828125,
+      "accuracy_by_break_type": {
+        "human": 0.875,
+        "wrong_verse": 1.0,
+        "omit": 0.9,
+        "neighbor_graft": 0.7375,
+        "name_number": 0.71875,
+        "char_edit": 0.55
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 32,
+        "char_edit": 80
+      }
+    },
+    "kto": {
+      "fitness": 0.7180357142857143,
+      "accuracy_by_break_type": {
+        "human": 0.8875,
+        "wrong_verse": 1.0,
+        "omit": 0.2375,
+        "neighbor_graft": 0.35,
+        "name_number": 0.5428571428571428,
+        "char_edit": 0.6125
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 35,
+        "char_edit": 80
+      }
+    },
+    "kue": {
+      "fitness": 0.7482094594594595,
+      "accuracy_by_break_type": {
+        "human": 0.8875,
+        "wrong_verse": 1.0,
+        "omit": 0.3,
+        "neighbor_graft": 0.375,
+        "name_number": 0.5945945945945946,
+        "char_edit": 0.775
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 37,
+        "char_edit": 80
+      }
+    },
+    "mxq": {
+      "fitness": 0.7717857142857143,
+      "accuracy_by_break_type": {
+        "human": 0.9,
+        "wrong_verse": 1.0,
+        "omit": 0.4125,
+        "neighbor_graft": 0.4875,
+        "name_number": 0.6428571428571429,
+        "char_edit": 0.675
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 79,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 28,
+        "char_edit": 80
+      }
+    },
+    "nlx": {
+      "fitness": 0.8832608695652173,
+      "accuracy_by_break_type": {
+        "human": 0.95,
+        "wrong_verse": 1.0,
+        "omit": 0.825,
+        "neighbor_graft": 0.775,
+        "name_number": 0.782608695652174,
+        "char_edit": 0.7
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 23,
+        "char_edit": 80
+      }
+    },
+    "nuy": {
+      "fitness": 0.7732034632034632,
+      "accuracy_by_break_type": {
+        "human": 0.8125,
+        "wrong_verse": 1.0,
+        "omit": 0.8625,
+        "neighbor_graft": 0.2987012987012987,
+        "name_number": 0.8333333333333334,
+        "char_edit": 0.675
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 79,
+        "omit": 80,
+        "neighbor_graft": 77,
+        "name_number": 6,
+        "char_edit": 80
+      }
+    },
+    "qve": {
+      "fitness": 0.6968452380952381,
+      "accuracy_by_break_type": {
+        "human": 0.8625,
+        "wrong_verse": 1.0,
+        "omit": 0.3375,
+        "neighbor_graft": 0.2375,
+        "name_number": 0.38095238095238093,
+        "char_edit": 0.7
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 21,
+        "char_edit": 80
+      }
+    },
+    "shp": {
+      "fitness": 0.6683928571428571,
+      "accuracy_by_break_type": {
+        "human": 0.9375,
+        "wrong_verse": 1.0,
+        "omit": 0.2375,
+        "neighbor_graft": 0.125,
+        "name_number": 0.07142857142857142,
+        "char_edit": 0.5625
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 14,
+        "char_edit": 80
+      }
+    },
+    "spa": {
+      "fitness": 0.6991463414634147,
+      "accuracy_by_break_type": {
+        "human": 0.9375,
+        "wrong_verse": 1.0,
+        "omit": 0.0875,
+        "neighbor_graft": 0.225,
+        "name_number": 0.34146341463414637,
+        "char_edit": 0.65
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 41,
+        "char_edit": 80
+      }
+    },
+    "spy": {
+      "fitness": 0.7581249999999999,
+      "accuracy_by_break_type": {
+        "human": 0.9,
+        "wrong_verse": 1.0,
+        "omit": 0.475,
+        "neighbor_graft": 0.3875,
+        "name_number": 0.40625,
+        "char_edit": 0.8125
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 32,
+        "char_edit": 80
+      }
+    },
+    "sus": {
+      "fitness": 0.8430675146771037,
+      "accuracy_by_break_type": {
+        "human": 0.9625,
+        "wrong_verse": 1.0,
+        "omit": 0.975,
+        "neighbor_graft": 0.5342465753424658,
+        "name_number": 0.5714285714285714,
+        "char_edit": 0.5375
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 73,
+        "name_number": 7,
+        "char_edit": 80
+      }
+    },
+    "ter": {
+      "fitness": 0.7675105485232068,
+      "accuracy_by_break_type": {
+        "human": 0.8375,
+        "wrong_verse": 1.0,
+        "omit": 0.575,
+        "neighbor_graft": 0.34177215189873417,
+        "name_number": 0.8333333333333334,
+        "char_edit": 0.7375
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 24,
+        "char_edit": 80
+      }
+    },
+    "tgl": {
+      "fitness": 0.701529086991651,
+      "accuracy_by_break_type": {
+        "human": 0.8875,
+        "wrong_verse": 1.0,
+        "omit": 0.225,
+        "neighbor_graft": 0.26582278481012656,
+        "name_number": 0.574468085106383,
+        "char_edit": 0.5125
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 47,
+        "char_edit": 80
+      }
+    },
+    "ttc": {
+      "fitness": 0.7259615384615384,
+      "accuracy_by_break_type": {
+        "human": 0.8875,
+        "wrong_verse": 1.0,
+        "omit": 0.475,
+        "neighbor_graft": 0.3375,
+        "name_number": 0.38461538461538464,
+        "char_edit": 0.625
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 39,
+        "char_edit": 80
+      }
+    },
+    "ukr": {
+      "fitness": 0.6554310344827586,
+      "accuracy_by_break_type": {
+        "human": 0.775,
+        "wrong_verse": 1.0,
+        "omit": 0.3625,
+        "neighbor_graft": 0.25,
+        "name_number": 0.3793103448275862,
+        "char_edit": 0.6875
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 29,
+        "char_edit": 80
+      }
+    },
+    "vid": {
+      "fitness": 0.7507208157524613,
+      "accuracy_by_break_type": {
+        "human": 0.9375,
+        "wrong_verse": 1.0,
+        "omit": 0.2875,
+        "neighbor_graft": 0.35443037974683544,
+        "name_number": 0.5277777777777778,
+        "char_edit": 0.65
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 79,
+        "name_number": 36,
+        "char_edit": 80
+      }
+    },
+    "vmy": {
+      "fitness": 0.7342307692307692,
+      "accuracy_by_break_type": {
+        "human": 0.8125,
+        "wrong_verse": 1.0,
+        "omit": 0.4625,
+        "neighbor_graft": 0.4,
+        "name_number": 0.6923076923076923,
+        "char_edit": 0.725
+      },
+      "n_by_break_type": {
+        "human": 80,
+        "wrong_verse": 80,
+        "omit": 80,
+        "neighbor_graft": 80,
+        "name_number": 39,
+        "char_edit": 80
+      }
+    }
+  },
+  "n_languages": 37,
+  "n_items": 15880,
+  "fitness": 0.7446187571913343,
+  "accuracy_by_break_type": {
+    "human": 0.8783783783783784,
+    "wrong_verse": 1.0,
+    "omit": 0.4760135135135135,
+    "neighbor_graft": 0.3808713410483322,
+    "name_number": 0.5420054200542005,
+    "char_edit": 0.6554054054054054
+  },
+  "n_by_break_type": {
+    "human": 2960,
+    "wrong_verse": 2955,
+    "omit": 2960,
+    "neighbor_graft": 2938,
+    "name_number": 1107,
+    "char_edit": 2960
+  }
+}

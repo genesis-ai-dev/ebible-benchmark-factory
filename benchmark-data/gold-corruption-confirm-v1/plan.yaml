@@ -1,0 +1,58 @@
+schema_version: 1
+name: gold-corruption-confirm-v1
+question: "Does the frozen L0003 detector hold on languages and verses that were not in the first extract?"
+decision: "Score the same flag() on a fresh NT sample and unused families. Do not retrain."
+hypothesis: "If the detector only memorized the first 18 languages, fitness falls toward chance off-panel."
+fitness: |
+  should_flag is False on the human verse and True on every broken copy.
+  fitness is (accuracy on humans + mean accuracy on each break type) / 2.
+
+source:
+  iso: eng
+  file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+# Fresh languages: unused families and extra high-resource scripts.
+# None of these 19 were in gold-corruption-v1.
+languages:
+  - {code: fra, name: French, role: high, target_file: "${EBIBLE_CORPUS_DIR}/fra-fraLSG.txt"}
+  - {code: ukr, name: Ukrainian, role: high, target_file: "${EBIBLE_CORPUS_DIR}/ukr-ukronpu.txt"}
+  - {code: guj, name: Gujarati, role: high, target_file: "${EBIBLE_CORPUS_DIR}/guj-guj2017.txt"}
+  - {code: tgl, name: Tagalog, role: high, target_file: "${EBIBLE_CORPUS_DIR}/tgl-tglulb.txt"}
+  - {code: hau, name: Hausa, role: high, target_file: "${EBIBLE_CORPUS_DIR}/hau-hauulb.txt"}
+  - {code: ckb, name: Central Kurdish, role: high, target_file: "${EBIBLE_CORPUS_DIR}/ckb-ckb.txt"}
+  - {code: ces, name: Czech, role: high, target_file: "${EBIBLE_CORPUS_DIR}/ces-ces1613.txt"}
+  - {code: spy, name: Sabaot, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/spy-spyNT.txt"}
+  - {code: nuy, name: Wubuy, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/nuy-nuy.txt"}
+  - {code: hoy, name: Holiya, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/hoy-hoy.txt"}
+  - {code: esk, name: Seward Alaska Inupiatun, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/esk-eskNT.txt"}
+  - {code: apw, name: Western Apache, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/apw-apwNT.txt"}
+  - {code: kto, name: Kuot, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/kto-kto.txt"}
+  - {code: ian, name: Iatmul, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/ian-ian.txt"}
+  - {code: agr, name: Aguaruna, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/agr-agr.txt"}
+  - {code: qve, name: Eastern Apurímac Quechua, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/qve-qveNT.txt"}
+  - {code: shp, name: Shipibo-Conibo, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/shp-shpNTpo.txt"}
+  - {code: amf, name: Hamer-Banna, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/amf-amf.txt"}
+  - {code: mxq, name: Juquila Mixe, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/mxq-mxqNT.txt"}
+
+sampling:
+  sample_size: 40
+  seed: 20260819
+  minimum_source_words: 4
+  restrict_to_nt: true
+  strata:
+    gospels: 8
+    acts: 8
+    pauline: 8
+    general_epistles: 8
+    revelation: 8
+
+corruption:
+  error_kinds:
+    - wrong_verse
+    - omit
+    - neighbor_graft
+    - name_number
+    - char_edit
+  aligner_sentence_cap: 1600
+  donor_pool: "valid NT verses minus the 40 evaluation verses"

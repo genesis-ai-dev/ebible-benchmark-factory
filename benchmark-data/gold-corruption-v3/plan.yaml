@@ -1,0 +1,78 @@
+schema_version: 1
+name: gold-corruption-v3
+question: "Does the same detector improve when the search sees every language from the first two extracts?"
+decision: "Keep on hidden train (half the practice verses, all 37 languages). Val is scored on a keep and never used to pick."
+hypothesis: "A search that only saw copy-heavy languages will stall on high-resource paraphrases and overflag some sparse ones. Putting all 37 languages in practice forces those cases into the keep decision."
+fitness: |
+  should_flag is False on the human verse and True on every broken copy.
+  fitness is (accuracy on humans + mean accuracy on each break type) / 2.
+
+source:
+  iso: eng
+  file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+# All 37 languages from gold-corruption-v1 and gold-corruption-confirm-v1.
+languages:
+  - {code: deu, name: German, role: high, target_file: "${EBIBLE_CORPUS_DIR}/deu-deuelo.txt"}
+  - {code: spa, name: Spanish, role: high, target_file: "${EBIBLE_CORPUS_DIR}/spa-spabes.txt"}
+  - {code: hin, name: Hindi, role: high, target_file: "${EBIBLE_CORPUS_DIR}/hin-hin2017.txt"}
+  - {code: fra, name: French, role: high, target_file: "${EBIBLE_CORPUS_DIR}/fra-fraLSG.txt"}
+  - {code: ukr, name: Ukrainian, role: high, target_file: "${EBIBLE_CORPUS_DIR}/ukr-ukronpu.txt"}
+  - {code: guj, name: Gujarati, role: high, target_file: "${EBIBLE_CORPUS_DIR}/guj-guj2017.txt"}
+  - {code: tgl, name: Tagalog, role: high, target_file: "${EBIBLE_CORPUS_DIR}/tgl-tglulb.txt"}
+  - {code: hau, name: Hausa, role: high, target_file: "${EBIBLE_CORPUS_DIR}/hau-hauulb.txt"}
+  - {code: ckb, name: Central Kurdish, role: high, target_file: "${EBIBLE_CORPUS_DIR}/ckb-ckb.txt"}
+  - {code: ces, name: Czech, role: high, target_file: "${EBIBLE_CORPUS_DIR}/ces-ces1613.txt"}
+  - {code: vid, name: Vidunda, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/vid-vid.txt"}
+  - {code: dif, name: Dieri, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/dif-dif.txt"}
+  - {code: hlt, name: Nga La, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/hlt-hltmcsb.txt"}
+  - {code: vmy, name: Ayautla Mazatec, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/vmy-vmyNT.txt"}
+  - {code: kue, name: Kuman, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/kue-kue.txt"}
+  - {code: gun, name: Mbyá Guaraní, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/gun-gun.txt"}
+  - {code: aii, name: Assyrian Neo-Aramaic, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"}
+  - {code: nlx, name: Nahali-Baglani, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/nlx-nlx.txt"}
+  - {code: juy, name: Juray, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/juy-juy.txt"}
+  - {code: sus, name: Susu, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/sus-susa.txt"}
+  - {code: cuk, name: San Blas Kuna, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/cuk-cuk.txt"}
+  - {code: ttc, name: Tektiteko, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/ttc-ttcNT.txt"}
+  - {code: att, name: Pamplona Atta, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/att-att.txt"}
+  - {code: bvr, name: Burarra, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/bvr-bvr.txt"}
+  - {code: ter, name: Terena-Kinikinao-Chane, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/ter-terNT.txt"}
+  - {code: spy, name: Sabaot, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/spy-spyNT.txt"}
+  - {code: nuy, name: Wubuy, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/nuy-nuy.txt"}
+  - {code: hoy, name: Holiya, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/hoy-hoy.txt"}
+  - {code: esk, name: Seward Alaska Inupiatun, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/esk-eskNT.txt"}
+  - {code: apw, name: Western Apache, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/apw-apwNT.txt"}
+  - {code: kto, name: Kuot, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/kto-kto.txt"}
+  - {code: ian, name: Iatmul, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/ian-ian.txt"}
+  - {code: agr, name: Aguaruna, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/agr-agr.txt"}
+  - {code: qve, name: Eastern Apurímac Quechua, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/qve-qveNT.txt"}
+  - {code: shp, name: Shipibo-Conibo, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/shp-shpNTpo.txt"}
+  - {code: amf, name: Hamer-Banna, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/amf-amf.txt"}
+  - {code: mxq, name: Juquila Mixe, role: sparse, target_file: "${EBIBLE_CORPUS_DIR}/mxq-mxqNT.txt"}
+
+sampling:
+  sample_size: 80
+  seed: 20260820
+  minimum_source_words: 4
+  restrict_to_nt: true
+  exclude_verse_files:
+    - ../gold-corruption-v1/data/verses.json
+    - ../gold-corruption-confirm-v1/data/verses.json
+  strata:
+    gospels: 16
+    acts: 16
+    pauline: 16
+    general_epistles: 16
+    revelation: 16
+
+corruption:
+  error_kinds:
+    - wrong_verse
+    - omit
+    - neighbor_graft
+    - name_number
+    - char_edit
+  aligner_sentence_cap: 1600
+  donor_pool: "valid NT verses minus the 80 evaluation verses"

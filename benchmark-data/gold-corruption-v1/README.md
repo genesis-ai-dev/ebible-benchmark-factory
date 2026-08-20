@@ -31,15 +31,17 @@ have no digit or aligned name to swap.
 
 The v2 joint detector is [`saved/l0003.py`](saved/l0003.py). It leaves
 about 90% of real verses alone, catches every wrong-verse copy, and
-catches about half of the other wrecks. The write-up is
-[`research.md`](research.md). Missing words, pasted neighbors, and
-name/number swaps are the leftover work.
+catches about half of the other wrecks. On 19 unused languages it
+scores 0.700. The write-up is [`research.md`](research.md). Missing
+words, pasted neighbors, and name/number swaps are the leftover work.
 
 ## Fitness
 
 `should_flag` is false on the human verse and true on every broken copy.
-Fitness is half “right on human verses” and half “right on each break type,
-averaged.” Always-flag and never-flag are both 0.5.
+Published 0.74-range numbers on this extract used the old half-and-half
+average (real verses vs mean of wreck types), where always-flag and
+never-flag are both 0.5. The current factory grade is the mean of
+real-verse accuracy and each wreck type.
 
 ```bash
 ebiblebench corruptions-score path/to/champion.py

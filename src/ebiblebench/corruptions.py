@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import random
 import re
@@ -364,15 +365,32 @@ def _fit_aligner(corpus: CorpusPair, donor: Sequence[int], seed: int, cap: int) 
     return IBM1LexicalAligner.fit(bitext, iterations=5)
 
 
-def _sample_verses(plan: dict, corpora: list[tuple[dict, CorpusPair]]) -> list[dict]:
+def _excluded_verse_ids(plan: dict, dataset_root: Path) -> set[str]:
+    sampling = plan["sampling"]
+    exclude = set(sampling.get("exclude_verse_ids") or [])
+    for raw in sampling.get("exclude_verse_files") or []:
+        path = Path(raw)
+        if not path.is_absolute():
+            path = dataset_root / path
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        exclude.update(verse["verse_id"] for verse in payload.get("verses") or [])
+    return exclude
+
+
+def _sample_verses(
+    plan: dict, corpora: list[tuple[dict, CorpusPair]], dataset_root: Path | None = None
+) -> list[dict]:
     sampling = plan["sampling"]
     minimum_words = int(sampling["minimum_source_words"])
     restrict_nt = bool(sampling.get("restrict_to_nt", True))
     common = set.intersection(*(set(corpus.valid_indices) for _, corpus in corpora))
     source_corpus = corpora[0][1]
+    exclude = _excluded_verse_ids(plan, dataset_root or Path("."))
     eligible = []
     for index in sorted(common):
         reference = source_corpus.verse_references[index]
+        if reference in exclude:
+            continue
         if restrict_nt and book_code(reference) not in NT_BOOKS:
             continue
         if len(normalize_text(source_corpus.source_lines[index]).split()) < minimum_words:
@@ -454,7 +472,7 @@ def generate_corruptions(dataset: str | Path, *, force: bool = False) -> dict[st
             }
         )
 
-    verses = _sample_verses(plan, corpora)
+    verses = _sample_verses(plan, corpora, root)
     eval_indices = {verse["index"] for verse in verses}
     aligner_cap = int(plan.get("corruption", {}).get("aligner_sentence_cap", 1600))
     kinds = tuple(plan.get("corruption", {}).get("error_kinds", ERROR_KINDS))

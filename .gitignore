@@ -10,3 +10,6 @@ build/
 runs/
 results/
 *.sqlite3
+
+# Glance memory
+.glance/

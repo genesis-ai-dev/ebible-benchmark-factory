@@ -1,0 +1,49 @@
+{
+  "selection_status": "frozen before any oracle best-of-n call",
+  "selection_seed": 20260819,
+  "policy": "Intersect the eight sparse-panel targets, require four English words, exclude the frozen 600-example approved pool and every prior evaluation or exclusion source group, then take one deterministic shared verse from each of five NT genre strata.",
+  "genre_candidate_counts": {
+    "gospels": 1921,
+    "acts": 736,
+    "pauline": 770,
+    "general_epistles": 295,
+    "revelation": 262
+  },
+  "rows": [
+    {
+      "target_index": 24346,
+      "genre": "gospels",
+      "reference": "MRK 2:18",
+      "source_words": 32,
+      "source_text": "Now John's disciples and the Pharisees were fasting. Some people came and said to him, “Why do John's disciples and the disciples of the Pharisees fast, but your disciples do not fast?”"
+    },
+    {
+      "target_index": 27275,
+      "genre": "acts",
+      "reference": "ACT 8:31",
+      "source_words": 23,
+      "source_text": "The Cushite said, “How can I, unless someone guides me?” He begged Philip to come up into the chariot and sit with him."
+    },
+    {
+      "target_index": 28551,
+      "genre": "pauline",
+      "reference": "1CO 6:17",
+      "source_words": 13,
+      "source_text": "But he who is joined to the Lord becomes one spirit with him."
+    },
+    {
+      "target_index": 30488,
+      "genre": "general_epistles",
+      "reference": "1PE 2:23",
+      "source_words": 27,
+      "source_text": "When he was reviled, he did not revile back. When he suffered, he did not threaten back, but he gave himself to the one who judges justly."
+    },
+    {
+      "target_index": 31007,
+      "genre": "revelation",
+      "reference": "REV 14:13",
+      "source_words": 36,
+      "source_text": "I heard a voice from heaven say, “Write this: Blessed are the dead who die in the Lord.” “Yes,” says the Spirit, “so that they may rest from their labors, for their deeds will follow them.”"
+    }
+  ]
+}

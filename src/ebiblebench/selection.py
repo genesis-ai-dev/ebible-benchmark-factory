@@ -6,6 +6,7 @@ import math
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
+from itertools import combinations
 from typing import Iterable, Sequence
 
 from sacrebleu.metrics import CHRF
@@ -148,3 +149,22 @@ def chrf_mbr_select(hypotheses: Sequence[str]) -> MBRSelection:
     )
     selected = max(range(len(scores)), key=lambda index: (scores[index], -index))
     return MBRSelection(selected_index=selected, scores=scores)
+
+
+def expected_best_of_n(scores: Sequence[float], n: int) -> float:
+    """Mean of the maximum over every n-subset of a finite candidate pool.
+
+    This is the oracle Best-of-N estimand when a picker may use gold quality:
+    the expected score if N exchangeable draws are generated and the best is
+    kept. n=1 is the mean; n=len(scores) is the pool maximum.
+    """
+
+    pool = len(scores)
+    if n < 1:
+        raise ValueError("best-of-n size must be at least one")
+    if n > pool:
+        raise ValueError("best-of-n size cannot exceed the candidate pool")
+    if pool == 0:
+        raise ValueError("best-of-n needs at least one score")
+    total = sum(max(subset) for subset in combinations(scores, n))
+    return total / math.comb(pool, n)

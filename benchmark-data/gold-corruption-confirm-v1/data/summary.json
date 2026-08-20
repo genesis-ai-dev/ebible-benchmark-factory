@@ -1,0 +1,58 @@
+{
+  "languages": [
+    "fra",
+    "ukr",
+    "guj",
+    "tgl",
+    "hau",
+    "ckb",
+    "ces",
+    "spy",
+    "nuy",
+    "hoy",
+    "esk",
+    "apw",
+    "kto",
+    "ian",
+    "agr",
+    "qve",
+    "shp",
+    "amf",
+    "mxq"
+  ],
+  "verse_count": 40,
+  "row_count": 3256,
+  "error_kinds": {
+    "wrong_verse": 756,
+    "omit": 760,
+    "neighbor_graft": 759,
+    "name_number": 221,
+    "char_edit": 760
+  },
+  "skipped": {
+    "name_number": 539,
+    "wrong_verse": 4,
+    "neighbor_graft": 1
+  },
+  "rows_per_language": {
+    "fra": 181,
+    "ukr": 169,
+    "guj": 172,
+    "tgl": 184,
+    "hau": 179,
+    "ckb": 172,
+    "ces": 168,
+    "spy": 170,
+    "nuy": 161,
+    "hoy": 176,
+    "esk": 169,
+    "apw": 166,
+    "kto": 176,
+    "ian": 173,
+    "agr": 167,
+    "qve": 165,
+    "shp": 167,
+    "amf": 169,
+    "mxq": 172
+  }
+}

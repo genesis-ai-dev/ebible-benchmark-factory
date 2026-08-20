@@ -1,6 +1,10 @@
 import pytest
 
-from ebiblebench.selection import CharNgramLanguageModel, chrf_mbr_select
+from ebiblebench.selection import (
+    CharNgramLanguageModel,
+    chrf_mbr_select,
+    expected_best_of_n,
+)
 
 
 def test_chrf_mbr_selects_consensus_candidate():
@@ -35,6 +39,20 @@ def test_character_language_model_selects_attested_sequence():
 def test_character_language_model_normalizes_case_and_whitespace():
     model = CharNgramLanguageModel.fit(["Alpha   Beta"], order=3)
     assert model.score("alpha beta") == pytest.approx(model.score(" ALPHA\nBETA "))
+
+
+def test_expected_best_of_n_is_mean_then_max():
+    scores = [1.0, 3.0, 2.0, 4.0]
+    assert expected_best_of_n(scores, 1) == pytest.approx(2.5)
+    assert expected_best_of_n(scores, 4) == pytest.approx(4.0)
+    assert expected_best_of_n(scores, 2) == pytest.approx(10 / 3)
+
+
+def test_expected_best_of_n_validates_inputs():
+    with pytest.raises(ValueError, match="at least one"):
+        expected_best_of_n([1.0], 0)
+    with pytest.raises(ValueError, match="cannot exceed"):
+        expected_best_of_n([1.0, 2.0], 3)
 
 
 def test_character_language_model_validates_inputs():
