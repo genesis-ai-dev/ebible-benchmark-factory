@@ -1,0 +1,114 @@
+{
+  "selection_status": "frozen before any panel scene-brief call",
+  "selection_seed": 20260826,
+  "policy": "Intersect the eight sparse-panel targets, require 5-30 English words on every verse, exclude the 600-example pool and every prior evaluation source group including the Gata' scene-brief screen, then take one non-overlapping three-verse same-chapter span per NT genre stratum.",
+  "genre_candidate_counts": {
+    "gospels": 625,
+    "acts": 147,
+    "pauline": 187,
+    "general_epistles": 62,
+    "revelation": 24
+  },
+  "spans": [
+    {
+      "span_id": "s00",
+      "genre": "gospels",
+      "start_index": 26695,
+      "indices": [
+        26695,
+        26696,
+        26697
+      ],
+      "references": [
+        "JHN 12:47",
+        "JHN 12:48",
+        "JHN 12:49"
+      ],
+      "source_words": [
+        29,
+        29,
+        29
+      ]
+    },
+    {
+      "span_id": "s01",
+      "genre": "acts",
+      "start_index": 27473,
+      "indices": [
+        27473,
+        27474,
+        27475
+      ],
+      "references": [
+        "ACT 13:43",
+        "ACT 13:44",
+        "ACT 13:45"
+      ],
+      "source_words": [
+        30,
+        18,
+        24
+      ]
+    },
+    {
+      "span_id": "s02",
+      "genre": "pauline",
+      "start_index": 29696,
+      "indices": [
+        29696,
+        29697,
+        29698
+      ],
+      "references": [
+        "1TH 5:9",
+        "1TH 5:10",
+        "1TH 5:11"
+      ],
+      "source_words": [
+        17,
+        21,
+        15
+      ]
+    },
+    {
+      "span_id": "s03",
+      "genre": "general_epistles",
+      "start_index": 30649,
+      "indices": [
+        30649,
+        30650,
+        30651
+      ],
+      "references": [
+        "1JN 3:4",
+        "1JN 3:5",
+        "1JN 3:6"
+      ],
+      "source_words": [
+        12,
+        19,
+        22
+      ]
+    },
+    {
+      "span_id": "s04",
+      "genre": "revelation",
+      "start_index": 31162,
+      "indices": [
+        31162,
+        31163,
+        31164
+      ],
+      "references": [
+        "REV 22:14",
+        "REV 22:15",
+        "REV 22:16"
+      ],
+      "source_words": [
+        29,
+        20,
+        29
+      ]
+    }
+  ]
+}

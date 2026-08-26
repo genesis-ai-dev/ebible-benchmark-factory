@@ -1,0 +1,113 @@
+schema_version: 1
+name: luna-scene-brief-panel
+question: "On the sparse eight-language panel, does drafting a span from a scene construal beat drafting that same span in one few-shot call?"
+decision: "Decide whether Autopilot's construe-then-perform step should be a production default, or whether a single span few-shot call is enough."
+hypothesis: "A scene brief helps more languages than it hurts, with an equal-language gain of at least +1.0 chrF over span few-shot."
+baseline_arm: span_fewshot
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+parent:
+  benchmark: ../luna-gata-scene-brief
+  relationship: "Disjoint confirmation of the same isolated construe-then-perform contrast. Drops the cell-fewshot arm. Uses five fresh shared spans across the sparse eight."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+languages:
+  source: English
+
+language_panel:
+  - {code: aii, name: Assyrian Neo-Aramaic, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt", family: Afro-Asiatic, macroarea: Eurasia, script: Syriac, resource_tier: sparse}
+  - {code: lif, name: Limbu, target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt", family: Sino-Tibetan, macroarea: Eurasia, script: Devanagari, resource_tier: sparse}
+  - {code: gaq, name: Gata', target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt", family: Austroasiatic, macroarea: Eurasia, script: Odia, resource_tier: sparse}
+  - {code: usa, name: Usarufa, target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt", family: Nuclear Trans New Guinea, macroarea: Papunesia, script: Latin, resource_tier: sparse}
+  - {code: mpj, name: Martu Wangka, target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt", family: Pama-Nyungan, macroarea: Australia, script: Latin, resource_tier: sparse}
+  - {code: kgk, name: Kaiwá, target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt", family: Tupian, macroarea: South America, script: Latin, resource_tier: sparse}
+  - {code: tzo, name: Tzotzil, target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt", family: Mayan, macroarea: North America, script: Latin, resource_tier: sparse}
+  - {code: wbi, name: Vwanji, target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt", family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: sparse}
+
+sampling:
+  sample_size: 15
+  languages: 8
+  span_count: 5
+  span_length: 3
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260826
+  history_length: 0
+  minimum_source_words: 5
+  maximum_source_words: 30
+  genre_strata: [gospels, acts, pauline, general_epistles, revelation]
+  selection: shared_three_verse_spans_genre_stratified
+
+retrieval:
+  strategy: branching
+  examples: 10
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+  query: concatenated_span_source
+
+scene_brief:
+  construe_window: span_sources_only
+  window_expansion: false
+  summarize_model_call: false
+  verifiers: false
+  preceding_gold_targets: false
+  prompt_version: scene-brief-v1-span-window
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: 95f07f56e78cd683af4541c8ef8d69b8384f87dc7991369751857906b1b909a9
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: d210e5eec99655685be2ac364d0569ff66fc712fa78e1f7b4cc548b9f4df00ec
+  provenance:
+    file: data/provenance.json
+    sha256: 0d8eb8ca69b30d5e7e1428ba4b01562b66dbe99cf117903273f87512166aba41
+  historical_evaluation_indices:
+    file: data/historical_evaluation_indices.json
+    sha256: 5d430645e8613aaef3f2038d87233c72a3ff6595b7d648f4882b01e7c8a1deaf
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  span_max_tokens: 2048
+  construe_max_tokens: 2048
+  workers: 8
+  retries: 4
+  runner: benchmarks/luna-scene-brief-panel/run.py
+
+inference:
+  bootstrap_samples: 20000
+  top_level_sampling_unit: language
+  primary_estimand: equal-language mean of scene_brief minus span_fewshot, paired sentence chrF
+  secondary_estimands: language win count, span-clustered interval, TER, tokens, cost
+  interpretation: "Language is the inferential unit. chrF can punish preserved ambiguity or licensed idioms. A pass still does not replace bilingual review."
+  promising_rule: "Promising only if the equal-language mean is at least +1.0 chrF, the language-clustered 95% interval is entirely positive, at least 6 of 8 languages improve, and mean TER does not worsen."
+
+cost_control:
+  planned_api_calls: 120
+  estimated_cost_usd: 0.10
+  conservative_stop_and_review_usd: 0.25
+  smoke_calls: 3

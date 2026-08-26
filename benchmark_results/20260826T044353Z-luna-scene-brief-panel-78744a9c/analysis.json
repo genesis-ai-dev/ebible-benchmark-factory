@@ -1,0 +1,132 @@
+{
+  "status": "complete",
+  "run_id": "20260826T044353Z-luna-scene-brief-panel-78744a9c",
+  "language_count": 8,
+  "verse_count": 120,
+  "mean_chrf": {
+    "span_fewshot": 33.89969706456817,
+    "scene_brief": 32.77766620776927
+  },
+  "equal_language_mean_chrf": {
+    "span_fewshot": 33.89969706456818,
+    "scene_brief": 32.777666207769265
+  },
+  "primary": {
+    "estimand": "equal-language mean of scene_brief minus span_fewshot",
+    "mean": -1.122030856798909,
+    "language_clustered_ci": [
+      -2.5582682694653145,
+      -0.05398332900362626
+    ],
+    "positive_languages": 2,
+    "verse_mean": -1.1220308567989092,
+    "verse_ci": [
+      -2.459888891557497,
+      0.20384704426516906
+    ],
+    "positive_verses": 45
+  },
+  "mean_ter": {
+    "span_fewshot": 89.92205579452109,
+    "scene_brief": 92.43890668447597
+  },
+  "mean_ter_improvement_span_minus_scene": -2.5168508899548745,
+  "reported_cost": {
+    "span_fewshot": 0.03375832,
+    "scene_brief": 0.05002975
+  },
+  "empty_outputs": {
+    "span_fewshot": 1,
+    "scene_brief": 3
+  },
+  "languages": [
+    {
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 51.0516797620814,
+        "scene_brief": 49.02071117318174
+      },
+      "scene_minus_span": -2.030968588899662,
+      "positive_verses": 5
+    },
+    {
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 34.7608958367237,
+        "scene_brief": 33.53515664954146
+      },
+      "scene_minus_span": -1.225739187182238,
+      "positive_verses": 4
+    },
+    {
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 27.437778472040247,
+        "scene_brief": 21.94880238899484
+      },
+      "scene_minus_span": -5.488976083045407,
+      "positive_verses": 5
+    },
+    {
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 39.46440302287201,
+        "scene_brief": 39.27699860330858
+      },
+      "scene_minus_span": -0.18740441956343049,
+      "positive_verses": 7
+    },
+    {
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 27.810199918450845,
+        "scene_brief": 28.033954471390146
+      },
+      "scene_minus_span": 0.22375455293930255,
+      "positive_verses": 6
+    },
+    {
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 29.546173008336165,
+        "scene_brief": 29.158712195234347
+      },
+      "scene_minus_span": -0.3874608131018197,
+      "positive_verses": 5
+    },
+    {
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 25.479061483750947,
+        "scene_brief": 26.279742481228833
+      },
+      "scene_minus_span": 0.800680997477891,
+      "positive_verses": 8
+    },
+    {
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "verses": 15,
+      "mean_chrf": {
+        "span_fewshot": 35.64738501229011,
+        "scene_brief": 34.96725169927419
+      },
+      "scene_minus_span": -0.680133313015909,
+      "positive_verses": 5
+    }
+  ]
+}

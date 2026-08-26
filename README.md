@@ -207,6 +207,11 @@ objects directly while reusing `ExperimentContext` selections.
   before execution and language-clustered inference. Its follow-up demonstrates
   a same-session staged harness that supplies the exact top ten at launch,
   gates translation on completed research, and then resumes for translation.
+- [`luna-gata-scene-brief`](benchmarks/luna-gata-scene-brief) and
+  [`luna-scene-brief-panel`](benchmarks/luna-scene-brief-panel) are the
+  Autopilot construe-then-perform pattern: a custom runner coalesces one
+  span-level model call (and one construe call) across the verses in that
+  span. Do not use `ebiblebench run` for those directories.
 
 These are templates and regression examples. Their included hypotheses are not
 claims until executed on a frozen target language, model, and held-out set.
@@ -357,6 +362,18 @@ claims until executed on a frozen target language, model, and held-out set.
   neutral overall at -0.13 chrF++ `[-2.43, +2.64]` and improved only 4/12
   verses. Large localized gains and losses reject indiscriminate context and
   motivate, at most, an outcome-blind relevance-gated context test.
+- [`luna-gata-scene-brief`](benchmarks/luna-gata-scene-brief) isolates
+  Autopilot's construe-then-perform step against a one-call span few-shot
+  control on eight fresh Gata' spans. Scene brief lost: -3.28 chrF++
+  `[-5.19, -1.41]`, 2/8 spans positive, TER worse. The cell-fewshot editor
+  control is a secondary arm. Raw calls and construals are under
+  [`benchmark_results/20260826T043801Z-luna-gata-scene-brief-33eb3622`](benchmark_results/20260826T043801Z-luna-gata-scene-brief-33eb3622).
+- [`luna-scene-brief-panel`](benchmarks/luna-scene-brief-panel) confirms that
+  contrast on the sparse eight-language panel with five new shared spans.
+  Equal-language scene minus span is -1.12 `[-2.56, -0.05]`; only Usarufa and
+  Martu Wangka improve, and both by less than +1. Construe-then-perform is
+  rejected as a production default. Evidence is under
+  [`benchmark_results/20260826T044353Z-luna-scene-brief-panel-78744a9c`](benchmark_results/20260826T044353Z-luna-scene-brief-panel-78744a9c).
 - [`luna-gata-english-paraphrase`](benchmarks/luna-gata-english-paraphrase)
   compared two human same-verse English aids on ten new Gata' verses. A
   conservative FBV alternate failed at -1.27 chrF++ and 3/10 wins. An explicit
@@ -497,6 +514,9 @@ were disabled. Held-out target references were never available to the agent.
 This synthesis covers those tool-using project agents. Source-only semantic
 decompositions, alignment hints, lexical aids, and MBR candidate selection are
 separate prompt or decoding methods and are not counted as agent scaffolds here.
+Autopilot's fixed construe-then-perform graph is also separate; the Gata'
+screen and sparse-panel confirmation rejected it against a same-span few-shot
+call.
 
 ### The complete result ladder
 
@@ -517,6 +537,8 @@ All effects are treatment minus comparator in equal-language mean chrF++ with
 | Conservative Terra post-edit | Corpus agent reviewing the exact draft vs original prompted Terra | **0.00 `[0.00, 0.00]`** | Draft awareness became complete inaction: 36/36 drafts were retained. |
 | Mandatory Terra post-edit | Corpus agent required to revise every draft vs original prompted Terra | **-0.49 `[-3.06, +2.06]`** | Breaking the anchoring did not help: 22/36 edits reduced reference agreement. |
 | Agent research within mandatory editing | Forced corpus agent vs forced no-tools reviewer | **+0.01 `[-1.89, +1.65]`** | Full-corpus exploration did not rescue forced post-editing. |
+| Gata' scene brief | Construe-then-perform vs one few-shot call over the same three-verse span | **-3.28 `[-5.19, -1.41]`** | Autopilot's scene step lost to just seeing the span. |
+| Sparse-panel scene brief | Same isolated contrast on eight languages and five fresh shared spans | **-1.12 `[-2.56, -0.05]`** | 2/8 languages improved. Construe-then-perform is rejected. |
 
 `*` These values come from the frozen one-time failure-replacement diagnostic,
 not the original intent-to-treat estimate. The original project benchmark had

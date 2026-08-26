@@ -1,0 +1,182 @@
+{
+  "selection_status": "frozen before any scene-brief translation call",
+  "selection_seed": 20260825,
+  "policy": "Eight non-overlapping three-verse same-chapter Gata' spans, genre-stratified. Exclude approved and every prior evaluation row and normalized source duplicate. Require nonempty English and Gata' availability on every verse. Do not inspect Gata' wording or unused neighbor text.",
+  "allocation": {
+    "gospels": 2,
+    "acts": 1,
+    "pauline": 2,
+    "general_epistles": 2,
+    "revelation": 1
+  },
+  "span_length": 3,
+  "eligible_candidate_counts": {
+    "gospels": 1639,
+    "acts": 275,
+    "pauline": 820,
+    "general_epistles": 231,
+    "revelation": 43
+  },
+  "spans": [
+    {
+      "span_id": "s00",
+      "genre": "gospels",
+      "start_index": 26497,
+      "indices": [
+        26497,
+        26498,
+        26499
+      ],
+      "references": [
+        "JHN 8:48",
+        "JHN 8:49",
+        "JHN 8:50"
+      ],
+      "source_words": [
+        21,
+        17,
+        12
+      ]
+    },
+    {
+      "span_id": "s01",
+      "genre": "gospels",
+      "start_index": 26001,
+      "indices": [
+        26001,
+        26002,
+        26003
+      ],
+      "references": [
+        "LUK 22:69",
+        "LUK 22:70",
+        "LUK 22:71"
+      ],
+      "source_words": [
+        20,
+        19,
+        18
+      ]
+    },
+    {
+      "span_id": "s02",
+      "genre": "acts",
+      "start_index": 27541,
+      "indices": [
+        27541,
+        27542,
+        27543
+      ],
+      "references": [
+        "ACT 15:31",
+        "ACT 15:32",
+        "ACT 15:33"
+      ],
+      "source_words": [
+        11,
+        14,
+        22
+      ]
+    },
+    {
+      "span_id": "s03",
+      "genre": "pauline",
+      "start_index": 29344,
+      "indices": [
+        29344,
+        29345,
+        29346
+      ],
+      "references": [
+        "EPH 4:6",
+        "EPH 4:7",
+        "EPH 4:8"
+      ],
+      "source_words": [
+        17,
+        18,
+        24
+      ]
+    },
+    {
+      "span_id": "s04",
+      "genre": "pauline",
+      "start_index": 29340,
+      "indices": [
+        29340,
+        29341,
+        29342
+      ],
+      "references": [
+        "EPH 4:2",
+        "EPH 4:3",
+        "EPH 4:4"
+      ],
+      "source_words": [
+        19,
+        15,
+        20
+      ]
+    },
+    {
+      "span_id": "s05",
+      "genre": "general_epistles",
+      "start_index": 30255,
+      "indices": [
+        30255,
+        30256,
+        30257
+      ],
+      "references": [
+        "HEB 11:17",
+        "HEB 11:18",
+        "HEB 11:19"
+      ],
+      "source_words": [
+        26,
+        19,
+        25
+      ]
+    },
+    {
+      "span_id": "s06",
+      "genre": "general_epistles",
+      "start_index": 30124,
+      "indices": [
+        30124,
+        30125,
+        30126
+      ],
+      "references": [
+        "HEB 6:14",
+        "HEB 6:15",
+        "HEB 6:16"
+      ],
+      "source_words": [
+        13,
+        13,
+        21
+      ]
+    },
+    {
+      "span_id": "s07",
+      "genre": "revelation",
+      "start_index": 30920,
+      "indices": [
+        30920,
+        30921,
+        30922
+      ],
+      "references": [
+        "REV 9:13",
+        "REV 9:14",
+        "REV 9:15"
+      ],
+      "source_words": [
+        24,
+        23,
+        25
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "selection_status": "frozen before any panel scene-brief call",
+  "source_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+  "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+  "approved_file": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-language-profile/data/approved_indices.json",
+  "approved_sha256": "f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82",
+  "approved_count": 600,
+  "common_valid_index_count": 5011,
+  "raw_historical_index_count": 2521,
+  "historical_common_group_exclusion_count": 1026,
+  "historical_selection_files": [
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/context-cardinality/data/excluded_indices.json",
+      "sha256": "1423b2e11407982d62000d559ade711b4b5095cff7caaa7eaeb8144b9148614d"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/context-cardinality-claude/data/evaluation_indices.json",
+      "sha256": "16660d73545d6190cb11d72355cd10204843bae193d5fbda6961bedc7bbfbf44"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/context-cardinality-fable/data/evaluation_indices.json",
+      "sha256": "407bda5278fac34580f4bf1079f0e8678e6279ca9dc55d5dc818b1e88f749e47"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/fable-usarufa-hard-cases/data/evaluation_indices.json",
+      "sha256": "e433a88e667d34516bf0fe105b397d793dfeca08067e026ae7432686e6ed240a"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/low-resource-panel/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/low-resource-panel-frontier/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/low-resource-panel-luna/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/low-resource-panel-luna-cardinality/data/evaluation_indices.json",
+      "sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-bridge-context/data/evaluation_indices.json",
+      "sha256": "f04b4dd934a78d02f089e1c5fc4c4b35473adb475a4e7d34bbd57e99e4d7eb7b"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-differential-lexicon/data/evaluation_indices.json",
+      "sha256": "fa3d06459dc11479e4923e628f6b8c750c89b0adf5801115f7a9a0373462e40c"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-english-paraphrase/data/evaluation_indices.json",
+      "sha256": "02f77aeb205db8fc6156e922c97a0894cdaeda36d18ea97309e0dbaff86ba44a"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-english-paraphrase-confirmation/data/evaluation_indices.json",
+      "sha256": "9a5a76422b0a17092d388c6c30e5678290d877b9253a749d66ee2fe4f79a8a3f"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-masked-contrast/data/evaluation_indices.json",
+      "sha256": "b8624763d7e3392427d3c0e8d1220cc28387eddc6b7d71c49c57dd16c8f1ca08"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-moderate-pev-confirmation/data/evaluation_indices.json",
+      "sha256": "e5738538b0d4061349a61bdb6ac6bd9928b32c1afd8c8079fc526b4c9d0e9d94"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-reasoning-effort/data/evaluation_indices.json",
+      "sha256": "36e4095710ad8a5fbea601179afd934e70f24d0d69e9d8cdd698ca61c9f1bf75"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-scene-brief/data/evaluation_indices.json",
+      "sha256": "84f7d52c8a77e0abfedd2d19ff9bf4a29a5ca59bf48828efc048420c2ef7f9a7"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-source-judge-confirmation-candidates/data/evaluation_indices.json",
+      "sha256": "ed9e77abf804f18ef59d541276e5e9db49f3b6d090aa06e84bbb8a3ccbbfcd20"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-gata-source-window/data/evaluation_indices.json",
+      "sha256": "82a683d4c3a9629c7beec7e4cc63d9adc0c8eab5a7eef8f07d579b453242eb48"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-language-profile/data/approved_indices.json",
+      "sha256": "f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-language-profile/data/evaluation_indices.json",
+      "sha256": "a524559e3c00295e26360d343665aaca8b64318f3ce0fd261a79a0655e9fce72"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-oracle-best-of-n/data/evaluation_indices.json",
+      "sha256": "30b2a47d4b053426835b13843257d8b11dfaaeb3b1e05172de0c653861671de1"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-usarufa-charlm-selection/data/evaluation_indices.json",
+      "sha256": "bd306f203d1accd59692bad61156beedd03ad2dab986f04fbd481391f6c35fe5"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-usarufa-coverage-gated-aids/data/evaluation_indices.json",
+      "sha256": "f4c09eb022ec546a2bfff3d8f000712aee701170c1310e4ea9bfa53eb9d27d8b"
+    },
+    {
+      "path": "/Users/daniellosey/Frontier/ebible-benchmark-factory/benchmarks/luna-usarufa-mbr-confirmation/data/evaluation_indices.json",
+      "sha256": "2b10a9bb8b0a5e12670419e5a8bac211e6f1daf49523ba9ff37c2dd5c7071cdc"
+    }
+  ],
+  "shared_across_all_languages": true,
+  "target_text_used_for_selection": false,
+  "evaluation_references": [
+    "JHN 12:47",
+    "JHN 12:48",
+    "JHN 12:49",
+    "ACT 13:43",
+    "ACT 13:44",
+    "ACT 13:45",
+    "1TH 5:9",
+    "1TH 5:10",
+    "1TH 5:11",
+    "1JN 3:4",
+    "1JN 3:5",
+    "1JN 3:6",
+    "REV 22:14",
+    "REV 22:15",
+    "REV 22:16"
+  ],
+  "corpora": [
+    {
+      "code": "aii",
+      "name": "Assyrian Neo-Aramaic",
+      "script": "Syriac",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/aii-aii.txt",
+      "valid_pair_count": 10402,
+      "target_sha256": "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97"
+    },
+    {
+      "code": "lif",
+      "name": "Limbu",
+      "script": "Devanagari",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/lif-lifNT2.txt",
+      "valid_pair_count": 7861,
+      "target_sha256": "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf"
+    },
+    {
+      "code": "gaq",
+      "name": "Gata'",
+      "script": "Odia",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gaq-gaq.txt",
+      "valid_pair_count": 7941,
+      "target_sha256": "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa"
+    },
+    {
+      "code": "usa",
+      "name": "Usarufa",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/usa-usa.txt",
+      "valid_pair_count": 8135,
+      "target_sha256": "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb"
+    },
+    {
+      "code": "mpj",
+      "name": "Martu Wangka",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/mpj-mpj.txt",
+      "valid_pair_count": 5252,
+      "target_sha256": "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a"
+    },
+    {
+      "code": "kgk",
+      "name": "Kaiwá",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/kgk-kgkNT.txt",
+      "valid_pair_count": 7652,
+      "target_sha256": "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70"
+    },
+    {
+      "code": "tzo",
+      "name": "Tzotzil",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tzo-tzoZNT.txt",
+      "valid_pair_count": 7789,
+      "target_sha256": "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0"
+    },
+    {
+      "code": "wbi",
+      "name": "Vwanji",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/wbi-wbi.txt",
+      "valid_pair_count": 7931,
+      "target_sha256": "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+    }
+  ]
+}

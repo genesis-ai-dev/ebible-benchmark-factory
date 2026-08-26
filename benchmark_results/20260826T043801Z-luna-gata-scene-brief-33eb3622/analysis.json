@@ -1,0 +1,909 @@
+{
+  "status": "complete",
+  "run_id": "20260826T043801Z-luna-gata-scene-brief-33eb3622",
+  "verse_count": 24,
+  "span_count": 8,
+  "mean_chrf": {
+    "cell_fewshot": 32.24719440750641,
+    "span_fewshot": 33.58806999140298,
+    "scene_brief": 30.312230470238408
+  },
+  "mean_ter": {
+    "cell_fewshot": 88.48509853563951,
+    "span_fewshot": 86.93512766056176,
+    "scene_brief": 90.21340973753816
+  },
+  "primary": {
+    "estimand": "scene_brief minus span_fewshot, paired verse chrF",
+    "mean": -3.275839521164577,
+    "verse_bootstrap_ci": [
+      -5.187516394176081,
+      -1.4110697188721517
+    ],
+    "span_clustered_ci": [
+      -6.328766586627597,
+      -0.7557084949554665
+    ],
+    "positive_verses": 5,
+    "positive_spans": 2
+  },
+  "span_minus_cell": {
+    "mean": 1.3408755838965654,
+    "ci": [
+      -0.3003923273074939,
+      2.971993628852625
+    ]
+  },
+  "mean_ter_improvement_span_minus_scene": -3.2782820769763834,
+  "ter_improvement_ci": [
+    -7.227190907289592,
+    0.304064699991554
+  ],
+  "equal_span_mean_scene_minus_span": -3.2758395211645768,
+  "mean_prompt_tokens": {
+    "cell_fewshot": 2038.4166666666667,
+    "span_fewshot": 734.5,
+    "scene_brief": 829.5833333333334
+  },
+  "reported_cost": {
+    "cell_fewshot": 0.01466586,
+    "span_fewshot": 0.00783025,
+    "scene_brief": 0.0111449
+  },
+  "spans": [
+    {
+      "span_id": "s00",
+      "genre": "gospels",
+      "references": [
+        "JHN 8:48",
+        "JHN 8:49",
+        "JHN 8:50"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 31.934968457098638,
+        "span_fewshot": 34.515325894475154,
+        "scene_brief": 28.22897423527103
+      },
+      "scene_minus_span": -6.286351659204125
+    },
+    {
+      "span_id": "s01",
+      "genre": "gospels",
+      "references": [
+        "LUK 22:69",
+        "LUK 22:70",
+        "LUK 22:71"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 45.730632666697886,
+        "span_fewshot": 46.92490800197886,
+        "scene_brief": 43.03601648567659
+      },
+      "scene_minus_span": -3.888891516302271
+    },
+    {
+      "span_id": "s02",
+      "genre": "acts",
+      "references": [
+        "ACT 15:31",
+        "ACT 15:32",
+        "ACT 15:33"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 30.993272920773013,
+        "span_fewshot": 31.521327554613748,
+        "scene_brief": 31.398099173030676
+      },
+      "scene_minus_span": -0.12322838158307192
+    },
+    {
+      "span_id": "s03",
+      "genre": "pauline",
+      "references": [
+        "EPH 4:6",
+        "EPH 4:7",
+        "EPH 4:8"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 31.273089024192426,
+        "span_fewshot": 32.95210265515241,
+        "scene_brief": 31.56664883600543
+      },
+      "scene_minus_span": -1.3854538191469825
+    },
+    {
+      "span_id": "s04",
+      "genre": "pauline",
+      "references": [
+        "EPH 4:2",
+        "EPH 4:3",
+        "EPH 4:4"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 23.09784380718234,
+        "span_fewshot": 21.58537969842651,
+        "scene_brief": 22.543419538131648
+      },
+      "scene_minus_span": 0.9580398397051404
+    },
+    {
+      "span_id": "s05",
+      "genre": "general_epistles",
+      "references": [
+        "HEB 11:17",
+        "HEB 11:18",
+        "HEB 11:19"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 28.83905639414137,
+        "span_fewshot": 29.204023067881707,
+        "scene_brief": 26.122526633694946
+      },
+      "scene_minus_span": -3.081496434186762
+    },
+    {
+      "span_id": "s06",
+      "genre": "general_epistles",
+      "references": [
+        "HEB 6:14",
+        "HEB 6:15",
+        "HEB 6:16"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 29.583375730047376,
+        "span_fewshot": 37.17603379411022,
+        "scene_brief": 24.750923095515095
+      },
+      "scene_minus_span": -12.425110698595121
+    },
+    {
+      "span_id": "s07",
+      "genre": "revelation",
+      "references": [
+        "REV 9:13",
+        "REV 9:14",
+        "REV 9:15"
+      ],
+      "mean_chrf": {
+        "cell_fewshot": 36.5253162599183,
+        "span_fewshot": 34.82545926458526,
+        "scene_brief": 34.851235764581844
+      },
+      "scene_minus_span": 0.025776499996579123
+    }
+  ],
+  "verses": [
+    {
+      "unit_id": "line-26002",
+      "span_id": "s01",
+      "genre": "gospels",
+      "verse_reference": "LUK 22:69",
+      "source_text": "But from now on, the Son of Man will be seated at the right hand of the power of God.”",
+      "reference_text": "ଏଃକେବାନ୍ ରେମୁଆଁ ଉଙ୍ଗ୍‌ଡେ ପର୍‍ମେସର୍‍ନେ ସିଂଆସନନେ ଞ୍ଚଙ୍ଗ୍‍ତି ପାକା କ‍ଏ ।”",
+      "outputs": {
+        "cell_fewshot": "ମାତର୍‌ ଜିଆଃବାନ୍ ଜିଆଃ ରେମୁଆଁ ଉଙ୍ଗ୍‌ଡେ ଇସ୍‌ପର୍‌ନେ ବପୁନେ ଞ୍ଚଙ୍ଗ୍‌ତି ପାକା କୁକ ଡିଙ୍ଗ୍‌ଏ ।”",
+        "span_fewshot": "ମାତର୍‌ ନେଙ୍ଗ୍‌ପାକା ଜିଆଃ ରେମୁଆଁ ଉଙ୍ଗ୍‌ଡେ ଇସ୍‌ପର୍‌ନେ ବପୁରେ ଞ୍ଚଙ୍ଗ୍‌ତି ପାକା କଲାଲା ।”",
+        "scene_brief": "ମାତର୍‌ ଏଃବାନ୍ ଜିଆଃ ରେମୁଆଁ ଉଙ୍ଗ୍‌ଡେ ଇସ୍‌ପର୍‌ନେ ବପୁରେ ଞ୍ଚଙ୍ଗ୍‌ତି ପାକା କୁକ ନ୍‌ସା ୱେଡିଙ୍କେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 41.08121685976897,
+        "span_fewshot": 38.88893295981134,
+        "scene_brief": 38.61880719504386
+      },
+      "ter": {
+        "cell_fewshot": 88.88888888888889,
+        "span_fewshot": 77.77777777777779,
+        "scene_brief": 111.11111111111111
+      },
+      "scene_minus_span": -0.27012576476748507,
+      "span_minus_cell": -2.19228389995763,
+      "ter_span_minus_scene": -33.33333333333333,
+      "scene_brief": "Situation: During a formal questioning, Jesus declares that the Son of Man will be enthroned at God's right hand. The assembled questioners interpret this as a claim to be the Son of God, and Jesus responds elliptically, after which they conclude that his own words constitute sufficient evidence.\nParticipants: Jesus, the assembled questioners\nTenor: Confrontational and judicial: the questioners interrogate Jesus and seek grounds for accusation, while Jesus answers guardedly and claims exalted authority.\nMoves:\n- Jesus makes a prophetic/exalted declaration about the Son of Man at God's right hand.\n- The questioners infer and challenge Jesus with the question of whether he is the Son of God.\n- Jesus gives an elliptical confirmation or acknowledgment: “You say that I am.”\n- The questioners reject the need for further testimony, asserting that they have heard the claim directly from Jesus.\n- ",
+      "ambiguity_register": [
+        "Whether Jesus's response is intended as a direct affirmative or a guarded repetition of the question is genuinely ambiguous.",
+        "The precise identity and institutional role of “they all” is not specified in these cells."
+      ]
+    },
+    {
+      "unit_id": "line-26003",
+      "span_id": "s01",
+      "genre": "gospels",
+      "verse_reference": "LUK 22:70",
+      "source_text": "They all said, “Then you are the Son of God?” Jesus said to them, “You say that I am.”",
+      "reference_text": "ମେଇଂ ସାପାରେ ବାସଙ୍ଗ୍‌କେ “ତେଲା ମେଁନେ ପେ ପର୍‍ମେସର୍‍ନେ ଉଙ୍ଗ୍‌ଡେ ?” ଜିସୁ ଆମେଇଂକେ ବାସଙ୍ଗ୍‌କେ “ପେ ମେଁନେ ବାସଙ୍ଗ୍‌ ପେଡିଙ୍ଗ୍ ଆତେନ୍‌‌ଆ ।”",
+      "outputs": {
+        "cell_fewshot": "ମେଇଂ ସାପାରେ ବାସଙ୍ଗ୍‌କେ, “ତେଲା ନାଁ ଇସ୍‌ପର୍‌ନେ ଉଙ୍ଗ୍‌ଡେ ଡିଙ୍ଗ୍‌କେ?” ଜିସୁ ଆମେଇଂକେ ବାସଙ୍ଗ୍‌କେ, “ନେଙ୍ଗ୍ ଡିଙ୍ଗ୍‌କେ ଡାଗ୍‌ଚେ ପେ ବାସଙ୍ଗ୍‌କେ ।”",
+        "span_fewshot": "ମେଇଂ ସାପାରେ ବାସଙ୍ଗ୍‌କେ, “ତେଲା ନାଁ ଇସ୍‌ପର୍‌ନେ ଉଙ୍ଗ୍‌ଡେ ?” ଜିସୁ ଆମେଇଂକେ ବାସଙ୍ଗ୍‌କେ, “ନେଙ୍ଗ୍ ଆଃ ଆକେନ୍ ଡାଗ୍‌ଚେ ପେ ବାସଙ୍ଗ୍‌କେ ।”",
+        "scene_brief": "ମେଇଂ ସାପାରେ ବାସଙ୍ଗ୍‌କେ, “ତେଲା ନାଁ ଇସ୍‌ପର୍‌ନେ ଉଙ୍ଗ୍‌ଡେ ଡିଙ୍ଗ୍‌କେ ?” ଜିସୁ ମେଇଂକେ ବାସଙ୍ଗ୍‌କେ, “ନେଙ୍ଗ୍ ଡିଙ୍ଗ୍‌କେ ଡାଗ୍‌ଚେ ପେ ବାସଙ୍ଗ୍‌କେ ।”"
+      },
+      "chrf": {
+        "cell_fewshot": 54.18164262353391,
+        "span_fewshot": 58.73712941787517,
+        "scene_brief": 52.2557667609271
+      },
+      "ter": {
+        "cell_fewshot": 61.111111111111114,
+        "span_fewshot": 55.55555555555556,
+        "scene_brief": 66.66666666666666
+      },
+      "scene_minus_span": -6.481362656948065,
+      "span_minus_cell": 4.555486794341256,
+      "ter_span_minus_scene": -11.1111111111111,
+      "scene_brief": "Situation: During a formal questioning, Jesus declares that the Son of Man will be enthroned at God's right hand. The assembled questioners interpret this as a claim to be the Son of God, and Jesus responds elliptically, after which they conclude that his own words constitute sufficient evidence.\nParticipants: Jesus, the assembled questioners\nTenor: Confrontational and judicial: the questioners interrogate Jesus and seek grounds for accusation, while Jesus answers guardedly and claims exalted authority.\nMoves:\n- Jesus makes a prophetic/exalted declaration about the Son of Man at God's right hand.\n- The questioners infer and challenge Jesus with the question of whether he is the Son of God.\n- Jesus gives an elliptical confirmation or acknowledgment: “You say that I am.”\n- The questioners reject the need for further testimony, asserting that they have heard the claim directly from Jesus.\n- ",
+      "ambiguity_register": [
+        "Whether Jesus's response is intended as a direct affirmative or a guarded repetition of the question is genuinely ambiguous.",
+        "The precise identity and institutional role of “they all” is not specified in these cells."
+      ]
+    },
+    {
+      "unit_id": "line-26004",
+      "span_id": "s01",
+      "genre": "gospels",
+      "verse_reference": "LUK 22:71",
+      "source_text": "They said, “Why do we still need a witness? For we ourselves have heard from his own mouth.”",
+      "reference_text": "ମେଇଂ ବାସଙ୍ଗ୍‌ ଆର୍‌କେ “ତେଲା ନେଁନେ ଏବେ ସାକି ମେଁନେ ଦର୍‌କାର୍ ? ନେନେ ତ ନିଜେ ମେଁନେ ସାର୍ମୁଆଃବାନ୍‍ ଆକେନ୍ ନେଅଁକେ ।”",
+      "outputs": {
+        "cell_fewshot": "ମେଇଂ ବାସଙ୍ଗ୍‌କେ “ଆରି ବିନ୍ ସାକି ମେଃନେ ସା ଦର୍‌କାର୍ ? ଡାଗ୍ଲା ନେ ନିଜେ ମେଁନେ ନିଜେନେ ତୁମୁଆଁବାନ୍ ଅଁ ନେଲେଃକେ ।”",
+        "span_fewshot": "ମେଇଂ ବାସଙ୍ଗ୍‌କେ, “ଆରି ସାକି ମେଃସା ଦର୍‌କାର୍ ? ଡାଗ୍ଲା ନେ ନିଜେ ମେଁନେ ନିଜେନେ ତୁମୁଆଃବାନ୍ ଅଁକେ ।”",
+        "scene_brief": "ମେଇଂ ବାସଙ୍ଗ୍‌କେ, “ଆରି ସାକି ମେଃସା ଦର୍‌କାର୍‌ ? ଡାଗ୍ଲା ନେ ନିଜେ ମେଁନେ ନିଜର୍‌ ମୁଆଁବାନ୍‌ ଅଁକେ ।”"
+      },
+      "chrf": {
+        "cell_fewshot": 41.929038516790776,
+        "span_fewshot": 43.14866162825007,
+        "scene_brief": 38.233475501058805
+      },
+      "ter": {
+        "cell_fewshot": 72.22222222222221,
+        "span_fewshot": 61.111111111111114,
+        "scene_brief": 66.66666666666666
+      },
+      "scene_minus_span": -4.915186127191262,
+      "span_minus_cell": 1.219623111459292,
+      "ter_span_minus_scene": -5.555555555555543,
+      "scene_brief": "Situation: During a formal questioning, Jesus declares that the Son of Man will be enthroned at God's right hand. The assembled questioners interpret this as a claim to be the Son of God, and Jesus responds elliptically, after which they conclude that his own words constitute sufficient evidence.\nParticipants: Jesus, the assembled questioners\nTenor: Confrontational and judicial: the questioners interrogate Jesus and seek grounds for accusation, while Jesus answers guardedly and claims exalted authority.\nMoves:\n- Jesus makes a prophetic/exalted declaration about the Son of Man at God's right hand.\n- The questioners infer and challenge Jesus with the question of whether he is the Son of God.\n- Jesus gives an elliptical confirmation or acknowledgment: “You say that I am.”\n- The questioners reject the need for further testimony, asserting that they have heard the claim directly from Jesus.\n- ",
+      "ambiguity_register": [
+        "Whether Jesus's response is intended as a direct affirmative or a guarded repetition of the question is genuinely ambiguous.",
+        "The precise identity and institutional role of “they all” is not specified in these cells."
+      ]
+    },
+    {
+      "unit_id": "line-26498",
+      "span_id": "s00",
+      "genre": "gospels",
+      "verse_reference": "JHN 8:48",
+      "source_text": "The Jews answered and said to him, “Do we not truly say that you are a Samaritan and have a demon?”",
+      "reference_text": "ମେଇଂ ଜିସୁକେ ସାଲିଆକୁକେ, “ନାଁ ମୁଇଙ୍ଗ୍ ସମିରଣୀୟ ଆରି ସେଆଁରେ ଏନ୍‌ ସାମୁଆଁ ବାସଙ୍ଗ୍‌ନେ ନେ ପାକା ସମାନ୍ ଆଡିଂକେ ଣ୍ଡୁ କି ?”",
+      "outputs": {
+        "cell_fewshot": "ଯିହୁଦୀଇଂ ଉତର୍ ବିଚେ ଆମେକେ ବାସଙ୍ଗ୍‌ଆର୍‌କେ, “ପେ ମୁଇଙ୍ଗ୍ ସମରୀୟ ରେମୁଆଁ ଆରି ପେନେ ଅରିଆ ଗୁଲା ଲେଃକେ ଡାଗ୍‌ଚେ ନେ ମେଃ ସତ୍ ବାସଙ୍ଗ୍‌ ନେଡିଙ୍ଗ୍‌କେ ଣ୍ଡୁ?”",
+        "span_fewshot": "[ଯୋହନ୍ ୮:୪୮] ଜିଉଦି ରେମୁଆଁଇଂ ଉତର୍ ବିଚେ ଆମେକେ ବାସଙ୍ଗ୍‌ଆର୍‌କେ, “ନେନେ ବାସଙ୍ଗ୍‌ନେ ସତ୍ ଣ୍ଡୁ କି ପେ ମୁଇଙ୍ଗ୍ ଶମରିୟ ରେମୁଆଁ ଆରି ପେନେ ଅରିଆ ମୁଇଙ୍ଗ୍ ଗଲିଆ ଲେଃକେ?”",
+        "scene_brief": "ଯିହୁଦୀଇଂ ଉତର୍ ବିଚେ ଆମେକେ ବାସଙ୍ଗ୍‌ଆର୍‌କେ, “ନେ ମେଃ ସତ୍ ବାସଙ୍ଗ୍ ଣ୍ଡୁ ଡି ପେ ମୁଇଂ ସମରିଆ ରେମୁଆଁ ଆରି ପେନେ ବିତ୍ରେ ଗଲିଆ ଲେଃକେ?”"
+      },
+      "chrf": {
+        "cell_fewshot": 26.643184096181965,
+        "span_fewshot": 28.057606521604928,
+        "scene_brief": 21.874542351007133
+      },
+      "ter": {
+        "cell_fewshot": 105.55555555555556,
+        "span_fewshot": 122.22222222222223,
+        "scene_brief": 111.11111111111111
+      },
+      "scene_minus_span": -6.183064170597795,
+      "span_minus_cell": 1.4144224254229627,
+      "ter_span_minus_scene": 11.111111111111114,
+      "scene_brief": "Situation: A hostile dispute in which some Jews accuse Jesus of being a Samaritan and demon-possessed; Jesus rejects the demon accusation, contrasts his honoring of the Father with their dishonoring of him, and deflects concern for his own glory by invoking the Father as judge.\nParticipants: Some Jews, Jesus, Jesus’ Father\nTenor: Confrontational and accusatory between the Jews and Jesus; Jesus responds defensively but appeals to a higher, authoritative relationship with his Father, who is presented as judge.\nMoves:\n- The Jews challenge Jesus with a derisive accusation framed as a question.\n- Jesus denies possessing a demon.\n- Jesus asserts that he honors his Father.\n- Jesus accuses the Jews of dishonoring him.\n- Jesus denies seeking his own glory.\n- Jesus invokes an unnamed judge—understood in context as his Father—who seeks and judges.",
+      "ambiguity_register": [
+        "Whether “the Jews” denotes all Jewish people or a particular group of Jewish interlocutors cannot be settled from these cells alone.",
+        "Whether the one who seeks and judges is explicitly the Father requires further context."
+      ]
+    },
+    {
+      "unit_id": "line-26499",
+      "span_id": "s00",
+      "genre": "gospels",
+      "verse_reference": "JHN 8:49",
+      "source_text": "Jesus answered, “I do not have a demon, but I honor my Father, and you dishonor me.",
+      "reference_text": "ଜିସୁ ଉତର୍ ବିକେ “ଣ୍ଡୁ ନେଙ୍ଗ୍ ସେଆଁରେ ଣ୍ଡୁ । ନେଙ୍ଗ୍ ନେଙ୍ଗ୍‌ନେ ଆବା ଇସ୍‌ପର୍‌କେ ସନମାନ୍ ବିଃଡିଂକେ ମାତର୍‌ ପେ ଆନେକେ ଅପ୍‍ମାନ୍‍ ବିପେଡିଙ୍ଗ୍ ।",
+      "outputs": {
+        "cell_fewshot": "ଜିସୁ ଉତର୍ ବିକେ “ନେଙ୍ଗ୍‌ନେ ଅରିଆ ଗଲିଆ ଣ୍ଡୁ । ମାତର୍‌ ନେଙ୍ଗ୍ ନେଙ୍ଗ୍‌ନେ ଆବାକେ ସନ୍‌ମାନ୍ ଣ୍ଡିଙ୍ଗ୍‌ଏ ଆରି ପେ ଆନେଙ୍ଗ୍‌କେ ଅସନ୍‌ମାନ୍ ଡିଙ୍ଗ୍‌ପେଡିଙ୍ଗ୍‌କେ ।",
+        "span_fewshot": "[ଯୋହନ୍ ୮:୪୯] ଜିସୁ ଉତର୍ ବିକେ, “ନେଙ୍ଗ୍ ଅରିଆ ଗଲିଆ ଣ୍ଡୁ । ମାତର୍‌ ନେଙ୍ଗ୍ ନେଙ୍ଗ୍‌ନେ ଆବାକେ ସନମାନ୍ ଡିଙ୍ଗ୍‌ଏ, ଆରି ପେ ଆନେଙ୍ଗ୍‌କେ ଅପମାନ୍ ଡିଙ୍ଗ୍‌ପେଡିଙ୍ଗ୍‌କେ ।",
+        "scene_brief": "ଜିସୁ ବାସଙ୍ଗ୍‌କେ, “ନେଙ୍ଗ୍‌ନେ ବିତ୍ରେ ଗଲିଆ ଣ୍ଡୁ । ମାତର୍‌ ନେଙ୍ଗ୍ ନେଙ୍ଗ୍‌ନେ ଆବାକେ ସନମାନ୍‌ ବିଣ୍ଡିଂ, ଆରି ପେ ଆନେଙ୍ଗ୍‌କେ ଅପମାନ୍‌ ଡିଙ୍ଗ୍‌ପେଡିଙ୍ଗ୍‌ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 46.91874837655039,
+        "span_fewshot": 47.609975042431444,
+        "scene_brief": 41.86553553091259
+      },
+      "ter": {
+        "cell_fewshot": 55.00000000000001,
+        "span_fewshot": 70.0,
+        "scene_brief": 65.0
+      },
+      "scene_minus_span": -5.744439511518856,
+      "span_minus_cell": 0.6912266658810537,
+      "ter_span_minus_scene": 5.0,
+      "scene_brief": "Situation: A hostile dispute in which some Jews accuse Jesus of being a Samaritan and demon-possessed; Jesus rejects the demon accusation, contrasts his honoring of the Father with their dishonoring of him, and deflects concern for his own glory by invoking the Father as judge.\nParticipants: Some Jews, Jesus, Jesus’ Father\nTenor: Confrontational and accusatory between the Jews and Jesus; Jesus responds defensively but appeals to a higher, authoritative relationship with his Father, who is presented as judge.\nMoves:\n- The Jews challenge Jesus with a derisive accusation framed as a question.\n- Jesus denies possessing a demon.\n- Jesus asserts that he honors his Father.\n- Jesus accuses the Jews of dishonoring him.\n- Jesus denies seeking his own glory.\n- Jesus invokes an unnamed judge—understood in context as his Father—who seeks and judges.",
+      "ambiguity_register": [
+        "Whether “the Jews” denotes all Jewish people or a particular group of Jewish interlocutors cannot be settled from these cells alone.",
+        "Whether the one who seeks and judges is explicitly the Father requires further context."
+      ]
+    },
+    {
+      "unit_id": "line-26500",
+      "span_id": "s00",
+      "genre": "gospels",
+      "verse_reference": "JHN 8:50",
+      "source_text": "I do not seek my glory; there is one seeking and judging.",
+      "reference_text": "ନେଙ୍ଗ୍ ନିଜେ ନିଜେକେ ମ୍ନାଃ ଡିଙ୍ଗ୍‍ନେସା ଇକ୍‌ଚା ନାଡିଙ୍କେ ଣ୍ଡୁ । ମାତର୍‌ ଏନ୍‌ ସାମୁଆଁ ନେଙ୍ଗ୍‍ନେସା ବାରି ମୁଇଂଜା ଚାଏଁ ଡିଙ୍ଗ୍ ବାରି ମେଁ ନେଙ୍ଗ୍ ପାକା ବିଚାର୍ ଡିଙ୍ଗ୍‌ଏ ।",
+      "outputs": {
+        "cell_fewshot": "ନେଙ୍ଗ୍ ନିଜର୍ ଗୌରବ୍ ତୁର୍ ଣ୍ଡିଙ୍ଗ୍ ଣ୍ଡୁ; ମୁଇଂଜା ତୁର୍‍ଏ ଆରି ବିଚାର୍ ଡିଙ୍ଗ୍‍ଏ ।",
+        "span_fewshot": "[ଯୋହନ୍ ୮:୫୦] ନେଙ୍ଗ୍ ନେଙ୍ଗ୍‌ନେ ମ‍ଇମା ଆତୁର୍‌ଏ ଣ୍ଡୁ । ମୁଇଙ୍ଗ୍ ରେମୁଆଁ ଲେଃକେ ମେଁ ଆତୁର୍‌ଏ ଆରି ବିଚାର୍ ଡିଙ୍ଗ୍‌ଏ ।",
+        "scene_brief": "ନେଙ୍ଗ୍ ନିଜର୍ ମ‍ଇମା ଆତୁର୍‌ଣ୍ଡୁ; ମୁଇଂଜା ଆଲେଃକେ ଜା ତୁର୍‌ଏ ଆରି ବିଚାର୍‌ ଡିଙ୍ଗ୍‌ଏ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 22.242972898563565,
+        "span_fewshot": 27.878396119389095,
+        "scene_brief": 20.94684482389337
+      },
+      "ter": {
+        "cell_fewshot": 83.33333333333334,
+        "span_fewshot": 75.0,
+        "scene_brief": 83.33333333333334
+      },
+      "scene_minus_span": -6.931551295495723,
+      "span_minus_cell": 5.63542322082553,
+      "ter_span_minus_scene": -8.333333333333343,
+      "scene_brief": "Situation: A hostile dispute in which some Jews accuse Jesus of being a Samaritan and demon-possessed; Jesus rejects the demon accusation, contrasts his honoring of the Father with their dishonoring of him, and deflects concern for his own glory by invoking the Father as judge.\nParticipants: Some Jews, Jesus, Jesus’ Father\nTenor: Confrontational and accusatory between the Jews and Jesus; Jesus responds defensively but appeals to a higher, authoritative relationship with his Father, who is presented as judge.\nMoves:\n- The Jews challenge Jesus with a derisive accusation framed as a question.\n- Jesus denies possessing a demon.\n- Jesus asserts that he honors his Father.\n- Jesus accuses the Jews of dishonoring him.\n- Jesus denies seeking his own glory.\n- Jesus invokes an unnamed judge—understood in context as his Father—who seeks and judges.",
+      "ambiguity_register": [
+        "Whether “the Jews” denotes all Jewish people or a particular group of Jewish interlocutors cannot be settled from these cells alone.",
+        "Whether the one who seeks and judges is explicitly the Father requires further context."
+      ]
+    },
+    {
+      "unit_id": "line-27542",
+      "span_id": "s02",
+      "genre": "acts",
+      "verse_reference": "ACT 15:31",
+      "source_text": "When they had read it, they rejoiced because of the encouragement.",
+      "reference_text": "ଆତ୍‍ ଅରିଆନେ ବିସ୍‍ବାସିଇଂ ଉଲିଆ ଡାଗ୍ରା ଗୁଆର୍‍ବକ୍ନେ ମ୍ଲେଡ଼ିଆ ସାମୁଆଁ ପଡ଼େଚେ ଆମ୍ଲେଡ଼ିଆ ଡିଂଆର୍‍କେ ।",
+      "outputs": {
+        "cell_fewshot": "ଆତେନ୍‌ ପଡ଼େକ୍ନେ ଇଡ଼ିଙ୍ଗ୍‍ ଆମ୍ଲେଡ଼ିଆନେ ସାମୁଆଁ ଅରିଆ ମେଇଂ ସାର୍‍ଦା ଡିଙ୍ଗ୍‍ଆର୍‍କେ ।",
+        "span_fewshot": "ମେଇଂ ଆତେନ୍‍ ସାମୁଆଁ ପଡ଼େକ୍ନେ ଇଡ଼ିଙ୍ଗ୍‍ ଆମେଇଂକେ ସାର୍‍ଦା ଆଡିଙ୍ଗ୍‍ନେ ସାମୁଆଁ ବାନ୍‍ ସାର୍‍ଦା ଡିଙ୍ଗ୍‍ଆର୍କେ ।",
+        "scene_brief": "ମେଇଂ ଆତେନ୍‍ ପଡ଼େକ୍ନେ ଇଡ଼ିଙ୍ଗ୍‍ ଆମ୍ଲେଡ଼ିଆ ବାନ୍‍ ସାର୍‍ଦା ଡିଙ୍ଗ୍‍ଆର୍‍କେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 28.376794934510908,
+        "span_fewshot": 22.184932689452026,
+        "scene_brief": 23.60662286404272
+      },
+      "ter": {
+        "cell_fewshot": 91.66666666666666,
+        "span_fewshot": 91.66666666666666,
+        "scene_brief": 91.66666666666666
+      },
+      "scene_minus_span": 1.4216901745906938,
+      "span_minus_cell": -6.191862245058882,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: The brothers receive and read a communal letter, rejoice at its encouragement, and are further encouraged and strengthened by Judas and Silas, identified as prophets. After spending some time with them, the brothers send Judas and Silas away in peace to return to those who sent them.\nParticipants: the brothers, Judas, Silas, those who sent Judas and Silas\nTenor: Supportive and collegial relations among members of the believing community, with Judas and Silas exercising acknowledged prophetic encouragement and the brothers responding with welcome, gratitude, and peaceful dismissal; Judas and Silas remain accountable to their senders.\nMoves:\n- The brothers read the letter.\n- The brothers express rejoicing at its encouragement.\n- Judas and Silas encourage the brothers at length.\n- Judas and Silas strengthen the brothers.\n- The brothers and Judas and Silas spend some time together.\n- The brothers send Judas and Silas away in peace to return to their senders.",
+      "ambiguity_register": [
+        "What was the content and authority of the letter?",
+        "Who exactly are the brothers and the senders, and what prior dispute or mission occasioned the delegation?",
+        "Does the surrounding context specify whether Judas and Silas depart immediately or remain for additional interaction?"
+      ]
+    },
+    {
+      "unit_id": "line-27543",
+      "span_id": "s02",
+      "genre": "acts",
+      "verse_reference": "ACT 15:32",
+      "source_text": "Judas and Silas, also prophets, encouraged the brothers with many words and strengthened them.",
+      "reference_text": "ଜିଉଦା ବାରି ଶୀଲା ମେଇଂ ନିଜେ ବାବବାଦି ଲେଆର୍ଗେ ଆରି ମେଇଂ ଆଣ୍ଟିୟକନେ ବିସ୍‌ବାସି‍ଇଂକେ ଗୁଲେ ପର୍‍ ଜାକ ସାମୁଆଁ ବିଚେ ବୟାଁଇଂକେ ଆମ୍ଲେଡ଼ିଆଚେ ଡାଟ୍‍ ଆଡିଂଆର୍କେ ।",
+      "outputs": {
+        "cell_fewshot": "ଜିହୁଦା ଆରି ସିଲା ଡିଗ୍ ବାବବାଦି ଲେଃଆର୍କେ । ମେଇଂ ଗୁଲୁଏ ସାମୁଆଁ ବାସଙ୍ଗ୍‌ଚେ ବୟାଁଇଂକେ ସାର୍‌ଦା ଆଡିଙ୍ଗ୍‌ଆର୍କେ ଆରି ମେଇଂକେ ଡାଟ୍‌ ଆଡିଙ୍ଗ୍‌ଆର୍କେ ।",
+        "span_fewshot": "ଜିହୁଦା ଆରି ସିଲା ଡିଗ୍‍ ବାବବାଦି ଲେଃଆର୍କେ । ମେଇଂ ଗୁଲୁଏ ସାମୁଆଁ ବାସଙ୍ଗ୍‍ଚେ ବୟାଁଇଂକେ ସାର୍‍ଦା ଆଡିଙ୍ଗ୍‍ଆର୍କେ ଆରି ଆମେଇଂକେ ଡାଟ୍‍ ଆଡିଙ୍ଗ୍‍ଆର୍କେ ।",
+        "scene_brief": "ଜିହୁଦା ଆରି ସିଲା ଡିଗ୍‍ ବାବବାଦି ଲେଃଚେ ଗୁଲୁଏ ସାମୁଆଁ ବାନ୍‍ ବୟାଁଇଂକେ ଆମ୍ଲେଡ଼ିଆ ଡିଙ୍ଗ୍‍ଆଡିଙ୍ଗ୍‍କେ ଆରି ଆମେଇଂକେ ବପୁ ବିଃଆର୍‍କେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 31.144826404820304,
+        "span_fewshot": 32.6167763701122,
+        "scene_brief": 31.46500980239465
+      },
+      "ter": {
+        "cell_fewshot": 85.71428571428571,
+        "span_fewshot": 80.95238095238095,
+        "scene_brief": 90.47619047619048
+      },
+      "scene_minus_span": -1.151766567717548,
+      "span_minus_cell": 1.4719499652918948,
+      "ter_span_minus_scene": -9.523809523809533,
+      "scene_brief": "Situation: The brothers receive and read a communal letter, rejoice at its encouragement, and are further encouraged and strengthened by Judas and Silas, identified as prophets. After spending some time with them, the brothers send Judas and Silas away in peace to return to those who sent them.\nParticipants: the brothers, Judas, Silas, those who sent Judas and Silas\nTenor: Supportive and collegial relations among members of the believing community, with Judas and Silas exercising acknowledged prophetic encouragement and the brothers responding with welcome, gratitude, and peaceful dismissal; Judas and Silas remain accountable to their senders.\nMoves:\n- The brothers read the letter.\n- The brothers express rejoicing at its encouragement.\n- Judas and Silas encourage the brothers at length.\n- Judas and Silas strengthen the brothers.\n- The brothers and Judas and Silas spend some time together.\n- The brothers send Judas and Silas away in peace to return to their senders.",
+      "ambiguity_register": [
+        "What was the content and authority of the letter?",
+        "Who exactly are the brothers and the senders, and what prior dispute or mission occasioned the delegation?",
+        "Does the surrounding context specify whether Judas and Silas depart immediately or remain for additional interaction?"
+      ]
+    },
+    {
+      "unit_id": "line-27544",
+      "span_id": "s02",
+      "genre": "acts",
+      "verse_reference": "ACT 15:33",
+      "source_text": "After they had spent some time there, they were sent away in peace from the brothers to those who had sent them.",
+      "reference_text": "ଆତ୍‍ଅରିଆ ଉଡ଼ି ପର୍‍ ଜାକ ଲେଃକ୍ନେ ଇଡ଼ିଙ୍ଗ୍‍ ଜାଣ୍ଡେ ଆମେଇଂକେ ବେବଆର୍ଗେ ମେଇଂ ଡାଗ୍ରା ଆଣ୍ଡେ ୱିଗ୍‍ନେସା ବୟାଁଇଂନେବାନ୍‍ ସାନ୍ତିରେ ୱିଗ୍‌କେ ।",
+      "outputs": {
+        "cell_fewshot": "ଆତ୍‍ତେ ଉଡ଼ିଦିନ୍ ଲେଃକ୍ନେ ଇଡ଼ିଙ୍ଗ୍ ବୟାଁଇଂ ମେଇଂକେ ସାନ୍ତିନେ ଆଃତେ ମେଇଂକେ ବେବକ୍ନେ ରେମୁଆଁଇଂ ଡାଗ୍ରା ବେଆର୍କେ ।",
+        "span_fewshot": "ଆତ୍‍ତେ ମେଇଂ ଉଡ଼ିସି ଦିନ୍‍ ଲେଃକ୍ନେ ଇଡ଼ିଙ୍ଗ୍‍ ବୟାଁଇଂ ମେଇଂକେ ଆମେଇଂକେ ବେକ୍ନେ ରେମୁଆଁଇଂନେ ଡାଗ୍ରା ସାନ୍ତିରେ ବେବିଆର୍କେ ।",
+        "scene_brief": "ଆତ୍‍ତେ ମୁଇଂଚା ଲେଃକ୍ନେ ଇଡ଼ିଙ୍ଗ୍‍ ବୟାଁଇଂ ମେଇଂକେ ମେଇଂକେ ବେକ୍ନେ ରେମୁଆଁଇଂ ଡାଗ୍ରା ୱିଗ୍‍ନ୍‍ସା ସାନ୍ତିରେ ବେଆର୍‍କେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 33.45819742298782,
+        "span_fewshot": 39.76227360427703,
+        "scene_brief": 39.122664852654665
+      },
+      "ter": {
+        "cell_fewshot": 88.23529411764706,
+        "span_fewshot": 70.58823529411765,
+        "scene_brief": 76.47058823529412
+      },
+      "scene_minus_span": -0.6396087516223616,
+      "span_minus_cell": 6.304076181289204,
+      "ter_span_minus_scene": -5.882352941176464,
+      "scene_brief": "Situation: The brothers receive and read a communal letter, rejoice at its encouragement, and are further encouraged and strengthened by Judas and Silas, identified as prophets. After spending some time with them, the brothers send Judas and Silas away in peace to return to those who sent them.\nParticipants: the brothers, Judas, Silas, those who sent Judas and Silas\nTenor: Supportive and collegial relations among members of the believing community, with Judas and Silas exercising acknowledged prophetic encouragement and the brothers responding with welcome, gratitude, and peaceful dismissal; Judas and Silas remain accountable to their senders.\nMoves:\n- The brothers read the letter.\n- The brothers express rejoicing at its encouragement.\n- Judas and Silas encourage the brothers at length.\n- Judas and Silas strengthen the brothers.\n- The brothers and Judas and Silas spend some time together.\n- The brothers send Judas and Silas away in peace to return to their senders.",
+      "ambiguity_register": [
+        "What was the content and authority of the letter?",
+        "Who exactly are the brothers and the senders, and what prior dispute or mission occasioned the delegation?",
+        "Does the surrounding context specify whether Judas and Silas depart immediately or remain for additional interaction?"
+      ]
+    },
+    {
+      "unit_id": "line-29341",
+      "span_id": "s04",
+      "genre": "pauline",
+      "verse_reference": "EPH 4:2",
+      "source_text": "I urge you to live with great humility and gentleness and patience, putting up with one another in love.",
+      "reference_text": "କାଲାଆଃ ଦରମ୍‍ ସାଦାସିଦା ବାରି ସାହାସ୍‍ ଡିଙ୍ଗ୍‍ପା । ପେପେ ବିତ୍‍ରେ କୁଡ଼େମାଡ଼େଚେ ଆଲାଦ୍ ଆସୁଏପା ।",
+      "outputs": {
+        "cell_fewshot": "ନେଙ୍ଗ୍ ଆପେକେ ଗୁଆରି ଡିଙ୍ଗ୍‌ନେ, ପୁରା ଦରମ୍ ବାରି ସାଦୁ ଏତେ ବାସାପା, ସାଆସ୍‌ ଡିଙ୍ଗ୍‌ପା, ଆଲାଦ୍‌ନେ ଆନ୍ତାର୍‌ନିଆ ନିଜେ ନିଜେ ସାମ୍ବାଲ୍‌ ଡିଙ୍ଗ୍‌ପା ।",
+        "span_fewshot": "ନେଙ୍ଗ୍ ପେକେ ଗୁଆରି ଡିଙ୍ଗ୍‌ନେ ଡାଗ୍‌ଚେ ପେଇଂ ଆଲାଦ୍‌ନେ ବାନ୍‌ସା ମୁଇଙ୍ଗ୍ ଆରି ମୁଇଙ୍ଗ୍‌ନେ ଦୁର୍ବଲ୍‌ତାକେ ସାମ୍ନା ଡିଙ୍ଗ୍‌ଚେ ଜାବର୍‌ ଦରମ୍‌, ସାଦୁ ବାରି ସାଆସ୍‌ ଡିଙ୍ଗ୍‌ଚେ ବାସା ଡିଙ୍ଗ୍‌ପା ।",
+        "scene_brief": "ନେଙ୍ଗ୍ ପେକେ ଗୁଆରି ଡିଙ୍ଗ୍‌ନେ ଯେ ପେଇଂ ମାଡ଼ିଙ୍ଗ୍‌ଆଃ ଦରମ୍‌ ବାରି ସାଦୁ ବାରି ସାଆସ୍‌ ଏତେ ବାସା ଡିଙ୍ଗ୍‌ପା, ଆଲାଦ୍‌ନେ ବାବ୍‌ରେ ନିଜେ ନିଜେ ସାମ୍ବାଲ୍‌ ଡିଙ୍ଗ୍‌ପା ।"
+      },
+      "chrf": {
+        "cell_fewshot": 21.091084936973246,
+        "span_fewshot": 20.06255567963388,
+        "scene_brief": 23.47282668309868
+      },
+      "ter": {
+        "cell_fewshot": 130.76923076923077,
+        "span_fewshot": 169.23076923076923,
+        "scene_brief": 153.84615384615387
+      },
+      "scene_minus_span": 3.4102710034648,
+      "span_minus_cell": -1.0285292573393647,
+      "ter_span_minus_scene": 15.384615384615358,
+      "scene_brief": "Situation: A speaker urges a community addressed as “you” to embody humility, gentleness, patience, loving forbearance, and peace-maintaining unity, grounding this exhortation in their shared identity as one body, one Spirit, and participants in one hope and calling.\nParticipants: The exhorting speaker, The addressed community (“you” and “one another”)\nTenor: Pastoral and exhortative: the speaker has moral or spiritual authority and addresses a collective community expected to practice mutual love and unity.\nMoves:\n- Exhorts the community to live with humility, gentleness, and patience.\n- Directs members to tolerate or bear with one another in love.\n- Urges them to make every effort to preserve the Spirit-given unity through peace.\n- Asserts a theological rationale: the community is one body and one Spirit, sharing one hope and calling.",
+      "ambiguity_register": [
+        "The speaker’s precise identity and the community’s precise social setting are not specified by these cells alone."
+      ]
+    },
+    {
+      "unit_id": "line-29342",
+      "span_id": "s04",
+      "genre": "pauline",
+      "verse_reference": "EPH 4:3",
+      "source_text": "Do your best to keep the unity of the Spirit in the bond of peace.",
+      "reference_text": "ପବିତ୍ର ଆତ୍ମାନେ ସାଇଜରେ ସାନ୍ତିରେ ବାସାନେ ବାନ୍‍ ପେ ବିତ୍‍ରେବାନ୍‍ ଆଣ୍ଡିନେ ଏକତା ଲେଃକେ ଆମେକେ ଜିବନ୍‍ ବିଚେ ନିମାଣ୍ଡା ବପା ।",
+      "outputs": {
+        "cell_fewshot": "ସାନ୍ତିନେ ବନ୍ଧନ୍‌ନ୍ନିଆ ଆତ୍ମାନେ ମୁଇଙ୍ଗ୍ ଡିଙ୍ଗ୍‌ନେ ଆଃଡିଙ୍ଗ୍‌କେ ସାଆସ୍‌ ଡିଙ୍ଗ୍‌ଚେ ବାନ୍‍ସାପା ।",
+        "span_fewshot": "ସାନ୍ତିନେ ତର୍‌ରେ ଆତ୍ମାନେ ମୁଇଙ୍ଗ୍‌ ଡିଙ୍ଗ୍‌ନେକେ ଆଃଡିଙ୍ଗ୍‌ ନ୍‌ସା ପେଇଂ ମୁଇଙ୍ଗ୍ ଦାନ୍‌ ଡିଙ୍ଗ୍‌ପା ।",
+        "scene_brief": "ସାନ୍ତିନେ ଗାଗ୍‌ଡ଼େନ୍ନିଆ ଆତ୍ମାନେ ବିଃବକ୍ନେ ମୁଇଙ୍ଗ୍‌ତା ବାବ୍‌ରେ ସାମ୍ବାଲ୍‌ ବଆର୍‌ପା; ଏନ୍‌ ସା ବିସାଲ୍‌ ଚେସ୍‌ଟା ଡିଙ୍ଗ୍‌ପା ।"
+      },
+      "chrf": {
+        "cell_fewshot": 19.285549370983418,
+        "span_fewshot": 16.002359475337403,
+        "scene_brief": 19.528802763364983
+      },
+      "ter": {
+        "cell_fewshot": 94.11764705882352,
+        "span_fewshot": 94.11764705882352,
+        "scene_brief": 94.11764705882352
+      },
+      "scene_minus_span": 3.526443288027579,
+      "span_minus_cell": -3.2831898956460144,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: A speaker urges a community addressed as “you” to embody humility, gentleness, patience, loving forbearance, and peace-maintaining unity, grounding this exhortation in their shared identity as one body, one Spirit, and participants in one hope and calling.\nParticipants: The exhorting speaker, The addressed community (“you” and “one another”)\nTenor: Pastoral and exhortative: the speaker has moral or spiritual authority and addresses a collective community expected to practice mutual love and unity.\nMoves:\n- Exhorts the community to live with humility, gentleness, and patience.\n- Directs members to tolerate or bear with one another in love.\n- Urges them to make every effort to preserve the Spirit-given unity through peace.\n- Asserts a theological rationale: the community is one body and one Spirit, sharing one hope and calling.",
+      "ambiguity_register": [
+        "The speaker’s precise identity and the community’s precise social setting are not specified by these cells alone."
+      ]
+    },
+    {
+      "unit_id": "line-29343",
+      "span_id": "s04",
+      "genre": "pauline",
+      "verse_reference": "EPH 4:4",
+      "source_text": "There is one body and one Spirit, just as also you were called in one certain hope of your calling.",
+      "reference_text": "ନେନେ ଗାଗ୍‌ଡ଼େ ମୁଇଂ, ଆତ୍ମା ଡିଗ୍‍ ମୁଇଂ । ବାରି ମୁଇଂ ଆସା ବିଚେ ଇସ୍‍ପର୍‍ ଆନେକେ ୱାବକେ ।",
+      "outputs": {
+        "cell_fewshot": "ମୁଇଙ୍ଗ୍ ଗାଗ୍‌ଡ଼େ ବାରି ମୁଇଙ୍ଗ୍ ଆତ୍ମା ଲେଃକେ, ଡିଡିରକମ୍ ପେଇଂ ନିଜେନେ ୱାଚ୍‌କେନେ ମୁଇଙ୍ଗ୍ ଆସାନ୍ନିଆ ୱାଚ୍‌କେପେ ।",
+        "span_fewshot": "ମୁଇଙ୍ଗ୍ ଗାଗ୍‌ଡ଼େ ବାରି ମୁଇଙ୍ଗ୍ ଆତ୍ମା ଲେଃକେ, ଡିଡିରକମ୍ ପେଇଂ ଡାକ୍‌ନେ ମୁଇଙ୍ଗ୍ ଆସାନେ ବାନ୍‌ସା ଡାକ୍‌ପେଲେକେ ।",
+        "scene_brief": "ମୁଇଙ୍ଗ୍‌ ଗାଗ୍‌ଡ଼େ ଆରି ମୁଇଙ୍ଗ୍‌ ଆତ୍ମା ଲେଃକେ; ଡିଡିରକମ୍‌ ପେଇଂନେ ଡାକ୍‌ନେ ମୁଇଙ୍ଗ୍‌ ଆସାନ୍ନିଆ ପେଇଂ ଡାକ୍‌ ବାକେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 28.916897113590355,
+        "span_fewshot": 28.69122394030824,
+        "scene_brief": 24.628629167931283
+      },
+      "ter": {
+        "cell_fewshot": 80.0,
+        "span_fewshot": 80.0,
+        "scene_brief": 86.66666666666667
+      },
+      "scene_minus_span": -4.062594772376958,
+      "span_minus_cell": -0.22567317328211445,
+      "ter_span_minus_scene": -6.666666666666671,
+      "scene_brief": "Situation: A speaker urges a community addressed as “you” to embody humility, gentleness, patience, loving forbearance, and peace-maintaining unity, grounding this exhortation in their shared identity as one body, one Spirit, and participants in one hope and calling.\nParticipants: The exhorting speaker, The addressed community (“you” and “one another”)\nTenor: Pastoral and exhortative: the speaker has moral or spiritual authority and addresses a collective community expected to practice mutual love and unity.\nMoves:\n- Exhorts the community to live with humility, gentleness, and patience.\n- Directs members to tolerate or bear with one another in love.\n- Urges them to make every effort to preserve the Spirit-given unity through peace.\n- Asserts a theological rationale: the community is one body and one Spirit, sharing one hope and calling.",
+      "ambiguity_register": [
+        "The speaker’s precise identity and the community’s precise social setting are not specified by these cells alone."
+      ]
+    },
+    {
+      "unit_id": "line-29345",
+      "span_id": "s03",
+      "genre": "pauline",
+      "verse_reference": "EPH 4:6",
+      "source_text": "and one God and Father of all, who is over all and through all and in all.",
+      "reference_text": "ସାପା ରେମୁଆଁ ଜାତିନେ ଇସ୍‍ପର୍‍ ବାରି ଆବା ମୁଇଂ ଆଃ; ମେଁ ସାପାରେନେ ମାପ୍‍ରୁ ସାପାରେ ଡାଗ୍‍ରା ବାରି ସାପାରେନେ ଗର୍‍ବେ ବିତ୍‍ରେ ଲେଃକେ ।",
+      "outputs": {
+        "cell_fewshot": "ଆରି ସାପାରେନେ ମୁଇଙ୍ଗ୍ ଇସ୍‌ପର୍ ଆରି ଆବା, ମେଁ ସାପାରେନେ ଆଡ଼ାତ୍ରା ଲେଃଆରି ସାପାରେନେ ବିତ୍ରେ ବାନ୍ ଆରି ସାପାରେନେ ଡାଗ୍ରା ଲେଃକେ ।",
+        "span_fewshot": "ଆରି ସାପାରେନେ ମୁଇଙ୍ଗ୍ ଇସ୍‌ପର୍ ଆରି ଆବା, ମେଁ ସାପାରେନେ ଆଡ଼ାତ୍ରା ଲେଃକେ ବାରି ସାପାରେନେ ବାନ୍ ଆରି ସାପାରେନେ ବିତ୍ରେ ଲେଃକେ ।",
+        "scene_brief": "ବାରି ସାପାରେନେ ମୁଇଙ୍ଗ୍ ଇସ୍‌ପର୍ ଆରି ଆବା, ଜାଣ୍ଡେ ସାପାରେନେ ଆଡ଼ାତ୍ରା ଲେଃଆର୍‌କେ ବାରି ସାପାରେନେ ବିତ୍ରେ ଲେଃଆର୍‌କେ ଆରି ସାପାରେନେ ଡାଗ୍ରା ଲେଃଆର୍‌କେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 37.270373785316515,
+        "span_fewshot": 39.95373687121434,
+        "scene_brief": 35.17594562490795
+      },
+      "ter": {
+        "cell_fewshot": 84.21052631578947,
+        "span_fewshot": 78.94736842105263,
+        "scene_brief": 84.21052631578947
+      },
+      "scene_minus_span": -4.777791246306386,
+      "span_minus_cell": 2.683363085897824,
+      "ter_span_minus_scene": -5.263157894736835,
+      "scene_brief": "Situation: A speaker presents a theological affirmation about the one God and Father’s universal sovereignty and presence, then explains that grace is individually allotted according to Christ’s gift, supporting this with a citation/paraphrase of scripture about Christ’s ascension, triumph over captives, and distribution of gifts.\nParticipants: the speaker, the implied audience/community of believers, God and Father, Christ, the captives, the people who receive gifts, the cited scripture\nTenor: Authoritative religious instruction and exhortation from a theological teacher or letter-writer to a believing community, invoking shared scriptural authority.\nMoves:\n- Affirms the unity, fatherhood, sovereignty, mediation, and indwelling presence of God.\n- States that grace has been given to each believer in proportion to Christ’s gift.\n- Introduces scriptural authority for the claim.\n- Cites/paraphrases scripture describing Christ’s ascent, captivity of captives, and giving gifts to people.",
+      "ambiguity_register": [
+        "What preceding or following context identifies the speaker, audience, and larger argumentative purpose?",
+        "Does “he” in the cited scripture specifically refer to Christ in the surrounding context, or is that identification supplied by a broader interpretive frame?"
+      ]
+    },
+    {
+      "unit_id": "line-29346",
+      "span_id": "s03",
+      "genre": "pauline",
+      "verse_reference": "EPH 4:7",
+      "source_text": "To each one of us grace has been given according to the measure of the gift of Christ.",
+      "reference_text": "କିସ୍‌ଟ ବିବକ୍ନେ ଇସାବ୍‌ ରକମ୍‌ ନେ ସାପାରେ ମୁଇଂ ମୁଇଂ ନିମାଣ୍ଡା ଦାନ୍‍ ବାନେଲେଃକେ ।",
+      "outputs": {
+        "cell_fewshot": "ନେ ସାପାରେ ଆଜାକେ ଜିସୁନେ ଦାନ୍‌ନେ ପରିମାଣ୍‌ ଅନୁସାରେ ପର୍‌ମେସ୍‌ପର୍‌ନେ ଲିବିସ୍‌ ବିଆର୍‌କେ ।",
+        "span_fewshot": "କିତ୍ରିଷ୍ଟନେ ଦାନ୍‌ନେ ପରିମାନ୍ ଅନୁସାରେ ନେ ସାପାରେନେ ଆମ୍ବାକେ ପର୍‌ମେସ୍‌ପର୍‌ନେ ଲିବିସ୍ ବିବକେ ।",
+        "scene_brief": "ନେ ସାପାରେନ୍ନିଆ ମୁଇଙ୍ଗ୍ ମୁଇଙ୍ଗ୍ ରେମୁଆଁକେ କିସ୍‌ଟନେ ଦାନ୍‌ନେ ପରିମାଣ୍ ଅନୁସାରେ ପର୍‌ମେସ୍‌ପର୍‌ନେ ଲିବିସ୍ ବିଆର୍‌ଲେଃକେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 25.98021756509875,
+        "span_fewshot": 24.04004981055502,
+        "scene_brief": 29.319587780119715
+      },
+      "ter": {
+        "cell_fewshot": 83.33333333333334,
+        "span_fewshot": 83.33333333333334,
+        "scene_brief": 100.0
+      },
+      "scene_minus_span": 5.2795379695646965,
+      "span_minus_cell": -1.940167754543733,
+      "ter_span_minus_scene": -16.666666666666657,
+      "scene_brief": "Situation: A speaker presents a theological affirmation about the one God and Father’s universal sovereignty and presence, then explains that grace is individually allotted according to Christ’s gift, supporting this with a citation/paraphrase of scripture about Christ’s ascension, triumph over captives, and distribution of gifts.\nParticipants: the speaker, the implied audience/community of believers, God and Father, Christ, the captives, the people who receive gifts, the cited scripture\nTenor: Authoritative religious instruction and exhortation from a theological teacher or letter-writer to a believing community, invoking shared scriptural authority.\nMoves:\n- Affirms the unity, fatherhood, sovereignty, mediation, and indwelling presence of God.\n- States that grace has been given to each believer in proportion to Christ’s gift.\n- Introduces scriptural authority for the claim.\n- Cites/paraphrases scripture describing Christ’s ascent, captivity of captives, and giving gifts to people.",
+      "ambiguity_register": [
+        "What preceding or following context identifies the speaker, audience, and larger argumentative purpose?",
+        "Does “he” in the cited scripture specifically refer to Christ in the surrounding context, or is that identification supplied by a broader interpretive frame?"
+      ]
+    },
+    {
+      "unit_id": "line-29347",
+      "span_id": "s03",
+      "genre": "pauline",
+      "verse_reference": "EPH 4:8",
+      "source_text": "It is as scripture says: “When he ascended to the heights, he led the captives into captivity, and he gave gifts to the people.”",
+      "reference_text": "ଦରମ୍‍ ସାସ୍ତର୍‌ନ୍ନିଆ ଆକେନ୍‍ ବିସୟ୍‍ରେ ଗୁଆର୍‍ ବକେ, “ଉଃଡ଼ିବେଲା ମେଁ ଆରାତ୍ରା ଡେଃକେ, ମେଁ ଏତେ ଗୁଲେ ବନ୍ଦିଇଂକେ; ମେଁ ଡୁଂୱେକେ ବାରି ରେମୁଆଁ ଜାତିକେ ଗୁଲେ ବର୍‍ ବିକେ ।”",
+      "outputs": {
+        "cell_fewshot": "ସାସ୍ତର୍‌ରେ ଡାଗ୍ରା ବାସଙ୍ଗ୍‌ଲେଃକେ: “ମେଁ ଉପ୍‌ରେ କିତଂନ୍ନିଆ ୱେଚେ ବନ୍ଦିଇଂକେ ବନ୍ଦି ଆଡିଙ୍ଗ୍‌ଚେ ଡୁଂୱେକେ ବାରି ରେମୁଆଁଇଂକେ ଦାନ୍ ବିକେ ।”",
+        "span_fewshot": "ଦର୍ମ ସାସ୍ତର୍‌ନ୍ନିଆ ଡିଡିଙ୍ଗ୍‌କେ ଆତେନ୍ ରକମ୍ ମେଁ ବାସଙ୍ଗ୍‌କେ: “ମେଁ ଆଡ଼ାତ୍ରାନେ ଜାଗାନ୍ନିଆ ୱେଗାକେଲା ବନ୍ଦିଇଂକେ ବନ୍ଦି ଡୁଂୱେକେ ବାରି ରେମୁଆଁଇଂକେ ଦାନ୍ ବିକେ ।”",
+        "scene_brief": "ଦର୍ମସାସ୍ତର୍‌ନ୍ନିଆ ଡାଗ୍‌ଡିଂକେ, “ମେଁ ଉପ୍‌ରେ କିତଂ ଜାକ୍ ୱେକେ ବେଲା ଗତିରେଇଂକେ ଗତି ଡୁଂୱେକେ ବାରି ରେମୁଆଁଇଂକେ ଦାନ୍ ବିକେ ।”"
+      },
+      "chrf": {
+        "cell_fewshot": 30.56867572216202,
+        "span_fewshot": 34.86252128368788,
+        "scene_brief": 30.204413102988624
+      },
+      "ter": {
+        "cell_fewshot": 82.6086956521739,
+        "span_fewshot": 73.91304347826086,
+        "scene_brief": 82.6086956521739
+      },
+      "scene_minus_span": -4.658108180699259,
+      "span_minus_cell": 4.293845561525863,
+      "ter_span_minus_scene": -8.695652173913047,
+      "scene_brief": "Situation: A speaker presents a theological affirmation about the one God and Father’s universal sovereignty and presence, then explains that grace is individually allotted according to Christ’s gift, supporting this with a citation/paraphrase of scripture about Christ’s ascension, triumph over captives, and distribution of gifts.\nParticipants: the speaker, the implied audience/community of believers, God and Father, Christ, the captives, the people who receive gifts, the cited scripture\nTenor: Authoritative religious instruction and exhortation from a theological teacher or letter-writer to a believing community, invoking shared scriptural authority.\nMoves:\n- Affirms the unity, fatherhood, sovereignty, mediation, and indwelling presence of God.\n- States that grace has been given to each believer in proportion to Christ’s gift.\n- Introduces scriptural authority for the claim.\n- Cites/paraphrases scripture describing Christ’s ascent, captivity of captives, and giving gifts to people.",
+      "ambiguity_register": [
+        "What preceding or following context identifies the speaker, audience, and larger argumentative purpose?",
+        "Does “he” in the cited scripture specifically refer to Christ in the surrounding context, or is that identification supplied by a broader interpretive frame?"
+      ]
+    },
+    {
+      "unit_id": "line-30125",
+      "span_id": "s06",
+      "genre": "general_epistles",
+      "verse_reference": "HEB 6:14",
+      "source_text": "He said, “I will certainly bless you, and I will greatly increase you.”",
+      "reference_text": "ମେଁ ବାସଙ୍ଗ୍‍କେ, “ନେଙ୍ଗ୍‍ ଆନାକେ ଆସିର୍ବାଦ୍ ଣ୍ଡିଂଏ, ନାନେ ବଁସ୍‌କୁଲ୍‌କେ ଜବର୍‌ ବାବ୍‌ରେ ମ୍ନା ଣ୍ଡ୍ରାଡିଂଏ ।”",
+      "outputs": {
+        "cell_fewshot": "ମେଁ ବାସଙ୍ଗ୍‌କେ, “ନିଂ ନିଶ୍ଚିତ୍‌ ବାବ୍‌ରେ ଆପେକେ ଆଶିର୍ବାଦ୍ ବିଃଏ, ବାରି ଆପେକେ ଏତେ ମ୍ନା ଆଡିଙ୍ଗ୍‌ଏ ଜେ ପେଇଂ ମିସେଚେ ବଡ଼େ ଡୁଂୱେପେଏ ।”",
+        "span_fewshot": "ମେଁ ବାସଙ୍ଗ୍‌କେ, “ନେଙ୍ଗ୍‌ ନିମାଣ୍ତା ବାବ୍‌ରେ ଆନାକେ ଆସିର୍‌ବାଦ୍‌ ବିଃଏ ବାରି ନେଙ୍ଗ୍‌ ଆନାକେ ମ୍ନାନେ ମ୍ନା ଆଃଡିଙ୍ଗ୍‌ଏ ।”",
+        "scene_brief": "ମେଁ ବାସଙ୍ଗ୍‌କେ, “ନେଙ୍ଗ୍ ନିମାଣ୍ତା ଆଃ ବିଃଏ, ବାରି ନେଙ୍ଗ୍ ଆନେକ୍ ମ୍ନା ଆଃ ଆଡିଙ୍ଗ୍‌ଏ ।”"
+      },
+      "chrf": {
+        "cell_fewshot": 32.497037184182666,
+        "span_fewshot": 39.61798552871991,
+        "scene_brief": 27.002588434296744
+      },
+      "ter": {
+        "cell_fewshot": 123.07692307692308,
+        "span_fewshot": 84.61538461538461,
+        "scene_brief": 84.61538461538461
+      },
+      "scene_minus_span": -12.61539709442317,
+      "span_minus_cell": 7.120948344537247,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: A scriptural narrator explains that God promised Abraham blessing and multiplication, that Abraham received the promise through patient waiting, and that oaths confirm commitments in human disputes by invoking a greater authority.\nParticipants: God, Abraham, the scriptural narrator, people involved in disputes\nTenor: The narrator addresses an implied audience in an authoritative explanatory and religiously instructive manner; God is represented as the superior promisor, Abraham as the patient recipient, and disputants as ordinary social actors using oaths for confirmation.\nMoves:\n- God makes a solemn promise to bless and greatly increase Abraham.\n- The narrator reports that Abraham patiently waits and consequently obtains what was promised.\n- The narrator generalizes about human oath-taking, explaining that people swear by someone greater than themselves.\n- The narrator states that an oath confirms or settles disputes.",
+      "ambiguity_register": [
+        "The excerpt does not specify the exact identity of the person by whom the oath is sworn in the general explanation.",
+        "The implied audience and the narrator’s precise identity are not explicitly identified."
+      ]
+    },
+    {
+      "unit_id": "line-30126",
+      "span_id": "s06",
+      "genre": "general_epistles",
+      "verse_reference": "HEB 6:15",
+      "source_text": "In this way, Abraham obtained what was promised after he had patiently waited.",
+      "reference_text": "ଅବ୍ରହାମ୍ ସାଆସ୍ ସାଚେ ଉର୍‌କେ । ତେନ୍‌ସା ମେଁ ଇସ୍‌ପର୍‌ନେ ପର୍‌ମାନ୍‌ ଡିଂବକ୍ନେ ସାମୁଆଁ ସାପା ବାକେ ।",
+      "outputs": {
+        "cell_fewshot": "ଦେକ୍ ରକମ୍ ବାବ୍‌ରେ ଅବ୍ରାହାମ୍ ଦିରେଦିରେ ଉରେଚେ ଇଡ଼ିଙ୍ଗ୍ ମେଁକେ ଡିଙ୍ଗ୍‌ବିଃପା ବାସଙ୍ଗ୍‌କ୍ନେ ଜିନିସ୍ ବାକେ ।",
+        "span_fewshot": "ଦେକ୍‌ରକମ୍‌ ବାବ୍‌ରେ ଅବ୍ରାହାମ୍‌ ସାଆସ୍‌ରେ ଉର୍‌ଲେଃଚେ ଆମେକେ ବିଃନେ ପାର୍‌ମାନ୍‌ ଡିଙ୍ଗ୍‌ବକ୍ନେ ଜିନିସ୍‌ ବାକେ ।",
+        "scene_brief": "ଦେକ୍ ରକମ୍ ଅବ୍ରାହାମ୍ ଡିଲେଡିଲେ ଉର୍‌ଚେ ଅର୍‌ଜିତ୍‌ ଡିଂକେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 19.193250495810975,
+        "span_fewshot": 29.63919573295261,
+        "scene_brief": 14.732797649349633
+      },
+      "ter": {
+        "cell_fewshot": 85.71428571428571,
+        "span_fewshot": 85.71428571428571,
+        "scene_brief": 92.85714285714286
+      },
+      "scene_minus_span": -14.906398083602978,
+      "span_minus_cell": 10.445945237141636,
+      "ter_span_minus_scene": -7.142857142857153,
+      "scene_brief": "Situation: A scriptural narrator explains that God promised Abraham blessing and multiplication, that Abraham received the promise through patient waiting, and that oaths confirm commitments in human disputes by invoking a greater authority.\nParticipants: God, Abraham, the scriptural narrator, people involved in disputes\nTenor: The narrator addresses an implied audience in an authoritative explanatory and religiously instructive manner; God is represented as the superior promisor, Abraham as the patient recipient, and disputants as ordinary social actors using oaths for confirmation.\nMoves:\n- God makes a solemn promise to bless and greatly increase Abraham.\n- The narrator reports that Abraham patiently waits and consequently obtains what was promised.\n- The narrator generalizes about human oath-taking, explaining that people swear by someone greater than themselves.\n- The narrator states that an oath confirms or settles disputes.",
+      "ambiguity_register": [
+        "The excerpt does not specify the exact identity of the person by whom the oath is sworn in the general explanation.",
+        "The implied audience and the narrator’s precise identity are not explicitly identified."
+      ]
+    },
+    {
+      "unit_id": "line-30127",
+      "span_id": "s06",
+      "genre": "general_epistles",
+      "verse_reference": "HEB 6:16",
+      "source_text": "For people swear by someone greater than themselves. At the end of each of their disputes, an oath serves as confirmation.",
+      "reference_text": "ରେମୁଆଁଇଂ ପାର୍‌ମାନ୍ ଡିଂବେଲା ନିଜର୍‌ବାନ୍ ମ୍ନା ରେମୁଆଁନେ ମ୍ନିରେ ପାର୍‌ମାନ୍ ଡିଂଆର୍‌ଏ ଡେକ୍‌ରକମ୍ ପର୍‌ମାନ୍ ଡିଂନେ ବାନ୍‌ ସର୍‌ତେ ବାଲିର୍‌ବାତାନେ ଡା ୱେଏ ।",
+      "outputs": {
+        "cell_fewshot": "ରେମୁଆଁଇଂ ନିଜେକେ ବାନେ ମ୍ନା ରେମୁଆଁ ମ୍ନିନ୍ନିଆ ପର୍‌ମାନ୍ ଡିଂମ୍ୟାଆର୍‌କେ । ବାରି ମେଇଂନେ ସାପା ବିରଦ୍‌ନେ ସାରାସାରିନ୍ନିଆ ପର୍‌ମାନ୍ ମୁଇଂ ବିସ୍‌ବାସ୍‌ନେ ପାର୍‌ମାନ୍ ରକମ୍ ଡିଂଏ ।",
+        "span_fewshot": "ଡାଗ୍ଲା ରେମୁଆଁଇଂ ନିଜର୍‌ ବାନ୍‌ ମ୍ନା ରେମୁଆଁନେ ମ୍ନିରେ ପାର୍‌ମାନ୍‌ ଡିଙ୍ଗ୍‌ମ୍ୟାଆର୍‌କେ । ମେଇଂନେ ସାପା ବିରଦ୍‌ନେ ସାରାସାରିନିଆ ପାର୍‌ମାନ୍‌ ଆଃ ସତ୍‌ ଡିଙ୍ଗ୍‌ନେ ପାର୍‌ମାନ୍‌ ବିଃମ୍ୟାକେ ।",
+        "scene_brief": "ଡିଂଲେଃଗେ ରେମୁଆଁ ନିଜେନେ ବାନ୍ ମ୍ନା ରେମୁଆଁନେ ମ୍ନିଂରେ ସପଥ୍ ଡିଂଆର୍‌ଏ । ମେଇଂନେ ସାପା ବିରଦିନେ ସାରାସାରିନିଆ ସପଥ୍ ନିଜେ ସତ୍‌ ଡିଂନେ ପର୍‌ମାଣ୍ ବିଃଏ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 37.05983951014848,
+        "span_fewshot": 42.270920120658126,
+        "scene_brief": 32.517383202898905
+      },
+      "ter": {
+        "cell_fewshot": 100.0,
+        "span_fewshot": 94.44444444444444,
+        "scene_brief": 94.44444444444444
+      },
+      "scene_minus_span": -9.75353691775922,
+      "span_minus_cell": 5.211080610509647,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: A scriptural narrator explains that God promised Abraham blessing and multiplication, that Abraham received the promise through patient waiting, and that oaths confirm commitments in human disputes by invoking a greater authority.\nParticipants: God, Abraham, the scriptural narrator, people involved in disputes\nTenor: The narrator addresses an implied audience in an authoritative explanatory and religiously instructive manner; God is represented as the superior promisor, Abraham as the patient recipient, and disputants as ordinary social actors using oaths for confirmation.\nMoves:\n- God makes a solemn promise to bless and greatly increase Abraham.\n- The narrator reports that Abraham patiently waits and consequently obtains what was promised.\n- The narrator generalizes about human oath-taking, explaining that people swear by someone greater than themselves.\n- The narrator states that an oath confirms or settles disputes.",
+      "ambiguity_register": [
+        "The excerpt does not specify the exact identity of the person by whom the oath is sworn in the general explanation.",
+        "The implied audience and the narrator’s precise identity are not explicitly identified."
+      ]
+    },
+    {
+      "unit_id": "line-30256",
+      "span_id": "s05",
+      "genre": "general_epistles",
+      "verse_reference": "HEB 11:17",
+      "source_text": "It was by faith that Abraham, when he was tested, offered Isaac. It was his only son whom he offered, he who had received the promises.",
+      "reference_text": "ଇସ୍‌ପର୍ ଅବ୍ରହାମ୍‌ନେ ବିସ୍‌ବାସ୍ ପରିକ୍ୟା ଡିଂନେବେଲା ଅବ୍ରହାମ୍ ମେଁନେ ଉଙ୍ଗ୍‌ଡେ ଇସାକ୍‌କେ ପୁଜା ରକମ୍ ଅପେଃନ୍‌ସା ତିଆର୍ ଡିଂକେ । ଇସ୍‌ପର୍ ଅବ୍ରହାମ୍‌କେ ଆଃ ମେଁନେ ପର୍‌ମାନ୍ ସାମୁଆଁ ବିବଗେ, ଏଲେଡିଗ୍ ଅବ୍ରାହାମ୍ ନିଜର୍ ମୁଇଂ ମାତର୍ ଉଙ୍ଗ୍‌ଡେକେ ପୁଜା ରକମ୍ ଅପେଃନ୍‌ସା ତିଆର୍ ଡିଂଲେଃଗେ ।",
+      "outputs": {
+        "cell_fewshot": "ବିସ୍‌ବାସ୍‌ ବାନ୍ ଅବ୍ରାହାମ୍‌ ପରିକ୍ଷା ଡିଙ୍ଗ୍‌ୱେଲା ଇସାକ୍‌କେ ବଗ୍‌ ଡିଙ୍ଗ୍‌ଚେ ଡାକ୍‌ଚେ ଆମେକେ ଇସ୍‌ପର୍‌ନେ ଡାଗ୍ରା ବିକେ । ମେଁ ମେଁନେ ମୁଇଙ୍ଗ୍‌ମାତର୍‌ ଉଙ୍ଗ୍‌ଡେକେ ବିକେ, ମେଁ ଜାଣ୍ଡେ ଇସ୍‌ପର୍‌ନେ ସାମୁଆଁ ବାନ୍‌ ବାଆର୍‌କେ ।",
+        "span_fewshot": "ବିସ୍‌ବାସ୍‌ ବାନ୍ ଅବ୍ରାହାମ୍ ପରିକ୍ଷା ଡିଙ୍ଗ୍‌ୱେଲା ଇସାକ୍‌କେ ଦାନ୍ ଡିଙ୍ଗ୍‌ଚେ ବିକେ । ମେଁ ମେଁନେ ମୁଇଂମାତର୍ ଉଙ୍ଗ୍‌ଡେ ଇସାକ୍‌କେ ଦାନ୍ ଡିଙ୍ଗ୍‌ଚେ ବିକେ; ମେଁ ଜେ କି ଇସ୍‌ପର୍‌ନେ ପ୍ରତିଜ୍ଞା ପାଙ୍ଗ୍‌ଲେଃଗେ ।",
+        "scene_brief": "ବିସ୍‌ବାସ୍‌ ବାନ୍ ଅବ୍ରାହାମ୍ ପରିକ୍ଷା ଡିଙ୍ଗ୍‌ୱେଲା ଇସାକ୍‌କେ ବଗ୍‌ ଡିଙ୍ଗ୍‌କେ । ମେଁ ମେଁନେ ମୁଇଂମାତର୍ ଉଙ୍ଗ୍‌ଡେକେ ବଗ୍ ଡିଙ୍ଗ୍‌କେ, ଜାଣ୍ଡେ ପ୍ରତିଜ୍ଞାଇଂକେ ଗ୍ର‍ଅନ୍ ଡିଙ୍ଗ୍‌ବକେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 30.0266220825026,
+        "span_fewshot": 30.172039784624126,
+        "scene_brief": 26.940967712598223
+      },
+      "ter": {
+        "cell_fewshot": 91.17647058823529,
+        "span_fewshot": 88.23529411764706,
+        "scene_brief": 88.23529411764706
+      },
+      "scene_minus_span": -3.2310720720259027,
+      "span_minus_cell": 0.14541770212152727,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: A narrator/author explains Abraham’s faithful response when God tested him: despite Isaac being his only son and the promised means of descendants, Abraham offered him, reasoning that God could raise him from the dead and thereby received him back figuratively.\nParticipants: Narrator/author, Abraham, God, Isaac\nTenor: Instructional and affirming religious exposition, presenting Abraham as an example of faith and presupposing an audience familiar with the scriptural promise and testing.\nMoves:\n- Recount Abraham’s faithful offering of Isaac during a test\n- Emphasize Isaac’s unique status as Abraham’s only son and bearer of the promise\n- Recall God’s promise that Abraham’s descendants would be named through Isaac\n- Explain Abraham’s reasoning that God could resurrect Isaac\n- Conclude that Abraham figuratively received Isaac back from the dead",
+      "ambiguity_register": [
+        "Whether the narrator is addressing a specific historical audience or a general readership cannot be determined from these cells alone."
+      ]
+    },
+    {
+      "unit_id": "line-30257",
+      "span_id": "s05",
+      "genre": "general_epistles",
+      "verse_reference": "HEB 11:18",
+      "source_text": "It was Abraham to whom it had been said, “It is through Isaac that your descendants will be named.”",
+      "reference_text": "ଇସ୍‌ପର୍ ଆମେକେ ବାସଙ୍ଗ୍‌ବଗେ “ନିଂ ଆନାକେ ମୁଡ଼ି କୁଟୁମ୍ ମ୍ବିଏ ଡାଗ୍‌ଚେ ସାମୁଆଁ ବିମ୍ବକେ ଆତେନ୍‌ ଇସାକ୍‌ନେବାନ୍ ଆଃ ତାର୍‌ଏ ।”",
+      "outputs": {
+        "cell_fewshot": "ଆବ୍ରାହାମ୍‌କେ ଇସ୍‌ପର୍‌ ବାସଙ୍ଗ୍‌ବକେ, “ଇସାକ୍‌ନେ ବାନ୍‌ ନାନେ ବଂଶଜଇଂ ମ୍ନି ଲେଃଏ ।”",
+        "span_fewshot": "ଅବ୍ରାହାମ୍‌କେ ଆକେନ୍ ବାସଙ୍ଗ୍‌ଲେଃଗେ, “ଇସାକ୍‌ନେ ବାନ୍ ଆନାନେ ବଂଶ୍‌ନେ ମ୍ନି ଡିଙ୍ଗ୍‌ଏ ।”",
+        "scene_brief": "ଅବ୍ରାହାମ୍‌କେ ଆକେନ୍ ବାସଙ୍ଗ୍ ବକେ, “ଇସାକ୍‌ନେ ତାର୍‌ପାର୍‌ତିଇଂନେ ମ୍ନି ଡିଙ୍ଗ୍‌ଏ ।”"
+      },
+      "chrf": {
+        "cell_fewshot": 25.165927168181856,
+        "span_fewshot": 24.493466202382294,
+        "scene_brief": 22.636779604045973
+      },
+      "ter": {
+        "cell_fewshot": 93.75,
+        "span_fewshot": 93.75,
+        "scene_brief": 93.75
+      },
+      "scene_minus_span": -1.8566865983363208,
+      "span_minus_cell": -0.6724609657995622,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: A narrator/author explains Abraham’s faithful response when God tested him: despite Isaac being his only son and the promised means of descendants, Abraham offered him, reasoning that God could raise him from the dead and thereby received him back figuratively.\nParticipants: Narrator/author, Abraham, God, Isaac\nTenor: Instructional and affirming religious exposition, presenting Abraham as an example of faith and presupposing an audience familiar with the scriptural promise and testing.\nMoves:\n- Recount Abraham’s faithful offering of Isaac during a test\n- Emphasize Isaac’s unique status as Abraham’s only son and bearer of the promise\n- Recall God’s promise that Abraham’s descendants would be named through Isaac\n- Explain Abraham’s reasoning that God could resurrect Isaac\n- Conclude that Abraham figuratively received Isaac back from the dead",
+      "ambiguity_register": [
+        "Whether the narrator is addressing a specific historical audience or a general readership cannot be determined from these cells alone."
+      ]
+    },
+    {
+      "unit_id": "line-30258",
+      "span_id": "s05",
+      "genre": "general_epistles",
+      "verse_reference": "HEB 11:19",
+      "source_text": "Abraham reasoned that God was able to raise up Isaac from the dead, and figuratively speaking, it was from them that he received him back.",
+      "reference_text": "ଇସ୍‌ପର୍ ଜେ ଇସାକ୍‌କେ ଗୁଏନେବାନ୍ ଆମ୍ବ୍ରନ୍‌ସା ୱାଡ଼ିଣ୍ଡ୍ରେ ଲେଃକେ ଆକେନ୍ ବିସ୍‌ବାସ୍ ଅବ୍ରାହାମ୍‌ନେ ଲେଃଗେ । ସତ୍ ଅବ୍ରାହାମ୍ ଇସାକ୍‌କେ ଗୁଏନେବାନ୍ ଆଣ୍ଡେ ବାଲେଃକେ ଡାଗ୍‌ଚେ ବାସଙ୍ଗ୍‌ଲା ବୁଲ୍ ଆଡିଂ ଣ୍ଡୁ ।",
+      "outputs": {
+        "cell_fewshot": "ଅବ୍ରାହାମ୍ ମନ୍‍ନିଆ ବିଚାର୍ ଡିଙ୍ଗ୍‌କେ ଜେ ଇସ୍‌ପର୍ ଇସାକ୍‌କେ ଗୁଏଃକ୍ନେ ରେମୁଆଁଇଂନେ ବାନ୍ ଆଃତଡ଼ିଆ ବିୟାଏ । ଆରି ଉଦାହରନ୍‌ ହିସାବ୍‌ରେ ବାସଙ୍ଗ୍‌ଲା, ମେଁ ଆମେକେ ଆତେନ୍‌ ରେମୁଆଁଇଂନେ ବାନ୍ ଆଃମୁଇଂତର୍‍ ବାରି ଆଃବାଆର୍‌କେ ।",
+        "span_fewshot": "ଅବ୍ରାହାମ୍ ଏନ୍ ବିଚାର୍ ଡିଙ୍ଗ୍‌କେ ଜେ ଇସ୍‌ପର୍ ଇସାକ୍‌କେ ଗୁଏକ୍ନେ ବାନ୍ ଆଃମୁଆଁ ଆଃଡିଙ୍ଗ୍ ୟାଏ । ଆରି ଉଦାହରନ୍ ବାବ୍‌ରେ ବାସଙ୍ଗ୍‌ଲା ମେଁ ଗୁଏକ୍ନେ ବାନ୍ ମେଁନେ ଉଙ୍ଗ୍‌ଡେକେ ଆଣ୍ଡେ ଆଃବାକେ ।",
+        "scene_brief": "ଅବ୍ରାହାମ୍ ଚିନ୍ତା ଡିଙ୍ଗ୍‌କେ ଜେ ଇସ୍‌ପର୍ ଇସାକ୍‌କେ ଗୁଏକ୍ନେ ରେମୁଆଁଇଂ ବାନ୍ ଆଃତଡ଼ିଆ ଉଂୟାଏ, ଆରି ସାମୁଆଁନେ ରକମ୍ ବାସଙ୍ଗ୍‌ଲା, ମେଁ ଆତେନ୍‌ ବାନ୍ ଆମେକେ ଆରି ଆଃବାକେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 31.324619931739665,
+        "span_fewshot": 32.94656321663871,
+        "scene_brief": 28.789832584440646
+      },
+      "ter": {
+        "cell_fewshot": 100.0,
+        "span_fewshot": 95.83333333333334,
+        "scene_brief": 95.83333333333334
+      },
+      "scene_minus_span": -4.156730632198062,
+      "span_minus_cell": 1.621943284899043,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: A narrator/author explains Abraham’s faithful response when God tested him: despite Isaac being his only son and the promised means of descendants, Abraham offered him, reasoning that God could raise him from the dead and thereby received him back figuratively.\nParticipants: Narrator/author, Abraham, God, Isaac\nTenor: Instructional and affirming religious exposition, presenting Abraham as an example of faith and presupposing an audience familiar with the scriptural promise and testing.\nMoves:\n- Recount Abraham’s faithful offering of Isaac during a test\n- Emphasize Isaac’s unique status as Abraham’s only son and bearer of the promise\n- Recall God’s promise that Abraham’s descendants would be named through Isaac\n- Explain Abraham’s reasoning that God could resurrect Isaac\n- Conclude that Abraham figuratively received Isaac back from the dead",
+      "ambiguity_register": [
+        "Whether the narrator is addressing a specific historical audience or a general readership cannot be determined from these cells alone."
+      ]
+    },
+    {
+      "unit_id": "line-30921",
+      "span_id": "s07",
+      "genre": "revelation",
+      "verse_reference": "REV 9:13",
+      "source_text": "The sixth angel sounded his trumpet, and I heard a voice coming from the horns of the golden altar that is present before God.",
+      "reference_text": "ତେନ୍ଇଡ଼ିଂ ତୁର୍ ଦୁତ୍ ମେଁନେ ପ୍ନିଃ ପିଃକ୍ନେ ଦାପ୍‌ଡ଼େ ଇସ୍‌ପର୍‌ନେ ଡାଗ୍ରା ଆରେକ୍ନେ ସୁନା ବେଦିନେ ଅଁକ୍ଲିଗ୍ ଡିରଂବାନ୍ ନିଂ ମୁଇଂ ଅସ୍‌ମାର୍ ଙକେ ।",
+      "outputs": {
+        "cell_fewshot": "ତେନ୍ଇଡ଼ିଂ ଗୁକ୍ଲିଗ୍ ଦୁତ୍ ମେଁନେ ତୁରି ବ୍ଲାଃକେ, ଆରି ଇସ୍‌ପର୍‌ନେ ସାମ୍ନାନିଆ ଲେଃକ୍ନେ ସୁନା ବେଦିନେ ଡିରଂଇଂବାନ୍ ମୁଇଂ ସବ୍‌ଦ ତାର୍‌ଡିଂକ୍ନେ ନିଂ ଅଁକେ ।",
+        "span_fewshot": "ଗୁକ୍ଲିଗ୍ ଦୁତ୍ ମେଁନେ ତୁରୀ ବ୍ୱାଃକେ, ଆରି ନିଂ ଇସ୍‌ପର୍‌ନେ ସାମ୍‌ନାନିଆ ଲେଃକ୍ନେ ସୁନାନେ ବେଦିନେ ଡିରଂଇଂବାନ୍ ତାର୍‌ଚେ ପାଙ୍ଗ୍‌ଡିଂକ୍ନେ ମୁଇଂ ସବ୍‌ଦ ଙ୍କେକେ ।",
+        "scene_brief": "ଗୁକ୍ଲିଗ୍ ଦୁତ୍ ମେଁନେ ତୁରି ବାଂକେ, ଆରି ଇସ୍‌ପର୍‌ନେ ସାମ୍ନାନିଆ ଲେଃକ୍ନେ ସୁନାନେ ବେଦିନେ ଡିରଂଇଂବାନ୍ ମୁଇଂ ସବ୍‌ଦ ତାର୍‌ଡିଂକ୍ନେ ନିଂ ଅଁକେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 44.56563394509685,
+        "span_fewshot": 36.97491918376174,
+        "scene_brief": 37.62878457135664
+      },
+      "ter": {
+        "cell_fewshot": 63.1578947368421,
+        "span_fewshot": 73.68421052631578,
+        "scene_brief": 73.68421052631578
+      },
+      "scene_minus_span": 0.6538653875948981,
+      "span_minus_cell": -7.590714761335107,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: In a visionary apocalyptic scene, a voice from the golden altar before God addresses the sixth angel and commands the release of four angels bound at the Euphrates; the command is carried out, and the released angels proceed toward the killing of a third of humanity at the appointed time.\nParticipants: the sixth angel with the trumpet, the voice from the golden altar before God, the four bound angels, humanity\nTenor: The altar voice has directive authority over the sixth angel; the sixth angel is the commanded agent, while the four angels are subordinated beings released to enact judgment against humanity. The relationship to humanity is hostile and punitive.\nMoves:\n- The sixth angel sounds the trumpet.\n- The visionary narrator reports hearing a voice from the golden altar before God.\n- The voice addresses the sixth angel.\n- The voice commands the sixth angel to release the four angels at the Euphrates.\n- The four angels are released at their appointed time.\n- The released angels kill a third of humanity.",
+      "ambiguity_register": []
+    },
+    {
+      "unit_id": "line-30922",
+      "span_id": "s07",
+      "genre": "revelation",
+      "verse_reference": "REV 9:14",
+      "source_text": "The voice said to the sixth angel who had the trumpet, “Release the four angels who are bound at the great Euphrates River.”",
+      "reference_text": "ଆତେନ୍‌ ସର୍ ତୁର୍ ଦୁତ୍‌କେ ଆଦେସ୍ ବିକେ “ୟୁଫ୍ରେଟିସ୍ ମ୍ନାଲଣ୍ଡିଆ ଡାଗ୍ରା ବନ୍ଦି ଡିଂଲେଃକ୍ନେ ଅଁଣ୍ଡ୍ରୁଆ ଦୁତ୍‌କେ ଆନ୍ତାର୍‌ ବିଃ ।”",
+      "outputs": {
+        "cell_fewshot": "ସବ୍‌ଦ ମୁଇଂ ତୁରୀ ଡୁଂଲେଃକ୍ନେ ତୁରୀଆଁଦିନେ ଦୁତ୍‌କେ ବାସଙ୍ଗ୍‌କେ, “ମ୍ନା ଫରାତ୍‌ ଲଦିନ୍ନିଆ ବାନ୍ଦି ବକ୍ନେ ଅଁ ଦୁତ୍‌ଇଂକେ ତାର୍‌ଚେ ୱେ ବିଃପା ।”",
+        "span_fewshot": "ଆତେନ୍‌ ସବ୍‌ଦ ତୁରୀ ଡୁଂକ୍ନେ ଗୁକ୍ଲିଗ୍ ଦୁତ୍‌କେ ବାସଙ୍ଗ୍‌କେ, “ମୁଇଂ ଅଜନ୍‌ନେ ଫରାତ୍ ଇଉଫ୍ରାଟିସ୍ ଲଦିନେ ବାନ୍ଦି ବକ୍ନେ ଅଁ ଦୁତ୍‌କେ ତାର୍ ବିଃପା ।”",
+        "scene_brief": "ଆତେନ୍‌ ସବ୍‌ଦ ତୁରି ବକ୍ନେ ଗୁକ୍ଲିଗ୍ ଦୁତ୍‌କେ ବାସଙ୍ଗ୍‌କେ, “ମ୍ନା ଫରାତ୍ ନଦୀ ଆଡ଼ାତ୍ରା ତିଆର୍ ବାନ୍ଦି ବକ୍ନେ ଅଁ ଦୁତ୍‌କେ ତାର୍ ବିଃପା ।”"
+      },
+      "chrf": {
+        "cell_fewshot": 24.548076277543622,
+        "span_fewshot": 28.001833165911716,
+        "scene_brief": 27.79124913625427
+      },
+      "ter": {
+        "cell_fewshot": 100.0,
+        "span_fewshot": 93.75,
+        "scene_brief": 93.75
+      },
+      "scene_minus_span": -0.21058402965744705,
+      "span_minus_cell": 3.453756888368094,
+      "ter_span_minus_scene": 0.0,
+      "scene_brief": "Situation: In a visionary apocalyptic scene, a voice from the golden altar before God addresses the sixth angel and commands the release of four angels bound at the Euphrates; the command is carried out, and the released angels proceed toward the killing of a third of humanity at the appointed time.\nParticipants: the sixth angel with the trumpet, the voice from the golden altar before God, the four bound angels, humanity\nTenor: The altar voice has directive authority over the sixth angel; the sixth angel is the commanded agent, while the four angels are subordinated beings released to enact judgment against humanity. The relationship to humanity is hostile and punitive.\nMoves:\n- The sixth angel sounds the trumpet.\n- The visionary narrator reports hearing a voice from the golden altar before God.\n- The voice addresses the sixth angel.\n- The voice commands the sixth angel to release the four angels at the Euphrates.\n- The four angels are released at their appointed time.\n- The released angels kill a third of humanity.",
+      "ambiguity_register": []
+    },
+    {
+      "unit_id": "line-30923",
+      "span_id": "s07",
+      "genre": "revelation",
+      "verse_reference": "REV 9:15",
+      "source_text": "The four angels who had been prepared for that hour, that day, that month, and that year, were released to kill a third of mankind.",
+      "reference_text": "ତେସାଃ ଆକେନ୍ ଆଣ୍ଡିଣ୍ଡିଗ୍‌ ମୁଆଁ ଆର୍କେ ସ୍ମି ଆରି ଡଣ୍ଡ୍‌ନ୍ନିଆ ସାପା ରେମୁଆଁ ଜାତିନେ ଞ୍ଜିବାଗ୍‌ବାନ୍ ମୁଇଂବାଗ୍ ରେମୁଆଁଇଂକେ ବାଗୁଏ ନ୍‌ସାଃ ତିଆର୍ ଡିଂଚେ ଲେଃକ୍ନେ ଆତେନ୍‌ ଅଁଣ୍ଡ୍ରୁଆ ଦୁତ୍‌ଇଂକେ ଆନ୍ତାର୍‌ ବିଃଆର୍‌କେ ।",
+      "outputs": {
+        "cell_fewshot": "ଆତେନ୍‌ ଗଣ୍ଟା, ଦିନା, ମାସ୍ ଆରି ମୁଆଁ ଆତ୍‌ଲା ଆର୍ମେଚେ ବକ୍ନେ ଅଁଣ୍ଡ୍ରୁଆ ଦୁତ୍‌କେ ରେମୁଆଁ ଜାତିନେ ଞ୍ଜିବାଗ୍‌ବାନ୍ ମୁଇଂବାଗ୍ ରେମୁଆଁକେ ଗୁଏଃଆର୍‌ନ୍‍ସା ଲାଗ୍‍ଡ ବିକେ ।",
+        "span_fewshot": "ଆତେନ୍‌ ବେଲା ଆରି ଆତେନ୍‌ ଦିନା, ଆତେନ୍‌ ଆଡ଼ାତ୍ରା ଆରି ଆତେନ୍‌ ବର୍ସ ଆତ୍‍ଲା ତିଆର୍ ଡିଙ୍ଗ୍‌ବକ୍ନେ ଅଁ ଦୁତ୍‌କେ ତାର୍ ବିଆର୍‌କେ । ରେମୁଆଁ ଜାତିନେ ଞ୍ଜିବାଗ୍‌ବାନ୍ ମୁଇଂବାଗ୍ ରେମୁଆଁକେ ଗୁଏଃନ୍‌ସା ଆମେଇଂକେ ତାର୍ ବିଆର୍‌କେ ।",
+        "scene_brief": "ଆତେନ୍‌ ଗଣ୍ଟା, ଦିନ୍, ଆରି ମାସ୍ ଆରି ମୁଆଁ ଆତ୍‌ଲା ତିଆର୍ ଡିଙ୍ଗ୍‌ଲେଃକ୍ନେ ଅଁ ଦୁତ୍‌କେ ରେମୁଆଁ ଜାତିନେ ଞ୍ଜିବାଗ୍‌ବାନ୍ ମୁଇଂବାଗ୍ ଗୁଏଃଆର୍‌ନ୍‌ସା ତାର୍ ବିଆର୍‌କେ ।"
+      },
+      "chrf": {
+        "cell_fewshot": 40.462238557114425,
+        "span_fewshot": 39.49962544408233,
+        "scene_brief": 39.13367358613461
+      },
+      "ter": {
+        "cell_fewshot": 80.0,
+        "span_fewshot": 92.0,
+        "scene_brief": 84.0
+      },
+      "scene_minus_span": -0.3659518579477137,
+      "span_minus_cell": -0.9626131130320985,
+      "ter_span_minus_scene": 8.0,
+      "scene_brief": "Situation: In a visionary apocalyptic scene, a voice from the golden altar before God addresses the sixth angel and commands the release of four angels bound at the Euphrates; the command is carried out, and the released angels proceed toward the killing of a third of humanity at the appointed time.\nParticipants: the sixth angel with the trumpet, the voice from the golden altar before God, the four bound angels, humanity\nTenor: The altar voice has directive authority over the sixth angel; the sixth angel is the commanded agent, while the four angels are subordinated beings released to enact judgment against humanity. The relationship to humanity is hostile and punitive.\nMoves:\n- The sixth angel sounds the trumpet.\n- The visionary narrator reports hearing a voice from the golden altar before God.\n- The voice addresses the sixth angel.\n- The voice commands the sixth angel to release the four angels at the Euphrates.\n- The four angels are released at their appointed time.\n- The released angels kill a third of humanity.",
+      "ambiguity_register": []
+    }
+  ]
+}

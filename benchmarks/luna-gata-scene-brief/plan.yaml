@@ -1,0 +1,85 @@
+schema_version: 1
+name: luna-gata-scene-brief
+question: "Does drafting a Gata' span from a scene construal beat drafting that same span in one few-shot call?"
+decision: "Decide whether Autopilot's construe-then-perform step is worth multilingual confirmation, versus showing the model the whole span."
+hypothesis: "A scene brief and ambiguity register help Luna keep discourse force and unforced readings, improving span drafts beyond seeing the same three English verses."
+baseline_arm: span_fewshot
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+development_history:
+  previous_source_window_run: 20260814-luna-gata-source-window
+  relationship: "Fresh outcome-blind spans. Isolates scene compression after a fixed English window failed."
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+
+sampling:
+  sample_size: 24
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-language-profile/data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260825
+  history_length: 0
+  minimum_source_words: 5
+  maximum_source_words: 30
+  span_length: 3
+  span_count: 8
+  allocation: two_gospels_one_acts_two_pauline_two_general_one_revelation
+
+retrieval:
+  strategy: branching
+  examples: 10
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+  query: concatenated_span_source
+
+scene_brief:
+  construe_window: span_sources_only
+  window_expansion: false
+  summarize_model_call: false
+  verifiers: false
+  preceding_gold_targets: false
+  prompt_version: scene-brief-v1-span-window
+
+frozen_inputs:
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+  evaluation_indices:
+    file: data/evaluation_indices.json
+    sha256: 84f7d52c8a77e0abfedd2d19ff9bf4a29a5ca59bf48828efc048420c2ef7f9a7
+  selection_manifest:
+    file: data/selection_manifest.json
+    sha256: ae4094e7b7c0e58a3d5105b7d41f962329104f6daa84bc78f6c9b0cc6851104a
+  provenance:
+    file: data/provenance.json
+    sha256: 3ad5a4c72a96fb65bc8deb6e25628248a0daeff03c7902982076dcedbf5c17a0
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 768
+  span_max_tokens: 2048
+  construe_max_tokens: 2048
+  workers: 8
+  retries: 4
+  runner: benchmarks/luna-gata-scene-brief/run.py
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: scene_brief minus span_fewshot, paired sentence chrF
+  secondary_estimands: span-clustered interval, equal-span mean, TER, span_fewshot minus cell_fewshot, tokens, cost, invented-reading review
+  interpretation: "Fresh outcome-blind single-language mechanism screen. A positive result requires fresh multilingual confirmation. chrF can punish preserved ambiguity or licensed idioms."
+  promising_rule: "Promising only if scene_brief exceeds span_fewshot by at least +1.0 mean chrF, the span-clustered 95% interval is entirely positive, at least 6 of 8 spans improve, mean TER does not worsen, and manual review finds no major invented-reading cascade."
+
+cost_control:
+  planned_api_calls: 48
+  estimated_cost_usd: 0.16
+  conservative_stop_and_review_usd: 0.30
+  smoke_calls: 6
