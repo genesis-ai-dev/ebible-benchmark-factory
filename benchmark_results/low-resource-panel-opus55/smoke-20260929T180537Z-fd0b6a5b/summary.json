@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "opus55",
+  "primary_metric": "chrf",
+  "conditions": {
+    "opus55": {
+      "count": 3,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 40.085578454001755,
+      "mean_sentence_bleu": 4.962561126539376,
+      "mean_sentence_ter": 83.33333333333333,
+      "mean_word_edits": 75.33333333333333,
+      "mean_capped_word_edits": 75.33333333333333,
+      "corpus_metrics": {
+        "chrf": 40.09821588022996,
+        "bleu": 2.897684578753258,
+        "ter": 83.33333333333334
+      },
+      "mean_prompt_tokens": 1430.6666666666667,
+      "mean_completion_tokens": 390.6666666666667,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.040608,
+      "provider_counts": {
+        "Google": 3
+      },
+      "actual_model_counts": {
+        "anthropic/claude-opus-5.5": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

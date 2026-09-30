@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "sonnet55",
+  "primary_metric": "chrf",
+  "conditions": {
+    "sonnet55": {
+      "count": 3,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 34.40126878982376,
+      "mean_sentence_bleu": 4.676767099605919,
+      "mean_sentence_ter": 88.88888888888887,
+      "mean_word_edits": 83.0,
+      "mean_capped_word_edits": 83.0,
+      "corpus_metrics": {
+        "chrf": 34.433786414388315,
+        "bleu": 2.775849877280786,
+        "ter": 88.88888888888889
+      },
+      "mean_prompt_tokens": 1430.6666666666667,
+      "mean_completion_tokens": 379.6666666666667,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.019974,
+      "provider_counts": {
+        "Google": 3
+      },
+      "actual_model_counts": {
+        "anthropic/claude-sonnet-5.5": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

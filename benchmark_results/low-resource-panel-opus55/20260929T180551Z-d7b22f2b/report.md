@@ -1,0 +1,16 @@
+# On the exact frozen eight-language panel, how does Claude Opus 5.5 compare at ten approved examples with stored GPT-5.6 Luna, Claude Fable 5, GPT-5.6 Terra, and the other stored models?
+
+**Decision this benchmark informs:** Choose whether Claude Opus 5.5 should challenge Fable as quality incumbent or justify its price over the Luna models.
+
+Primary outcome: paired mean sentence chrf; baseline arm: `opus55`.
+
+| Arm | N | Mean chrF++ | Mean BLEU | Mean TER | Capped edits | Failures |
+|---|---:|---:|---:|---:|---:|---:|
+| opus55 | 40 | 31.52 | 6.03 | 103.81 | 47.52 | 3 |
+
+## Paired effects
+
+
+## Interpretation
+
+Interpret the effect size and interval against the decision threshold in the research plan. Do not infer equivalence merely because an interval crosses zero.

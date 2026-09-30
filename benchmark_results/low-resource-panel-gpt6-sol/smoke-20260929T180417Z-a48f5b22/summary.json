@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "sol6",
+  "primary_metric": "chrf",
+  "conditions": {
+    "sol6": {
+      "count": 3,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 41.108316321459476,
+      "mean_sentence_bleu": 7.376776989733522,
+      "mean_sentence_ter": 77.77777777777777,
+      "mean_word_edits": 71.33333333333333,
+      "mean_capped_word_edits": 71.33333333333333,
+      "corpus_metrics": {
+        "chrf": 41.119782062635046,
+        "bleu": 5.7112781404281625,
+        "ter": 77.77777777777779
+      },
+      "mean_prompt_tokens": 1158.0,
+      "mean_completion_tokens": 352.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.018775,
+      "provider_counts": {
+        "OpenAI": 3
+      },
+      "actual_model_counts": {
+        "openai/gpt-6-sol": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}
