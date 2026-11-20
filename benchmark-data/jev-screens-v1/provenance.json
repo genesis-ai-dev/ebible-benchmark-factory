@@ -1,0 +1,44 @@
+{
+  "status": "frozen",
+  "seed": 20260917,
+  "wrong_language_parent": "gold-corruption-confirm-v1",
+  "wrong_language_verses": [
+    "MAT 10:33",
+    "ACT 20:13",
+    "ROM 7:19",
+    "REV 9:15"
+  ],
+  "wrong_language_disjoint_from": [
+    "LUK 22:9",
+    "EPH 6:5",
+    "1PE 2:18",
+    "ACT 1:7"
+  ],
+  "example_gate_parent": "luna-sparse-panel-bon-v1",
+  "paraphrase_parent": "luna-sparse-panel-bon-v1",
+  "entity_parent": "gold-corruption-confirm-v1",
+  "entity_languages": [
+    "fra",
+    "hau",
+    "kto",
+    "ian",
+    "mxq",
+    "tgl",
+    "spy",
+    "hoy"
+  ],
+  "units": {
+    "wrong_language": 64,
+    "example_gate": 120,
+    "paraphrase": 80,
+    "entity": 64
+  },
+  "sha256": {
+    "wrong_language": "4e97e36c9389454c63f72e485320c00f03c72f3591785d88e13cedf438b1554b",
+    "example_gate": "6450ed119eda00886ec71572797bfb1af35c41503dc127e260d32ac9b47963d9",
+    "paraphrase": "131310b3c731575e11979a9cd980adf8b570c14dc56874e44c326423beb4097d",
+    "entity": "9e94da5f0b9d2ca5dc772b87e8e200cf0ff105aa26aaf0e50385e767454b53e4"
+  },
+  "gold_in_jsonl": "scoring_only",
+  "do_not_regenerate": true
+}

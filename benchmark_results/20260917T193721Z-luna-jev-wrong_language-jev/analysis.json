@@ -1,0 +1,102 @@
+{
+  "run_id": "20260917T193721Z-luna-jev-wrong_language-jev",
+  "screen": "wrong_language",
+  "gold_used_for_selection": false,
+  "primary": "wrong_language",
+  "units": 64,
+  "missing_or_invalid": 0,
+  "fitness": 1.0,
+  "fitness_ci": [
+    0.9375,
+    1.0
+  ],
+  "by_kind": {
+    "human": 1.0,
+    "wrong_language": 1.0
+  },
+  "clean_accuracy": 1.0,
+  "positive_accuracy": 1.0,
+  "languages_detail": [
+    {
+      "language_code": "amf",
+      "language_name": "Hamer-Banna",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "apw",
+      "language_name": "Western Apache",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "fra",
+      "language_name": "French",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "hau",
+      "language_name": "Hausa",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "ian",
+      "language_name": "Iatmul",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "kto",
+      "language_name": "Kuot",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "mxq",
+      "language_name": "Juquila Mixe",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "shp",
+      "language_name": "Shipibo-Conibo",
+      "fitness": 1.0,
+      "by_kind": {
+        "human": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    }
+  ],
+  "promising": true
+}

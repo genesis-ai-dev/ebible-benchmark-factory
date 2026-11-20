@@ -1,0 +1,100 @@
+# Translation benchmarks the team ran outside this repository.
+#
+# These used different prompts, samples and scoring from the frozen panel, so
+# none of the numbers are comparable with docs/report.html's leaderboard. They
+# are recorded so the history is in one place. Numbers were copied by hand in
+# November 2026 from each repository's own README or result files, which remain
+# the source of truth. `scripts/build_report.py` reads this file.
+
+sources:
+  - id: benchmarks
+    name: genesis-ai-dev/benchmarks
+    period: Dec 2025 to Jul 2026
+    holds: results
+    note: >-
+      The first benchmark suite: model screens, romanization, and the
+      Swahili prompt-strategy studies that set the ten-example default. Its raw
+      result files are not in git, and only the first three benchmarks are
+      committed.
+  - id: translation_models
+    name: genesis-ai-dev/translation_models
+    period: May to Jul 2026
+    holds: results for custom models
+    note: >-
+      Small models trained in-house to translate from in-context examples.
+      Scores are reported without sample sizes or intervals and are not
+      language-model benchmarks.
+  - id: agent-translation-2
+    name: genesis-ai-dev/agent-translation-2
+    period: Mar 2026
+    holds: code only
+    note: Retrieval and file tools for a translation agent. No evaluation or stored scores.
+  - id: ebible-translation-traces
+    name: ebible-translation-traces (local, unpublished)
+    period: Aug 2026
+    holds: data only
+    note: >-
+      A standalone copy of this repository's benchmark-data/low-resource-traces-v1
+      design. No scores.
+
+# Model screens. Each group is one protocol; rows within a group saw the same
+# verses. chrF++ is corpus-level here, not the panel's sentence-level mean.
+model_screens:
+  - protocol: English to Cebuano, 100 verses, 15 examples
+    source: benchmarks
+    caveat: One well-resourced language. No intervals or paired tests were computed.
+    rows:
+      - {date: 2026-01-27, model: anthropic/claude-sonnet-4.5, chrf: 70.50, bleu: 48.93}
+      - {date: 2026-01-27, model: moonshotai/kimi-k2.5, chrf: 68.89, bleu: 48.17}
+      - {date: 2026-01-27, model: z-ai/glm-4.7, chrf: 64.85, bleu: 43.59}
+      - {date: 2026-01-30, model: google/gemini-3-flash-preview, chrf: 70.88, bleu: 49.70}
+      - {date: 2026-02-17, model: anthropic/claude-sonnet-4.6, chrf: 69.71, bleu: 47.45}
+  - protocol: 200 random languages, 1 verse each, 10 examples
+    source: benchmarks
+    caveat: >-
+      One verse per language; 197 of 200 languages produced a translation.
+      Result files from before April 2026 were rescored on 2026-04-02 after a
+      tag-parsing fix.
+    rows:
+      - {date: 2026-01-30, model: google/gemini-3-flash-preview, chrf: 47.67, bleu: 22.60}
+      - {date: 2026-01-30, model: anthropic/claude-sonnet-4.5, chrf: 43.47, bleu: 18.59}
+      - {date: 2026-02-02, model: google/gemma-3n-e4b-it, chrf: 28.44, bleu: 5.83}
+      - {date: 2026-04-01, model: openai/gpt-5.4-nano, chrf: 33.62, bleu: 8.55}
+      - {date: 2026-04-01, model: google/gemini-3.1-flash-lite-preview, chrf: 38.17, bleu: 13.48}
+      - {date: 2026-04-02, model: google/gemma-4-31b-it, chrf: 39.14, bleu: 13.64, note: 133 languages only}
+      - {date: 2026-04-09, model: "z-ai/glm-5.1:nitro", chrf: 40.31, bleu: 16.32}
+      - {date: 2026-05-19, model: google/gemini-3.5-flash, chrf: 48.16, bleu: 25.41}
+  - protocol: 50 languages, 10 verses each, 10 examples
+    source: benchmarks
+    caveat: 490 to 500 translations per model. No intervals were computed.
+    rows:
+      - {date: 2026-05-19, model: google/gemini-3.5-flash, chrf: 42.75, bleu: 15.54}
+      - {date: 2026-05-19, model: google/gemini-3-flash-preview, chrf: 40.83, bleu: 16.01}
+      - {date: 2026-06-25, model: deepseek/deepseek-v4-pro, chrf: 40.81, bleu: 16.33}
+      - {date: 2026-06-25, model: z-ai/glm-5.2, chrf: 39.58, bleu: 15.94}
+
+# Studies. effect / ci are treatment minus comparator in chrF++ points.
+# status uses the registry vocabulary, taken from each study's own conclusion.
+studies:
+  - {source: benchmarks, date: 2025-12-31, title: Romanizing non-Latin target scripts, design: "Claude Sonnet 4.5; German, Hindi, Thai, Angor; 100 verses each", finding: "The README reports native script ahead by 2 to 18%. The romanized scores could not be reproduced from the stored raw files.", status: unresolved}
+  - {source: benchmarks, date: 2026-01-27, title: "Reasoning effort off, low, high", design: "Claude Sonnet 4.5 and Kimi K2.5, Cebuano, 20 verses", finding: "chrF++ 70.3, 69.9, 68.9 for Sonnet 4.5. No benefit from reasoning; no intervals.", status: descriptive}
+  - {source: benchmarks, date: 2026-01-30, title: Gemini 3 Flash vs Claude Sonnet 4.5 by resource level, design: "200 languages × 1 verse, split into terciles by corpus size", finding: "Gemini's BLEU lead was +3.8 in the smallest third, +2.3 in the middle and +0.1 in the largest.", status: descriptive}
+  - {source: benchmarks, date: 2026-06-30, title: Learning a cipher from examples, design: "Gemini 3 Flash, Cebuano under a character cipher and a word code, 30 verses, 0 to 15 examples", finding: "chrF++ rose from 4.4 to 56.8 (character) and 11.1 to 50.0 (word) by 15 examples; shuffled-example controls reached about 70% of that.", status: descriptive}
+  - {source: benchmarks, date: 2026-07-08, title: Translating verses in a chosen order, design: "Qwen 3.5 9B, Swahili, 100 and 500 verse sequences", finding: "Ordering by predicted quality did not beat random order.", effect: 0.10, ci: [-0.77, 0.97], status: rejected}
+  - {source: benchmarks, date: 2026-07-14, title: Admitting unreviewed drafts to the example pool, design: "Qwen 3.5 9B, Swahili, 200 frozen drafts, 120 test verses", finding: "No gain over ignoring them; gold examples beat raw drafts by 2.11.", effect: 0.40, ci: [-0.87, 1.70], status: rejected}
+  - {source: benchmarks, date: 2026-07-14, title: Five preceding gold verse pairs as passage context, design: "Qwen 3.5 9B, Swahili, 100 passages, added to ten retrieved examples", finding: "The largest confirmed prompt gain in the older suite. Raw-draft context gave +1.61.", effect: 3.46, ci: [1.82, 5.20], status: confirmed}
+  - {source: benchmarks, date: 2026-07-14, title: Fifty preceding pairs instead of five, design: "Qwen 3.5 9B, Swahili, 100 passages", finding: "A small gain for 3.7 times the prompt tokens; eight histories leaked an evaluation target.", effect: 1.53, ci: [0.09, 2.99], status: promising}
+  - {source: benchmarks, date: 2026-07-14, title: Highlighting matched source words, design: "Qwen 3.5 9B, Swahili, 100 passages", finding: "No gain and 4.8% more tokens.", effect: -0.14, ci: [-1.00, 0.72], status: rejected}
+  - {source: benchmarks, date: 2026-07-14, title: Showing only matched source segments, design: "Qwen 3.5 9B, Swahili, 100 passages", finding: "Saves 9.7% of tokens; too wide to call equivalent within one point.", effect: -0.23, ci: [-1.62, 1.11], status: unresolved}
+  - {source: benchmarks, date: 2026-07-14, title: Removing source text from all examples, design: "Qwen 3.5 9B, Swahili, 100 passages", finding: "Target-only examples lose quality despite saving a third of the tokens.", effect: -5.49, ci: [-7.37, -3.72], status: rejected}
+  - {source: benchmarks, date: 2026-07-15, title: Random examples instead of retrieved ones, design: "Qwen 3.5 9B, Swahili, 100 passages, six retrieval strategies", finding: "Branching BM25 ranked first of six. Plain BM25, greedy coverage and MMR did not beat it.", effect: -7.03, ci: [-8.72, -5.41], status: confirmed}
+  - {source: benchmarks, date: 2026-07-15, title: Rewarding rare uncovered query terms, design: "Qwen 3.5 9B, Swahili, 300 fresh passages", finding: "A small development lead shrank on replication.", effect: 0.16, ci: [-0.20, 0.50], status: rejected}
+  - {source: benchmarks, date: 2026-07-15, title: Stop retrieving at 75% word coverage, design: "Qwen 3.5 9B, Swahili, 200 held-out passages", finding: "Saves 15.1% of tokens but loses quality.", effect: -0.98, ci: [-1.94, -0.07], status: rejected}
+  - {source: benchmarks, date: 2026-07-15, title: Stop retrieving at 90% word coverage, design: "Qwen 3.5 9B, Swahili, 300 fresh passages, −1 non-inferiority margin", finding: "Passed non-inferiority and saves 6.4% of tokens.", effect: -0.12, ci: [-0.75, 0.52], status: confirmed}
+  - {source: benchmarks, date: 2026-07-15, title: Coverage cap plus matched segments, design: "Qwen 3.5 9B, Swahili, 200 fresh passages", finding: "Saves 14.3% of tokens but failed the −1 non-inferiority rule.", effect: -0.38, ci: [-1.48, 0.68], status: rejected}
+  - {source: benchmarks, date: 2026-07-15, title: Removing source text from passage context only, design: "Qwen 3.5 9B, Swahili, 200 passages", finding: "Keep both sides of the context pairs.", effect: -2.77, ci: [-4.09, -1.51], status: rejected}
+  - {source: benchmarks, date: 2026-07-16, title: Generating a reversible English-gloss code, design: "Qwen 3.5 9B, Swahili, 200 passages", finding: "Decoded output lost 23 points; a dual natural-plus-gloss prompt lost 1.38.", effect: -23.44, ci: [-25.05, -21.83], status: rejected}
+  - {source: benchmarks, date: 2026-07-16, title: Gloss code in a low-resource language, design: "Qwen 3.5 9B, Awiyaana, 200 passages", finding: "Still worse where the natural baseline is weak (23.94).", effect: -10.10, ci: [-11.86, -8.34], status: rejected}
+  - {source: benchmarks, date: 2026-07-10, title: Predicting draft quality from features, design: "Qwen 3.5 9B, Swahili, 600 cases", finding: "Best correlation r = 0.38. The predictor did not transfer to GPT-5.6 Luna (r = −0.38).", status: rejected}
+  - {source: translation_models, date: 2026-07-04, title: "Custom in-context model, 0 to 24 examples", design: "TransportByT5 v10.1 on six held-out languages; sample size not recorded", finding: "chrF rose from 0 to 10 with no examples to 21 to 46 with sixteen, including two languages with no pretraining data (32.0 and 27.7).", status: descriptive}
+  - {source: translation_models, date: 2026-05-18, title: A language model on ciphered text, design: "GLM 4.7, 20 verses, 5 examples, custom 0 to 1 chrF", finding: "Swahili to Tagalog scored 0.63 in plain text and 0.31 under a cipher.", status: descriptive}

@@ -1,0 +1,2 @@
+{"unit_id": "verse-01-lang-01-aii-line-24347-closest", "screen": "paraphrase", "language_code": "aii", "break_type": "closest", "noul": 0.81, "pred": true, "model": "jev-1.13.0", "input_tokens": 1075, "error": "", "completed_at": "2026-09-17T19:37:16.202557+00:00"}
+{"unit_id": "verse-01-lang-01-aii-line-24347-farthest", "screen": "paraphrase", "language_code": "aii", "break_type": "farthest", "noul": 0.72, "pred": true, "model": "jev-1.13.0", "input_tokens": 1116, "error": "", "completed_at": "2026-09-17T19:37:16.436502+00:00"}

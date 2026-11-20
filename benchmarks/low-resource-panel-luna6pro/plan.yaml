@@ -1,0 +1,182 @@
+schema_version: 1
+name: low-resource-panel-luna6pro
+question: "On the exact frozen eight-language panel, how does GPT-6 Luna Pro compare at ten approved examples with stored GPT-5.6 Luna, Claude Fable 5, GPT-5.6 Terra, and the other stored models?"
+decision: "Choose whether GPT-6 Luna Pro should challenge Fable as quality incumbent or justify its price over the Luna models."
+hypothesis: "GPT-6 Luna Pro outperforms GPT-5.6 Luna on low-resource translation at ten approved examples."
+baseline_arm: luna6pro
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+extension_parent:
+  run_id: 20260720T213551Z-low-resource-panel-5d4f3fd1
+  trials_file: ../../benchmark_results/low-resource-panel/20260720T213551Z-5d4f3fd1/trials.jsonl
+  trials_sha256: 047b40d64ff8dd13cb2df9620642838315fc3871f276b5344ed8f6460cddcde8
+  incumbent_arm: fable
+  incumbent_model: anthropic/claude-fable-5
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  # ExperimentContext bootstraps selection from the first panel target.
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+languages:
+  source: English
+
+# Outcome-blind subset of the original 12-language panel. It preserves all six
+# macroareas and all four tested scripts while spending one family per language.
+language_panel:
+  - code: aii
+    name: Assyrian Neo-Aramaic
+    target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    glottocode: assy1241
+    family: Afro-Asiatic
+    macroarea: Eurasia
+    countries: [IQ, IR, SY, TR]
+    script: Syriac
+  - code: lif
+    name: Limbu
+    target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    glottocode: limb1266
+    family: Sino-Tibetan
+    macroarea: Eurasia
+    countries: [IN, NP]
+    script: Devanagari
+  - code: gaq
+    name: Gata'
+    target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    glottocode: gata1239
+    family: Austroasiatic
+    macroarea: Eurasia
+    countries: [IN]
+    script: Odia
+  - code: usa
+    name: Usarufa
+    target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    glottocode: usar1243
+    family: Nuclear Trans New Guinea
+    macroarea: Papunesia
+    countries: [PG]
+    script: Latin
+  - code: mpj
+    name: Martu Wangka
+    target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    glottocode: mart1256
+    family: Pama-Nyungan
+    macroarea: Australia
+    countries: [AU]
+    script: Latin
+  - code: kgk
+    name: Kaiwá
+    target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    glottocode: kaiw1246
+    family: Tupian
+    macroarea: South America
+    countries: [AR, BR, PY]
+    script: Latin
+  - code: tzo
+    name: Tzotzil
+    target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    glottocode: tzot1259
+    family: Mayan
+    macroarea: North America
+    countries: [MX]
+    script: Latin
+  - code: wbi
+    name: Vwanji
+    target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+    glottocode: vwan1235
+    family: Atlantic-Congo
+    macroarea: Africa
+    countries: [TZ]
+    script: Latin
+
+models:
+  - key: luna6pro
+    label: GPT-6 Luna Pro
+    id: openai/gpt-6-luna-pro
+    reasoning_effort: low
+    prompt_usd_per_million: 0.10
+    completion_usd_per_million: 0.50
+
+sampling:
+  # Three independently selected verses per language; the first is the matched
+  # 0/3/10 anchor and all three are evaluated at the production-oriented k=10.
+  sample_size: 24
+  languages: 8
+  verses_per_language: 3
+  anchor_verses_per_language: 1
+  approved_pool_size: 600
+  approved_indices_file: data/approved_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  seed: 20260720
+  history_length: 0
+  minimum_source_words: 4
+
+retrieval:
+  strategy: branching
+  counts: [0, 3, 10]
+  max_examples: 10
+  max_restarts: 10
+  coverage_weight: 0.5
+  nesting: "The three-example arm is the exact prefix of the same top-ten retrieval used by the ten-example arm."
+  example_quality: approved_gold
+
+execution:
+  model: openai/gpt-6-luna-pro
+  reasoning_effort: low
+  # Temperature 0 everywhere from 2026-10-08 (earlier extensions omitted it; the parent panel used 0).
+  temperature: 0.0
+  max_tokens: 256
+  non_latin_max_tokens: 768
+  workers: 8
+  retries: 4
+  # Fixed harness: reasoning gets its own allowance above the frozen answer cap.
+  reasoning_headroom_tokens: 2048
+
+inference:
+  bootstrap_samples: 20000
+  top_level_sampling_unit: language
+  within_language_unit: held_out_verse
+  primary_condition: 10 approved examples
+  upgrade_superiority_screen: GPT-6 Luna Pro minus stored GPT-5.6 Luna at 10 examples; recommend replacing 5.6 Luna only if the 95% interval is entirely above zero
+  upgrade_noninferiority_screen: GPT-6 Luna Pro minus stored GPT-5.6 Luna at 10 examples; acceptable as a cheaper drop-in if the 95% interval is entirely above -2 chrF
+  quality_superiority_screen: GPT-6 Luna Pro minus stored Claude Fable 5 at 10 examples; advance as quality incumbent only if the 95% interval is entirely above zero
+  economic_noninferiority_screen: GPT-6 Luna Pro minus stored GPT-5.6 Terra at 10 examples; advance as economical candidate only if the 95% interval is entirely above -2 chrF
+  secondary_family: matched GPT-6 Luna Pro 3-minus-0, 10-minus-3, and 10-minus-0 anchor contrasts
+  method: hierarchical paired bootstrap over languages and then verses
+  multiplicity: none; the 5.6-Luna, Fable, and Terra screens govern separate predeclared decisions
+  practical_difference_chrf: 2.0
+  confirmation_required: true
+
+cost_control:
+  planned_languages: 8
+  planned_verses_per_language: 3
+  planned_models: 1
+  planned_api_calls: 40
+  planned_smoke_units: 3
+  planned_smoke_calls: 3
+  planned_calls_including_smoke: 43
+  estimated_full_cost_usd: 0.02
+  conservative_stop_and_review_usd: 2.00
+  estimate_basis: "Panel token profile at GPT-6 Luna Pro catalog rates ($0.10/M input, $0.50/M output); reasoning is optional; low (not none) so the Pro variant's extra compute is exercised; fixed harness with 2048 reasoning headroom; temperature 0."
+  catalog_checked_on: "2026-10-07"
+  catalog_url: https://openrouter.ai/api/v1/models
+  exact_catalog_slug: openai/gpt-6-luna-pro-20260922
+
+external_provenance:
+  glottolog_release: "Glottolog CLDF snapshot retrieved 2026-07-20"
+  glottolog_url: https://github.com/glottolog/glottolog-cldf/tree/master/cldf
+  glottolog_languages_sha256: 1a50a393bc81568b656f9522be18aa4f80f38e94309ba6c863d583234adfbb89
+  flores200_url: https://github.com/facebookresearch/flores/blob/main/flores200/README.md
+  flores200_readme_sha256: 74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc
+  panel_rule: "Every ISO code is absent from FLORES-200; preserve six macroareas and four scripts without inspecting benchmark outcomes."

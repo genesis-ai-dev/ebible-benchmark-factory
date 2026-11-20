@@ -1,0 +1,592 @@
+<title>eBible Benchmark Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: a single reading column like a lab report; figures break out wider than the prose and carry numbered captions. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #14171c; --ink2: #4a515e; --muted: #767d8b;
+  --rule: #dde0e6; --accent: #1c5cab;
+  --s-openai: #2a78d6; --s-anthropic: #eb6834; --s-other: #1baf7a;
+  --good: #0c8a0c; --warn: #b97a00; --crit: #c93535; --neutral: #8a909c;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111317; --surface: #191c21; --ink: #eceef2; --ink2: #b8bec9; --muted: #878e9b;
+  --rule: #2b2f37; --accent: #86b6ef;
+  --s-openai: #3987e5; --s-anthropic: #d95926; --s-other: #199e70;
+  --good: #2fb52f; --warn: #fab219; --crit: #e66767; --neutral: #8a909c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #191c21; --ink: #eceef2; --ink2: #b8bec9; --muted: #878e9b;
+  --rule: #2b2f37; --accent: #86b6ef;
+  --s-openai: #3987e5; --s-anthropic: #d95926; --s-other: #199e70;
+  --good: #2fb52f; --warn: #fab219; --crit: #e66767; --neutral: #8a909c; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+.page { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: 26px; line-height: 1.2; }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: 0.88em; }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 19px; line-height: 1.55; color: var(--ink2); }
+header { display: flex; flex-direction: column; gap: 18px; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-block: 1px solid var(--rule); }
+.fact { padding: 16px 16px 16px 0; display: flex; flex-direction: column; gap: 2px; }
+.fact b { font: 500 28px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--ink2); }
+
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 32px; counter-reset: f; padding: 0; margin: 0; list-style: none; }
+.findings li { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid var(--ink); padding-top: 12px; min-width: 0; }
+.findings b { font-weight: 600; }
+.findings span { color: var(--ink2); font-size: 15px; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plot { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; }
+.plot svg { display: block; width: 100%; height: auto; }
+.plot.wide svg { min-width: 760px; }
+figcaption { font-size: 14px; color: var(--ink2); max-width: 78ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+svg text { font-family: var(--sans); fill: var(--ink); }
+svg .t2 { fill: var(--ink2); } svg .tm { fill: var(--muted); }
+svg .mono { font-family: var(--mono); }
+svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+svg .grid { stroke: var(--rule); } svg .axis { stroke: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.r, th.r { text-align: right; } td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.heat { text-align: center; font-family: var(--mono); font-variant-numeric: tabular-nums; padding: 8px 6px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--mono); white-space: nowrap; }
+.pill i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.sub { color: var(--muted); font-size: 12.5px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 500 13px/1 var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink2); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 32px; }
+.method div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.method p { color: var(--ink2); font-size: 15px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 280px; }
+#tip b { font-weight: 600; }
+footer { border-top: 1px solid var(--rule); padding-top: 20px; color: var(--ink2); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .filters button { transition: background .12s, color .12s; } }
+</style>
+
+<div class="page">
+<header>
+  <div class="eyebrow">eBible Benchmark Factory · results to <span id="asof"></span></div>
+  <h1>How well do language models translate scripture into languages they have barely seen?</h1>
+  <p class="lede prose">A running record of paired, preregistered experiments on the eBible corpus. Every model on the panel receives byte-identical prompts for the same held-out verses in eight sparse languages from eight families. This page reports every stored run, including the ones that failed.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section>
+  <div class="eyebrow">Summary</div>
+  <h2>What the evidence supports so far</h2>
+  <ul class="findings">
+    <li><b>The best score rose about four points in under three months.</b><span>Claude Fable 5 led the eight-language panel at 38.1 chrF++ in July. GPT-6.1 Sol reached 41.5 in September and Claude Fable 5.1 reached 41.9 in October. Eight languages do not separate those three.</span></li>
+    <li><b>A larger confirmation run does separate them.</b><span>On 100 fresh verses in 20 languages, Fable 5.1 beat GPT-6.1 Sol by +5.14 [+2.42, +8.39]. On the eight sparse languages alone the lead is +2.23 [−0.74, +5.82].</span></li>
+    <li><b>Similar quality now costs far less.</b><span>GPT-6 Luna scores within two points of Fable 5 for under 1% of the cost, and matched GPT-5.6 Luna on the confirmation run at half its price.</span></li>
+    <li><b>Retrieved examples reliably improve translation.</b><span>Ten gold examples add +9.5 chrF++ for a small model and +2.5 for a strong one. Full-corpus retrieval explained the only large "agent" gain.</span></li>
+    <li><b>Agent scaffolds have not beaten a good prompt.</b><span>A fresh twelve-language confirmation favoured plain prompting, −1.78 [−5.00, +1.54]. An agent that summarized the scene before translating lost outright.</span></li>
+    <li><b>Most prompt aids fail on fresh verses.</b><span>Glossaries, grammar guides, paraphrases and bridge languages each looked good once and did not replicate.</span></li>
+    <li><b>Nothing reference-free picks the best draft yet.</b><span>Choosing the best of eight drafts is worth +4.44. Model judges recover about a tenth of that.</span></li>
+  </ul>
+</section>
+
+<section id="models">
+  <div class="eyebrow">Figure 1 · Model panel</div>
+  <h2>Benchmarked models over time</h2>
+  <p class="prose">Each point is one model's mean chrF++ over eight languages at ten gold examples. Models are placed in the month they were run, which is not always the month they were released. The dashed line is the best score seen up to that date.</p>
+  <figure>
+    <div class="plot wide" id="fig-timeline"></div>
+    <div class="legend" id="vendor-legend"></div>
+    <figcaption><b>Figure 1.</b> Equal-language mean sentence chrF++, 24 verses per model (3 per language). Ringed points set a new best. Later models ran after earlier ones, so provider and temporal drift are not controlled.</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="leaderboard"></table></div>
+    <figcaption><b>Table 1.</b> Ranked by chrF++ at ten examples. "Reasoning" is the lowest effort each model allows. Failed calls score zero (intent-to-treat). The context columns use one matched anchor verse per language, so they show direction, not a precise curve; † marks anchors re-run with a separate reasoning budget after the first run cut them off. "vs GPT-5.6 Luna" is the predeclared paired screen with a 95% bootstrap interval over languages and verses.</figcaption>
+  </figure>
+</section>
+
+<section id="confirmation">
+  <div class="eyebrow">Figure 2 · Confirmation</div>
+  <h2>Confirmation on 100 fresh verses</h2>
+  <p class="prose">Five models were rerun on a larger panel: 20 languages across sparse, moderate and broad written-resource tiers, five verses each, none used in any earlier benchmark. It has about four times as many verses as the eight-language panel. It was run once, in October 2026, and no call failed.</p>
+  <figure>
+    <div class="plot wide" id="fig-confirm"></div>
+    <figcaption><b>Figure 2.</b> Equal-language mean sentence chrF++ at ten examples with 95% hierarchical bootstrap intervals. The intervals describe each model's own mean. Paired differences between models are much tighter and are given in Table 2.</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="confirm"></table></div>
+    <figcaption><b>Table 2.</b> Means by written-resource tier (8 sparse, 6 moderate, 6 broad languages). Fable 5.1's lead is largest where published Bibles are most likely to be in training data, so reference agreement may overstate it there.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Figure 3 · Cost</div>
+  <h2>Quality against cost</h2>
+  <figure>
+    <div class="plot wide" id="fig-cost"></div>
+    <figcaption><b>Figure 3.</b> Reported API cost of the 24 ten-example calls (log scale) against mean chrF++. Up and to the left is better.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Table 3 · Languages</div>
+  <h2>Where each model is strong</h2>
+  <p class="prose">Averages hide large per-language differences. No model wins every language, and the hardest languages for one vendor are not the hardest for another.</p>
+  <figure>
+    <div class="tablewrap"><table id="heat"></table></div>
+    <figcaption><b>Table 3.</b> Mean chrF++ per language at ten examples (3 verses each). Darker is higher. The best score in each column is outlined.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Figure 4 · Examples in the prompt</div>
+  <h2>How many examples are worth paying for</h2>
+  <figure>
+    <div class="plot wide" id="fig-curve"></div>
+    <figcaption><b>Figure 4.</b> English to Swahili, nested sets of 0 to 50 gold examples retrieved with branching BM25. The x axis is compressed. Sample sizes differ by model: 150, 50 and 25 verses.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Figure 5 · Language coverage</div>
+  <h2>One model across twenty languages</h2>
+  <p class="prose">GPT-5.6 Luna with twenty examples on five shared verses. Resource tier is a frozen written-resource proxy, not a measure of training exposure. Mandarin has the lowest chrF++ of the twenty, yet a reference-free neural metric ranks it second best, so chrF++ alone misjudges it.</p>
+  <figure>
+    <div class="plot wide" id="fig-profile"></div>
+    <figcaption><b>Figure 5.</b> Mean chrF++ with 95% bootstrap intervals over five verses. All 100 outputs were usable and in the correct script.</figcaption>
+  </figure>
+</section>
+
+<section id="ledger">
+  <div class="eyebrow">Figure 6 · Experiment ledger</div>
+  <h2>Every intervention, with its interval</h2>
+  <p class="prose">Each row is one benchmark's headline contrast: treatment minus comparator in chrF++ points with its 95% interval. A row left of zero made translation worse. Screens and their confirmations appear as separate rows, so a screen that later failed to replicate shows as two rows.</p>
+  <div class="legend" id="status-legend"></div>
+  <figure>
+    <div class="plot wide" id="fig-forest"></div>
+    <figcaption><b>Figure 6.</b> Benchmarks without a single chrF++ contrast are listed in Table 4 only. Intervals come from each benchmark's own preregistered bootstrap and are not comparable in sample size.</figcaption>
+  </figure>
+  <div class="filters" id="filters" role="group" aria-label="Filter by track"></div>
+  <figure>
+    <div class="tablewrap"><table id="catalog"></table></div>
+    <figcaption><b>Table 4.</b> All registered benchmarks. Directory names match <code>benchmarks/&lt;name&gt;</code> in the repository.</figcaption>
+  </figure>
+</section>
+
+<section id="earlier">
+  <div class="eyebrow">Table 5 · Earlier work</div>
+  <h2>What was measured before this repository</h2>
+  <p class="prose">The team ran translation benchmarks in other repositories from December 2025. They used different prompts, samples and scoring, so their numbers cannot be placed on the charts above. They are listed here so the record is in one place.</p>
+  <figure>
+    <div class="tablewrap"><table id="earlier-models"></table></div>
+    <figcaption><b>Table 5.</b> Earlier model screens, grouped by protocol. Scores are corpus-level chrF++ and BLEU and are comparable only within a group. None has an interval.</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="earlier-studies"></table></div>
+    <figcaption><b>Table 6.</b> Earlier studies. Effects are chrF++ points with the 95% interval each study reported. Most used one small model (Qwen 3.5 9B) and one language pair (English to Swahili).</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="earlier-sources"></table></div>
+    <figcaption><b>Table 7.</b> Repositories searched for this report.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Method</div>
+  <h2>What is measured, and how</h2>
+  <div class="method">
+    <div><h3>Task</h3><p>Translate one English verse (ULB) into the target language. The model sees retrieved source and target example pairs from an approved pool. Evaluation verses are never in that pool.</p></div>
+    <div><h3>Panel</h3><p>Eight sparse languages from eight families, six macroareas and four scripts, chosen without looking at outcomes. Three verses per language at ten examples, plus one anchor verse at zero, three and ten.</p></div>
+    <div><h3>Metric</h3><p>Sentence chrF++ against the single published reference, averaged within language and then across languages. It rewards character overlap, so it penalizes valid paraphrase. Use it to screen, and confirm with human review.</p></div>
+    <div><h3>Inference</h3><p>Language is the unit of inference. Intervals are hierarchical bootstraps over languages and verses. Decision rules and practical thresholds are frozen before any paid call.</p></div>
+    <div><h3>Fair comparison</h3><p>New models replay the stored prompts. Prompt hashes, sources, references and retrieval indices are verified across runs before any comparison. Each model runs at the lowest reasoning effort it allows.</p></div>
+    <div><h3>Terms</h3><p>A <i>gold example</i> is a verse pair from the published translation. A <i>screen</i> is a small first test, and a <i>confirmation</i> repeats it on verses not used before. One model is <i>resolved above</i> another when the 95% interval of their difference excludes zero. An <i>anchor</i> is the one verse per language also run with zero and three examples. <i>Intent-to-treat</i> means failed calls stay in the average as zeros.</p></div>
+    <div><h3>Failed calls</h3><p>Empty, truncated or off-format outputs score zero and stay in the primary estimate. Smoke runs are stored separately and never enter an estimate.</p></div>
+  </div>
+  <figure>
+    <div class="tablewrap"><table id="langs"></table></div>
+    <figcaption><b>Table 8.</b> The frozen eight-language panel. A result concerns the named eBible edition and orthography, not every variety under the ISO code.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Limits</div>
+  <h2>What this does not show</h2>
+  <ul class="prose stack" style="margin:0;padding-left:20px;color:var(--ink2)">
+    <li>Twenty-four verses per model is a screen. Differences under about three points between neighbouring models are not resolved. Only five models have been through the 100-verse confirmation.</li>
+    <li>Four models added in October ran with a separate reasoning-token budget and, for two of them, temperature 0. Their prompts are identical to the others; their request settings are not.</li>
+    <li>All text is New Testament scripture, which models may have memorized in major languages. Results may not transfer to other domains.</li>
+    <li>One reference per verse. No bilingual reviewer has checked any output yet.</li>
+    <li>Models were run on different dates through different providers. Prompts are identical across models, but the provider and run date are not.</li>
+    <li>Agent runs were unmetered, so their dollar cost is unknown. Their token use was 46 to 100 times the prompted calls.</li>
+  </ul>
+</section>
+
+<footer>Generated by <code>scripts/build_report.py</code> from the stored run artifacts. Raw trials, manifests and per-benchmark research records are in the repository under <code>benchmark_results/</code> and <code>benchmarks/</code>.</footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const VENDOR = { OpenAI: "var(--s-openai)", Anthropic: "var(--s-anthropic)", Other: "var(--s-other)" };
+const STATUS = {
+  confirmed: ["var(--good)", "Confirmed"], promising: ["var(--warn)", "Promising, unconfirmed"],
+  unresolved: ["var(--neutral)", "Unresolved"], rejected: ["var(--crit)", "Rejected"],
+  descriptive: ["var(--accent)", "Descriptive"], template: ["var(--rule)", "Template"], blocked: ["var(--rule)", "Blocked"],
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sign = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const ciText = (ci) => ci ? ` [${sign(ci[0])}, ${sign(ci[1])}]` : "";
+const fmtDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+function svg(tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chart(id, w, h, label) {
+  const s = svg("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": label });
+  $(id).appendChild(s);
+  return s;
+}
+const tip = $("tip");
+function hover(node, html) {
+  node.addEventListener("pointermove", (e) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - r.width - 8, e.clientX + 14)) + "px";
+    tip.style.top = Math.max(8, e.clientY - r.height - 12) + "px";
+  });
+  node.addEventListener("pointerleave", () => { tip.hidden = true; });
+}
+function spread(vals, gap) {
+  const out = vals.slice();
+  for (let n = 0; n < 200; n++) {
+    let moved = false;
+    for (let i = 1; i < out.length; i++) {
+      const d = out[i] - out[i - 1];
+      if (d < gap) { const s = (gap - d) / 2; out[i - 1] -= s; out[i] += s; moved = true; }
+    }
+    if (!moved) break;
+  }
+  return out;
+}
+
+const models = DATA.panel.models;
+const ranked = models.slice().sort((a, b) => b.chrf_k10 - a.chrf_k10);
+const byKey = Object.fromEntries(models.map((m) => [m.key, m]));
+const executed = DATA.benchmarks.filter((b) => !["template", "blocked"].includes(b.status));
+const dates = DATA.benchmarks.map((b) => b.date).filter(Boolean).sort();
+$("asof").textContent = fmtDate(dates[dates.length - 1]);
+$("facts").innerHTML = [
+  [models.length, "models on the identical-prompt panel"],
+  [DATA.panel.languages.length, "sparse languages, one per family"],
+  [executed.length, "executed benchmarks on record"],
+  [executed.filter((b) => b.status === "rejected").length, "of those ended in a rejection"],
+].map(([n, t]) => `<div class="fact"><b>${n}</b><span>${t}</span></div>`).join("");
+$("vendor-legend").innerHTML = Object.entries(VENDOR).map(([k, c]) => `<span><i style="background:${c}"></i>${k === "Other" ? "Other labs" : k}</span>`).join("");
+
+/* Figure 1: timeline by benchmark cohort */
+(() => {
+  const W = 960, H = 480, L = 52, R = 20, T = 20, B = 44, lo = 15, hi = 45;
+  const s = chart("fig-timeline", W, H, "chrF++ at ten examples for each model by date benchmarked");
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  const cohorts = [...new Set(models.map((m) => m.cohort))].sort();
+  const band = (W - L - R) / cohorts.length;
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }));
+    s.appendChild(svg("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, class: "t2 mono" }, t));
+  }
+  s.appendChild(svg("text", { x: L + 8, y: T + 14, "font-size": 11, class: "tm" }, "chrF++"));
+  let best = -Infinity; const pts = [];
+  cohorts.forEach((c, i) => { best = Math.max(best, ...models.filter((m) => m.cohort === c).map((m) => m.chrf_k10)); pts.push([L + band * i + 30, y(best)]); });
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) d += ` L${pts[i][0]},${pts[i - 1][1]} L${pts[i][0]},${pts[i][1]}`;
+  d += ` L${W - R},${pts[pts.length - 1][1]}`;
+  s.appendChild(svg("path", { d, fill: "none", stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+  cohorts.forEach((c, i) => {
+    const x = L + band * i + 30;
+    const ms = models.filter((m) => m.cohort === c).sort((a, b) => b.chrf_k10 - a.chrf_k10);
+    const ly = spread(ms.map((m) => y(m.chrf_k10)), 15);
+    s.appendChild(svg("text", { x: x - 8, y: H - 16, "font-size": 12.5, "font-weight": 500 }, ms[0].cohort_label));
+    ms.forEach((m, j) => {
+      const cy = y(m.chrf_k10), g = svg("g");
+      if (m.set_new_best) g.appendChild(svg("circle", { cx: x, cy, r: 9.5, fill: "none", stroke: VENDOR[m.vendor], "stroke-width": 1.5 }));
+      g.appendChild(svg("circle", { cx: x, cy, r: 5.5, fill: VENDOR[m.vendor], stroke: "var(--surface)", "stroke-width": 2 }));
+      g.appendChild(svg("line", { x1: x + 9, x2: x + 22, y1: cy, y2: ly[j], class: "grid" }));
+      const t = svg("text", { x: x + 26, y: ly[j] + 4, "font-size": 12.5, class: "halo" }, m.label + " ");
+      t.appendChild(svg("tspan", { class: "t2 mono", "font-size": 11.5 }, m.chrf_k10.toFixed(1)));
+      g.appendChild(t);
+      g.appendChild(svg("rect", { x: x - 12, y: ly[j] - 8, width: band - 24, height: 16, fill: "transparent" }));
+      hover(g, `<b>${esc(m.label)}</b><br>${m.chrf_k10.toFixed(2)} chrF++ at ten examples<br>Reasoning: ${m.reasoning_effort}<br>${m.failures_k10}/${m.calls_k10} failed calls<br>Run ${fmtDate(m.benchmarked)}`);
+      s.appendChild(g);
+    });
+  });
+})();
+
+/* Table 1: leaderboard */
+(() => {
+  const head = `<tr><th class="r">#</th><th>Model</th><th class="r">chrF++</th><th>Reasoning</th><th class="r">$ in / out per M</th><th class="r">Cost, 24 calls</th><th class="r">Failed</th><th class="r">0 → 3 → 10 examples</th><th class="r">vs GPT-5.6 Luna</th><th>Run</th></tr>`;
+  const rows = ranked.map((m, i) => {
+    const sc = m.screens && m.screens.contrasts.find((c) => c.baseline === "luna56");
+    const a = m.anchor_curve;
+    return `<tr><td class="n r">${i + 1}</td><td><span class="dot" style="background:${VENDOR[m.vendor]}"></span>${esc(m.label)}<div class="sub"><code>${esc(m.id)}</code></div></td>
+      <td class="n r"><b>${m.chrf_k10.toFixed(2)}</b></td><td class="n">${m.reasoning_effort}</td>
+      <td class="n r">${m.usd_per_m_input} / ${m.usd_per_m_output}</td><td class="n r">$${m.cost_k10_usd.toFixed(4)}</td>
+      <td class="n r">${m.failures_k10}/${m.calls_k10}</td><td class="n r">${a[0].toFixed(1)} → ${a[3].toFixed(1)} → ${a[10].toFixed(1)}${m.anchor_rerun ? " †" : ""}</td>
+      <td class="n r">${sc ? sign(sc.effect) + ciText(sc.ci) : m.key === "luna56" ? "reference" : "<span class='sub'>not screened</span>"}</td><td class="n">${m.benchmarked}</td></tr>`;
+  }).join("");
+  $("leaderboard").innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+})();
+
+/* Figure 2 and Table 2: twenty-language confirmation */
+(() => {
+  const C = DATA.confirmation, ms = C.models;
+  const W = 960, rowH = 44, L = 170, R = 150, T = 12, B = 40, H = T + B + rowH * ms.length, lo = 30, hi = 70;
+  const s = chart("fig-confirm", W, H, "Confirmation panel chrF++ with 95% intervals for five models");
+  const x = (v) => L + (v - lo) / (hi - lo) * (W - L - R);
+  for (let t = lo; t <= hi; t += 10) {
+    s.appendChild(svg("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, class: "grid" }));
+    s.appendChild(svg("text", { x: x(t), y: H - B + 18, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, t));
+  }
+  s.appendChild(svg("text", { x: W - R, y: H - 6, "text-anchor": "end", "font-size": 11, class: "tm" }, "chrF++"));
+  ms.forEach((m, i) => {
+    const cy = T + rowH * i + rowH / 2, g = svg("g");
+    g.appendChild(svg("text", { x: L - 14, y: cy + 4, "text-anchor": "end", "font-size": 13 }, m.label));
+    g.appendChild(svg("line", { x1: x(m.ci[0]), x2: x(m.ci[1]), y1: cy, y2: cy, stroke: VENDOR[m.vendor], "stroke-width": 2, "stroke-linecap": "round" }));
+    g.appendChild(svg("circle", { cx: x(m.chrf), cy, r: 6, fill: VENDOR[m.vendor], stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: x(m.ci[1]) + 12, y: cy + 4, "font-size": 12, class: "t2 mono" }, m.chrf.toFixed(1)));
+    g.appendChild(svg("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }));
+    hover(g, `<b>${esc(m.label)}</b><br>${m.chrf.toFixed(2)} chrF++ [${m.ci[0].toFixed(2)}, ${m.ci[1].toFixed(2)}]<br>${m.failures}/${m.calls} failed calls<br>$${m.cost_per_100_usd.toFixed(3)} per 100 verses`);
+    s.appendChild(g);
+  });
+  const vs = (m) => {
+    if (m.key === "luna56") return "reference";
+    const fwd = C.contrasts.find((c) => c.contrast === `${m.key} - luna56`);
+    if (fwd) return sign(fwd.effect) + ciText(fwd.ci);
+    const rev = C.contrasts.find((c) => c.contrast === `luna56 - ${m.key}`);
+    return rev ? sign(-rev.effect) + ciText([-rev.ci[1], -rev.ci[0]]) : "";
+  };
+  const head = `<tr><th class="r">#</th><th>Model</th><th class="r">chrF++</th><th class="r">Sparse</th><th class="r">Moderate</th><th class="r">Broad</th><th class="r">vs GPT-5.6 Luna</th><th class="r">Cost, 100 verses</th><th class="r">Latency, median / p90</th></tr>`;
+  $("confirm").innerHTML = `<thead>${head}</thead><tbody>` + ms.map((m, i) => `<tr><td class="n r">${i + 1}</td><td><span class="dot" style="background:${VENDOR[m.vendor]}"></span>${esc(m.label)}<div class="sub">reasoning ${m.reasoning_effort}</div></td>
+    <td class="n r"><b>${m.chrf.toFixed(2)}</b></td><td class="n r">${m.tiers.sparse.toFixed(1)}</td><td class="n r">${m.tiers.moderate.toFixed(1)}</td><td class="n r">${m.tiers.broad.toFixed(1)}</td>
+    <td class="n r">${vs(m)}</td><td class="n r">$${m.cost_per_100_usd.toFixed(3)}</td><td class="n r">${m.latency_median_s.toFixed(1)} / ${m.latency_p90_s.toFixed(1)} s</td></tr>`).join("") + "</tbody>";
+})();
+
+/* Figure 3: cost vs quality */
+(() => {
+  const W = 960, H = 440, L = 56, R = 150, T = 20, B = 48, lo = 15, hi = 45;
+  const s = chart("fig-cost", W, H, "Cost of 24 calls against chrF++");
+  const x0 = Math.log10(0.003), x1 = Math.log10(1);
+  const x = (c) => L + (Math.log10(c) - x0) / (x1 - x0) * (W - L - R);
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }));
+    s.appendChild(svg("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, class: "t2 mono" }, t));
+  }
+  [0.003, 0.01, 0.03, 0.1, 0.3, 1].forEach((c) => {
+    s.appendChild(svg("line", { x1: x(c), x2: x(c), y1: T, y2: H - B, class: "grid" }));
+    s.appendChild(svg("text", { x: x(c), y: H - B + 18, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, "$" + c));
+  });
+  s.appendChild(svg("text", { x: L + 8, y: T + 14, "font-size": 11, class: "tm" }, "chrF++"));
+  s.appendChild(svg("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, class: "t2" }, "Reported cost of the 24 ten-example calls (log scale)"));
+  const order = models.slice().sort((a, b) => a.chrf_k10 - b.chrf_k10).reverse();
+  const ly = spread(order.map((m) => y(m.chrf_k10)), 15);
+  order.forEach((m, j) => {
+    const cx = x(m.cost_k10_usd), cy = y(m.chrf_k10), g = svg("g");
+    g.appendChild(svg("line", { x1: cx + 7, x2: W - R + 8, y1: cy, y2: ly[j], class: "grid", "stroke-dasharray": "2 3" }));
+    g.appendChild(svg("circle", { cx, cy, r: 6, fill: VENDOR[m.vendor], stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: W - R + 12, y: ly[j] + 4, "font-size": 12 }, m.label));
+    g.appendChild(svg("circle", { cx, cy, r: 14, fill: "transparent" }));
+    hover(g, `<b>${esc(m.label)}</b><br>${m.chrf_k10.toFixed(2)} chrF++<br>$${m.cost_k10_usd.toFixed(4)} for 24 calls<br>$${m.usd_per_m_input} in / $${m.usd_per_m_output} out per M tokens`);
+    s.appendChild(g);
+  });
+})();
+
+/* Table 3: per-language heat table */
+(() => {
+  const langs = DATA.panel.languages;
+  const all = models.flatMap((m) => Object.values(m.per_language));
+  const max = Math.max(...all);
+  const colBest = Object.fromEntries(langs.map((l) => [l.code, Math.max(...models.map((m) => m.per_language[l.code]))]));
+  const head = `<tr><th>Model</th>${langs.map((l) => `<th class="r" title="${esc(l.family)}, ${esc(l.script)} script">${esc(l.name)}</th>`).join("")}<th class="r">Mean</th></tr>`;
+  const rows = ranked.map((m) => `<tr><td style="white-space:nowrap"><span class="dot" style="background:${VENDOR[m.vendor]}"></span>${esc(m.label)}</td>${langs.map((l) => {
+    const v = m.per_language[l.code], a = Math.round(6 + 52 * v / max);
+    const outline = v === colBest[l.code] ? "box-shadow: inset 0 0 0 2px var(--ink);" : "";
+    return `<td class="heat" style="background:color-mix(in srgb, var(--s-openai) ${a}%, transparent);${outline}">${v.toFixed(1)}</td>`;
+  }).join("")}<td class="n r"><b>${m.chrf_k10.toFixed(1)}</b></td></tr>`).join("");
+  $("heat").innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+  $("langs").innerHTML = `<thead><tr><th>ISO</th><th>Language</th><th>Family</th><th>Macroarea</th><th>Script</th></tr></thead><tbody>${langs.map((l) => `<tr><td class="n">${l.code}</td><td>${esc(l.name)}</td><td>${esc(l.family)}</td><td>${esc(l.macroarea)}</td><td>${esc(l.script)}</td></tr>`).join("")}</tbody>`;
+})();
+
+/* Figure 4: example-count curves */
+(() => {
+  const W = 960, H = 380, L = 56, R = 170, T = 20, B = 48, lo = 35, hi = 65;
+  const s = chart("fig-curve", W, H, "chrF++ against number of gold examples for three models");
+  const counts = DATA.example_curves.counts;
+  const x = (i) => L + i / (counts.length - 1) * (W - L - R);
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }));
+    s.appendChild(svg("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, class: "t2 mono" }, t));
+  }
+  counts.forEach((c, i) => s.appendChild(svg("text", { x: x(i), y: H - B + 18, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, c)));
+  s.appendChild(svg("text", { x: L + 8, y: T + 14, "font-size": 11, class: "tm" }, "chrF++"));
+  s.appendChild(svg("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, class: "t2" }, "Gold examples in the prompt"));
+  const colors = ["var(--s-other)", "var(--s-anthropic)", "var(--s-openai)"];
+  const ends = DATA.example_curves.series.map((se) => y(se.chrf[se.chrf.length - 1]));
+  const idx = ends.map((v, i) => i).sort((a, b) => ends[a] - ends[b]);
+  const sp = spread(idx.map((i) => ends[i]), 16);
+  const labelY = {}; idx.forEach((i, j) => { labelY[i] = sp[j]; });
+  DATA.example_curves.series.forEach((se, k) => {
+    s.appendChild(svg("path", { d: se.chrf.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" "), fill: "none", stroke: colors[k], "stroke-width": 2 }));
+    se.chrf.forEach((v, i) => {
+      const g = svg("g");
+      g.appendChild(svg("circle", { cx: x(i), cy: y(v), r: 4, fill: colors[k], stroke: "var(--surface)", "stroke-width": 2 }));
+      g.appendChild(svg("circle", { cx: x(i), cy: y(v), r: 12, fill: "transparent" }));
+      hover(g, `<b>${esc(se.label)}</b><br>${counts[i]} examples: ${v.toFixed(2)} chrF++<br>${sign(v - se.chrf[0])} vs zero examples`);
+      s.appendChild(g);
+    });
+    const t = svg("text", { x: W - R + 12, y: labelY[k] + 4, "font-size": 12.5 }, se.label + " ");
+    t.appendChild(svg("tspan", { class: "tm", "font-size": 11 }, `n=${se.n}`));
+    s.appendChild(t);
+  });
+})();
+
+/* Figure 5: twenty-language profile */
+(() => {
+  const rows = [];
+  ["sparse", "moderate", "broad"].forEach((tier) => {
+    rows.push({ tier });
+    DATA.profile.languages.filter((l) => l.tier === tier).sort((a, b) => b.chrf - a.chrf).forEach((l) => rows.push(l));
+  });
+  const W = 960, rh = 22, L = 210, R = 190, T = 30, H = T + rows.length * rh + 16, lo = 0, hi = 100;
+  const s = chart("fig-profile", W, H, "chrF++ with intervals for twenty languages");
+  const x = (v) => L + (v - lo) / (hi - lo) * (W - L - R);
+  for (let t = 0; t <= 100; t += 20) {
+    s.appendChild(svg("line", { x1: x(t), x2: x(t), y1: T - 4, y2: H - 12, class: "grid" }));
+    s.appendChild(svg("text", { x: x(t), y: T - 10, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, t));
+  }
+  s.appendChild(svg("text", { x: W - R + 14, y: T - 10, "font-size": 11, class: "tm" }, "chrF++ · MetricX-QE error"));
+  rows.forEach((r, i) => {
+    const cy = T + i * rh + rh / 2;
+    if (!r.code) {
+      const t = DATA.profile.tiers[r.tier];
+      s.appendChild(svg("text", { x: 12, y: cy + 4, "font-size": 11, "font-weight": 600, "letter-spacing": "0.06em", class: "t2" }, `${r.tier.toUpperCase()} · mean ${t.mean_chrf.toFixed(1)}`));
+      return;
+    }
+    const g = svg("g");
+    g.appendChild(svg("text", { x: L - 12, y: cy + 4, "text-anchor": "end", "font-size": 12.5 }, r.name));
+    g.appendChild(svg("line", { x1: x(r.ci[0]), x2: x(Math.min(100, r.ci[1])), y1: cy, y2: cy, stroke: "var(--s-openai)", "stroke-width": 2, opacity: 0.45 }));
+    g.appendChild(svg("circle", { cx: x(r.chrf), cy, r: 5, fill: "var(--s-openai)", stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: W - R + 14, y: cy + 4, "font-size": 11.5, class: "mono t2" }, `${r.chrf.toFixed(1)} · ${r.metricx_qe_error.toFixed(1)}`));
+    g.appendChild(svg("rect", { x: 0, y: cy - rh / 2, width: W, height: rh, fill: "transparent" }));
+    hover(g, `<b>${esc(r.name)}</b> (${esc(r.family)}, ${esc(r.script)})<br>chrF++ ${r.chrf.toFixed(2)} [${r.ci[0].toFixed(1)}, ${r.ci[1].toFixed(1)}]<br>MetricX-QE predicted error ${r.metricx_qe_error.toFixed(2)} (lower is better)`);
+    s.appendChild(g);
+  });
+})();
+
+/* Figure 6: forest plot of all chrF++ contrasts */
+const pill = (st) => `<span class="pill"><i style="background:${STATUS[st][0]}"></i>${STATUS[st][1]}</span>`;
+$("status-legend").innerHTML = ["confirmed", "promising", "unresolved", "rejected", "descriptive"].map(pill).join("");
+(() => {
+  const rows = [];
+  DATA.tracks.forEach((t) => {
+    const bs = DATA.benchmarks.filter((b) => b.track === t.id && b.effect != null && !b.unit);
+    if (!bs.length) return;
+    rows.push({ head: t.title });
+    bs.forEach((b) => rows.push(b));
+  });
+  const W = 960, rh = 24, L = 300, R = 210, T = 34, H = T + rows.length * rh + 14, lo = -15, hi = 20;
+  const s = chart("fig-forest", W, H, "Effect and interval for every benchmark contrast");
+  const x = (v) => L + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - L - R);
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: x(t), x2: x(t), y1: T - 6, y2: H - 10, class: t === 0 ? "axis" : "grid" }));
+    s.appendChild(svg("text", { x: x(t), y: T - 12, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, sign(t, 0)));
+  }
+  s.appendChild(svg("text", { x: x(0) - 8, y: 12, "text-anchor": "end", "font-size": 11, class: "tm" }, "← worse"));
+  s.appendChild(svg("text", { x: x(0) + 8, y: 12, "font-size": 11, class: "tm" }, "better →"));
+  rows.forEach((b, i) => {
+    const cy = T + i * rh + rh / 2;
+    if (b.head) { s.appendChild(svg("text", { x: 12, y: cy + 5, "font-size": 11, "font-weight": 600, "letter-spacing": "0.06em", class: "t2" }, b.head.toUpperCase())); return; }
+    const c = STATUS[b.status][0], g = svg("g");
+    const name = b.title.length > 40 ? b.title.slice(0, 39) + "…" : b.title;
+    g.appendChild(svg("text", { x: L - 14, y: cy + 4, "text-anchor": "end", "font-size": 12.5 }, name));
+    if (b.ci) g.appendChild(svg("line", { x1: x(b.ci[0]), x2: x(b.ci[1]), y1: cy, y2: cy, stroke: c, "stroke-width": 2.5, "stroke-linecap": "round" }));
+    g.appendChild(svg("rect", { x: x(b.effect) - 5, y: cy - 5, width: 10, height: 10, rx: 2, fill: c, stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: W - R + 14, y: cy + 4, "font-size": 11.5, class: "mono t2" }, sign(b.effect) + ciText(b.ci)));
+    g.appendChild(svg("rect", { x: 0, y: cy - rh / 2, width: W, height: rh, fill: "transparent" }));
+    hover(g, `<b>${esc(b.title)}</b><br>${esc(b.contrast || "")}<br>${sign(b.effect)}${ciText(b.ci)} chrF++<br>${STATUS[b.status][1]}. ${esc(b.finding)}`);
+    s.appendChild(g);
+  });
+})();
+
+/* Table 4: catalog with track filter */
+(() => {
+  let active = "all";
+  const render = () => {
+    const list = DATA.benchmarks.filter((b) => active === "all" || b.track === active);
+    const title = Object.fromEntries(DATA.tracks.map((t) => [t.id, t.title]));
+    $("catalog").innerHTML = `<thead><tr><th>Benchmark</th><th>Track</th><th>Design</th><th class="r">Effect</th><th>Outcome</th><th>Date</th></tr></thead><tbody>${list.map((b) => `<tr>
+      <td style="min-width:240px"><b>${esc(b.title)}</b><div class="sub"><code>${esc(b.id)}</code></div><div style="color:var(--ink2);margin-top:4px">${esc(b.finding || b.question)}</div></td>
+      <td>${esc(title[b.track])}</td><td style="color:var(--ink2);min-width:150px">${esc(b.design || "")}</td>
+      <td class="n r">${b.effect != null ? sign(b.effect) + (b.unit ? " " + esc(b.unit) : "") + "<div class='sub'>" + ciText(b.ci) + "</div>" : ""}</td>
+      <td>${pill(b.status)}</td><td class="n">${b.date || ""}</td></tr>`).join("")}</tbody>`;
+  };
+  const opts = [["all", "All"]].concat(DATA.tracks.map((t) => [t.id, t.title]));
+  $("filters").innerHTML = opts.map(([id, t]) => `<button type="button" id="filter-${id}" data-track="${id}" aria-pressed="${id === "all"}">${esc(t)}</button>`).join("");
+  $("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    active = b.dataset.track;
+    $("filters").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  });
+  render();
+})();
+
+/* Tables 5 to 7: work in other repositories */
+(() => {
+  const E = DATA.earlier, name = Object.fromEntries(E.sources.map((x) => [x.id, x.name]));
+  let rows = "";
+  E.model_screens.forEach((g) => {
+    rows += `<tr><td colspan="4" style="padding-top:16px"><b>${esc(g.protocol)}</b><div class="sub">${esc(name[g.source])}. ${esc(g.caveat)}</div></td></tr>`;
+    g.rows.slice().sort((a, b) => b.chrf - a.chrf).forEach((r) => {
+      rows += `<tr><td><code>${esc(r.model)}</code>${r.note ? `<div class="sub">${esc(r.note)}</div>` : ""}</td><td class="n r"><b>${r.chrf.toFixed(2)}</b></td><td class="n r">${r.bleu.toFixed(2)}</td><td class="n">${r.date}</td></tr>`;
+    });
+  });
+  $("earlier-models").innerHTML = `<thead><tr><th>Model</th><th class="r">chrF++</th><th class="r">BLEU</th><th>Run</th></tr></thead><tbody>${rows}</tbody>`;
+  $("earlier-studies").innerHTML = `<thead><tr><th>Study</th><th>Design</th><th class="r">Effect</th><th>Outcome</th><th>Date</th></tr></thead><tbody>` +
+    E.studies.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((b) => `<tr>
+      <td style="min-width:240px"><b>${esc(b.title)}</b><div class="sub">${esc(name[b.source])}</div><div style="color:var(--ink2);margin-top:4px">${esc(b.finding)}</div></td>
+      <td style="color:var(--ink2);min-width:150px">${esc(b.design)}</td>
+      <td class="n r">${b.effect != null ? sign(b.effect) + "<div class='sub'>" + ciText(b.ci) + "</div>" : ""}</td>
+      <td>${pill(b.status)}</td><td class="n">${b.date}</td></tr>`).join("") + "</tbody>";
+  $("earlier-sources").innerHTML = `<thead><tr><th>Repository</th><th>Period</th><th>Holds</th><th>Notes</th></tr></thead><tbody>` +
+    E.sources.map((x) => `<tr><td><code>${esc(x.name)}</code></td><td class="n">${esc(x.period)}</td><td>${esc(x.holds)}</td><td style="color:var(--ink2)">${esc(x.note)}</td></tr>`).join("") + "</tbody>";
+})();
+</script>

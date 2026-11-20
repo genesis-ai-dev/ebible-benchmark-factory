@@ -1,0 +1,111 @@
+schema_version: 1
+name: luna-panel-source-judge
+question: "Can a gold-blind Luna judge, given the same 20 approved examples the generator had, recover a useful share of the known oracle@8 ceiling on the frozen sparse-panel eight-candidate sets?"
+decision: "Decide whether Luna-as-verifier is worth using as a production picker for multi-sample Luna drafts on this panel."
+hypothesis: "With the generator's approved examples as language evidence, a source-grounded listwise judge will beat the expected single draw by at least +1.0 language-weighted chrF++ on most panel languages."
+baseline_arm: source_grounded_judge
+primary_metric: chrf
+practical_effect_chrf: 1.0
+
+extension_parent:
+  run_id: 20260820T052720Z-luna-oracle-best-of-n-f7af0011
+  relationship: "Single-arm gold-blind judge over the frozen eight-candidate oracle pool; no candidate regeneration."
+
+candidate_parent:
+  run_id: 20260820T052720Z-luna-oracle-best-of-n-f7af0011
+  trials_file: ../../benchmark-data/luna-sparse-panel-bon-v1/data/trials.jsonl
+  trials_sha256: 75df85cafc6e13a3873e9f7fb47df833cbc5225863437bf8d1c568881bd3a391
+  reported_cost_usd: 0.100298
+  relationship: "One listwise choice call over each frozen eight-candidate set."
+  gold_used_for_candidate_generation: false
+  gold_used_for_judge_prompt: false
+  candidate_gold_outcomes_already_known: true
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+languages:
+  source: English
+
+language_panel:
+  - {code: aii, name: Assyrian Neo-Aramaic, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt", family: Afro-Asiatic, macroarea: Eurasia, script: Syriac, resource_tier: sparse}
+  - {code: lif, name: Limbu, target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt", family: Sino-Tibetan, macroarea: Eurasia, script: Devanagari, resource_tier: sparse}
+  - {code: gaq, name: Gata', target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt", family: Austroasiatic, macroarea: Eurasia, script: Odia, resource_tier: sparse}
+  - {code: usa, name: Usarufa, target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt", family: Nuclear Trans New Guinea, macroarea: Papunesia, script: Latin, resource_tier: sparse}
+  - {code: mpj, name: Martu Wangka, target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt", family: Pama-Nyungan, macroarea: Australia, script: Latin, resource_tier: sparse}
+  - {code: kgk, name: Kaiwá, target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt", family: Tupian, macroarea: South America, script: Latin, resource_tier: sparse}
+  - {code: tzo, name: Tzotzil, target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt", family: Mayan, macroarea: North America, script: Latin, resource_tier: sparse}
+  - {code: wbi, name: Vwanji, target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt", family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: sparse}
+
+sampling:
+  sample_size: 5
+  languages: 8
+  shared_verses: 5
+  candidates_per_unit: 8
+  approved_pool_size: 600
+  approved_indices_file: ../luna-language-profile/data/approved_indices.json
+  excluded_indices_file: ../luna-oracle-best-of-n/data/historical_evaluation_indices.json
+  evaluation_indices_file: ../luna-oracle-best-of-n/data/evaluation_indices.json
+  seed: 20260819
+  history_length: 0
+  minimum_source_words: 4
+
+adjudication:
+  candidate_order: cyclic_shift_by_sorted_unit_index
+  candidate_count: 8
+  labels: ABCDEFGH
+  evidence: same_20_approved_examples_plus_english_source_plus_candidates
+  rubric: source_propositions_entities_roles_negation_number_time_quotation_completeness_grammar_repetition
+  output_contract: one_A_through_H_choice_only
+  gold_reference_used: false
+  edits_allowed: false
+  few_shot: generator_approved_gold_examples_copied_from_parent_prompt
+
+execution:
+  model: openai/gpt-5.6-luna
+  reasoning_effort: none
+  temperature: null
+  max_tokens: 32
+  workers: 8
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  seed: 20260828
+  top_level_sampling_unit: language
+  within_language_unit: shared_held_out_verse
+  primary_estimand: equal-language-weighted mean of judge-selected sentence chrF minus the within-unit expected single draw
+  secondary_estimands: language-level gains, oracle@8 ceiling recovered, oracle matches, MBR matches, longest matches, TER, candidate-one contrast, parse failures
+  method: hierarchical bootstrap resampling languages, then the five shared verses within language
+  interpretation: exploratory picker screen on a frozen candidate pool whose gold outcomes already exist; a pass still needs a disjoint confirmation
+  promising_rule: "Pursue a confirmation if the language-weighted judge gain is at least +1.0 chrF, its 95% language-blocked interval is entirely positive, and at least 6 of 8 languages improve. Gold chrF is scoring only, never selection."
+
+frozen_inputs:
+  evaluation_indices:
+    file: ../luna-oracle-best-of-n/data/evaluation_indices.json
+    sha256: 30b2a47d4b053426835b13843257d8b11dfaaeb3b1e05172de0c653861671de1
+  historical_evaluation_indices:
+    file: ../luna-oracle-best-of-n/data/historical_evaluation_indices.json
+    sha256: a92a2c0bdf0885dbe19a7d4ddfb0834306a809c4ae479502ec87d1559584f69d
+  approved_indices:
+    file: ../luna-language-profile/data/approved_indices.json
+    sha256: f9e92012bf166d661c131c77af67c655062de1df6ee036f5e2fdc4e23b9b3d82
+
+cost_control:
+  planned_api_calls: 40
+  planned_smoke_units: 3
+  planned_smoke_calls: 3
+  estimated_full_cost_usd: 0.40
+  conservative_stop_and_review_usd: 1.00
+  estimate_basis: "Prior Luna judge calls were about $0.003–0.005 each; this prompt is longer (20 examples plus eight candidates)."

@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "haiku55",
+  "primary_metric": "chrf",
+  "conditions": {
+    "haiku55": {
+      "count": 3,
+      "failures": 1,
+      "format_contract_failures": 1,
+      "format_repairs": 0,
+      "truncated_failures": 1,
+      "mean_sentence_chrf": 14.57275393362653,
+      "mean_sentence_bleu": 2.7104100669017472,
+      "mean_sentence_ter": 129.16666666666666,
+      "mean_word_edits": 108.0,
+      "mean_capped_word_edits": 108.0,
+      "corpus_metrics": {
+        "chrf": 15.643684863754023,
+        "bleu": 1.8076613910717716,
+        "ter": 95.83333333333334
+      },
+      "mean_prompt_tokens": 1430.6666666666667,
+      "mean_completion_tokens": 464.6666666666667,
+      "mean_reasoning_tokens": 253.0,
+      "total_reported_cost": 0.0015290999999999998,
+      "provider_counts": {
+        "Amazon Bedrock": 3
+      },
+      "actual_model_counts": {
+        "anthropic/claude-haiku-5.5": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

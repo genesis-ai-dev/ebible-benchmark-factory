@@ -1,0 +1,2 @@
+{"unit_id": "amf-ACT_20-13-human", "screen": "wrong_language", "language_code": "amf", "break_type": "human", "noul": 0.23, "pred": false, "model": "jev-1.13.0", "input_tokens": 1231, "error": "", "completed_at": "2026-09-17T19:37:14.336756+00:00"}
+{"unit_id": "amf-ACT_20-13-wrong_language", "screen": "wrong_language", "language_code": "amf", "break_type": "wrong_language", "noul": 0.7, "pred": true, "model": "jev-1.13.0", "input_tokens": 1255, "error": "", "completed_at": "2026-09-17T19:37:14.544098+00:00"}

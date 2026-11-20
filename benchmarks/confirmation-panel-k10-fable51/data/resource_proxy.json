@@ -1,0 +1,43 @@
+{
+  "status": "frozen before any luna-language-profile calls",
+  "snapshot_utc": "2026-07-21T14:46:17Z",
+  "construct": "written-resource availability proxy",
+  "claim_boundary": "Wikipedia article count and FLORES-200 inclusion are observable proxies. They are not measurements of Luna training exposure, speaker population, linguistic complexity, or language value.",
+  "tier_rule": {
+    "sparse": "No dedicated Wikipedia edition in the official Wikimedia site matrix and absent from FLORES-200.",
+    "moderate": "Dedicated Wikipedia with 25,000 to 250,000 content pages and present in FLORES-200.",
+    "broad": "Dedicated Wikipedia with at least 750,000 content pages and present in FLORES-200."
+  },
+  "sources": {
+    "wikimedia_siteinfo_documentation": "https://www.mediawiki.org/wiki/API:Siteinfo",
+    "wikimedia_sitematrix_url": "https://meta.wikimedia.org/w/api.php?action=sitematrix&format=json&smlimit=max",
+    "wikimedia_sitematrix_snapshot_sha256": "28c047ee300a6bc3e9416c87b42b2ce5cfdf1a2acb8e6128f4baffdd7cce0292",
+    "flores200_url": "https://github.com/facebookresearch/flores/blob/main/flores200/README.md",
+    "flores200_readme_sha256": "74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc",
+    "japanese_fallback_snapshot": "Official Wikimedia List of Wikipedias table, 2022-10-15, used only because the live Japanese siteinfo endpoint was rate-limited; its 1,347,046 count is far above the frozen 750,000 broad-tier threshold.",
+    "japanese_fallback_snapshot_sha256": "cde6610ae21036fb26979c545f281c6685168c1d6e178e90051a74b85c9edd30",
+    "chinese_statistics_page_snapshot_sha256": "d6a4f564614d8b5b17c758d7c59c6c7a1bbea5d8d36269459848971eb361e663"
+  },
+  "languages": [
+    {"code": "aii", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "lif", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "gaq", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "usa", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "mpj", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "kgk", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "tzo", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "wbi", "tier": "sparse", "wikipedia_project": null, "wikipedia_articles": 0, "article_count_snapshot": "2026-07-21 official site matrix absence", "flores200_code": null},
+    {"code": "ben", "tier": "moderate", "wikipedia_project": "bn", "wikipedia_articles": 189434, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "ben_Beng"},
+    {"code": "tam", "tier": "moderate", "wikipedia_project": "ta", "wikipedia_articles": 187770, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "tam_Taml"},
+    {"code": "npi", "tier": "moderate", "wikipedia_project": "ne", "wikipedia_articles": 29941, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "npi_Deva"},
+    {"code": "swh", "tier": "moderate", "wikipedia_project": "sw", "wikipedia_articles": 121174, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "swh_Latn"},
+    {"code": "hau", "tier": "moderate", "wikipedia_project": "ha", "wikipedia_articles": 106441, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "hau_Latn"},
+    {"code": "hat", "tier": "moderate", "wikipedia_project": "ht", "wikipedia_articles": 72024, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "hat_Latn"},
+    {"code": "jpn", "tier": "broad", "wikipedia_project": "ja", "wikipedia_articles": 1347046, "article_count_snapshot": "2022-10-15 official Wikimedia table fallback", "flores200_code": "jpn_Jpan"},
+    {"code": "arb", "tier": "broad", "wikipedia_project": "ar", "wikipedia_articles": 1325159, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "arb_Arab"},
+    {"code": "cmn", "tier": "broad", "wikipedia_project": "zh", "wikipedia_articles": 1544931, "article_count_snapshot": "2026-07-21 live Special:Statistics", "flores200_code": "zho_Hans"},
+    {"code": "ind", "tier": "broad", "wikipedia_project": "id", "wikipedia_articles": 786114, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "ind_Latn"},
+    {"code": "fra", "tier": "broad", "wikipedia_project": "fr", "wikipedia_articles": 2770465, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "fra_Latn"},
+    {"code": "rus", "tier": "broad", "wikipedia_project": "ru", "wikipedia_articles": 2110524, "article_count_snapshot": "2026-07-21 live siteinfo", "flores200_code": "rus_Cyrl"}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "gemini38",
+  "primary_metric": "chrf",
+  "conditions": {
+    "gemini38": {
+      "count": 40,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 32.11140181592191,
+      "mean_sentence_bleu": 6.361146664516978,
+      "mean_sentence_ter": 95.43785272041515,
+      "mean_word_edits": 47.175,
+      "mean_capped_word_edits": 46.075,
+      "corpus_metrics": {
+        "chrf": 30.017842976501214,
+        "bleu": 4.797639456994008,
+        "ter": 95.09918319719954
+      },
+      "mean_prompt_tokens": 953.3,
+      "mean_completion_tokens": 321.525,
+      "mean_reasoning_tokens": 230.375,
+      "total_reported_cost": 0.07682775,
+      "provider_counts": {
+        "Google AI Studio": 40
+      },
+      "actual_model_counts": {
+        "google/gemini-3.8-flash": 40
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

@@ -1,0 +1,592 @@
+<title>eBible Benchmark Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: a single reading column like a lab report; figures break out wider than the prose and carry numbered captions. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #14171c; --ink2: #4a515e; --muted: #767d8b;
+  --rule: #dde0e6; --accent: #1c5cab;
+  --s-openai: #2a78d6; --s-anthropic: #eb6834; --s-other: #1baf7a;
+  --good: #0c8a0c; --warn: #b97a00; --crit: #c93535; --neutral: #8a909c;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111317; --surface: #191c21; --ink: #eceef2; --ink2: #b8bec9; --muted: #878e9b;
+  --rule: #2b2f37; --accent: #86b6ef;
+  --s-openai: #3987e5; --s-anthropic: #d95926; --s-other: #199e70;
+  --good: #2fb52f; --warn: #fab219; --crit: #e66767; --neutral: #8a909c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #191c21; --ink: #eceef2; --ink2: #b8bec9; --muted: #878e9b;
+  --rule: #2b2f37; --accent: #86b6ef;
+  --s-openai: #3987e5; --s-anthropic: #d95926; --s-other: #199e70;
+  --good: #2fb52f; --warn: #fab219; --crit: #e66767; --neutral: #8a909c; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+.page { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: 26px; line-height: 1.2; }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: 0.88em; }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 19px; line-height: 1.55; color: var(--ink2); }
+header { display: flex; flex-direction: column; gap: 18px; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-block: 1px solid var(--rule); }
+.fact { padding: 16px 16px 16px 0; display: flex; flex-direction: column; gap: 2px; }
+.fact b { font: 500 28px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--ink2); }
+
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 32px; counter-reset: f; padding: 0; margin: 0; list-style: none; }
+.findings li { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid var(--ink); padding-top: 12px; min-width: 0; }
+.findings b { font-weight: 600; }
+.findings span { color: var(--ink2); font-size: 15px; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plot { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; }
+.plot svg { display: block; width: 100%; height: auto; }
+.plot.wide svg { min-width: 760px; }
+figcaption { font-size: 14px; color: var(--ink2); max-width: 78ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+svg text { font-family: var(--sans); fill: var(--ink); }
+svg .t2 { fill: var(--ink2); } svg .tm { fill: var(--muted); }
+svg .mono { font-family: var(--mono); }
+svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+svg .grid { stroke: var(--rule); } svg .axis { stroke: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.r, th.r { text-align: right; } td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.heat { text-align: center; font-family: var(--mono); font-variant-numeric: tabular-nums; padding: 8px 6px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--mono); white-space: nowrap; }
+.pill i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.sub { color: var(--muted); font-size: 12.5px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 500 13px/1 var(--sans); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink2); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 32px; }
+.method div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.method p { color: var(--ink2); font-size: 15px; }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; max-width: 280px; }
+#tip b { font-weight: 600; }
+footer { border-top: 1px solid var(--rule); padding-top: 20px; color: var(--ink2); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .filters button { transition: background .12s, color .12s; } }
+</style>
+
+<div class="page">
+<header>
+  <div class="eyebrow">eBible Benchmark Factory · results to <span id="asof"></span></div>
+  <h1>How well do language models translate scripture into languages they have barely seen?</h1>
+  <p class="lede prose">A running record of paired, preregistered experiments on the eBible corpus. Every model on the panel receives byte-identical prompts for the same held-out verses in eight sparse languages from eight families. This page reports every stored run, including the ones that failed.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section>
+  <div class="eyebrow">Summary</div>
+  <h2>What the evidence supports so far</h2>
+  <ul class="findings">
+    <li><b>The best score rose about four points in under three months.</b><span>Claude Fable 5 led the eight-language panel at 38.1 chrF++ in July. GPT-6.1 Sol reached 41.5 in September and Claude Fable 5.1 reached 41.9 in October. Eight languages do not separate those three.</span></li>
+    <li><b>A larger confirmation run does separate them.</b><span>On 100 fresh verses in 20 languages, Fable 5.1 beat GPT-6.1 Sol by +5.14 [+2.42, +8.39]. On the eight sparse languages alone the lead is +2.23 [−0.74, +5.82].</span></li>
+    <li><b>Similar quality now costs far less.</b><span>GPT-6 Luna scores within two points of Fable 5 for under 1% of the cost, and matched GPT-5.6 Luna on the confirmation run at half its price.</span></li>
+    <li><b>Retrieved examples reliably improve translation.</b><span>Ten gold examples add +9.5 chrF++ for a small model and +2.5 for a strong one. Full-corpus retrieval explained the only large "agent" gain.</span></li>
+    <li><b>Agent scaffolds have not beaten a good prompt.</b><span>A fresh twelve-language confirmation favoured plain prompting, −1.78 [−5.00, +1.54]. An agent that summarized the scene before translating lost outright.</span></li>
+    <li><b>Most prompt aids fail on fresh verses.</b><span>Glossaries, grammar guides, paraphrases and bridge languages each looked good once and did not replicate.</span></li>
+    <li><b>Nothing reference-free picks the best draft yet.</b><span>Choosing the best of eight drafts is worth +4.44. Model judges recover about a tenth of that.</span></li>
+  </ul>
+</section>
+
+<section id="models">
+  <div class="eyebrow">Figure 1 · Model panel</div>
+  <h2>Benchmarked models over time</h2>
+  <p class="prose">Each point is one model's mean chrF++ over eight languages at ten gold examples. Models are placed in the month they were run, which is not always the month they were released. The dashed line is the best score seen up to that date.</p>
+  <figure>
+    <div class="plot wide" id="fig-timeline"></div>
+    <div class="legend" id="vendor-legend"></div>
+    <figcaption><b>Figure 1.</b> Equal-language mean sentence chrF++, 24 verses per model (3 per language). Ringed points set a new best. Later models ran after earlier ones, so provider and temporal drift are not controlled.</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="leaderboard"></table></div>
+    <figcaption><b>Table 1.</b> Ranked by chrF++ at ten examples. "Reasoning" is the lowest effort each model allows. Failed calls score zero (intent-to-treat). The context columns use one matched anchor verse per language, so they show direction, not a precise curve; † marks anchors re-run with a separate reasoning budget after the first run cut them off. "vs GPT-5.6 Luna" is the predeclared paired screen with a 95% bootstrap interval over languages and verses.</figcaption>
+  </figure>
+</section>
+
+<section id="confirmation">
+  <div class="eyebrow">Figure 2 · Confirmation</div>
+  <h2>Confirmation on 100 fresh verses</h2>
+  <p class="prose">Five models were rerun on a larger panel: 20 languages across sparse, moderate and broad written-resource tiers, five verses each, none used in any earlier benchmark. It has about four times as many verses as the eight-language panel. It was run once, in October 2026, and no call failed.</p>
+  <figure>
+    <div class="plot wide" id="fig-confirm"></div>
+    <figcaption><b>Figure 2.</b> Equal-language mean sentence chrF++ at ten examples with 95% hierarchical bootstrap intervals. The intervals describe each model's own mean. Paired differences between models are much tighter and are given in Table 2.</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="confirm"></table></div>
+    <figcaption><b>Table 2.</b> Means by written-resource tier (8 sparse, 6 moderate, 6 broad languages). Fable 5.1's lead is largest where published Bibles are most likely to be in training data, so reference agreement may overstate it there.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Figure 3 · Cost</div>
+  <h2>Quality against cost</h2>
+  <figure>
+    <div class="plot wide" id="fig-cost"></div>
+    <figcaption><b>Figure 3.</b> Reported API cost of the 24 ten-example calls (log scale) against mean chrF++. Up and to the left is better.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Table 3 · Languages</div>
+  <h2>Where each model is strong</h2>
+  <p class="prose">Averages hide large per-language differences. No model wins every language, and the hardest languages for one vendor are not the hardest for another.</p>
+  <figure>
+    <div class="tablewrap"><table id="heat"></table></div>
+    <figcaption><b>Table 3.</b> Mean chrF++ per language at ten examples (3 verses each). Darker is higher. The best score in each column is outlined.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Figure 4 · Examples in the prompt</div>
+  <h2>How many examples are worth paying for</h2>
+  <figure>
+    <div class="plot wide" id="fig-curve"></div>
+    <figcaption><b>Figure 4.</b> English to Swahili, nested sets of 0 to 50 gold examples retrieved with branching BM25. The x axis is compressed. Sample sizes differ by model: 150, 50 and 25 verses.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Figure 5 · Language coverage</div>
+  <h2>One model across twenty languages</h2>
+  <p class="prose">GPT-5.6 Luna with twenty examples on five shared verses. Resource tier is a frozen written-resource proxy, not a measure of training exposure. Mandarin has the lowest chrF++ of the twenty, yet a reference-free neural metric ranks it second best, so chrF++ alone misjudges it.</p>
+  <figure>
+    <div class="plot wide" id="fig-profile"></div>
+    <figcaption><b>Figure 5.</b> Mean chrF++ with 95% bootstrap intervals over five verses. All 100 outputs were usable and in the correct script.</figcaption>
+  </figure>
+</section>
+
+<section id="ledger">
+  <div class="eyebrow">Figure 6 · Experiment ledger</div>
+  <h2>Every intervention, with its interval</h2>
+  <p class="prose">Each row is one benchmark's headline contrast: treatment minus comparator in chrF++ points with its 95% interval. A row left of zero made translation worse. Screens and their confirmations appear as separate rows, so a screen that later failed to replicate shows as two rows.</p>
+  <div class="legend" id="status-legend"></div>
+  <figure>
+    <div class="plot wide" id="fig-forest"></div>
+    <figcaption><b>Figure 6.</b> Benchmarks without a single chrF++ contrast are listed in Table 4 only. Intervals come from each benchmark's own preregistered bootstrap and are not comparable in sample size.</figcaption>
+  </figure>
+  <div class="filters" id="filters" role="group" aria-label="Filter by track"></div>
+  <figure>
+    <div class="tablewrap"><table id="catalog"></table></div>
+    <figcaption><b>Table 4.</b> All registered benchmarks. Directory names match <code>benchmarks/&lt;name&gt;</code> in the repository.</figcaption>
+  </figure>
+</section>
+
+<section id="earlier">
+  <div class="eyebrow">Table 5 · Earlier work</div>
+  <h2>What was measured before this repository</h2>
+  <p class="prose">The team ran translation benchmarks in other repositories from December 2025. They used different prompts, samples and scoring, so their numbers cannot be placed on the charts above. They are listed here so the record is in one place.</p>
+  <figure>
+    <div class="tablewrap"><table id="earlier-models"></table></div>
+    <figcaption><b>Table 5.</b> Earlier model screens, grouped by protocol. Scores are corpus-level chrF++ and BLEU and are comparable only within a group. None has an interval.</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="earlier-studies"></table></div>
+    <figcaption><b>Table 6.</b> Earlier studies. Effects are chrF++ points with the 95% interval each study reported. Most used one small model (Qwen 3.5 9B) and one language pair (English to Swahili).</figcaption>
+  </figure>
+  <figure>
+    <div class="tablewrap"><table id="earlier-sources"></table></div>
+    <figcaption><b>Table 7.</b> Repositories searched for this report.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Method</div>
+  <h2>What is measured, and how</h2>
+  <div class="method">
+    <div><h3>Task</h3><p>Translate one English verse (ULB) into the target language. The model sees retrieved source and target example pairs from an approved pool. Evaluation verses are never in that pool.</p></div>
+    <div><h3>Panel</h3><p>Eight sparse languages from eight families, six macroareas and four scripts, chosen without looking at outcomes. Three verses per language at ten examples, plus one anchor verse at zero, three and ten.</p></div>
+    <div><h3>Metric</h3><p>Sentence chrF++ against the single published reference, averaged within language and then across languages. It rewards character overlap, so it penalizes valid paraphrase. Use it to screen, and confirm with human review.</p></div>
+    <div><h3>Inference</h3><p>Language is the unit of inference. Intervals are hierarchical bootstraps over languages and verses. Decision rules and practical thresholds are frozen before any paid call.</p></div>
+    <div><h3>Fair comparison</h3><p>New models replay the stored prompts. Prompt hashes, sources, references and retrieval indices are verified across runs before any comparison. Each model runs at the lowest reasoning effort it allows.</p></div>
+    <div><h3>Terms</h3><p>A <i>gold example</i> is a verse pair from the published translation. A <i>screen</i> is a small first test, and a <i>confirmation</i> repeats it on verses not used before. One model is <i>resolved above</i> another when the 95% interval of their difference excludes zero. An <i>anchor</i> is the one verse per language also run with zero and three examples. <i>Intent-to-treat</i> means failed calls stay in the average as zeros.</p></div>
+    <div><h3>Failed calls</h3><p>Empty, truncated or off-format outputs score zero and stay in the primary estimate. Smoke runs are stored separately and never enter an estimate.</p></div>
+  </div>
+  <figure>
+    <div class="tablewrap"><table id="langs"></table></div>
+    <figcaption><b>Table 8.</b> The frozen eight-language panel. A result concerns the named eBible edition and orthography, not every variety under the ISO code.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Limits</div>
+  <h2>What this does not show</h2>
+  <ul class="prose stack" style="margin:0;padding-left:20px;color:var(--ink2)">
+    <li>Twenty-four verses per model is a screen. Differences under about three points between neighbouring models are not resolved. Only five models have been through the 100-verse confirmation.</li>
+    <li>Four models added in October ran with a separate reasoning-token budget and, for two of them, temperature 0. Their prompts are identical to the others; their request settings are not.</li>
+    <li>All text is New Testament scripture, which models may have memorized in major languages. Results may not transfer to other domains.</li>
+    <li>One reference per verse. No bilingual reviewer has checked any output yet.</li>
+    <li>Models were run on different dates through different providers. Prompts are identical across models, but the provider and run date are not.</li>
+    <li>Agent runs were unmetered, so their dollar cost is unknown. Their token use was 46 to 100 times the prompted calls.</li>
+  </ul>
+</section>
+
+<footer>Generated by <code>scripts/build_report.py</code> from the stored run artifacts. Raw trials, manifests and per-benchmark research records are in the repository under <code>benchmark_results/</code> and <code>benchmarks/</code>.</footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = {"generated_from":"scripts/build_report.py","panel":{"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","metric":"equal-language mean sentence chrF++ at ten gold examples","languages":[{"code":"aii","name":"Assyrian Neo-Aramaic","family":"Afro-Asiatic","macroarea":"Eurasia","script":"Syriac"},{"code":"lif","name":"Limbu","family":"Sino-Tibetan","macroarea":"Eurasia","script":"Devanagari"},{"code":"gaq","name":"Gata'","family":"Austroasiatic","macroarea":"Eurasia","script":"Odia"},{"code":"usa","name":"Usarufa","family":"Nuclear Trans New Guinea","macroarea":"Papunesia","script":"Latin"},{"code":"mpj","name":"Martu Wangka","family":"Pama-Nyungan","macroarea":"Australia","script":"Latin"},{"code":"kgk","name":"Kaiwá","family":"Tupian","macroarea":"South America","script":"Latin"},{"code":"tzo","name":"Tzotzil","family":"Mayan","macroarea":"North America","script":"Latin"},{"code":"wbi","name":"Vwanji","family":"Atlantic-Congo","macroarea":"Africa","script":"Latin"}],"verses_per_language":3,"identity_checks_passed":true,"models":[{"key":"fable","label":"Claude Fable 5","id":"anthropic/claude-fable-5","vendor":"Anthropic","reasoning_effort":"low","usd_per_m_input":10.0,"usd_per_m_output":50.0,"run_id":"20260720T213551Z-low-resource-panel-5d4f3fd1","benchmarked":"2026-07-20","chrf_k10":38.1,"per_language":{"aii":57.29,"gaq":39.87,"kgk":26.45,"lif":48.71,"mpj":13.83,"tzo":35.41,"usa":16.26,"wbi":66.95},"failures_k10":2,"calls_k10":24,"cost_k10_usd":0.7426,"mean_prompt_tokens_k10":2263,"anchor_curve":{"0":25.56,"3":34.35,"10":34.18},"screens":null,"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":true},{"key":"sonnet","label":"Claude Sonnet 4.6","id":"anthropic/claude-sonnet-4.6","vendor":"Anthropic","reasoning_effort":"none","usd_per_m_input":3.0,"usd_per_m_output":15.0,"run_id":"20260720T213551Z-low-resource-panel-5d4f3fd1","benchmarked":"2026-07-20","chrf_k10":29.55,"per_language":{"aii":45.58,"gaq":27.44,"kgk":21.47,"lif":40.65,"mpj":11.15,"tzo":30.81,"usa":18.94,"wbi":40.4},"failures_k10":3,"calls_k10":24,"cost_k10_usd":0.2146,"mean_prompt_tokens_k10":1942,"anchor_curve":{"0":6.96,"3":23.11,"10":27.58},"screens":null,"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":false},{"key":"qwen","label":"Qwen 3.5 9B","id":"qwen/qwen3.5-9b","vendor":"Other","reasoning_effort":"none","usd_per_m_input":0.1,"usd_per_m_output":0.15,"run_id":"20260720T213551Z-low-resource-panel-5d4f3fd1","benchmarked":"2026-07-20","chrf_k10":18.79,"per_language":{"aii":16.28,"gaq":26.46,"kgk":12.82,"lif":20.78,"mpj":9.06,"tzo":27.25,"usa":22.62,"wbi":15.08},"failures_k10":7,"calls_k10":24,"cost_k10_usd":0.0062,"mean_prompt_tokens_k10":1610,"anchor_curve":{"0":6.41,"3":16.93,"10":16.39},"screens":null,"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":false},{"key":"luna56","label":"GPT-5.6 Luna","id":"openai/gpt-5.6-luna","vendor":"OpenAI","reasoning_effort":"none","usd_per_m_input":1.0,"usd_per_m_output":6.0,"run_id":"20260721T030758Z-low-resource-panel-luna-d4408a86","benchmarked":"2026-07-21","chrf_k10":35.75,"per_language":{"aii":50.81,"gaq":35.67,"kgk":27.64,"lif":45.62,"mpj":23.85,"tzo":30.24,"usa":27.84,"wbi":44.32},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.0519,"mean_prompt_tokens_k10":1557,"anchor_curve":{"0":14.76,"3":29.38,"10":34.6},"screens":{"decision":"Luna did not clear either predeclared screen. Retain Fable as quality incumbent and Terra as the economical confirmation candidate.","contrasts":[{"baseline":"fable","effect":-2.35,"ci":[-9.81,5.36]},{"baseline":"terra56","effect":0.22,"ci":[-2.87,3.57]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":false},{"key":"terra56","label":"GPT-5.6 Terra","id":"openai/gpt-5.6-terra","vendor":"OpenAI","reasoning_effort":"none","usd_per_m_input":2.5,"usd_per_m_output":15.0,"run_id":"20260721T024042Z-low-resource-panel-frontier-12ad0847","benchmarked":"2026-07-21","chrf_k10":35.53,"per_language":{"aii":45.19,"gaq":37.78,"kgk":25.99,"lif":42.7,"mpj":24.61,"tzo":37.29,"usa":29.77,"wbi":40.9},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.1475,"mean_prompt_tokens_k10":1557,"anchor_curve":{"0":15.95,"3":30.15,"10":33.49},"screens":null,"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":false},{"key":"opus48","label":"Claude Opus 4.8","id":"anthropic/claude-opus-4.8","vendor":"Anthropic","reasoning_effort":"low","usd_per_m_input":5.0,"usd_per_m_output":25.0,"run_id":"20260721T024042Z-low-resource-panel-frontier-12ad0847","benchmarked":"2026-07-21","chrf_k10":35.35,"per_language":{"aii":51.92,"gaq":33.29,"kgk":25.93,"lif":46.41,"mpj":26.57,"tzo":29.06,"usa":24.89,"wbi":44.71},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.3689,"mean_prompt_tokens_k10":2263,"anchor_curve":{"0":16.81,"3":32.29,"10":30.99},"screens":null,"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":false},{"key":"kimi_k3","label":"Kimi K3","id":"moonshotai/kimi-k3","vendor":"Other","reasoning_effort":"low","usd_per_m_input":3.0,"usd_per_m_output":15.0,"run_id":"20260721T024042Z-low-resource-panel-frontier-12ad0847","benchmarked":"2026-07-21","chrf_k10":33.01,"per_language":{"aii":48.21,"gaq":33.36,"kgk":30.84,"lif":39.0,"mpj":22.13,"tzo":29.75,"usa":23.89,"wbi":36.9},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.2256,"mean_prompt_tokens_k10":1759,"anchor_curve":{"0":14.18,"3":25.43,"10":28.03},"screens":null,"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":true,"cohort":"2026-07","cohort_label":"Jul 2026","set_new_best":false},{"key":"sol6","label":"GPT-6 Sol","id":"openai/gpt-6-sol","vendor":"OpenAI","reasoning_effort":"none","usd_per_m_input":2.0,"usd_per_m_output":10.0,"run_id":"20260929T180433Z-low-resource-panel-gpt6-sol-05f4177e","benchmarked":"2026-09-29","chrf_k10":40.23,"per_language":{"aii":59.66,"gaq":37.93,"kgk":28.25,"lif":55.27,"mpj":25.96,"tzo":39.97,"usa":32.5,"wbi":42.27},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.1137,"mean_prompt_tokens_k10":1557,"anchor_curve":{"0":19.89,"3":34.7,"10":36.68},"screens":{"decision":"GPT-6 Sol beat GPT-5.6 Luna with an interval above zero. Weigh it against 5.6 Luna on price, then confirm on new languages.","contrasts":[{"baseline":"luna56","effect":4.48,"ci":[0.83,8.46]},{"baseline":"fable","effect":2.13,"ci":[-7.26,10.97]},{"baseline":"terra56","effect":4.7,"ci":[0.75,10.23]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-09","cohort_label":"Sep 2026","set_new_best":true},{"key":"opus55","label":"Claude Opus 5.5","id":"anthropic/claude-opus-5.5","vendor":"Anthropic","reasoning_effort":"low","usd_per_m_input":4.0,"usd_per_m_output":20.0,"run_id":"20260929T180551Z-low-resource-panel-opus55-d7b22f2b","benchmarked":"2026-09-29","chrf_k10":37.88,"per_language":{"aii":49.93,"gaq":33.77,"kgk":31.29,"lif":47.74,"mpj":28.7,"tzo":38.5,"usa":29.25,"wbi":43.89},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.2953,"mean_prompt_tokens_k10":2265,"anchor_curve":{"0":17.36,"3":30.96,"10":33.35},"screens":{"decision":"Claude Opus 5.5 did not clearly beat GPT-5.6 Luna but stayed within the −2 chrF margin; choose between them on price.","contrasts":[{"baseline":"luna56","effect":2.14,"ci":[-0.69,5.01]},{"baseline":"fable","effect":-0.21,"ci":[-8.88,8.29]},{"baseline":"terra56","effect":2.36,"ci":[-0.55,5.56]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":true,"cohort":"2026-09","cohort_label":"Sep 2026","set_new_best":false},{"key":"luna6","label":"GPT-6 Luna","id":"openai/gpt-6-luna","vendor":"OpenAI","reasoning_effort":"none","usd_per_m_input":0.1,"usd_per_m_output":0.5,"run_id":"20260929T171629Z-low-resource-panel-gpt6-luna-c35f8c3f","benchmarked":"2026-09-29","chrf_k10":36.22,"per_language":{"aii":51.77,"gaq":37.24,"kgk":23.04,"lif":42.42,"mpj":22.52,"tzo":38.72,"usa":29.46,"wbi":44.58},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.0056,"mean_prompt_tokens_k10":1557,"anchor_curve":{"0":15.25,"3":29.45,"10":36.71},"screens":{"decision":"GPT-6 Luna did not clear the upgrade screens. Keep GPT-5.6 Luna and the existing incumbents.","contrasts":[{"baseline":"luna56","effect":0.47,"ci":[-2.42,3.77]},{"baseline":"fable","effect":-1.88,"ci":[-9.58,6.23]},{"baseline":"terra56","effect":0.69,"ci":[-2.27,4.26]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-09","cohort_label":"Sep 2026","set_new_best":false},{"key":"sonnet55","label":"Claude Sonnet 5.5","id":"anthropic/claude-sonnet-5.5","vendor":"Anthropic","reasoning_effort":"low","usd_per_m_input":2.0,"usd_per_m_output":10.0,"run_id":"20260929T181509Z-low-resource-panel-sonnet55-5a47d3c0","benchmarked":"2026-09-29","chrf_k10":33.35,"per_language":{"aii":43.77,"gaq":33.09,"kgk":29.41,"lif":43.49,"mpj":25.64,"tzo":30.56,"usa":26.28,"wbi":34.55},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.1492,"mean_prompt_tokens_k10":2265,"anchor_curve":{"0":15.95,"3":24.49,"10":29.57},"screens":{"decision":"Claude Sonnet 5.5 did not clear the upgrade screens. Keep GPT-5.6 Luna and the existing incumbents.","contrasts":[{"baseline":"luna56","effect":-2.4,"ci":[-5.68,0.55]},{"baseline":"fable","effect":-4.75,"ci":[-14.63,4.96]},{"baseline":"terra56","effect":-2.18,"ci":[-5.43,1.29]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-09","cohort_label":"Sep 2026","set_new_best":false},{"key":"sol61","label":"GPT-6.1 Sol","id":"openai/gpt-6.1-sol","vendor":"OpenAI","reasoning_effort":"low","usd_per_m_input":2.0,"usd_per_m_output":10.0,"run_id":"20260930T010642Z-low-resource-panel-gpt61-sol-e5451e88","benchmarked":"2026-09-30","chrf_k10":41.51,"per_language":{"aii":59.42,"gaq":38.19,"kgk":29.09,"lif":50.48,"mpj":33.25,"tzo":42.2,"usa":36.84,"wbi":42.61},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.1148,"mean_prompt_tokens_k10":1557,"anchor_curve":{"0":19.51,"3":34.54,"10":38.11},"screens":{"decision":"GPT-6.1 Sol beat GPT-5.6 Luna with an interval above zero. Weigh it against 5.6 Luna on price, then confirm on new languages.","contrasts":[{"baseline":"luna56","effect":5.76,"ci":[2.06,9.48]},{"baseline":"fable","effect":3.41,"ci":[-6.63,13.1]},{"baseline":"terra56","effect":5.98,"ci":[2.54,10.21]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":true,"cohort":"2026-09","cohort_label":"Sep 2026","set_new_best":true},{"key":"haiku55","label":"Claude Haiku 5.5","id":"anthropic/claude-haiku-5.5","vendor":"Anthropic","reasoning_effort":"low","usd_per_m_input":0.1,"usd_per_m_output":0.5,"run_id":"20261007T235846Z-64148b38","benchmarked":"2026-10-07","chrf_k10":25.62,"per_language":{"wbi":33.57,"lif":27.47,"kgk":23.5,"usa":22.84,"tzo":23.2,"gaq":23.27,"mpj":23.14,"aii":27.99},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.0073,"mean_prompt_tokens_k10":2265,"anchor_curve":{"0":12.59,"3":18.45,"10":23.59},"screens":null,"source":"benchmark_results/low-resource-panel-haiku55/20261007T235846Z-64148b38/trials.jsonl","anchor_rerun":true,"cohort":"2026-10","cohort_label":"Oct 2026","set_new_best":false},{"key":"fable51","label":"Claude Fable 5.1","id":"anthropic/claude-fable-5.1","vendor":"Anthropic","reasoning_effort":"low","usd_per_m_input":10.0,"usd_per_m_output":50.0,"run_id":"20261008T001522Z-8ee75e28","benchmarked":"2026-10-08","chrf_k10":41.91,"per_language":{"tzo":38.88,"usa":31.86,"lif":54.77,"wbi":56.79,"aii":55.84,"mpj":29.54,"gaq":37.48,"kgk":30.09},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.7354,"mean_prompt_tokens_k10":2265,"anchor_curve":{"0":24.33,"3":37.99,"10":39.72},"screens":null,"source":"benchmark_results/low-resource-panel-fable51/20261008T001522Z-8ee75e28/trials.jsonl","anchor_rerun":false,"cohort":"2026-10","cohort_label":"Oct 2026","set_new_best":true},{"key":"luna6pro","label":"GPT-6 Luna Pro","id":"openai/gpt-6-luna-pro","vendor":"OpenAI","reasoning_effort":"low","usd_per_m_input":0.1,"usd_per_m_output":0.5,"run_id":"20261008T002559Z-68f6aa59","benchmarked":"2026-10-08","chrf_k10":36.34,"per_language":{"wbi":42.53,"mpj":23.02,"kgk":26.16,"aii":50.81,"usa":26.04,"gaq":37.37,"lif":46.4,"tzo":38.37},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.0247,"mean_prompt_tokens_k10":6807,"anchor_curve":{"0":14.24,"3":27.78,"10":36.98},"screens":null,"source":"benchmark_results/low-resource-panel-luna6pro/20261008T002559Z-68f6aa59/trials.jsonl","anchor_rerun":false,"cohort":"2026-10","cohort_label":"Oct 2026","set_new_best":false},{"key":"gemini38","label":"Gemini 3.8 Flash","id":"google/gemini-3.8-flash","vendor":"Other","reasoning_effort":"low","usd_per_m_input":0.75,"usd_per_m_output":3.75,"run_id":"20261008T002559Z-1fe43a8c","benchmarked":"2026-10-08","chrf_k10":36.0,"per_language":{"lif":44.66,"tzo":33.1,"mpj":27.57,"aii":52.04,"usa":29.7,"gaq":34.0,"kgk":24.54,"wbi":42.39},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.0616,"mean_prompt_tokens_k10":1390,"anchor_curve":{"0":19.86,"3":32.7,"10":33.51},"screens":null,"source":"benchmark_results/low-resource-panel-gemini38/20261008T002559Z-1fe43a8c/trials.jsonl","anchor_rerun":false,"cohort":"2026-10","cohort_label":"Oct 2026","set_new_best":false},{"key":"mercury3","label":"Mercury 3","id":"inception/mercury-3","vendor":"Other","reasoning_effort":"none","usd_per_m_input":0.1,"usd_per_m_output":0.35,"run_id":"20261020T020811Z-low-resource-panel-mercury3-eb23a25a","benchmarked":"2026-10-20","chrf_k10":28.01,"per_language":{"aii":45.32,"gaq":25.17,"kgk":24.53,"lif":20.4,"mpj":23.52,"tzo":25.09,"usa":18.79,"wbi":41.26},"failures_k10":1,"calls_k10":24,"cost_k10_usd":0.0048,"mean_prompt_tokens_k10":1622,"anchor_curve":{"0":11.53,"3":22.78,"10":23.07},"screens":{"decision":"Mercury 3 did not clear the upgrade screens. Keep GPT-5.6 Luna and the existing incumbents.","contrasts":[{"baseline":"luna56","effect":-7.74,"ci":[-14.13,-3.09]},{"baseline":"fable","effect":-10.08,"ci":[-19.32,-0.75]},{"baseline":"terra56","effect":-7.52,"ci":[-14.06,-1.48]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-10","cohort_label":"Oct 2026","set_new_best":false},{"key":"terra61","label":"GPT-6.1 Terra","id":"openai/gpt-6.1-terra","vendor":"OpenAI","reasoning_effort":"none","usd_per_m_input":1.2,"usd_per_m_output":6.0,"run_id":"20261028T173812Z-low-resource-panel-gpt61-terra-1ba4c4b5","benchmarked":"2026-10-28","chrf_k10":37.89,"per_language":{"aii":55.52,"gaq":36.22,"kgk":33.49,"lif":47.52,"mpj":24.6,"tzo":36.41,"usa":24.79,"wbi":44.53},"failures_k10":0,"calls_k10":24,"cost_k10_usd":0.0675,"mean_prompt_tokens_k10":1557,"anchor_curve":{"0":18.57,"3":30.61,"10":36.19},"screens":{"decision":"GPT-6.1 Terra did not clearly beat GPT-5.6 Luna but stayed within the −2 chrF margin; choose between them on price.","contrasts":[{"baseline":"luna56","effect":2.14,"ci":[-0.58,5.23]},{"baseline":"fable","effect":-0.21,"ci":[-8.22,7.16]},{"baseline":"terra56","effect":2.36,"ci":[-1.79,7.46]}]},"source":"benchmark_results/low-resource-panel-gpt61-terra/20261028T173812Z-1ba4c4b5/14-model-analysis.json","anchor_rerun":false,"cohort":"2026-10","cohort_label":"Oct 2026","set_new_best":false}]},"confirmation":{"source":"benchmark_results/confirmation-panel-k10/20261008T003157Z-141f237d/confirmation-analysis.json","run_date":"2026-10-08","languages":20,"verses_per_language":5,"models":[{"key":"fable51","label":"Claude Fable 5.1","id":"anthropic/claude-fable-5.1","vendor":"Anthropic","reasoning_effort":"low","chrf":56.04,"ci":[47.88,64.63],"failures":0,"calls":100,"cost_per_100_usd":2.4498,"latency_median_s":5.6,"latency_p90_s":9.2,"tiers":{"broad":68.69,"sparse":41.11,"moderate":63.3},"per_language":{"jpn":87.74,"cmn":37.2,"kgk":28.72,"tzo":32.1,"hau":62.26,"swh":59.12,"wbi":48.16,"tam":67.96,"mpj":33.32,"hat":63.27,"lif":49.26,"ben":61.31,"rus":98.07,"ind":64.54,"npi":65.9,"usa":34.71,"fra":74.36,"aii":61.2,"gaq":41.38,"arb":50.22}},{"key":"sol61","label":"GPT-6.1 Sol","id":"openai/gpt-6.1-sol","vendor":"OpenAI","reasoning_effort":"low","chrf":50.9,"ci":[43.83,58.46],"failures":0,"calls":100,"cost_per_100_usd":0.3557,"latency_median_s":2.6,"latency_p90_s":4.9,"tiers":{"broad":59.69,"sparse":38.87,"moderate":58.15},"per_language":{"ind":61.2,"swh":50.26,"gaq":37.26,"usa":37.0,"rus":91.5,"fra":59.08,"ben":56.93,"tam":63.59,"npi":62.34,"tzo":31.22,"hat":57.49,"mpj":29.99,"arb":46.41,"jpn":66.38,"cmn":33.57,"hau":58.32,"lif":48.3,"wbi":36.24,"kgk":29.14,"aii":61.84}},{"key":"gemini38","label":"Gemini 3.8 Flash","id":"google/gemini-3.8-flash","vendor":"Other","reasoning_effort":"low","chrf":47.91,"ci":[41.62,54.28],"failures":0,"calls":100,"cost_per_100_usd":0.2037,"latency_median_s":2.5,"latency_p90_s":6.7,"tiers":{"broad":54.73,"sparse":37.73,"moderate":54.66},"per_language":{"tzo":32.7,"cmn":27.92,"lif":45.72,"rus":70.82,"swh":47.91,"arb":46.92,"jpn":57.36,"aii":60.94,"wbi":44.72,"ben":51.5,"npi":58.83,"usa":31.61,"fra":67.0,"tam":60.42,"ind":58.36,"mpj":25.04,"hau":54.54,"kgk":27.71,"hat":54.76,"gaq":33.39}},{"key":"luna56","label":"GPT-5.6 Luna","id":"openai/gpt-5.6-luna","vendor":"OpenAI","reasoning_effort":"none","chrf":44.48,"ci":[38.04,51.27],"failures":0,"calls":100,"cost_per_100_usd":0.0358,"latency_median_s":1.4,"latency_p90_s":2.4,"tiers":{"broad":51.05,"sparse":32.47,"moderate":53.92},"per_language":{"tzo":27.15,"ind":56.2,"arb":38.66,"rus":74.99,"aii":53.37,"hat":53.39,"usa":28.22,"wbi":34.44,"cmn":27.91,"swh":49.81,"jpn":49.62,"hau":54.76,"tam":52.21,"kgk":24.49,"lif":35.1,"gaq":31.53,"npi":56.12,"ben":57.23,"fra":58.91,"mpj":25.51}},{"key":"luna6","label":"GPT-6 Luna","id":"openai/gpt-6-luna","vendor":"OpenAI","reasoning_effort":"none","chrf":44.17,"ci":[38.15,50.36],"failures":0,"calls":100,"cost_per_100_usd":0.0171,"latency_median_s":1.5,"latency_p90_s":3.1,"tiers":{"broad":50.36,"sparse":33.12,"moderate":52.69},"per_language":{"jpn":43.94,"tam":48.65,"rus":67.96,"npi":58.65,"wbi":32.56,"mpj":24.85,"ben":50.89,"lif":37.01,"cmn":32.01,"swh":50.09,"hat":54.78,"hau":53.08,"ind":59.88,"usa":30.08,"kgk":27.58,"tzo":23.76,"gaq":31.35,"arb":42.51,"fra":55.88,"aii":57.8}}],"contrasts":[{"contrast":"fable51 - sol61","effect":5.14,"ci":[2.42,8.39]},{"contrast":"fable51 - gemini38","effect":8.13,"ci":[4.81,12.26]},{"contrast":"fable51 - luna56","effect":11.56,"ci":[8.15,15.87]},{"contrast":"fable51 - luna6","effect":11.87,"ci":[7.76,16.97]},{"contrast":"sol61 - gemini38","effect":2.99,"ci":[-0.04,6.21]},{"contrast":"sol61 - luna56","effect":6.42,"ci":[3.79,9.41]},{"contrast":"sol61 - luna6","effect":6.74,"ci":[3.82,10.21]},{"contrast":"gemini38 - luna56","effect":3.43,"ci":[0.5,6.16]},{"contrast":"gemini38 - luna6","effect":3.74,"ci":[1.0,6.75]},{"contrast":"luna56 - luna6","effect":0.31,"ci":[-1.64,2.35]}]},"earlier":{"sources":[{"id":"benchmarks","name":"genesis-ai-dev/benchmarks","period":"Dec 2025 to Jul 2026","holds":"results","note":"The first benchmark suite: model screens, romanization, and the Swahili prompt-strategy studies that set the ten-example default. Its raw result files are not in git, and only the first three benchmarks are committed."},{"id":"translation_models","name":"genesis-ai-dev/translation_models","period":"May to Jul 2026","holds":"results for custom models","note":"Small models trained in-house to translate from in-context examples. Scores are reported without sample sizes or intervals and are not language-model benchmarks."},{"id":"agent-translation-2","name":"genesis-ai-dev/agent-translation-2","period":"Mar 2026","holds":"code only","note":"Retrieval and file tools for a translation agent. No evaluation or stored scores."},{"id":"ebible-translation-traces","name":"ebible-translation-traces (local, unpublished)","period":"Aug 2026","holds":"data only","note":"A standalone copy of this repository's benchmark-data/low-resource-traces-v1 design. No scores."}],"model_screens":[{"protocol":"English to Cebuano, 100 verses, 15 examples","source":"benchmarks","caveat":"One well-resourced language. No intervals or paired tests were computed.","rows":[{"date":"2026-01-27","model":"anthropic/claude-sonnet-4.5","chrf":70.5,"bleu":48.93},{"date":"2026-01-27","model":"moonshotai/kimi-k2.5","chrf":68.89,"bleu":48.17},{"date":"2026-01-27","model":"z-ai/glm-4.7","chrf":64.85,"bleu":43.59},{"date":"2026-01-30","model":"google/gemini-3-flash-preview","chrf":70.88,"bleu":49.7},{"date":"2026-02-17","model":"anthropic/claude-sonnet-4.6","chrf":69.71,"bleu":47.45}]},{"protocol":"200 random languages, 1 verse each, 10 examples","source":"benchmarks","caveat":"One verse per language; 197 of 200 languages produced a translation. Result files from before April 2026 were rescored on 2026-04-02 after a tag-parsing fix.","rows":[{"date":"2026-01-30","model":"google/gemini-3-flash-preview","chrf":47.67,"bleu":22.6},{"date":"2026-01-30","model":"anthropic/claude-sonnet-4.5","chrf":43.47,"bleu":18.59},{"date":"2026-02-02","model":"google/gemma-3n-e4b-it","chrf":28.44,"bleu":5.83},{"date":"2026-04-01","model":"openai/gpt-5.4-nano","chrf":33.62,"bleu":8.55},{"date":"2026-04-01","model":"google/gemini-3.1-flash-lite-preview","chrf":38.17,"bleu":13.48},{"date":"2026-04-02","model":"google/gemma-4-31b-it","chrf":39.14,"bleu":13.64,"note":"133 languages only"},{"date":"2026-04-09","model":"z-ai/glm-5.1:nitro","chrf":40.31,"bleu":16.32},{"date":"2026-05-19","model":"google/gemini-3.5-flash","chrf":48.16,"bleu":25.41}]},{"protocol":"50 languages, 10 verses each, 10 examples","source":"benchmarks","caveat":"490 to 500 translations per model. No intervals were computed.","rows":[{"date":"2026-05-19","model":"google/gemini-3.5-flash","chrf":42.75,"bleu":15.54},{"date":"2026-05-19","model":"google/gemini-3-flash-preview","chrf":40.83,"bleu":16.01},{"date":"2026-06-25","model":"deepseek/deepseek-v4-pro","chrf":40.81,"bleu":16.33},{"date":"2026-06-25","model":"z-ai/glm-5.2","chrf":39.58,"bleu":15.94}]}],"studies":[{"source":"benchmarks","date":"2025-12-31","title":"Romanizing non-Latin target scripts","design":"Claude Sonnet 4.5; German, Hindi, Thai, Angor; 100 verses each","finding":"The README reports native script ahead by 2 to 18%. The romanized scores could not be reproduced from the stored raw files.","status":"unresolved"},{"source":"benchmarks","date":"2026-01-27","title":"Reasoning effort off, low, high","design":"Claude Sonnet 4.5 and Kimi K2.5, Cebuano, 20 verses","finding":"chrF++ 70.3, 69.9, 68.9 for Sonnet 4.5. No benefit from reasoning; no intervals.","status":"descriptive"},{"source":"benchmarks","date":"2026-01-30","title":"Gemini 3 Flash vs Claude Sonnet 4.5 by resource level","design":"200 languages × 1 verse, split into terciles by corpus size","finding":"Gemini's BLEU lead was +3.8 in the smallest third, +2.3 in the middle and +0.1 in the largest.","status":"descriptive"},{"source":"benchmarks","date":"2026-06-30","title":"Learning a cipher from examples","design":"Gemini 3 Flash, Cebuano under a character cipher and a word code, 30 verses, 0 to 15 examples","finding":"chrF++ rose from 4.4 to 56.8 (character) and 11.1 to 50.0 (word) by 15 examples; shuffled-example controls reached about 70% of that.","status":"descriptive"},{"source":"benchmarks","date":"2026-07-08","title":"Translating verses in a chosen order","design":"Qwen 3.5 9B, Swahili, 100 and 500 verse sequences","finding":"Ordering by predicted quality did not beat random order.","effect":0.1,"ci":[-0.77,0.97],"status":"rejected"},{"source":"benchmarks","date":"2026-07-14","title":"Admitting unreviewed drafts to the example pool","design":"Qwen 3.5 9B, Swahili, 200 frozen drafts, 120 test verses","finding":"No gain over ignoring them; gold examples beat raw drafts by 2.11.","effect":0.4,"ci":[-0.87,1.7],"status":"rejected"},{"source":"benchmarks","date":"2026-07-14","title":"Five preceding gold verse pairs as passage context","design":"Qwen 3.5 9B, Swahili, 100 passages, added to ten retrieved examples","finding":"The largest confirmed prompt gain in the older suite. Raw-draft context gave +1.61.","effect":3.46,"ci":[1.82,5.2],"status":"confirmed"},{"source":"benchmarks","date":"2026-07-14","title":"Fifty preceding pairs instead of five","design":"Qwen 3.5 9B, Swahili, 100 passages","finding":"A small gain for 3.7 times the prompt tokens; eight histories leaked an evaluation target.","effect":1.53,"ci":[0.09,2.99],"status":"promising"},{"source":"benchmarks","date":"2026-07-14","title":"Highlighting matched source words","design":"Qwen 3.5 9B, Swahili, 100 passages","finding":"No gain and 4.8% more tokens.","effect":-0.14,"ci":[-1.0,0.72],"status":"rejected"},{"source":"benchmarks","date":"2026-07-14","title":"Showing only matched source segments","design":"Qwen 3.5 9B, Swahili, 100 passages","finding":"Saves 9.7% of tokens; too wide to call equivalent within one point.","effect":-0.23,"ci":[-1.62,1.11],"status":"unresolved"},{"source":"benchmarks","date":"2026-07-14","title":"Removing source text from all examples","design":"Qwen 3.5 9B, Swahili, 100 passages","finding":"Target-only examples lose quality despite saving a third of the tokens.","effect":-5.49,"ci":[-7.37,-3.72],"status":"rejected"},{"source":"benchmarks","date":"2026-07-15","title":"Random examples instead of retrieved ones","design":"Qwen 3.5 9B, Swahili, 100 passages, six retrieval strategies","finding":"Branching BM25 ranked first of six. Plain BM25, greedy coverage and MMR did not beat it.","effect":-7.03,"ci":[-8.72,-5.41],"status":"confirmed"},{"source":"benchmarks","date":"2026-07-15","title":"Rewarding rare uncovered query terms","design":"Qwen 3.5 9B, Swahili, 300 fresh passages","finding":"A small development lead shrank on replication.","effect":0.16,"ci":[-0.2,0.5],"status":"rejected"},{"source":"benchmarks","date":"2026-07-15","title":"Stop retrieving at 75% word coverage","design":"Qwen 3.5 9B, Swahili, 200 held-out passages","finding":"Saves 15.1% of tokens but loses quality.","effect":-0.98,"ci":[-1.94,-0.07],"status":"rejected"},{"source":"benchmarks","date":"2026-07-15","title":"Stop retrieving at 90% word coverage","design":"Qwen 3.5 9B, Swahili, 300 fresh passages, −1 non-inferiority margin","finding":"Passed non-inferiority and saves 6.4% of tokens.","effect":-0.12,"ci":[-0.75,0.52],"status":"confirmed"},{"source":"benchmarks","date":"2026-07-15","title":"Coverage cap plus matched segments","design":"Qwen 3.5 9B, Swahili, 200 fresh passages","finding":"Saves 14.3% of tokens but failed the −1 non-inferiority rule.","effect":-0.38,"ci":[-1.48,0.68],"status":"rejected"},{"source":"benchmarks","date":"2026-07-15","title":"Removing source text from passage context only","design":"Qwen 3.5 9B, Swahili, 200 passages","finding":"Keep both sides of the context pairs.","effect":-2.77,"ci":[-4.09,-1.51],"status":"rejected"},{"source":"benchmarks","date":"2026-07-16","title":"Generating a reversible English-gloss code","design":"Qwen 3.5 9B, Swahili, 200 passages","finding":"Decoded output lost 23 points; a dual natural-plus-gloss prompt lost 1.38.","effect":-23.44,"ci":[-25.05,-21.83],"status":"rejected"},{"source":"benchmarks","date":"2026-07-16","title":"Gloss code in a low-resource language","design":"Qwen 3.5 9B, Awiyaana, 200 passages","finding":"Still worse where the natural baseline is weak (23.94).","effect":-10.1,"ci":[-11.86,-8.34],"status":"rejected"},{"source":"benchmarks","date":"2026-07-10","title":"Predicting draft quality from features","design":"Qwen 3.5 9B, Swahili, 600 cases","finding":"Best correlation r = 0.38. The predictor did not transfer to GPT-5.6 Luna (r = −0.38).","status":"rejected"},{"source":"translation_models","date":"2026-07-04","title":"Custom in-context model, 0 to 24 examples","design":"TransportByT5 v10.1 on six held-out languages; sample size not recorded","finding":"chrF rose from 0 to 10 with no examples to 21 to 46 with sixteen, including two languages with no pretraining data (32.0 and 27.7).","status":"descriptive"},{"source":"translation_models","date":"2026-05-18","title":"A language model on ciphered text","design":"GLM 4.7, 20 verses, 5 examples, custom 0 to 1 chrF","finding":"Swahili to Tagalog scored 0.63 in plain text and 0.31 under a cipher.","status":"descriptive"}]},"profile":{"source":"benchmark_results/luna-language-profile/20260721T145427Z-546e3682/profile-analysis.json","model":"GPT-5.6 Luna, 20 gold examples","overall":{"mean_chrf":47.79,"ci_low":39.62,"ci_high":56.75},"tiers":{"sparse":{"mean_chrf":34.19,"ci_low":24.63,"ci_high":45.24,"languages":8},"moderate":{"mean_chrf":57.92,"ci_low":47.06,"ci_high":68.42,"languages":6},"broad":{"mean_chrf":55.79,"ci_low":38.82,"ci_high":72.09,"languages":6}},"languages":[{"code":"aii","name":"Assyrian Neo-Aramaic","tier":"sparse","family":"Afro-Asiatic","script":"Syriac","chrf":54.68,"ci":[43.54,67.04],"metricx_qe_error":8.55},{"code":"gaq","name":"Gata'","tier":"sparse","family":"Austroasiatic","script":"Odia","chrf":38.31,"ci":[30.69,47.89],"metricx_qe_error":19.7},{"code":"wbi","name":"Vwanji","tier":"sparse","family":"Atlantic-Congo","script":"Latin","chrf":37.28,"ci":[33.13,41.91],"metricx_qe_error":7.84},{"code":"lif","name":"Limbu","tier":"sparse","family":"Sino-Tibetan","script":"Devanagari","chrf":36.24,"ci":[27.04,47.96],"metricx_qe_error":14.57},{"code":"tzo","name":"Tzotzil","tier":"sparse","family":"Mayan","script":"Latin","chrf":36.24,"ci":[25.53,46.3],"metricx_qe_error":13.9},{"code":"mpj","name":"Martu Wangka","tier":"sparse","family":"Pama-Nyungan","script":"Latin","chrf":25.21,"ci":[15.47,33.52],"metricx_qe_error":13.95},{"code":"usa","name":"Usarufa","tier":"sparse","family":"Nuclear Trans New Guinea","script":"Latin","chrf":23.72,"ci":[18.82,28.73],"metricx_qe_error":21.05},{"code":"kgk","name":"Kaiwá","tier":"sparse","family":"Tupian","script":"Latin","chrf":21.83,"ci":[14.23,26.57],"metricx_qe_error":16.25},{"code":"tam","name":"Tamil","tier":"moderate","family":"Dravidian","script":"Tamil","chrf":65.98,"ci":[55.8,72.77],"metricx_qe_error":3.42},{"code":"swh","name":"Swahili","tier":"moderate","family":"Atlantic-Congo","script":"Latin","chrf":63.26,"ci":[53.67,74.39],"metricx_qe_error":3.94},{"code":"hat","name":"Haitian Creole","tier":"moderate","family":"Creole","script":"Latin","chrf":58.65,"ci":[51.97,65.56],"metricx_qe_error":3.61},{"code":"npi","name":"Nepali","tier":"moderate","family":"Indo-European","script":"Devanagari","chrf":54.73,"ci":[43.63,68.89],"metricx_qe_error":4.98},{"code":"ben","name":"Bengali","tier":"moderate","family":"Indo-European","script":"Bengali","chrf":53.74,"ci":[41.55,64.65],"metricx_qe_error":3.5},{"code":"hau","name":"Hausa","tier":"moderate","family":"Afro-Asiatic","script":"Latin","chrf":51.18,"ci":[32.4,70.28],"metricx_qe_error":4.4},{"code":"rus","name":"Russian","tier":"broad","family":"Indo-European","script":"Cyrillic","chrf":77.9,"ci":[62.72,90.18],"metricx_qe_error":5.21},{"code":"fra","name":"French","tier":"broad","family":"Indo-European","script":"Latin","chrf":72.72,"ci":[61.19,82.34],"metricx_qe_error":2.67},{"code":"ind","name":"Indonesian","tier":"broad","family":"Austronesian","script":"Latin","chrf":61.16,"ci":[56.34,66.09],"metricx_qe_error":3.14},{"code":"jpn","name":"Japanese","tier":"broad","family":"Japonic","script":"Japanese","chrf":52.16,"ci":[34.27,76.58],"metricx_qe_error":3.44},{"code":"arb","name":"Modern Standard Arabic","tier":"broad","family":"Afro-Asiatic","script":"Arabic","chrf":50.7,"ci":[43.31,58.09],"metricx_qe_error":4.44},{"code":"cmn","name":"Mandarin Chinese","tier":"broad","family":"Sino-Tibetan","script":"Han (Simplified)","chrf":20.11,"ci":[15.1,25.12],"metricx_qe_error":2.84}]},"example_curves":{"counts":[0,1,2,5,10,15,20,30,50],"series":[{"label":"Qwen 3.5 9B","n":150,"chrf":[39.0,42.93,44.86,47.26,48.49,49.03,49.6,49.96,50.51]},{"label":"Claude Sonnet 4.6","n":50,"chrf":[56.75,56.93,57.98,58.81,59.25,59.98,60.39,60.74,60.66]},{"label":"Claude Fable 5","n":25,"chrf":[57.82,60.0,61.49,60.17,60.88,61.5,61.27,61.88,62.62]}]},"tracks":[{"id":"models","title":"Model panel","summary":"Which model translates best into genuinely low-resource languages when every model gets byte-identical prompts?"},{"id":"context","title":"Examples in the prompt","summary":"How many gold examples are worth paying for, and how much does their quality matter?"},{"id":"coverage","title":"Language coverage and metrics","summary":"How far does one model reach across languages, and which metrics can be trusted to say so?"},{"id":"agents","title":"Agent scaffolding","summary":"Does giving the model tools, a corpus and a workflow beat putting good examples in a single prompt?"},{"id":"aids","title":"Prompt aids","summary":"Can glossaries, grammar notes, paraphrases or extra context improve on plain few-shot examples for one sparse language?"},{"id":"selection","title":"Candidate selection","summary":"If we draw several translations, can anything short of the gold reference pick the best one?"},{"id":"checks","title":"Automatic checks","summary":"Can a cheap model flag broken or mismatched verses without seeing the reference?"},{"id":"templates","title":"Starter templates","summary":"Patterns to copy with `ebiblebench new`. Not claims."}],"benchmarks":[{"id":"low-resource-panel","track":"models","date":"2026-07-20","title":"Eight-language model screen","question":"Fable 5 vs Sonnet 4.6 vs Qwen 3.5 9B across eight sparse languages.","design":"8 languages, 24 verses, 120 calls","finding":"Fable led Sonnet by +8.54 and Qwen by +19.30, both resolved after Holm correction.","effect":8.54,"ci":[2.94,15.02],"contrast":"Fable 5 − Sonnet 4.6","status":"confirmed","results":"benchmark_results/low-resource-panel"},{"id":"low-resource-panel-frontier","track":"models","date":"2026-07-21","title":"Panel extension, Opus 4.8, Kimi K3, GPT-5.6 Terra","question":"Does any new frontier model beat Fable on the frozen panel?","design":"same 40 prompts per model, 120 calls","finding":"No challenger resolved above Fable. Terra was the best cost and quality trade among the three.","status":"unresolved","results":"benchmark_results/low-resource-panel-frontier"},{"id":"low-resource-panel-luna","track":"models","date":"2026-07-21","title":"Panel extension, GPT-5.6 Luna","question":"Is Luna a cheaper replacement for Terra or a challenger to Fable?","design":"40 calls replayed on stored prompts","finding":"Runner-up at a fraction of the price, but missed the −2 noninferiority margin against Terra.","effect":0.22,"ci":[-2.87,3.57],"contrast":"GPT-5.6 Luna − GPT-5.6 Terra","status":"unresolved","results":"benchmark_results/low-resource-panel-luna"},{"id":"low-resource-panel-gpt6-luna","track":"models","date":"2026-09-29","title":"Panel extension, GPT-6 Luna","question":"Is GPT-6 Luna an upgrade over GPT-5.6 Luna?","design":"40 calls replayed on stored prompts","finding":"Level with 5.6 Luna at roughly a tenth of the cost. Did not clear the upgrade screens.","effect":0.47,"ci":[-2.42,3.77],"contrast":"GPT-6 Luna − GPT-5.6 Luna","status":"unresolved","results":"benchmark_results/low-resource-panel-gpt6-luna"},{"id":"low-resource-panel-gpt6-sol","track":"models","date":"2026-09-29","title":"Panel extension, GPT-6 Sol","question":"Does GPT-6 Sol beat GPT-5.6 Luna?","design":"40 calls replayed on stored prompts","finding":"First challenger to beat 5.6 Luna with an interval above zero. Not resolved against Fable.","effect":4.48,"ci":[0.83,8.46],"contrast":"GPT-6 Sol − GPT-5.6 Luna","status":"promising","results":"benchmark_results/low-resource-panel-gpt6-sol"},{"id":"low-resource-panel-opus55","track":"models","date":"2026-09-29","title":"Panel extension, Claude Opus 5.5","question":"Does Opus 5.5 beat GPT-5.6 Luna or Fable?","design":"40 calls replayed on stored prompts","finding":"Within the −2 margin of Luna and level with Fable, at 40% of Fable's cost. Superiority not shown.","effect":2.14,"ci":[-0.69,5.01],"contrast":"Opus 5.5 − GPT-5.6 Luna","status":"unresolved","results":"benchmark_results/low-resource-panel-opus55"},{"id":"low-resource-panel-sonnet55","track":"models","date":"2026-09-29","title":"Panel extension, Claude Sonnet 5.5","question":"Does Sonnet 5.5 beat GPT-5.6 Luna?","design":"40 calls replayed on stored prompts","finding":"Below Luna on average. Did not clear any upgrade screen.","effect":-2.4,"ci":[-5.68,0.55],"contrast":"Sonnet 5.5 − GPT-5.6 Luna","status":"unresolved","results":"benchmark_results/low-resource-panel-sonnet55"},{"id":"low-resource-panel-gpt61-sol","track":"models","date":"2026-09-30","title":"Panel extension, GPT-6.1 Sol","question":"Does GPT-6.1 Sol beat GPT-5.6 Luna?","design":"40 calls replayed on stored prompts","finding":"Highest mean on the panel so far and resolved above 5.6 Luna. Not resolved against Fable.","effect":5.76,"ci":[2.06,9.48],"contrast":"GPT-6.1 Sol − GPT-5.6 Luna","status":"promising","results":"benchmark_results/low-resource-panel-gpt61-sol"},{"id":"low-resource-panel-mercury3","track":"models","date":"2026-10-20","title":"Panel extension, Mercury 3","question":"Is Mercury 3 a viable cheap model?","design":"40 calls replayed on stored prompts","finding":"Clearly below Luna. One Limbu output degenerated into a repeated token.","effect":-7.74,"ci":[-14.13,-3.09],"contrast":"Mercury 3 − GPT-5.6 Luna","status":"rejected","results":"benchmark_results/low-resource-panel-mercury3"},{"id":"low-resource-panel-minimax-m31-flash","track":"models","date":"2026-10-20","title":"Panel extension, MiniMax M3.1 Flash","question":"Is MiniMax M3.1 Flash a viable cheap model?","design":"frozen, 3-call smoke attempted","finding":"Never reached the model. The only endpoint is excluded by the account's zero-data-retention policy.","status":"blocked"},{"id":"low-resource-panel-gpt61-terra","track":"models","date":"2026-10-28","title":"Panel extension, GPT-6.1 Terra","question":"Is GPT-6.1 Terra an upgrade over GPT-5.6 Luna and Terra?","design":"40 calls replayed on stored prompts, Azure EU only","finding":"Within the −2 margin of both, level with Opus 5.5 and Fable at a quarter of Opus's cost.","effect":2.14,"ci":[-0.58,5.23],"contrast":"GPT-6.1 Terra − GPT-5.6 Luna","status":"unresolved","results":"benchmark_results/low-resource-panel-gpt61-terra"},{"id":"low-resource-panel-haiku55","track":"models","date":"2026-10-07","title":"Panel extension, Claude Haiku 5.5","question":"Is Claude Haiku 5.5 a cheap alternative to GPT-5.6 Luna?","design":"40 calls replayed on stored prompts, reasoning low; first run with per-call latency","finding":"25.62 at ten examples, fifteenth of sixteen; GPT-6 Luna costs about the same and scores 10.6 higher.","effect":-10.13,"ci":[-15.42,-5.26],"contrast":"Haiku 5.5 − GPT-5.6 Luna","status":"rejected","results":"benchmark_results/low-resource-panel-haiku55"},{"id":"low-resource-panel-anchor-rerun","track":"models","date":"2026-10-08","title":"Anchor re-run with a separate reasoning budget","question":"Were zero- and three-example scores depressed because reasoning used up the answer cap?","design":"64 anchor calls for Opus 5.5, GPT-6.1 Sol, Kimi K3 and Haiku 5.5 with 2,048 reasoning tokens of headroom","finding":"Yes. Anchor failures fell from 17 to 0; Haiku 5.5 at zero examples rose from 0.95 to 12.59. Ten-example scores were unaffected.","status":"descriptive","results":"benchmark_results/low-resource-panel-anchor-rerun"},{"id":"low-resource-panel-fable51","track":"models","date":"2026-10-08","title":"Panel extension, Claude Fable 5.1","question":"Where does Claude Fable 5.1 place on the eight-language panel?","design":"40 calls replayed on stored prompts, reasoning low, reasoning headroom reserved","finding":"41.91 at ten examples, the highest panel mean, 0.4 above GPT-6.1 Sol at about six times the cost. No paired interval was computed.","status":"descriptive","results":"benchmark_results/low-resource-panel-fable51"},{"id":"low-resource-panel-gemini38","track":"models","date":"2026-10-08","title":"Panel extension, Gemini 3.8 Flash","question":"Where does Gemini 3.8 Flash place on the eight-language panel?","design":"40 calls replayed on stored prompts, reasoning low, temperature 0","finding":"36.00 at ten examples, level with the Luna models, and the strongest cheap model at zero examples (19.86).","status":"descriptive","results":"benchmark_results/low-resource-panel-gemini38"},{"id":"low-resource-panel-luna6pro","track":"models","date":"2026-10-08","title":"Panel extension, GPT-6 Luna Pro","question":"Does the Pro variant of GPT-6 Luna translate better than GPT-6 Luna?","design":"40 calls replayed on stored prompts, reasoning low, temperature 0","finding":"36.34 against 36.22 for GPT-6 Luna, at about four times the cost. No paired interval was computed.","status":"descriptive","results":"benchmark_results/low-resource-panel-luna6pro"},{"id":"confirmation-panel-k10","track":"models","date":"2026-10-08","title":"Twenty-language confirmation panel","question":"Does the eight-language ranking hold on 100 fresh verses across 20 languages?","design":"20 languages × 5 never-used verses, ten examples, four models, temperature 0, 400 calls with no failures","finding":"GPT-6.1 Sol and Gemini 3.8 Flash are resolved above GPT-5.6 Luna; GPT-6 Luna is level with it (−0.31 [−2.35, +1.64]).","effect":6.42,"ci":[3.79,9.41],"contrast":"GPT-6.1 Sol − GPT-5.6 Luna","status":"descriptive","results":"benchmark_results/confirmation-panel-k10"},{"id":"confirmation-panel-k10-fable51","track":"models","date":"2026-10-08","title":"Confirmation panel, Claude Fable 5.1","question":"Is Claude Fable 5.1 better than GPT-6.1 Sol on the confirmation panel?","design":"The same 100 byte-identical prompts, run separately so cost could be gated","finding":"Yes overall (56.04 against 50.90), but on the eight sparse languages the lead is +2.23 [−0.74, +5.82]; most of it comes from well-resourced languages.","effect":5.14,"ci":[2.42,8.39],"contrast":"Fable 5.1 − GPT-6.1 Sol","status":"descriptive","results":"benchmark_results/confirmation-panel-k10-fable51"},{"id":"low-resource-panel-gemini4neon","track":"models","date":"2026-11-19","title":"Panel extension, Gemini 4 Neon","question":"Where does Gemini 4 Neon place on the eight-language panel?","design":"40 calls replayed on stored prompts, reasoning low, temperature 0","finding":"Not run. A day after release, none of its endpoints met the account's zero-data-retention policy.","status":"blocked"},{"id":"fable-usarufa-hard-cases","track":"models","date":"2026-07-21","title":"Fable on two hard Usarufa verses","question":"Can a stronger model translate two verses Luna keeps getting wrong?","design":"2 post-hoc qualitative calls","finding":"Tied on Acts 10:12 and repaired Revelation 6:13 (32.07 vs Luna's best 22.70) at about 22× the cost.","status":"descriptive","results":"benchmark_results/20260721T210439Z-fable-usarufa-hard-cases-e399b52b"},{"id":"luna-gata-reasoning-effort","track":"models","date":"2026-07-21","title":"Luna reasoning off vs low","question":"Does hidden reasoning help Luna translate Gata'?","design":"15 verses, byte-identical prompts","finding":"Low reasoning was worse on 10 of 15 verses and added tokens.","effect":-1.5,"ci":[-3.1,0.05],"contrast":"reasoning low − off","status":"rejected","results":"benchmark_results/20260721T202822Z-luna-gata-reasoning-effort-7a086368"},{"id":"context-corrigibility","track":"context","date":"2026-07-20","title":"Correcting draft examples","question":"Does replacing raw model drafts with gold in the example bank improve later translation?","design":"Swahili, Qwen 3.5 9B, 0/5/10/15 corrected of 15","finding":"All-gold minus all-raw was small and unresolved. Neither a benefit nor equivalence is established.","effect":0.74,"ci":[-0.9,2.31],"contrast":"15 corrected − 0 corrected","status":"unresolved","results":"benchmark_results/context-corrigibility"},{"id":"context-cardinality","track":"context","date":"2026-07-20","title":"Example count curve, Qwen","question":"How does quality change from 0 to 50 gold examples?","design":"Swahili, Qwen 3.5 9B, 150 verses, 9 nested counts","finding":"Large monotonic gain with sharply diminishing returns after ten examples.","effect":9.48,"ci":[7.83,11.18],"contrast":"10 examples − 0","status":"confirmed","results":"benchmark_results/context-cardinality"},{"id":"context-cardinality-claude","track":"context","date":"2026-07-20","title":"Example count curve, Sonnet 4.6","question":"Does a stronger model need the same number of examples?","design":"Swahili, Sonnet 4.6, 50 matched verses","finding":"Examples help, but about a quarter as much as they help Qwen.","effect":2.5,"ci":[0.73,4.33],"contrast":"10 examples − 0","status":"confirmed","results":"benchmark_results/context-cardinality-claude"},{"id":"context-cardinality-fable","track":"context","date":"2026-07-20","title":"Example count curve, Fable 5","question":"Does the curve hold for Fable?","design":"Swahili, Fable 5, 25 matched verses","finding":"Positive direction but too small a sample to resolve at ten. Only 50 examples cleared zero.","effect":3.06,"ci":[-1.44,7.26],"contrast":"10 examples − 0","status":"unresolved","results":"benchmark_results/context-cardinality-fable"},{"id":"low-resource-panel-luna-cardinality","track":"context","date":"2026-07-21","title":"Luna at 10, 15 and 20 examples","question":"Does Luna keep improving past ten examples on sparse languages?","design":"8 languages, 24 verses, 72 calls","finding":"Twenty beat ten. Neither five-example step resolved alone, so ten stays the conservative default.","effect":3.46,"ci":[0.31,6.45],"contrast":"20 examples − 10","status":"promising","results":"benchmark_results/low-resource-panel-luna-cardinality"},{"id":"luna-language-profile","track":"coverage","date":"2026-07-21","title":"Luna across 20 languages","question":"Where does Luna hold up across families, scripts and resource levels?","design":"20 languages, 13 families, 10 scripts, 5 shared verses, 20 examples","finding":"100 of 100 usable outputs. Sparse tier averaged 34.19 against 57.92 moderate and 55.79 broad.","status":"descriptive","results":"benchmark_results/luna-language-profile"},{"id":"luna-self-assessment","track":"coverage","date":"2026-07-21","title":"Can Luna grade its own translations?","question":"Does Luna's self-reported score predict reference agreement?","design":"8 sparse languages, 40 outputs","finding":"Spearman 0.62 overall, but 0.36 with an interval through zero once centered within language.","effect":0.36,"ci":[-0.43,0.79],"unit":"Spearman ρ","contrast":"within-language score vs chrF++","status":"unresolved","results":"benchmark_results/20260721T211432Z-luna-self-assessment-db6c270a"},{"id":"agentic-translation-harness","track":"agents","date":"2026-07-22","title":"Project agent vs static prompt","question":"Does a Codex agent with corpus search beat fixed examples?","design":"8 languages, 24 verses, plus retrieval replay","finding":"The apparent +8 gain was retrieval. Raw Luna given the same full-corpus examples recovered it.","effect":0.94,"ci":[-6.84,6.49],"contrast":"agent − raw Luna with the agent's examples","status":"rejected","results":"benchmark_results/agentic-translation-harness"},{"id":"agentic-exploration-instruction","track":"agents","date":"2026-07-22","title":"Explore-before-translating instruction","question":"Does a mandatory research protocol improve the agent?","design":"8 languages, reused panel, post-hoc diagnostic","finding":"Tool use nearly doubled and the mean rose, but both intervals crossed zero on an exposed panel.","effect":3.64,"ci":[-0.11,7.47],"contrast":"deliberate agent − raw Luna, same retrieval","status":"promising","results":"benchmark_results/agentic-exploration-instruction"},{"id":"luna-prompt-vs-agent-confirmation","track":"agents","date":"2026-07-22","title":"Fresh prompt vs agent confirmation","question":"Does the exploration gain replicate on new verses and languages?","design":"12 languages, 36 fresh translations, language-clustered","finding":"Did not replicate. Prompting won 9 of 12 languages. A staged follow-up was +1.80 [−1.72, +5.74].","effect":-1.78,"ci":[-5.0,1.54],"contrast":"explore-first agent − prompted Luna","status":"rejected","results":"benchmark_results/luna-prompt-vs-agent-confirmation"},{"id":"terra-conservative-postedit","track":"agents","date":"2026-07-22","title":"Terra post-editing agent","question":"Can a corpus agent improve an existing draft?","design":"12 languages, 36 drafts, conservative and mandatory variants","finding":"Told to be careful it kept all 36 drafts. Forced to edit, 22 of 36 edits made things worse.","effect":-0.49,"ci":[-3.06,2.06],"contrast":"mandatory edit − original draft","status":"rejected","results":"benchmark_results/terra-conservative-postedit"},{"id":"luna-gata-scene-brief","track":"agents","date":"2026-08-26","title":"Scene brief, Gata'","question":"Does construe-then-perform beat one few-shot call over the same span?","design":"8 fresh Gata' spans","finding":"Scene brief lost on 6 of 8 spans.","effect":-3.28,"ci":[-5.19,-1.41],"contrast":"scene brief − span few-shot","status":"rejected","results":"benchmark_results/20260826T043801Z-luna-gata-scene-brief-33eb3622"},{"id":"luna-scene-brief-panel","track":"agents","date":"2026-08-26","title":"Scene brief, eight-language confirmation","question":"Does the Gata' result hold across the sparse panel?","design":"8 languages, 5 fresh shared spans","finding":"Confirmed the loss. Only two languages improved, each by under one point.","effect":-1.12,"ci":[-2.56,-0.05],"contrast":"scene brief − span few-shot","status":"rejected","results":"benchmark_results/20260826T044353Z-luna-scene-brief-panel-78744a9c"},{"id":"luna-usarufa-alignment-pilot","track":"aids","date":"2026-07-21","title":"Alignment hints","question":"Do mined lexical alignments help Luna translate Usarufa?","design":"5 verses, 20 examples","finding":"Luna copied an incomplete aligned stem as if it were a word.","effect":-1.84,"ci":[-4.18,0.18],"contrast":"hints − baseline","status":"rejected","results":"benchmark_results/20260721T160241Z-luna-usarufa-alignment-pilot-e4763bd7"},{"id":"luna-usarufa-structured-aids","track":"aids","date":"2026-07-21","title":"Concordance and semantic scaffold","question":"Do full-form concordance, a source scaffold, or both help?","design":"5 reused verses, 4 arms","finding":"No arm generalized. Motivated the coverage-gated follow-up.","status":"rejected","results":"benchmark_results/20260721T171042Z-luna-usarufa-structured-aids-b2f12135"},{"id":"luna-usarufa-review-pass","track":"aids","date":"2026-07-21","title":"Second-pass review","question":"Does a review call repair a first draft?","design":"5 reused verses, 3 arms","finding":"The +1.3 headline was rerun noise. Four reviewed outputs were exact copies of the draft.","status":"rejected","results":"benchmark_results/20260721T171732Z-luna-usarufa-review-pass-9d2f6d5a"},{"id":"luna-usarufa-coverage-gated-aids","track":"aids","date":"2026-07-21","title":"Coverage-gated aids","question":"Do aids help when applied only to verses with vocabulary gaps?","design":"10 fresh gap verses","finding":"Six of ten verses got worse. The post-hoc gate did not survive fresh data.","effect":-1.49,"ci":[-4.2,1.05],"contrast":"gated aid − baseline","status":"rejected","results":"benchmark_results/20260721T172850Z-luna-usarufa-coverage-gated-aids-f16a1d46"},{"id":"luna-usarufa-grammar-guide","track":"aids","date":"2026-07-21","title":"Grammar guide screen","question":"Does a corpus-induced grammar guide help?","design":"10 verses against a stored baseline","finding":"Looked promising but had no contemporaneous baseline.","effect":1.78,"ci":[0.23,3.36],"contrast":"guide − stored baseline","status":"promising","results":"benchmark_results/20260721T173946Z-luna-usarufa-grammar-guide-7fdb417d"},{"id":"luna-usarufa-grammar-guide-confirmation","track":"aids","date":"2026-07-21","title":"Grammar guide confirmation","question":"Does the guide survive a paired rerun?","design":"10 verses, paired contemporaneous arms","finding":"The gain shrank to noise and 5 of 10 verses improved.","effect":0.41,"ci":[-1.87,3.03],"contrast":"guide − baseline","status":"rejected","results":"benchmark_results/20260721T182116Z-luna-usarufa-grammar-guide-confirmation-52d1c424"},{"id":"luna-usarufa-semantic-scaffold-confirmation","track":"aids","date":"2026-07-21","title":"Source-only semantic scaffold","question":"Is the scaffold a hidden positive component of the combined aid?","design":"10 verses, paired","finding":"No. Two of ten verses improved.","effect":-1.27,"ci":[-3.26,0.74],"contrast":"scaffold − baseline","status":"rejected","results":"benchmark_results/20260721T182549Z-luna-usarufa-semantic-scaffold-confirmation-bcdefe16"},{"id":"luna-gata-masked-contrast","track":"aids","date":"2026-07-21","title":"Masked contrast evidence","question":"Do WITH and WITHOUT example rows teach target terms?","design":"10 Gata' verses, equal-row control","finding":"No gain over ordinary examples, and it introduced a number error.","effect":-0.17,"ci":[-1.73,1.38],"contrast":"masked contrast − 26 gold examples","status":"rejected","results":"benchmark_results/20260721T191503Z-luna-gata-masked-contrast-ed73dcda"},{"id":"luna-gata-contrast-glossary-induction","track":"aids","date":"2026-07-21","title":"Glossary induction stage","question":"Builds the frozen glossary for the next screen.","design":"10 induction calls, 28 of 30 forms accepted","finding":"Preparation stage with no quality claim.","status":"descriptive","results":"benchmark_results/20260721T192156Z-luna-gata-contrast-glossary-induction-76084efc"},{"id":"luna-gata-attested-glossary","track":"aids","date":"2026-07-21","title":"Attested glossary","question":"Do compact attested target spans help?","design":"10 Gata' verses, paired","finding":"Cheap in tokens but worse. Wrong word senses and context-bound morphology remained.","effect":-1.92,"ci":[-5.67,1.66],"contrast":"glossary − baseline","status":"rejected","results":"benchmark_results/20260721T192607Z-luna-gata-attested-glossary-fc7f7f21"},{"id":"luna-gata-differential-lexicon","track":"aids","date":"2026-07-21","title":"Differential lexicon","question":"Does a leave-one-focus-out lexicon fix the glossary's failures?","design":"10 fresh Gata' verses","finding":"A correct generic \"spirit\" hint turned an unclean spirit into the Holy Spirit.","effect":-0.86,"ci":[-4.82,3.05],"contrast":"lexicon − baseline","status":"rejected","results":"benchmark_results/20260721T194051Z-luna-gata-differential-lexicon-35685941"},{"id":"luna-gata-bridge-context","track":"aids","date":"2026-07-21","title":"Bridge-language context","question":"Does the same verse in Odia or Hindi help?","design":"10 fresh Gata' verses, 3 arms","finding":"Same-script Odia was harmful. Hindi was neutral at −0.33.","effect":-3.26,"ci":[-6.34,-0.49],"contrast":"Odia bridge − baseline","status":"rejected","results":"benchmark_results/20260721T195456Z-luna-gata-bridge-context-c885fad5"},{"id":"luna-gata-source-window","track":"aids","date":"2026-07-21","title":"Surrounding source verses","question":"Do three English verses either side help?","design":"12 Gata' verses","finding":"Neutral on average with large gains and losses on individual verses.","effect":-0.13,"ci":[-2.43,2.64],"contrast":"source window − baseline","status":"rejected","results":"benchmark_results/20260721T200133Z-luna-gata-source-window-8faad4b7"},{"id":"luna-gata-english-paraphrase","track":"aids","date":"2026-07-21","title":"English paraphrase screen","question":"Does a second human English rendering help?","design":"10 new Gata' verses, 2 aids","finding":"An explicit paraphrase won 7 of 10 verses. The conservative alternate lost.","effect":2.72,"ci":[-1.49,6.44],"contrast":"paraphrase − baseline","status":"promising","results":"benchmark_results/20260721T201030Z-luna-gata-english-paraphrase-f8d13eea"},{"id":"luna-gata-english-paraphrase-confirmation","track":"aids","date":"2026-07-21","title":"English paraphrase confirmation","question":"Does the paraphrase gain hold on 30 new verses?","design":"30 new Gata' verses","finding":"No. 17 of 30 wins, worse TER, one paraphrase-cued addition.","effect":-0.19,"ci":[-1.89,1.45],"contrast":"paraphrase − baseline","status":"rejected","results":"benchmark_results/20260721T201538Z-luna-gata-english-paraphrase-confirmation-0d59ad43"},{"id":"luna-gata-moderate-pev-confirmation","track":"aids","date":"2026-07-21","title":"Paraphrase on moderate-expansion verses","question":"Does the paraphrase help the post-hoc subgroup where it looked best?","design":"24 fresh verses selected by the gate","finding":"No. The 14-verse subgroup was a false positive.","effect":-0.86,"ci":[-2.58,0.7],"contrast":"gated paraphrase − baseline","status":"rejected","results":"benchmark_results/20260721T202211Z-luna-gata-moderate-pev-confirmation-f7ef5d8c"},{"id":"luna-oracle-best-of-n","track":"selection","date":"2026-08-20","title":"Oracle best-of-N ceiling","question":"How much is there to gain if a perfect selector picked among N drafts?","design":"8 languages, 8 draws per verse, 320 calls","finding":"Picking the best of eight is worth +4.44 in every language. No selector can do better than this.","effect":4.44,"ci":[3.64,5.44],"contrast":"oracle of 8 − single draw","status":"descriptive","results":"benchmark_results/20260820T052720Z-luna-oracle-best-of-n-f7af0011"},{"id":"luna-usarufa-mbr-screen","track":"selection","date":"2026-07-21","title":"chrF-MBR discovery screen","question":"Does picking the draft most similar to the others help?","design":"10 Usarufa verses, 3 stored draws","finding":"Improved all ten units, but discovered post hoc.","effect":1.88,"ci":[1.32,2.45],"contrast":"MBR − expected single draw","status":"promising"},{"id":"luna-usarufa-mbr-confirmation","track":"selection","date":"2026-07-21","title":"chrF-MBR confirmation","question":"Does MBR hold on fresh verses?","design":"12 fresh Usarufa verses, 36 calls","finding":"Passed numerically, but picking the longest draft did as well and a top gain was plain repetition.","effect":1.51,"ci":[0.9,2.21],"contrast":"MBR − expected single draw","status":"rejected","results":"benchmark_results/20260721T183730Z-luna-usarufa-mbr-confirmation-04ac7cf0"},{"id":"luna-usarufa-source-judge-screen","track":"selection","date":"2026-07-21","title":"Source-grounded judge screen","question":"Can Luna pick the best draft by reading the source?","design":"12 Usarufa verses, existing candidates","finding":"Small gain and it rejected the repetitive MBR picks. Candidates were already seen.","effect":1.04,"ci":[0.14,1.77],"contrast":"judge − expected single draw","status":"promising","results":"benchmark_results/20260721T184234Z-luna-usarufa-source-judge-screen-bf9389dc"},{"id":"luna-gata-source-judge-confirmation-candidates","track":"selection","date":"2026-07-21","title":"Gata' candidate generation","question":"Freezes three drafts per verse for the judge confirmation.","design":"10 Gata' verses, 30 calls","finding":"Preparation stage with no quality claim.","status":"descriptive","results":"benchmark_results/20260721T184703Z-luna-gata-source-judge-confirmation-candidates-b237fa4e"},{"id":"luna-gata-source-judge-confirmation","track":"selection","date":"2026-07-21","title":"Source judge on a second language","question":"Does the Luna judge work on unseen Gata' candidates?","design":"10 Gata' verses, outcome-blind","finding":"Worse than choosing at random. Matched the oracle once in ten.","effect":-0.7,"ci":[-1.79,0.11],"contrast":"judge − expected single draw","status":"rejected","results":"benchmark_results/20260721T185207Z-luna-gata-source-judge-confirmation-4f8a549b"},{"id":"fable-gata-source-judge-screen","track":"selection","date":"2026-07-21","title":"Fable as the judge","question":"Does a stronger judge solve selection?","design":"same 10 Gata' verses and candidates","finding":"No. 5 of 10 improved at 16× the judge cost.","effect":0.27,"ci":[-0.51,1.08],"contrast":"Fable judge − expected single draw","status":"rejected","results":"benchmark_results/20260721T185916Z-fable-gata-source-judge-screen-5328bfcc"},{"id":"luna-gata-metricx-selection","track":"selection","date":"2026-07-21","title":"MetricX-QE as the selector","question":"Can a reference-free neural metric pick the better of two drafts?","design":"10 stored Gata' pairs, offline","finding":"Right on 5 of 10. Correlation with chrF++ was −0.20.","effect":0.43,"contrast":"MetricX pick − random pair member","status":"rejected"},{"id":"luna-gata-cycle-selection-diagnostic","track":"selection","date":"2026-07-21","title":"Back-translation as the selector","question":"Does round-trip reconstruction identify the adequate draft?","design":"10 Gata' pairs","finding":"The back-translator normalized a serious error away and selected it.","effect":-0.74,"ci":[-2.78,1.02],"contrast":"cycle pick − random","status":"rejected","results":"benchmark_results/20260721T194919Z-luna-gata-cycle-selection-diagnostic-287b2526"},{"id":"luna-usarufa-charlm-selection","track":"selection","date":"2026-07-21","title":"Character language model selector","question":"Does target-side fluency identify the better draft?","design":"12 fresh Usarufa candidate trios","finding":"No. 5 of 12 wins and worse TER.","effect":-0.29,"ci":[-1.55,0.87],"contrast":"char-LM pick − expected single draw","status":"rejected","results":"benchmark_results/20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc"},{"id":"luna-panel-source-judge","track":"selection","date":"2026-08-28","title":"Luna judge on the eight-draw pool","question":"How much of the +4.44 ceiling can a few-shot Luna verifier recover?","design":"8 languages, frozen 8-draw pool","finding":"About 9% of the ceiling. Rejected as a selector.","effect":0.41,"ci":[-0.63,1.54],"contrast":"judge − single draw","status":"rejected","results":"benchmark_results/20260828T172309Z-luna-panel-source-judge-2180fc0b"},{"id":"luna-panel-jev-selector","track":"selection","date":"2026-09-17","title":"Jev as the selector","question":"Can a small structured-judgment model pick among the eight drafts?","design":"8 languages, frozen 8-draw pool, 40 calls","finding":"No gain. Offline chrF-MBR (+1.21) beat every model-based picker on this pool.","effect":-0.05,"ci":[-1.18,1.15],"contrast":"Jev pick − single draw","status":"rejected","results":"benchmark_results/20260917T180043Z-luna-panel-jev-selector-jev"},{"id":"luna-jev-anomaly","track":"checks","date":"2026-09-17","title":"Jev damaged-verse detector","question":"Can Jev flag omissions, typos and wrong-language verses without the reference?","design":"128 labeled units, gold never shown","finding":"Scores 0.77 only because it flags nearly everything. It left 22% of real verses alone.","effect":0.77,"ci":[0.7,0.83],"unit":"balanced fitness","contrast":"always-flag scores 0.75","status":"rejected","results":"benchmark_results/20260917T182353Z-luna-jev-anomaly-jev"},{"id":"luna-jev-screens","track":"checks","date":"2026-09-17","title":"Jev identity checks","question":"Which narrow yes-or-no checks does Jev get right?","design":"4 frozen slices","finding":"Same-script wrong-language detection was 64 of 64. Mismatched-pair and clone detection failed.","effect":1.0,"ci":[0.94,1.0],"unit":"accuracy","contrast":"wrong-language detection","status":"confirmed","results":"benchmark_results/20260917T193721Z-luna-jev-wrong_language-jev"},{"id":"prompt-ab","track":"templates","title":"Prompt A/B","question":"Change one instruction, hold examples and targets fixed.","status":"template"},{"id":"context-vs-retrieval","track":"templates","title":"Context vs retrieval budget","question":"15 retrieved examples vs 10 retrieved plus 5 immediate passage pairs.","status":"template"},{"id":"retrieval-strategies","track":"templates","title":"Retrieval strategies","question":"Branching BM25 vs plain BM25 vs a random negative control.","status":"template"}]};
+const NS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const VENDOR = { OpenAI: "var(--s-openai)", Anthropic: "var(--s-anthropic)", Other: "var(--s-other)" };
+const STATUS = {
+  confirmed: ["var(--good)", "Confirmed"], promising: ["var(--warn)", "Promising, unconfirmed"],
+  unresolved: ["var(--neutral)", "Unresolved"], rejected: ["var(--crit)", "Rejected"],
+  descriptive: ["var(--accent)", "Descriptive"], template: ["var(--rule)", "Template"], blocked: ["var(--rule)", "Blocked"],
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sign = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const ciText = (ci) => ci ? ` [${sign(ci[0])}, ${sign(ci[1])}]` : "";
+const fmtDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+function svg(tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function chart(id, w, h, label) {
+  const s = svg("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": label });
+  $(id).appendChild(s);
+  return s;
+}
+const tip = $("tip");
+function hover(node, html) {
+  node.addEventListener("pointermove", (e) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - r.width - 8, e.clientX + 14)) + "px";
+    tip.style.top = Math.max(8, e.clientY - r.height - 12) + "px";
+  });
+  node.addEventListener("pointerleave", () => { tip.hidden = true; });
+}
+function spread(vals, gap) {
+  const out = vals.slice();
+  for (let n = 0; n < 200; n++) {
+    let moved = false;
+    for (let i = 1; i < out.length; i++) {
+      const d = out[i] - out[i - 1];
+      if (d < gap) { const s = (gap - d) / 2; out[i - 1] -= s; out[i] += s; moved = true; }
+    }
+    if (!moved) break;
+  }
+  return out;
+}
+
+const models = DATA.panel.models;
+const ranked = models.slice().sort((a, b) => b.chrf_k10 - a.chrf_k10);
+const byKey = Object.fromEntries(models.map((m) => [m.key, m]));
+const executed = DATA.benchmarks.filter((b) => !["template", "blocked"].includes(b.status));
+const dates = DATA.benchmarks.map((b) => b.date).filter(Boolean).sort();
+$("asof").textContent = fmtDate(dates[dates.length - 1]);
+$("facts").innerHTML = [
+  [models.length, "models on the identical-prompt panel"],
+  [DATA.panel.languages.length, "sparse languages, one per family"],
+  [executed.length, "executed benchmarks on record"],
+  [executed.filter((b) => b.status === "rejected").length, "of those ended in a rejection"],
+].map(([n, t]) => `<div class="fact"><b>${n}</b><span>${t}</span></div>`).join("");
+$("vendor-legend").innerHTML = Object.entries(VENDOR).map(([k, c]) => `<span><i style="background:${c}"></i>${k === "Other" ? "Other labs" : k}</span>`).join("");
+
+/* Figure 1: timeline by benchmark cohort */
+(() => {
+  const W = 960, H = 480, L = 52, R = 20, T = 20, B = 44, lo = 15, hi = 45;
+  const s = chart("fig-timeline", W, H, "chrF++ at ten examples for each model by date benchmarked");
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  const cohorts = [...new Set(models.map((m) => m.cohort))].sort();
+  const band = (W - L - R) / cohorts.length;
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }));
+    s.appendChild(svg("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, class: "t2 mono" }, t));
+  }
+  s.appendChild(svg("text", { x: L + 8, y: T + 14, "font-size": 11, class: "tm" }, "chrF++"));
+  let best = -Infinity; const pts = [];
+  cohorts.forEach((c, i) => { best = Math.max(best, ...models.filter((m) => m.cohort === c).map((m) => m.chrf_k10)); pts.push([L + band * i + 30, y(best)]); });
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) d += ` L${pts[i][0]},${pts[i - 1][1]} L${pts[i][0]},${pts[i][1]}`;
+  d += ` L${W - R},${pts[pts.length - 1][1]}`;
+  s.appendChild(svg("path", { d, fill: "none", stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+  cohorts.forEach((c, i) => {
+    const x = L + band * i + 30;
+    const ms = models.filter((m) => m.cohort === c).sort((a, b) => b.chrf_k10 - a.chrf_k10);
+    const ly = spread(ms.map((m) => y(m.chrf_k10)), 15);
+    s.appendChild(svg("text", { x: x - 8, y: H - 16, "font-size": 12.5, "font-weight": 500 }, ms[0].cohort_label));
+    ms.forEach((m, j) => {
+      const cy = y(m.chrf_k10), g = svg("g");
+      if (m.set_new_best) g.appendChild(svg("circle", { cx: x, cy, r: 9.5, fill: "none", stroke: VENDOR[m.vendor], "stroke-width": 1.5 }));
+      g.appendChild(svg("circle", { cx: x, cy, r: 5.5, fill: VENDOR[m.vendor], stroke: "var(--surface)", "stroke-width": 2 }));
+      g.appendChild(svg("line", { x1: x + 9, x2: x + 22, y1: cy, y2: ly[j], class: "grid" }));
+      const t = svg("text", { x: x + 26, y: ly[j] + 4, "font-size": 12.5, class: "halo" }, m.label + " ");
+      t.appendChild(svg("tspan", { class: "t2 mono", "font-size": 11.5 }, m.chrf_k10.toFixed(1)));
+      g.appendChild(t);
+      g.appendChild(svg("rect", { x: x - 12, y: ly[j] - 8, width: band - 24, height: 16, fill: "transparent" }));
+      hover(g, `<b>${esc(m.label)}</b><br>${m.chrf_k10.toFixed(2)} chrF++ at ten examples<br>Reasoning: ${m.reasoning_effort}<br>${m.failures_k10}/${m.calls_k10} failed calls<br>Run ${fmtDate(m.benchmarked)}`);
+      s.appendChild(g);
+    });
+  });
+})();
+
+/* Table 1: leaderboard */
+(() => {
+  const head = `<tr><th class="r">#</th><th>Model</th><th class="r">chrF++</th><th>Reasoning</th><th class="r">$ in / out per M</th><th class="r">Cost, 24 calls</th><th class="r">Failed</th><th class="r">0 → 3 → 10 examples</th><th class="r">vs GPT-5.6 Luna</th><th>Run</th></tr>`;
+  const rows = ranked.map((m, i) => {
+    const sc = m.screens && m.screens.contrasts.find((c) => c.baseline === "luna56");
+    const a = m.anchor_curve;
+    return `<tr><td class="n r">${i + 1}</td><td><span class="dot" style="background:${VENDOR[m.vendor]}"></span>${esc(m.label)}<div class="sub"><code>${esc(m.id)}</code></div></td>
+      <td class="n r"><b>${m.chrf_k10.toFixed(2)}</b></td><td class="n">${m.reasoning_effort}</td>
+      <td class="n r">${m.usd_per_m_input} / ${m.usd_per_m_output}</td><td class="n r">$${m.cost_k10_usd.toFixed(4)}</td>
+      <td class="n r">${m.failures_k10}/${m.calls_k10}</td><td class="n r">${a[0].toFixed(1)} → ${a[3].toFixed(1)} → ${a[10].toFixed(1)}${m.anchor_rerun ? " †" : ""}</td>
+      <td class="n r">${sc ? sign(sc.effect) + ciText(sc.ci) : m.key === "luna56" ? "reference" : "<span class='sub'>not screened</span>"}</td><td class="n">${m.benchmarked}</td></tr>`;
+  }).join("");
+  $("leaderboard").innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+})();
+
+/* Figure 2 and Table 2: twenty-language confirmation */
+(() => {
+  const C = DATA.confirmation, ms = C.models;
+  const W = 960, rowH = 44, L = 170, R = 150, T = 12, B = 40, H = T + B + rowH * ms.length, lo = 30, hi = 70;
+  const s = chart("fig-confirm", W, H, "Confirmation panel chrF++ with 95% intervals for five models");
+  const x = (v) => L + (v - lo) / (hi - lo) * (W - L - R);
+  for (let t = lo; t <= hi; t += 10) {
+    s.appendChild(svg("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, class: "grid" }));
+    s.appendChild(svg("text", { x: x(t), y: H - B + 18, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, t));
+  }
+  s.appendChild(svg("text", { x: W - R, y: H - 6, "text-anchor": "end", "font-size": 11, class: "tm" }, "chrF++"));
+  ms.forEach((m, i) => {
+    const cy = T + rowH * i + rowH / 2, g = svg("g");
+    g.appendChild(svg("text", { x: L - 14, y: cy + 4, "text-anchor": "end", "font-size": 13 }, m.label));
+    g.appendChild(svg("line", { x1: x(m.ci[0]), x2: x(m.ci[1]), y1: cy, y2: cy, stroke: VENDOR[m.vendor], "stroke-width": 2, "stroke-linecap": "round" }));
+    g.appendChild(svg("circle", { cx: x(m.chrf), cy, r: 6, fill: VENDOR[m.vendor], stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: x(m.ci[1]) + 12, y: cy + 4, "font-size": 12, class: "t2 mono" }, m.chrf.toFixed(1)));
+    g.appendChild(svg("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }));
+    hover(g, `<b>${esc(m.label)}</b><br>${m.chrf.toFixed(2)} chrF++ [${m.ci[0].toFixed(2)}, ${m.ci[1].toFixed(2)}]<br>${m.failures}/${m.calls} failed calls<br>$${m.cost_per_100_usd.toFixed(3)} per 100 verses`);
+    s.appendChild(g);
+  });
+  const vs = (m) => {
+    if (m.key === "luna56") return "reference";
+    const fwd = C.contrasts.find((c) => c.contrast === `${m.key} - luna56`);
+    if (fwd) return sign(fwd.effect) + ciText(fwd.ci);
+    const rev = C.contrasts.find((c) => c.contrast === `luna56 - ${m.key}`);
+    return rev ? sign(-rev.effect) + ciText([-rev.ci[1], -rev.ci[0]]) : "";
+  };
+  const head = `<tr><th class="r">#</th><th>Model</th><th class="r">chrF++</th><th class="r">Sparse</th><th class="r">Moderate</th><th class="r">Broad</th><th class="r">vs GPT-5.6 Luna</th><th class="r">Cost, 100 verses</th><th class="r">Latency, median / p90</th></tr>`;
+  $("confirm").innerHTML = `<thead>${head}</thead><tbody>` + ms.map((m, i) => `<tr><td class="n r">${i + 1}</td><td><span class="dot" style="background:${VENDOR[m.vendor]}"></span>${esc(m.label)}<div class="sub">reasoning ${m.reasoning_effort}</div></td>
+    <td class="n r"><b>${m.chrf.toFixed(2)}</b></td><td class="n r">${m.tiers.sparse.toFixed(1)}</td><td class="n r">${m.tiers.moderate.toFixed(1)}</td><td class="n r">${m.tiers.broad.toFixed(1)}</td>
+    <td class="n r">${vs(m)}</td><td class="n r">$${m.cost_per_100_usd.toFixed(3)}</td><td class="n r">${m.latency_median_s.toFixed(1)} / ${m.latency_p90_s.toFixed(1)} s</td></tr>`).join("") + "</tbody>";
+})();
+
+/* Figure 3: cost vs quality */
+(() => {
+  const W = 960, H = 440, L = 56, R = 150, T = 20, B = 48, lo = 15, hi = 45;
+  const s = chart("fig-cost", W, H, "Cost of 24 calls against chrF++");
+  const x0 = Math.log10(0.003), x1 = Math.log10(1);
+  const x = (c) => L + (Math.log10(c) - x0) / (x1 - x0) * (W - L - R);
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }));
+    s.appendChild(svg("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, class: "t2 mono" }, t));
+  }
+  [0.003, 0.01, 0.03, 0.1, 0.3, 1].forEach((c) => {
+    s.appendChild(svg("line", { x1: x(c), x2: x(c), y1: T, y2: H - B, class: "grid" }));
+    s.appendChild(svg("text", { x: x(c), y: H - B + 18, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, "$" + c));
+  });
+  s.appendChild(svg("text", { x: L + 8, y: T + 14, "font-size": 11, class: "tm" }, "chrF++"));
+  s.appendChild(svg("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, class: "t2" }, "Reported cost of the 24 ten-example calls (log scale)"));
+  const order = models.slice().sort((a, b) => a.chrf_k10 - b.chrf_k10).reverse();
+  const ly = spread(order.map((m) => y(m.chrf_k10)), 15);
+  order.forEach((m, j) => {
+    const cx = x(m.cost_k10_usd), cy = y(m.chrf_k10), g = svg("g");
+    g.appendChild(svg("line", { x1: cx + 7, x2: W - R + 8, y1: cy, y2: ly[j], class: "grid", "stroke-dasharray": "2 3" }));
+    g.appendChild(svg("circle", { cx, cy, r: 6, fill: VENDOR[m.vendor], stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: W - R + 12, y: ly[j] + 4, "font-size": 12 }, m.label));
+    g.appendChild(svg("circle", { cx, cy, r: 14, fill: "transparent" }));
+    hover(g, `<b>${esc(m.label)}</b><br>${m.chrf_k10.toFixed(2)} chrF++<br>$${m.cost_k10_usd.toFixed(4)} for 24 calls<br>$${m.usd_per_m_input} in / $${m.usd_per_m_output} out per M tokens`);
+    s.appendChild(g);
+  });
+})();
+
+/* Table 3: per-language heat table */
+(() => {
+  const langs = DATA.panel.languages;
+  const all = models.flatMap((m) => Object.values(m.per_language));
+  const max = Math.max(...all);
+  const colBest = Object.fromEntries(langs.map((l) => [l.code, Math.max(...models.map((m) => m.per_language[l.code]))]));
+  const head = `<tr><th>Model</th>${langs.map((l) => `<th class="r" title="${esc(l.family)}, ${esc(l.script)} script">${esc(l.name)}</th>`).join("")}<th class="r">Mean</th></tr>`;
+  const rows = ranked.map((m) => `<tr><td style="white-space:nowrap"><span class="dot" style="background:${VENDOR[m.vendor]}"></span>${esc(m.label)}</td>${langs.map((l) => {
+    const v = m.per_language[l.code], a = Math.round(6 + 52 * v / max);
+    const outline = v === colBest[l.code] ? "box-shadow: inset 0 0 0 2px var(--ink);" : "";
+    return `<td class="heat" style="background:color-mix(in srgb, var(--s-openai) ${a}%, transparent);${outline}">${v.toFixed(1)}</td>`;
+  }).join("")}<td class="n r"><b>${m.chrf_k10.toFixed(1)}</b></td></tr>`).join("");
+  $("heat").innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+  $("langs").innerHTML = `<thead><tr><th>ISO</th><th>Language</th><th>Family</th><th>Macroarea</th><th>Script</th></tr></thead><tbody>${langs.map((l) => `<tr><td class="n">${l.code}</td><td>${esc(l.name)}</td><td>${esc(l.family)}</td><td>${esc(l.macroarea)}</td><td>${esc(l.script)}</td></tr>`).join("")}</tbody>`;
+})();
+
+/* Figure 4: example-count curves */
+(() => {
+  const W = 960, H = 380, L = 56, R = 170, T = 20, B = 48, lo = 35, hi = 65;
+  const s = chart("fig-curve", W, H, "chrF++ against number of gold examples for three models");
+  const counts = DATA.example_curves.counts;
+  const x = (i) => L + i / (counts.length - 1) * (W - L - R);
+  const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }));
+    s.appendChild(svg("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, class: "t2 mono" }, t));
+  }
+  counts.forEach((c, i) => s.appendChild(svg("text", { x: x(i), y: H - B + 18, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, c)));
+  s.appendChild(svg("text", { x: L + 8, y: T + 14, "font-size": 11, class: "tm" }, "chrF++"));
+  s.appendChild(svg("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, class: "t2" }, "Gold examples in the prompt"));
+  const colors = ["var(--s-other)", "var(--s-anthropic)", "var(--s-openai)"];
+  const ends = DATA.example_curves.series.map((se) => y(se.chrf[se.chrf.length - 1]));
+  const idx = ends.map((v, i) => i).sort((a, b) => ends[a] - ends[b]);
+  const sp = spread(idx.map((i) => ends[i]), 16);
+  const labelY = {}; idx.forEach((i, j) => { labelY[i] = sp[j]; });
+  DATA.example_curves.series.forEach((se, k) => {
+    s.appendChild(svg("path", { d: se.chrf.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" "), fill: "none", stroke: colors[k], "stroke-width": 2 }));
+    se.chrf.forEach((v, i) => {
+      const g = svg("g");
+      g.appendChild(svg("circle", { cx: x(i), cy: y(v), r: 4, fill: colors[k], stroke: "var(--surface)", "stroke-width": 2 }));
+      g.appendChild(svg("circle", { cx: x(i), cy: y(v), r: 12, fill: "transparent" }));
+      hover(g, `<b>${esc(se.label)}</b><br>${counts[i]} examples: ${v.toFixed(2)} chrF++<br>${sign(v - se.chrf[0])} vs zero examples`);
+      s.appendChild(g);
+    });
+    const t = svg("text", { x: W - R + 12, y: labelY[k] + 4, "font-size": 12.5 }, se.label + " ");
+    t.appendChild(svg("tspan", { class: "tm", "font-size": 11 }, `n=${se.n}`));
+    s.appendChild(t);
+  });
+})();
+
+/* Figure 5: twenty-language profile */
+(() => {
+  const rows = [];
+  ["sparse", "moderate", "broad"].forEach((tier) => {
+    rows.push({ tier });
+    DATA.profile.languages.filter((l) => l.tier === tier).sort((a, b) => b.chrf - a.chrf).forEach((l) => rows.push(l));
+  });
+  const W = 960, rh = 22, L = 210, R = 190, T = 30, H = T + rows.length * rh + 16, lo = 0, hi = 100;
+  const s = chart("fig-profile", W, H, "chrF++ with intervals for twenty languages");
+  const x = (v) => L + (v - lo) / (hi - lo) * (W - L - R);
+  for (let t = 0; t <= 100; t += 20) {
+    s.appendChild(svg("line", { x1: x(t), x2: x(t), y1: T - 4, y2: H - 12, class: "grid" }));
+    s.appendChild(svg("text", { x: x(t), y: T - 10, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, t));
+  }
+  s.appendChild(svg("text", { x: W - R + 14, y: T - 10, "font-size": 11, class: "tm" }, "chrF++ · MetricX-QE error"));
+  rows.forEach((r, i) => {
+    const cy = T + i * rh + rh / 2;
+    if (!r.code) {
+      const t = DATA.profile.tiers[r.tier];
+      s.appendChild(svg("text", { x: 12, y: cy + 4, "font-size": 11, "font-weight": 600, "letter-spacing": "0.06em", class: "t2" }, `${r.tier.toUpperCase()} · mean ${t.mean_chrf.toFixed(1)}`));
+      return;
+    }
+    const g = svg("g");
+    g.appendChild(svg("text", { x: L - 12, y: cy + 4, "text-anchor": "end", "font-size": 12.5 }, r.name));
+    g.appendChild(svg("line", { x1: x(r.ci[0]), x2: x(Math.min(100, r.ci[1])), y1: cy, y2: cy, stroke: "var(--s-openai)", "stroke-width": 2, opacity: 0.45 }));
+    g.appendChild(svg("circle", { cx: x(r.chrf), cy, r: 5, fill: "var(--s-openai)", stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: W - R + 14, y: cy + 4, "font-size": 11.5, class: "mono t2" }, `${r.chrf.toFixed(1)} · ${r.metricx_qe_error.toFixed(1)}`));
+    g.appendChild(svg("rect", { x: 0, y: cy - rh / 2, width: W, height: rh, fill: "transparent" }));
+    hover(g, `<b>${esc(r.name)}</b> (${esc(r.family)}, ${esc(r.script)})<br>chrF++ ${r.chrf.toFixed(2)} [${r.ci[0].toFixed(1)}, ${r.ci[1].toFixed(1)}]<br>MetricX-QE predicted error ${r.metricx_qe_error.toFixed(2)} (lower is better)`);
+    s.appendChild(g);
+  });
+})();
+
+/* Figure 6: forest plot of all chrF++ contrasts */
+const pill = (st) => `<span class="pill"><i style="background:${STATUS[st][0]}"></i>${STATUS[st][1]}</span>`;
+$("status-legend").innerHTML = ["confirmed", "promising", "unresolved", "rejected", "descriptive"].map(pill).join("");
+(() => {
+  const rows = [];
+  DATA.tracks.forEach((t) => {
+    const bs = DATA.benchmarks.filter((b) => b.track === t.id && b.effect != null && !b.unit);
+    if (!bs.length) return;
+    rows.push({ head: t.title });
+    bs.forEach((b) => rows.push(b));
+  });
+  const W = 960, rh = 24, L = 300, R = 210, T = 34, H = T + rows.length * rh + 14, lo = -15, hi = 20;
+  const s = chart("fig-forest", W, H, "Effect and interval for every benchmark contrast");
+  const x = (v) => L + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - L - R);
+  for (let t = lo; t <= hi; t += 5) {
+    s.appendChild(svg("line", { x1: x(t), x2: x(t), y1: T - 6, y2: H - 10, class: t === 0 ? "axis" : "grid" }));
+    s.appendChild(svg("text", { x: x(t), y: T - 12, "text-anchor": "middle", "font-size": 11, class: "t2 mono" }, sign(t, 0)));
+  }
+  s.appendChild(svg("text", { x: x(0) - 8, y: 12, "text-anchor": "end", "font-size": 11, class: "tm" }, "← worse"));
+  s.appendChild(svg("text", { x: x(0) + 8, y: 12, "font-size": 11, class: "tm" }, "better →"));
+  rows.forEach((b, i) => {
+    const cy = T + i * rh + rh / 2;
+    if (b.head) { s.appendChild(svg("text", { x: 12, y: cy + 5, "font-size": 11, "font-weight": 600, "letter-spacing": "0.06em", class: "t2" }, b.head.toUpperCase())); return; }
+    const c = STATUS[b.status][0], g = svg("g");
+    const name = b.title.length > 40 ? b.title.slice(0, 39) + "…" : b.title;
+    g.appendChild(svg("text", { x: L - 14, y: cy + 4, "text-anchor": "end", "font-size": 12.5 }, name));
+    if (b.ci) g.appendChild(svg("line", { x1: x(b.ci[0]), x2: x(b.ci[1]), y1: cy, y2: cy, stroke: c, "stroke-width": 2.5, "stroke-linecap": "round" }));
+    g.appendChild(svg("rect", { x: x(b.effect) - 5, y: cy - 5, width: 10, height: 10, rx: 2, fill: c, stroke: "var(--surface)", "stroke-width": 2 }));
+    g.appendChild(svg("text", { x: W - R + 14, y: cy + 4, "font-size": 11.5, class: "mono t2" }, sign(b.effect) + ciText(b.ci)));
+    g.appendChild(svg("rect", { x: 0, y: cy - rh / 2, width: W, height: rh, fill: "transparent" }));
+    hover(g, `<b>${esc(b.title)}</b><br>${esc(b.contrast || "")}<br>${sign(b.effect)}${ciText(b.ci)} chrF++<br>${STATUS[b.status][1]}. ${esc(b.finding)}`);
+    s.appendChild(g);
+  });
+})();
+
+/* Table 4: catalog with track filter */
+(() => {
+  let active = "all";
+  const render = () => {
+    const list = DATA.benchmarks.filter((b) => active === "all" || b.track === active);
+    const title = Object.fromEntries(DATA.tracks.map((t) => [t.id, t.title]));
+    $("catalog").innerHTML = `<thead><tr><th>Benchmark</th><th>Track</th><th>Design</th><th class="r">Effect</th><th>Outcome</th><th>Date</th></tr></thead><tbody>${list.map((b) => `<tr>
+      <td style="min-width:240px"><b>${esc(b.title)}</b><div class="sub"><code>${esc(b.id)}</code></div><div style="color:var(--ink2);margin-top:4px">${esc(b.finding || b.question)}</div></td>
+      <td>${esc(title[b.track])}</td><td style="color:var(--ink2);min-width:150px">${esc(b.design || "")}</td>
+      <td class="n r">${b.effect != null ? sign(b.effect) + (b.unit ? " " + esc(b.unit) : "") + "<div class='sub'>" + ciText(b.ci) + "</div>" : ""}</td>
+      <td>${pill(b.status)}</td><td class="n">${b.date || ""}</td></tr>`).join("")}</tbody>`;
+  };
+  const opts = [["all", "All"]].concat(DATA.tracks.map((t) => [t.id, t.title]));
+  $("filters").innerHTML = opts.map(([id, t]) => `<button type="button" id="filter-${id}" data-track="${id}" aria-pressed="${id === "all"}">${esc(t)}</button>`).join("");
+  $("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    active = b.dataset.track;
+    $("filters").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  });
+  render();
+})();
+
+/* Tables 5 to 7: work in other repositories */
+(() => {
+  const E = DATA.earlier, name = Object.fromEntries(E.sources.map((x) => [x.id, x.name]));
+  let rows = "";
+  E.model_screens.forEach((g) => {
+    rows += `<tr><td colspan="4" style="padding-top:16px"><b>${esc(g.protocol)}</b><div class="sub">${esc(name[g.source])}. ${esc(g.caveat)}</div></td></tr>`;
+    g.rows.slice().sort((a, b) => b.chrf - a.chrf).forEach((r) => {
+      rows += `<tr><td><code>${esc(r.model)}</code>${r.note ? `<div class="sub">${esc(r.note)}</div>` : ""}</td><td class="n r"><b>${r.chrf.toFixed(2)}</b></td><td class="n r">${r.bleu.toFixed(2)}</td><td class="n">${r.date}</td></tr>`;
+    });
+  });
+  $("earlier-models").innerHTML = `<thead><tr><th>Model</th><th class="r">chrF++</th><th class="r">BLEU</th><th>Run</th></tr></thead><tbody>${rows}</tbody>`;
+  $("earlier-studies").innerHTML = `<thead><tr><th>Study</th><th>Design</th><th class="r">Effect</th><th>Outcome</th><th>Date</th></tr></thead><tbody>` +
+    E.studies.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((b) => `<tr>
+      <td style="min-width:240px"><b>${esc(b.title)}</b><div class="sub">${esc(name[b.source])}</div><div style="color:var(--ink2);margin-top:4px">${esc(b.finding)}</div></td>
+      <td style="color:var(--ink2);min-width:150px">${esc(b.design)}</td>
+      <td class="n r">${b.effect != null ? sign(b.effect) + "<div class='sub'>" + ciText(b.ci) + "</div>" : ""}</td>
+      <td>${pill(b.status)}</td><td class="n">${b.date}</td></tr>`).join("") + "</tbody>";
+  $("earlier-sources").innerHTML = `<thead><tr><th>Repository</th><th>Period</th><th>Holds</th><th>Notes</th></tr></thead><tbody>` +
+    E.sources.map((x) => `<tr><td><code>${esc(x.name)}</code></td><td class="n">${esc(x.period)}</td><td>${esc(x.holds)}</td><td style="color:var(--ink2)">${esc(x.note)}</td></tr>`).join("") + "</tbody>";
+})();
+</script>

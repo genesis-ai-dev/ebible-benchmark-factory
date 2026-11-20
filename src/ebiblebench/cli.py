@@ -96,6 +96,9 @@ def command_run(args) -> int:
         "provider_sort": args.provider_sort,
         "reasoning_effort": reasoning_effort,
     }
+    provider_routing = execution.get("provider_routing")
+    if provider_routing:
+        runtime_config["provider_routing"] = provider_routing
     signature = _trial_signature(
         trials, plan.signature, args.smoke, runtime_config
     )
@@ -117,6 +120,7 @@ def command_run(args) -> int:
         store = RunStore.create(args.results_root, str(plan.data["name"]), signature, manifest)
     provider = OpenRouterProvider(
         provider_sort=args.provider_sort,
+        provider_routing=provider_routing,
         reasoning_effort=reasoning_effort,
     )
     runner = BenchmarkRunner(

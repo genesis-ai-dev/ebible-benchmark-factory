@@ -1,0 +1,2 @@
+{"unit_id": "fra-ACT_10-28-human", "screen": "entity", "language_code": "fra", "break_type": "human", "noul": 0.87, "pred": true, "model": "jev-1.13.0", "input_tokens": 1150, "error": "", "completed_at": "2026-09-17T19:37:16.958879+00:00"}
+{"unit_id": "fra-ACT_10-28-name_number", "screen": "entity", "language_code": "fra", "break_type": "name_number", "noul": 0.12, "pred": false, "model": "jev-1.13.0", "input_tokens": 1150, "error": "", "completed_at": "2026-09-17T19:37:17.224671+00:00"}

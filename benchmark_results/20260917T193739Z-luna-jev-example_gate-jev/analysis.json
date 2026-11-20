@@ -1,0 +1,111 @@
+{
+  "run_id": "20260917T193739Z-luna-jev-example_gate-jev",
+  "screen": "example_gate",
+  "gold_used_for_selection": false,
+  "primary": "keep",
+  "units": 120,
+  "missing_or_invalid": 0,
+  "fitness": 0.7666666666666666,
+  "fitness_ci": [
+    0.696625744047619,
+    0.8427095734126984
+  ],
+  "by_kind": {
+    "keep": 0.925,
+    "mismatch": 0.375,
+    "wrong_language": 1.0
+  },
+  "clean_accuracy": 0.925,
+  "positive_accuracy": 0.6875,
+  "languages_detail": [
+    {
+      "language_code": "aii",
+      "language_name": "Assyrian Neo-Aramaic",
+      "fitness": 0.9333333333333332,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.8,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "gaq",
+      "language_name": "Gata'",
+      "fitness": 0.7999999999999999,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.4,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "kgk",
+      "language_name": "Kaiwá",
+      "fitness": 0.7999999999999999,
+      "by_kind": {
+        "keep": 0.4,
+        "mismatch": 1.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "lif",
+      "language_name": "Limbu",
+      "fitness": 0.6666666666666666,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "mpj",
+      "language_name": "Martu Wangka",
+      "fitness": 0.6666666666666666,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.0,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "tzo",
+      "language_name": "Tzotzil",
+      "fitness": 0.7999999999999999,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.4,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "usa",
+      "language_name": "Usarufa",
+      "fitness": 0.7333333333333334,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.2,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    },
+    {
+      "language_code": "wbi",
+      "language_name": "Vwanji",
+      "fitness": 0.7333333333333334,
+      "by_kind": {
+        "keep": 1.0,
+        "mismatch": 0.2,
+        "wrong_language": 1.0
+      },
+      "missing": 0
+    }
+  ],
+  "promising": false
+}

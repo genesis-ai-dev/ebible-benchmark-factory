@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "terra61",
+  "primary_metric": "chrf",
+  "conditions": {
+    "terra61": {
+      "count": 3,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 41.56174304971952,
+      "mean_sentence_bleu": 5.400914441846602,
+      "mean_sentence_ter": 81.94444444444444,
+      "mean_word_edits": 73.0,
+      "mean_capped_word_edits": 73.0,
+      "corpus_metrics": {
+        "chrf": 41.58051380192486,
+        "bleu": 3.206582121208687,
+        "ter": 81.94444444444444
+      },
+      "mean_prompt_tokens": 1158.0,
+      "mean_completion_tokens": 348.6666666666667,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.011205,
+      "provider_counts": {
+        "Azure": 3
+      },
+      "actual_model_counts": {
+        "openai/gpt-6.1-terra": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

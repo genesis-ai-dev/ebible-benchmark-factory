@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "mercury3",
+  "primary_metric": "chrf",
+  "conditions": {
+    "mercury3": {
+      "count": 40,
+      "failures": 1,
+      "format_contract_failures": 1,
+      "format_repairs": 0,
+      "truncated_failures": 1,
+      "mean_sentence_chrf": 23.668590164092826,
+      "mean_sentence_bleu": 3.786291948296525,
+      "mean_sentence_ter": 114.29984927151017,
+      "mean_word_edits": 57.45,
+      "mean_capped_word_edits": 54.125,
+      "corpus_metrics": {
+        "chrf": 22.7610757151484,
+        "bleu": 2.614778815710179,
+        "ter": 110.1516919486581
+      },
+      "mean_prompt_tokens": 1110.75,
+      "mean_completion_tokens": 138.45,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.0060483,
+      "provider_counts": {
+        "Inception": 40
+      },
+      "actual_model_counts": {
+        "inception/mercury-3": 40
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

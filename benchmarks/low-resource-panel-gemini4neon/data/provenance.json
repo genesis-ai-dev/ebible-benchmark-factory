@@ -1,0 +1,172 @@
+{
+  "selection_status": "frozen before any panel model calls",
+  "selection_policy": "Intersect all panel corpora, require at least four normalized English words, group exact normalized English duplicates, deterministically shuffle groups, assign 600 group representatives to the approved pool, then assign 24 disjoint representatives in shuffled order as three independent verses per panel language. The first verse for each language is the matched 0/3/10 anchor.",
+  "selection_seed": 20260720,
+  "source_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/eng-engULB.txt",
+  "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+  "common_valid_index_count": 5009,
+  "unique_common_source_group_count": 4994,
+  "approved_count": 600,
+  "evaluation_count": 24,
+  "evaluation_assignment": {
+    "aii": [
+      24601,
+      28537,
+      26881
+    ],
+    "lif": [
+      24681,
+      26799,
+      26241
+    ],
+    "gaq": [
+      23231,
+      27202,
+      30714
+    ],
+    "usa": [
+      29934,
+      30660,
+      27694
+    ],
+    "mpj": [
+      30962,
+      24352,
+      24367
+    ],
+    "kgk": [
+      29688,
+      27179,
+      29863
+    ],
+    "tzo": [
+      26387,
+      27081,
+      26418
+    ],
+    "wbi": [
+      30874,
+      23860,
+      31026
+    ]
+  },
+  "approved_sha256": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+  "evaluation_sha256": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0",
+  "external_resource_gate": {
+    "rule": "Every panel ISO code is absent from FLORES-200.",
+    "source": "https://github.com/facebookresearch/flores/blob/main/flores200/README.md",
+    "source_sha256": "74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc",
+    "checked_iso_codes": [
+      "aii",
+      "lif",
+      "gaq",
+      "usa",
+      "mpj",
+      "kgk",
+      "tzo",
+      "wbi"
+    ]
+  },
+  "linguistic_metadata": {
+    "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf",
+    "source_sha256": "1a50a393bc81568b656f9522be18aa4f80f38e94309ba6c863d583234adfbb89"
+  },
+  "corpora": [
+    {
+      "code": "aii",
+      "name": "Assyrian Neo-Aramaic",
+      "family": "Afro-Asiatic",
+      "macroarea": "Eurasia",
+      "script": "Syriac",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/aii-aii.txt",
+      "line_count": 41899,
+      "valid_pair_count": 10402,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97"
+    },
+    {
+      "code": "lif",
+      "name": "Limbu",
+      "family": "Sino-Tibetan",
+      "macroarea": "Eurasia",
+      "script": "Devanagari",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/lif-lifNT2.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7861,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf"
+    },
+    {
+      "code": "gaq",
+      "name": "Gata'",
+      "family": "Austroasiatic",
+      "macroarea": "Eurasia",
+      "script": "Odia",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/gaq-gaq.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7941,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa"
+    },
+    {
+      "code": "usa",
+      "name": "Usarufa",
+      "family": "Nuclear Trans New Guinea",
+      "macroarea": "Papunesia",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/usa-usa.txt",
+      "line_count": 41899,
+      "valid_pair_count": 8135,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb"
+    },
+    {
+      "code": "mpj",
+      "name": "Martu Wangka",
+      "family": "Pama-Nyungan",
+      "macroarea": "Australia",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/mpj-mpj.txt",
+      "line_count": 41899,
+      "valid_pair_count": 5252,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a"
+    },
+    {
+      "code": "kgk",
+      "name": "Kaiwá",
+      "family": "Tupian",
+      "macroarea": "South America",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/kgk-kgkNT.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7652,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70"
+    },
+    {
+      "code": "tzo",
+      "name": "Tzotzil",
+      "family": "Mayan",
+      "macroarea": "North America",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/tzo-tzoZNT.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7789,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0"
+    },
+    {
+      "code": "wbi",
+      "name": "Vwanji",
+      "family": "Atlantic-Congo",
+      "macroarea": "Africa",
+      "script": "Latin",
+      "target_file": "/Users/daniellosey/Frontier/EBibleBenchmarks/corpus/wbi-wbi.txt",
+      "line_count": 41899,
+      "valid_pair_count": 7931,
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_sha256": "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+    }
+  ]
+}

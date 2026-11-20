@@ -104,6 +104,7 @@ class RunnerStorageTests(unittest.TestCase):
             chat=SimpleNamespace(completions=SimpleNamespace(create=create))
         )
         provider.provider_sort = "throughput"
+        provider.provider_routing = {"only": ["azure"]}
         provider.reasoning_effort = "none"
 
         provider.complete(
@@ -117,6 +118,10 @@ class RunnerStorageTests(unittest.TestCase):
         request = create.call_args.kwargs
         self.assertNotIn("temperature", request)
         self.assertEqual(request["extra_body"]["reasoning"], {"enabled": False})
+        self.assertEqual(
+            request["extra_body"]["provider"],
+            {"sort": "throughput", "only": ["azure"]},
+        )
 
     def test_runner_passes_trial_reasoning_override(self):
         class Provider:

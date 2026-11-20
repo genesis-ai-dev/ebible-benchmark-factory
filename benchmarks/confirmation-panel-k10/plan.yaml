@@ -1,0 +1,140 @@
+schema_version: 1
+name: confirmation-panel-k10
+question: "On a larger held-out panel (20 languages x 5 verses, 10 approved examples, temperature 0), how do the leading candidate models compare with Aquilla's current default, GPT-5.6 Luna?"
+decision: "Recommend Aquilla's default translation model on evidence with roughly four times the verse count of the eight-language screening panel."
+hypothesis: "GPT-6.1 Sol improves on GPT-5.6 Luna; GPT-6 Luna is non-inferior to GPT-5.6 Luna at a fraction of the cost."
+baseline_arm: luna56
+primary_metric: chrf
+practical_effect_chrf: 2.0
+
+corpus:
+  source_file: "${EBIBLE_CORPUS_DIR}/eng-engULB.txt"
+  target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+  verse_reference_file: "${EBIBLE_CORPUS_DIR}/vref.txt"
+  target_files:
+    - "${EBIBLE_CORPUS_DIR}/aii-aii.txt"
+    - "${EBIBLE_CORPUS_DIR}/ben-benirv.txt"
+    - "${EBIBLE_CORPUS_DIR}/jpn-jpn1965.txt"
+    - "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt"
+    - "${EBIBLE_CORPUS_DIR}/tam-tam2017.txt"
+    - "${EBIBLE_CORPUS_DIR}/arb-arbnav.txt"
+    - "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt"
+    - "${EBIBLE_CORPUS_DIR}/npi-npiulb.txt"
+    - "${EBIBLE_CORPUS_DIR}/cmn-cmnfeb.txt"
+    - "${EBIBLE_CORPUS_DIR}/usa-usa.txt"
+    - "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt"
+    - "${EBIBLE_CORPUS_DIR}/ind-indayt.txt"
+    - "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt"
+    - "${EBIBLE_CORPUS_DIR}/hau-hauulb.txt"
+    - "${EBIBLE_CORPUS_DIR}/fra-frasbl.txt"
+    - "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/hat-hatbsa.txt"
+    - "${EBIBLE_CORPUS_DIR}/rus-russyn.txt"
+    - "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt"
+    - "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt"
+
+languages:
+  source: English
+
+# Same 20 languages as luna-language-profile (13 families, 10 scripts, six
+# macroareas, sparse/moderate/broad written-resource tiers); verses are new.
+language_panel:
+  - {code: aii, name: Assyrian Neo-Aramaic, target_file: "${EBIBLE_CORPUS_DIR}/aii-aii.txt", glottocode: assy1241, family: Afro-Asiatic, macroarea: Eurasia, script: Syriac, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: ben, name: Bengali, target_file: "${EBIBLE_CORPUS_DIR}/ben-benirv.txt", glottocode: beng1280, family: Indo-European, macroarea: Eurasia, script: Bengali, resource_tier: moderate, wikipedia_project: bn, wikipedia_articles: 189434, flores200_code: ben_Beng}
+  - {code: jpn, name: Japanese, target_file: "${EBIBLE_CORPUS_DIR}/jpn-jpn1965.txt", glottocode: nucl1643, family: Japonic, macroarea: Eurasia, script: Japanese, resource_tier: broad, wikipedia_project: ja, wikipedia_articles: 1347046, flores200_code: jpn_Jpan}
+  - {code: lif, name: Limbu, target_file: "${EBIBLE_CORPUS_DIR}/lif-lifNT2.txt", glottocode: limb1266, family: Sino-Tibetan, macroarea: Eurasia, script: Devanagari, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: tam, name: Tamil, target_file: "${EBIBLE_CORPUS_DIR}/tam-tam2017.txt", glottocode: tami1289, family: Dravidian, macroarea: Eurasia, script: Tamil, resource_tier: moderate, wikipedia_project: ta, wikipedia_articles: 187770, flores200_code: tam_Taml}
+  - {code: arb, name: Modern Standard Arabic, target_file: "${EBIBLE_CORPUS_DIR}/arb-arbnav.txt", glottocode: stan1318, family: Afro-Asiatic, macroarea: Eurasia, script: Arabic, resource_tier: broad, wikipedia_project: ar, wikipedia_articles: 1325159, flores200_code: arb_Arab}
+  - {code: gaq, name: Gata', target_file: "${EBIBLE_CORPUS_DIR}/gaq-gaq.txt", glottocode: gata1239, family: Austroasiatic, macroarea: Eurasia, script: Odia, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: npi, name: Nepali, target_file: "${EBIBLE_CORPUS_DIR}/npi-npiulb.txt", glottocode: nepa1254, family: Indo-European, macroarea: Eurasia, script: Devanagari, resource_tier: moderate, wikipedia_project: ne, wikipedia_articles: 29941, flores200_code: npi_Deva}
+  - {code: cmn, name: Mandarin Chinese, target_file: "${EBIBLE_CORPUS_DIR}/cmn-cmnfeb.txt", glottocode: mand1415, family: Sino-Tibetan, macroarea: Eurasia, script: Han (Simplified), resource_tier: broad, wikipedia_project: zh, wikipedia_articles: 1544931, flores200_code: zho_Hans}
+  - {code: usa, name: Usarufa, target_file: "${EBIBLE_CORPUS_DIR}/usa-usa.txt", glottocode: usar1243, family: Nuclear Trans New Guinea, macroarea: Papunesia, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: swh, name: Swahili, target_file: "${EBIBLE_CORPUS_DIR}/swh-swhulb.txt", glottocode: swah1253, family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: moderate, wikipedia_project: sw, wikipedia_articles: 121174, flores200_code: swh_Latn}
+  - {code: ind, name: Indonesian, target_file: "${EBIBLE_CORPUS_DIR}/ind-indayt.txt", glottocode: indo1316, family: Austronesian, macroarea: Papunesia, script: Latin, resource_tier: broad, wikipedia_project: id, wikipedia_articles: 786114, flores200_code: ind_Latn}
+  - {code: mpj, name: Martu Wangka, target_file: "${EBIBLE_CORPUS_DIR}/mpj-mpj.txt", glottocode: mart1256, family: Pama-Nyungan, macroarea: Australia, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: hau, name: Hausa, target_file: "${EBIBLE_CORPUS_DIR}/hau-hauulb.txt", glottocode: haus1257, family: Afro-Asiatic, macroarea: Africa, script: Latin, resource_tier: moderate, wikipedia_project: ha, wikipedia_articles: 106441, flores200_code: hau_Latn}
+  - {code: fra, name: French, target_file: "${EBIBLE_CORPUS_DIR}/fra-frasbl.txt", glottocode: stan1290, family: Indo-European, macroarea: Eurasia, script: Latin, resource_tier: broad, wikipedia_project: fr, wikipedia_articles: 2770465, flores200_code: fra_Latn}
+  - {code: kgk, name: Kaiwá, target_file: "${EBIBLE_CORPUS_DIR}/kgk-kgkNT.txt", glottocode: kaiw1246, family: Tupian, macroarea: South America, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: hat, name: Haitian Creole, target_file: "${EBIBLE_CORPUS_DIR}/hat-hatbsa.txt", glottocode: hait1244, family: Creole, macroarea: North America, script: Latin, resource_tier: moderate, wikipedia_project: ht, wikipedia_articles: 72024, flores200_code: hat_Latn}
+  - {code: rus, name: Russian, target_file: "${EBIBLE_CORPUS_DIR}/rus-russyn.txt", glottocode: russ1263, family: Indo-European, macroarea: Eurasia, script: Cyrillic, resource_tier: broad, wikipedia_project: ru, wikipedia_articles: 2110524, flores200_code: rus_Cyrl}
+  - {code: tzo, name: Tzotzil, target_file: "${EBIBLE_CORPUS_DIR}/tzo-tzoZNT.txt", glottocode: tzot1259, family: Mayan, macroarea: North America, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+  - {code: wbi, name: Vwanji, target_file: "${EBIBLE_CORPUS_DIR}/wbi-wbi.txt", glottocode: vwan1235, family: Atlantic-Congo, macroarea: Africa, script: Latin, resource_tier: sparse, wikipedia_project: null, wikipedia_articles: 0, flores200_code: null}
+
+models:
+  - key: luna56
+    label: GPT-5.6 Luna (Aquilla default)
+    id: openai/gpt-5.6-luna
+    reasoning_effort: none
+    prompt_usd_per_million: 0.2
+    completion_usd_per_million: 1.2
+  - key: luna6
+    label: GPT-6 Luna
+    id: openai/gpt-6-luna
+    reasoning_effort: none
+    prompt_usd_per_million: 0.1
+    completion_usd_per_million: 0.5
+  - key: sol61
+    label: GPT-6.1 Sol
+    id: openai/gpt-6.1-sol
+    reasoning_effort: low
+    prompt_usd_per_million: 2.0
+    completion_usd_per_million: 10.0
+  - key: gemini38
+    label: Gemini 3.8 Flash
+    id: google/gemini-3.8-flash
+    reasoning_effort: low
+    prompt_usd_per_million: 0.75
+    completion_usd_per_million: 3.75
+
+sampling:
+  # 100 distinct held-out English sources: five per language, one per New
+  # Testament genre stratum, never reused across languages.
+  sample_size: 100
+  languages: 20
+  verses_per_language: 5
+  approved_pool_size: 600
+  approved_indices_file: data/approved_indices.json
+  excluded_indices_file: data/historical_evaluation_indices.json
+  evaluation_indices_file: data/evaluation_indices.json
+  assignment_file: data/assignment.json
+  seed: 20261008
+  history_length: 0
+  minimum_source_words: 4
+  genre_strata: [gospels, acts, pauline, general_epistles, revelation]
+
+retrieval:
+  strategy: branching
+  examples: 10
+  max_examples: 10
+  max_restarts: 10
+  coverage_weight: 0.5
+  example_quality: approved_gold
+
+execution:
+  model: mixed (per-model ids above)
+  temperature: 0.0
+  max_tokens: 256
+  non_latin_max_tokens: 768
+  reasoning_headroom_tokens: 2048
+  workers: 12
+  retries: 4
+
+inference:
+  bootstrap_samples: 20000
+  primary_estimand: equal-language-weighted mean sentence chrF++ at 10 examples
+  method: hierarchical paired bootstrap over languages, then verses within language
+  primary_contrasts: each model minus GPT-5.6 Luna; pairwise among candidates (descriptive)
+  practical_difference_chrf: 2.0
+
+cost_control:
+  planned_languages: 20
+  planned_verses_per_language: 5
+  planned_models: 4
+  # Claude Fable 5.1 runs as a separate, identical-prompt sibling
+  # (confirmation-panel-k10-fable51) so its cost can be gated on measured tokens.
+  planned_api_calls: 400
+  planned_smoke_calls: 4
+  estimated_full_cost_usd: 0.75
+  conservative_stop_and_review_usd: 4.6
+  estimate_basis: "Measured eight-language ten-example cost per call (Fable 5.1 $0.0306, Sol 6.1 $0.0048, Gemini 3.8 Flash $0.0026, 5.6 Luna $0.0022, 6 Luna $0.0002) x 100 calls, x0.94 prompt-size ratio; GPT-6 Luna Pro screened equal to GPT-6 Luna at 4x cost so it is excluded."
+  catalog_checked_on: "2026-10-08"

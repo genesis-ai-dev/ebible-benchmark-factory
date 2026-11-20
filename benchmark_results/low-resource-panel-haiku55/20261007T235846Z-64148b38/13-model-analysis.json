@@ -1,0 +1,2859 @@
+{
+  "analysis_status": "predeclared incremental panel screen",
+  "target_key": "haiku55",
+  "target_label": "Claude Haiku 5.5",
+  "target_reasoning_effort": "low",
+  "run_ids": {
+    "original_run": "20260720T213551Z-low-resource-panel-5d4f3fd1",
+    "frontier_run": "20260721T024042Z-low-resource-panel-frontier-12ad0847",
+    "luna56_run": "20260721T030758Z-low-resource-panel-luna-d4408a86",
+    "extension_0": "20260929T171629Z-low-resource-panel-gpt6-luna-c35f8c3f",
+    "extension_1": "20260929T180433Z-low-resource-panel-gpt6-sol-05f4177e",
+    "extension_2": "20260929T180551Z-low-resource-panel-opus55-d7b22f2b",
+    "extension_3": "20260929T181509Z-low-resource-panel-sonnet55-5a47d3c0",
+    "extension_4": "20260930T010642Z-low-resource-panel-gpt61-sol-e5451e88",
+    "extension_5": "20261007T235846Z-low-resource-panel-haiku55-64148b38"
+  },
+  "cross_run_identity": {
+    "frontier_run": {
+      "status": "passed",
+      "label": "frontier extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 120,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "luna56_run": {
+      "status": "passed",
+      "label": "GPT-5.6 Luna extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "extension_0": {
+      "status": "passed",
+      "label": "GPT-6 Luna extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "extension_1": {
+      "status": "passed",
+      "label": "GPT-6 Sol extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "extension_2": {
+      "status": "passed",
+      "label": "Claude Opus 5.5 extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "extension_3": {
+      "status": "passed",
+      "label": "Claude Sonnet 5.5 extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "extension_4": {
+      "status": "passed",
+      "label": "GPT-6.1 Sol extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    },
+    "extension_5": {
+      "status": "passed",
+      "label": "Claude Haiku 5.5 extension",
+      "condition_units": 40,
+      "prompt_hashes_verified": 40,
+      "approved_indices": 600,
+      "evaluation_units": 24,
+      "selection_hashes": {
+        "approved_indices": "681bddc3ed5826ef6b7ab709587cb43f0278ac885ea88988cfaec61ce1178ea3",
+        "evaluation_indices": "1e23482a7fa945a5634eca9411d9ffc218455816df880da69a4f130b07b72fb0"
+      },
+      "source_sha256": "9661358e2cccc4ea80879552737646c2df409c32ae10d20dbfabadf896f75eef",
+      "target_panel_sha256": [
+        "e4fe39b032cc66f8a3995f093649f76985c4e216db261b3ef42bd1a071963f97",
+        "d9d69f5466ea8dbca1750db401dcb9a0075cdad3b57225beb6bafbac6519d9bf",
+        "d15eb8926dd198821e6f442e52f2bf8a3107f867028df8231b92c580359619aa",
+        "1bac1208ccc8a1714960601d11ba0c4622fe3dcaeab97e627f9a24be170dffbb",
+        "6c38d5ba722866475d4235d7ce790ab1d56be2c4dce7f534153555fc65594c3a",
+        "55ce28a6db447c0e7c27b9a7d008123df34e5af7733fdce4cdea548fc89fda70",
+        "3c2c3771b117e2464a28db42ba3a90a8a840ffae12db846e8d0ccca730b4a5e0",
+        "e692fe479f2a9d7f7553c94f595a7a67fd0566af1144e21be0170fcaa8e1fff8"
+      ]
+    }
+  },
+  "models": [
+    {
+      "key": "fable",
+      "label": "Claude Fable 5",
+      "id": "anthropic/claude-fable-5",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 10.0,
+      "completion_usd_per_million": 50.0
+    },
+    {
+      "key": "sonnet",
+      "label": "Claude Sonnet 4.6",
+      "id": "anthropic/claude-sonnet-4.6",
+      "reasoning_effort": "none",
+      "prompt_usd_per_million": 3.0,
+      "completion_usd_per_million": 15.0
+    },
+    {
+      "key": "qwen",
+      "label": "Qwen 3.5 9B",
+      "id": "qwen/qwen3.5-9b",
+      "reasoning_effort": "none",
+      "prompt_usd_per_million": 0.1,
+      "completion_usd_per_million": 0.15
+    },
+    {
+      "key": "opus48",
+      "label": "Claude Opus 4.8",
+      "id": "anthropic/claude-opus-4.8",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 5.0,
+      "completion_usd_per_million": 25.0
+    },
+    {
+      "key": "kimi_k3",
+      "label": "Kimi K3",
+      "id": "moonshotai/kimi-k3",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 3.0,
+      "completion_usd_per_million": 15.0
+    },
+    {
+      "key": "terra56",
+      "label": "GPT-5.6 Terra",
+      "id": "openai/gpt-5.6-terra",
+      "reasoning_effort": "none",
+      "prompt_usd_per_million": 2.5,
+      "completion_usd_per_million": 15.0
+    },
+    {
+      "key": "luna56",
+      "label": "GPT-5.6 Luna",
+      "id": "openai/gpt-5.6-luna",
+      "reasoning_effort": "none",
+      "prompt_usd_per_million": 1.0,
+      "completion_usd_per_million": 6.0
+    },
+    {
+      "key": "luna6",
+      "label": "GPT-6 Luna",
+      "id": "openai/gpt-6-luna",
+      "reasoning_effort": "none",
+      "prompt_usd_per_million": 0.1,
+      "completion_usd_per_million": 0.5
+    },
+    {
+      "key": "sol6",
+      "label": "GPT-6 Sol",
+      "id": "openai/gpt-6-sol",
+      "reasoning_effort": "none",
+      "prompt_usd_per_million": 2.0,
+      "completion_usd_per_million": 10.0
+    },
+    {
+      "key": "opus55",
+      "label": "Claude Opus 5.5",
+      "id": "anthropic/claude-opus-5.5",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 4.0,
+      "completion_usd_per_million": 20.0
+    },
+    {
+      "key": "sonnet55",
+      "label": "Claude Sonnet 5.5",
+      "id": "anthropic/claude-sonnet-5.5",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 2.0,
+      "completion_usd_per_million": 10.0
+    },
+    {
+      "key": "sol61",
+      "label": "GPT-6.1 Sol",
+      "id": "openai/gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 2.0,
+      "completion_usd_per_million": 10.0
+    },
+    {
+      "key": "haiku55",
+      "label": "Claude Haiku 5.5",
+      "id": "anthropic/claude-haiku-5.5",
+      "reasoning_effort": "low",
+      "prompt_usd_per_million": 0.1,
+      "completion_usd_per_million": 0.5
+    }
+  ],
+  "cells": {
+    "fable_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 25.55512232485657,
+      "per_language_mean_chrf": {
+        "aii": 39.55216636277137,
+        "gaq": 15.96317999001674,
+        "kgk": 17.642874872303885,
+        "lif": 29.55909126456941,
+        "mpj": 28.43661780510175,
+        "tzo": 21.91573508554526,
+        "usa": 12.124030516018808,
+        "wbi": 39.247282702525325
+      },
+      "mean_prompt_tokens": 159.625,
+      "mean_completion_tokens": 233.875,
+      "reported_cost_usd": 0.10632,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "fable_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 34.351917443868956,
+      "per_language_mean_chrf": {
+        "aii": 51.39981263171046,
+        "gaq": 33.3604555712763,
+        "kgk": 15.70880786613776,
+        "lif": 47.29257120184823,
+        "mpj": 31.351873904804428,
+        "tzo": 41.396990333457104,
+        "usa": 0.0,
+        "wbi": 54.304828041717336
+      },
+      "mean_prompt_tokens": 696.625,
+      "mean_completion_tokens": 172.25,
+      "reported_cost_usd": 0.20687,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "fable_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 38.09538048586876,
+      "per_language_mean_chrf": {
+        "aii": 57.29471515810258,
+        "gaq": 39.8682504833045,
+        "kgk": 26.451035679263395,
+        "lif": 48.70632564867275,
+        "mpj": 13.830014994888296,
+        "tzo": 35.405712726212506,
+        "usa": 16.2582617659658,
+        "wbi": 66.94872743054023
+      },
+      "mean_prompt_tokens": 2263.375,
+      "mean_completion_tokens": 166.16666666666666,
+      "reported_cost_usd": 0.74261,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 6.96310041941241,
+      "per_language_mean_chrf": {
+        "aii": 20.829331442373583,
+        "gaq": 0.0,
+        "kgk": 11.352193551403515,
+        "lif": 9.842773604746165,
+        "mpj": 0.0,
+        "tzo": 13.680504756776024,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 116.125,
+      "mean_completion_tokens": 292.625,
+      "reported_cost_usd": 0.037902,
+      "failures": 4,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 23.110857144961166,
+      "per_language_mean_chrf": {
+        "aii": 33.891734986926444,
+        "gaq": 23.676111893290038,
+        "kgk": 11.163759289652702,
+        "lif": 33.704890790493266,
+        "mpj": 0.0,
+        "tzo": 36.88433772418676,
+        "usa": 21.386871852650376,
+        "wbi": 24.179150622489768
+      },
+      "mean_prompt_tokens": 663.5,
+      "mean_completion_tokens": 210.25,
+      "reported_cost_usd": 0.041154,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 29.55374224504189,
+      "per_language_mean_chrf": {
+        "aii": 45.5783086896809,
+        "gaq": 27.435328488771876,
+        "kgk": 21.469363896998413,
+        "lif": 40.65153015442534,
+        "mpj": 11.146628674876615,
+        "tzo": 30.81258533813201,
+        "usa": 18.938965898915217,
+        "wbi": 40.39722681853474
+      },
+      "mean_prompt_tokens": 1941.9166666666667,
+      "mean_completion_tokens": 207.66666666666666,
+      "reported_cost_usd": 0.214578,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "qwen_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 6.40521565823777,
+      "per_language_mean_chrf": {
+        "aii": 0.08608815426997245,
+        "gaq": 12.895478219786675,
+        "kgk": 0.0,
+        "lif": 7.655116004096853,
+        "mpj": 0.0,
+        "tzo": 8.376380966739752,
+        "usa": 6.489442542821894,
+        "wbi": 15.739219378187014
+      },
+      "mean_prompt_tokens": 116.375,
+      "mean_completion_tokens": 120.75,
+      "reported_cost_usd": 0.00032584,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 0.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "qwen_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 16.92851305872096,
+      "per_language_mean_chrf": {
+        "aii": 20.952201235042626,
+        "gaq": 18.57283866347331,
+        "kgk": 20.089815032212186,
+        "lif": 33.940295677884855,
+        "mpj": 0.0,
+        "tzo": 21.818274377494692,
+        "usa": 20.05467948365999,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 565.0,
+      "mean_completion_tokens": 191.625,
+      "reported_cost_usd": 0.0009763700000000001,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "qwen_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 18.793462422033706,
+      "per_language_mean_chrf": {
+        "aii": 16.283264411154263,
+        "gaq": 26.457188556133048,
+        "kgk": 12.816607820860575,
+        "lif": 20.782751329456612,
+        "mpj": 9.059504282416443,
+        "tzo": 27.253096873281464,
+        "usa": 22.618556427895395,
+        "wbi": 15.07672967507184
+      },
+      "mean_prompt_tokens": 1610.0,
+      "mean_completion_tokens": 224.16666666666666,
+      "reported_cost_usd": 0.0061935,
+      "failures": 7,
+      "non_latin_script_compliance": {
+        "aii": 0.6666666666666666,
+        "gaq": 1.0,
+        "lif": 0.6666666666666666
+      }
+    },
+    "opus48_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 16.812934145582894,
+      "per_language_mean_chrf": {
+        "aii": 2.6183503320385624,
+        "gaq": 20.591408314111558,
+        "kgk": 9.998394641681282,
+        "lif": 13.367163200911698,
+        "mpj": 26.63154698141405,
+        "tzo": 19.599816218387133,
+        "usa": 15.074479575306047,
+        "wbi": 26.622313900812834
+      },
+      "mean_prompt_tokens": 159.625,
+      "mean_completion_tokens": 204.625,
+      "reported_cost_usd": 0.04731,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus48_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 32.29451928347606,
+      "per_language_mean_chrf": {
+        "aii": 37.21310352062223,
+        "gaq": 26.29206874529298,
+        "kgk": 15.99668913714318,
+        "lif": 46.706858848754216,
+        "mpj": 30.46961014492239,
+        "tzo": 39.10034022280977,
+        "usa": 22.644941531626685,
+        "wbi": 39.93254211663705
+      },
+      "mean_prompt_tokens": 793.625,
+      "mean_completion_tokens": 175.5,
+      "reported_cost_usd": 0.066845,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus48_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.348744158319256,
+      "per_language_mean_chrf": {
+        "aii": 51.92404561004597,
+        "gaq": 33.29250819174608,
+        "kgk": 25.92774396811028,
+        "lif": 46.41223213069039,
+        "mpj": 26.5674084172593,
+        "tzo": 29.062898082581526,
+        "usa": 24.89457892567384,
+        "wbi": 44.708537940446625
+      },
+      "mean_prompt_tokens": 2263.375,
+      "mean_completion_tokens": 162.08333333333334,
+      "reported_cost_usd": 0.368855,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "kimi_k3_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 9.777128136763082,
+      "per_language_mean_chrf": {
+        "aii": 9.702316971506232,
+        "gaq": 0.0,
+        "kgk": 10.988957283198769,
+        "lif": 6.668843842927834,
+        "mpj": 24.066490588559834,
+        "tzo": 0.0,
+        "usa": 12.677762214234647,
+        "wbi": 14.11265419367734
+      },
+      "mean_prompt_tokens": 196.625,
+      "mean_completion_tokens": 259.375,
+      "reported_cost_usd": 0.0708123,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "kimi_k3_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 23.227070224844415,
+      "per_language_mean_chrf": {
+        "aii": 34.44895241514301,
+        "gaq": 17.947203500896215,
+        "kgk": 11.38678587623409,
+        "lif": 26.98184861880758,
+        "mpj": 28.833416240827436,
+        "tzo": 26.55288597795099,
+        "usa": 17.29762396847788,
+        "wbi": 22.36784520041812
+      },
+      "mean_prompt_tokens": 664.75,
+      "mean_completion_tokens": 163.0,
+      "reported_cost_usd": 0.0454788,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "kimi_k3_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 33.01009010486511,
+      "per_language_mean_chrf": {
+        "aii": 48.209180138030625,
+        "gaq": 33.36053205684247,
+        "kgk": 30.84059090580367,
+        "lif": 39.00197543121536,
+        "mpj": 22.12750103982958,
+        "tzo": 29.75068072120038,
+        "usa": 23.88888842964822,
+        "wbi": 36.901372116350565
+      },
+      "mean_prompt_tokens": 1759.375,
+      "mean_completion_tokens": 187.91666666666666,
+      "reported_cost_usd": 0.2256222,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "terra56_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 15.95416941470111,
+      "per_language_mean_chrf": {
+        "aii": 30.097652638079076,
+        "gaq": 15.138401836512369,
+        "kgk": 9.846139431500237,
+        "lif": 8.093588977438277,
+        "mpj": 24.088552344025377,
+        "tzo": 14.832057537204028,
+        "usa": 8.32508431334312,
+        "wbi": 17.211878239506394
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 109.125,
+      "reported_cost_usd": 0.015264999999999999,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "terra56_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 30.152956546372188,
+      "per_language_mean_chrf": {
+        "aii": 42.07237490032257,
+        "gaq": 32.90233264036013,
+        "kgk": 13.252086868932334,
+        "lif": 32.58877233114911,
+        "mpj": 33.72005872469025,
+        "tzo": 43.90722905290644,
+        "usa": 18.322619277610737,
+        "wbi": 24.45817857500596
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 122.125,
+      "reported_cost_usd": 0.025525,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "terra56_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.528527536097485,
+      "per_language_mean_chrf": {
+        "aii": 45.18972537607859,
+        "gaq": 37.779723668767936,
+        "kgk": 25.992557495741792,
+        "lif": 42.70279755214194,
+        "mpj": 24.60887110193077,
+        "tzo": 37.290278522569814,
+        "usa": 29.766518001413417,
+        "wbi": 40.89774857013561
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 112.25,
+      "reported_cost_usd": 0.147481625,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 14.75651500087428,
+      "per_language_mean_chrf": {
+        "aii": 33.06875757561417,
+        "gaq": 11.201407304818565,
+        "kgk": 11.4335664066713,
+        "lif": 7.818073591986191,
+        "mpj": 21.610003553217428,
+        "tzo": 11.85338741273925,
+        "usa": 6.054810896990545,
+        "wbi": 15.012113264956797
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 105.125,
+      "reported_cost_usd": 0.005914,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 29.375234823418268,
+      "per_language_mean_chrf": {
+        "aii": 40.347008153488495,
+        "gaq": 27.90849529361526,
+        "kgk": 14.759678815429272,
+        "lif": 37.90729331769302,
+        "mpj": 30.01452204432183,
+        "tzo": 42.44218679274264,
+        "usa": 20.438387732787568,
+        "wbi": 21.18430643726806
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 135.375,
+      "reported_cost_usd": 0.010846,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 35.74933431226611,
+      "per_language_mean_chrf": {
+        "aii": 50.81447876235912,
+        "gaq": 35.67463321304212,
+        "kgk": 27.638973596218204,
+        "lif": 45.62141387907923,
+        "mpj": 23.85094316805481,
+        "tzo": 30.237351177268238,
+        "usa": 27.839905992308502,
+        "wbi": 44.31697470979861
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 112.33333333333333,
+      "reported_cost_usd": 0.0519362,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna6_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 15.252922532156933,
+      "per_language_mean_chrf": {
+        "aii": 35.23290047876802,
+        "gaq": 10.681101904479242,
+        "kgk": 11.963431576200266,
+        "lif": 6.025982743918841,
+        "mpj": 21.968570718803665,
+        "tzo": 15.243775301082552,
+        "usa": 5.546829873773841,
+        "wbi": 15.360787660229025
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 108.75,
+      "reported_cost_usd": 0.0005218,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna6_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 29.44737184835391,
+      "per_language_mean_chrf": {
+        "aii": 40.35949147891497,
+        "gaq": 29.076059304503122,
+        "kgk": 11.290886215380507,
+        "lif": 33.124131826737226,
+        "mpj": 29.843416447807954,
+        "tzo": 46.29973878934668,
+        "usa": 24.392174266165224,
+        "wbi": 21.19307645797561
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 125.625,
+      "reported_cost_usd": 0.0009373,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna6_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 36.21832678369084,
+      "per_language_mean_chrf": {
+        "aii": 51.77180916851546,
+        "gaq": 37.238916076168096,
+        "kgk": 23.039332543189406,
+        "lif": 42.421093862451706,
+        "mpj": 22.5218088637136,
+        "tzo": 38.719199984997665,
+        "usa": 29.457676613122498,
+        "wbi": 44.576777157368305
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 112.45833333333333,
+      "reported_cost_usd": 0.005632365,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol6_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 19.889836857625106,
+      "per_language_mean_chrf": {
+        "aii": 42.70067953895473,
+        "gaq": 13.864350224470634,
+        "kgk": 14.791221522522841,
+        "lif": 18.283052483657585,
+        "mpj": 24.40500761666139,
+        "tzo": 21.992874884487897,
+        "usa": 10.441711769717054,
+        "wbi": 12.639796820528707
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 121.5,
+      "reported_cost_usd": 0.011456000000000001,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol6_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 34.69759573922268,
+      "per_language_mean_chrf": {
+        "aii": 48.582881442584885,
+        "gaq": 29.116083754395312,
+        "kgk": 16.234605982516964,
+        "lif": 48.70977691597588,
+        "mpj": 37.16490142580397,
+        "tzo": 46.88162420975279,
+        "usa": 22.166359356507844,
+        "wbi": 28.72453282624375
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 132.75,
+      "reported_cost_usd": 0.019316,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol6_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 40.226167961513994,
+      "per_language_mean_chrf": {
+        "aii": 59.66139921753876,
+        "gaq": 37.92558416571469,
+        "kgk": 28.248615060259084,
+        "lif": 55.269910617101765,
+        "mpj": 25.95650631331561,
+        "tzo": 39.97300699186035,
+        "usa": 32.50266304619544,
+        "wbi": 42.271658280126225
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 116.66666666666667,
+      "reported_cost_usd": 0.1136573,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus55_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 11.143218779148295,
+      "per_language_mean_chrf": {
+        "aii": 30.458788689648603,
+        "gaq": 15.943737280265488,
+        "kgk": 11.615522962614392,
+        "lif": 13.150451782161129,
+        "mpj": 0.0,
+        "tzo": 17.977249518496752,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 138.875,
+      "mean_completion_tokens": 250.0,
+      "reported_cost_usd": 0.067836,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus55_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 32.81930138945651,
+      "per_language_mean_chrf": {
+        "aii": 39.808158073587066,
+        "gaq": 24.576977785988042,
+        "kgk": 21.853415272087105,
+        "lif": 35.54989752626601,
+        "mpj": 32.7247035071416,
+        "tzo": 48.56785047969166,
+        "usa": 24.37764741689116,
+        "wbi": 35.09576105399944
+      },
+      "mean_prompt_tokens": 795.625,
+      "mean_completion_tokens": 180.75,
+      "reported_cost_usd": 0.05438,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus55_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 37.88489162178442,
+      "per_language_mean_chrf": {
+        "aii": 49.93079740316787,
+        "gaq": 33.769083449392646,
+        "kgk": 31.293408739761144,
+        "lif": 47.7446377163325,
+        "mpj": 28.701650746474467,
+        "tzo": 38.50048032299812,
+        "usa": 29.25141821275516,
+        "wbi": 43.88765638339344
+      },
+      "mean_prompt_tokens": 2265.375,
+      "mean_completion_tokens": 162.125,
+      "reported_cost_usd": 0.295296,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet55_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 15.94912237490569,
+      "per_language_mean_chrf": {
+        "aii": 29.19388610685268,
+        "gaq": 15.363490880299754,
+        "kgk": 12.382496645923705,
+        "lif": 8.686106922257668,
+        "mpj": 19.03345205610172,
+        "tzo": 19.45428311864478,
+        "usa": 9.142535961220712,
+        "wbi": 14.336727307944486
+      },
+      "mean_prompt_tokens": 161.625,
+      "mean_completion_tokens": 179.625,
+      "reported_cost_usd": 0.016956,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet55_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 24.487942156722706,
+      "per_language_mean_chrf": {
+        "aii": 29.100338805292616,
+        "gaq": 18.67822185669451,
+        "kgk": 12.963497868973217,
+        "lif": 29.73937625236826,
+        "mpj": 30.28189976255441,
+        "tzo": 25.354479937686136,
+        "usa": 21.190087157265143,
+        "wbi": 28.59563561294735
+      },
+      "mean_prompt_tokens": 795.625,
+      "mean_completion_tokens": 183.5,
+      "reported_cost_usd": 0.02741,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet55_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 33.34858705860939,
+      "per_language_mean_chrf": {
+        "aii": 43.76754580906527,
+        "gaq": 33.08662095753604,
+        "kgk": 29.40932982323582,
+        "lif": 43.49309320369475,
+        "mpj": 25.636923318365096,
+        "tzo": 30.55674540555548,
+        "usa": 26.283899421540514,
+        "wbi": 34.554538529882166
+      },
+      "mean_prompt_tokens": 2265.375,
+      "mean_completion_tokens": 168.45833333333334,
+      "reported_cost_usd": 0.149168,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol61_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 14.502216521231716,
+      "per_language_mean_chrf": {
+        "aii": 41.054780593173,
+        "gaq": 11.783467944239359,
+        "kgk": 18.113063780645867,
+        "lif": 26.074899657518678,
+        "mpj": 0.0,
+        "tzo": 18.991520194276827,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 284.25,
+      "reported_cost_usd": 0.035674,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol61_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 32.24556442247025,
+      "per_language_mean_chrf": {
+        "aii": 44.54665531382723,
+        "gaq": 32.58149407469945,
+        "kgk": 19.481287107500506,
+        "lif": 51.44005549763547,
+        "mpj": 35.18347239203984,
+        "tzo": 50.30563561416734,
+        "usa": 24.425915379892206,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 225.125,
+      "reported_cost_usd": 0.026706,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol61_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 41.51022166022057,
+      "per_language_mean_chrf": {
+        "aii": 59.42235003433501,
+        "gaq": 38.19024981778412,
+        "kgk": 29.086945478205582,
+        "lif": 50.4808245932088,
+        "mpj": 33.25091247588271,
+        "tzo": 42.19959056914491,
+        "usa": 36.83925638070058,
+        "wbi": 42.611643932502865
+      },
+      "mean_prompt_tokens": 1557.2083333333333,
+      "mean_completion_tokens": 122.5,
+      "reported_cost_usd": 0.1148039,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "haiku55_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 0.9475813903495311,
+      "per_language_mean_chrf": {
+        "aii": 0.0,
+        "gaq": 0.0,
+        "kgk": 0.0,
+        "lif": 7.580651122796249,
+        "mpj": 0.0,
+        "tzo": 0.0,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 60.0,
+      "mean_completion_tokens": 194.125,
+      "reported_cost_usd": 0.0052782,
+      "failures": 7,
+      "non_latin_script_compliance": {
+        "aii": 0.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "haiku55_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 17.218400046910844,
+      "per_language_mean_chrf": {
+        "aii": 24.296758354514296,
+        "gaq": 0.0,
+        "kgk": 13.481470367290674,
+        "lif": 22.194044615258253,
+        "mpj": 27.88877949427085,
+        "tzo": 17.94622157649891,
+        "usa": 16.168829982767875,
+        "wbi": 15.771095984685903
+      },
+      "mean_prompt_tokens": 795.625,
+      "mean_completion_tokens": 232.5,
+      "reported_cost_usd": 0.0015665,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "haiku55_k10": {
+      "languages": 8,
+      "verses": 24,
+      "macro_mean_chrf": 25.623453065221177,
+      "per_language_mean_chrf": {
+        "aii": 27.986550470427662,
+        "gaq": 23.270393129721267,
+        "kgk": 23.50021746527807,
+        "lif": 27.47146968588396,
+        "mpj": 23.144559910207928,
+        "tzo": 23.203611670520488,
+        "usa": 22.839534791779357,
+        "wbi": 33.57128739795069
+      },
+      "mean_prompt_tokens": 2265.375,
+      "mean_completion_tokens": 152.08333333333334,
+      "reported_cost_usd": 0.0072619,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    }
+  },
+  "anchor_cells": {
+    "fable_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 25.55512232485657,
+      "per_language_mean_chrf": {
+        "aii": 39.55216636277137,
+        "gaq": 15.96317999001674,
+        "kgk": 17.642874872303885,
+        "lif": 29.55909126456941,
+        "mpj": 28.43661780510175,
+        "tzo": 21.91573508554526,
+        "usa": 12.124030516018808,
+        "wbi": 39.247282702525325
+      },
+      "mean_prompt_tokens": 159.625,
+      "mean_completion_tokens": 233.875,
+      "reported_cost_usd": 0.10632,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "fable_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 34.351917443868956,
+      "per_language_mean_chrf": {
+        "aii": 51.39981263171046,
+        "gaq": 33.3604555712763,
+        "kgk": 15.70880786613776,
+        "lif": 47.29257120184823,
+        "mpj": 31.351873904804428,
+        "tzo": 41.396990333457104,
+        "usa": 0.0,
+        "wbi": 54.304828041717336
+      },
+      "mean_prompt_tokens": 696.625,
+      "mean_completion_tokens": 172.25,
+      "reported_cost_usd": 0.20687,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "fable_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 34.17711479818578,
+      "per_language_mean_chrf": {
+        "aii": 49.14086000835016,
+        "gaq": 31.664587729750536,
+        "kgk": 17.62228580994933,
+        "lif": 50.10875921190131,
+        "mpj": 0.0,
+        "tzo": 43.85206717286596,
+        "usa": 23.497787038904004,
+        "wbi": 57.53057141376492
+      },
+      "mean_prompt_tokens": 2107.875,
+      "mean_completion_tokens": 188.5,
+      "reported_cost_usd": 0.24403,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 6.96310041941241,
+      "per_language_mean_chrf": {
+        "aii": 20.829331442373583,
+        "gaq": 0.0,
+        "kgk": 11.352193551403515,
+        "lif": 9.842773604746165,
+        "mpj": 0.0,
+        "tzo": 13.680504756776024,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 116.125,
+      "mean_completion_tokens": 292.625,
+      "reported_cost_usd": 0.037902,
+      "failures": 4,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 23.110857144961166,
+      "per_language_mean_chrf": {
+        "aii": 33.891734986926444,
+        "gaq": 23.676111893290038,
+        "kgk": 11.163759289652702,
+        "lif": 33.704890790493266,
+        "mpj": 0.0,
+        "tzo": 36.88433772418676,
+        "usa": 21.386871852650376,
+        "wbi": 24.179150622489768
+      },
+      "mean_prompt_tokens": 663.5,
+      "mean_completion_tokens": 210.25,
+      "reported_cost_usd": 0.041154,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 27.57706235593355,
+      "per_language_mean_chrf": {
+        "aii": 39.07919654354092,
+        "gaq": 27.172013458695126,
+        "kgk": 17.318220661558566,
+        "lif": 47.59607801078837,
+        "mpj": 0.0,
+        "tzo": 36.07967930276545,
+        "usa": 23.407607462434544,
+        "wbi": 29.963703407685433
+      },
+      "mean_prompt_tokens": 1805.25,
+      "mean_completion_tokens": 222.5,
+      "reported_cost_usd": 0.070026,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "qwen_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 6.40521565823777,
+      "per_language_mean_chrf": {
+        "aii": 0.08608815426997245,
+        "gaq": 12.895478219786675,
+        "kgk": 0.0,
+        "lif": 7.655116004096853,
+        "mpj": 0.0,
+        "tzo": 8.376380966739752,
+        "usa": 6.489442542821894,
+        "wbi": 15.739219378187014
+      },
+      "mean_prompt_tokens": 116.375,
+      "mean_completion_tokens": 120.75,
+      "reported_cost_usd": 0.00032584,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 0.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "qwen_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 16.92851305872096,
+      "per_language_mean_chrf": {
+        "aii": 20.952201235042626,
+        "gaq": 18.57283866347331,
+        "kgk": 20.089815032212186,
+        "lif": 33.940295677884855,
+        "mpj": 0.0,
+        "tzo": 21.818274377494692,
+        "usa": 20.05467948365999,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 565.0,
+      "mean_completion_tokens": 191.625,
+      "reported_cost_usd": 0.0009763700000000001,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "qwen_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 16.393529582254835,
+      "per_language_mean_chrf": {
+        "aii": 28.151209961596464,
+        "gaq": 20.119731171929864,
+        "kgk": 0.0,
+        "lif": 0.0,
+        "mpj": 0.0,
+        "tzo": 40.29033224150262,
+        "usa": 15.5953513436145,
+        "wbi": 26.991611939395245
+      },
+      "mean_prompt_tokens": 1510.125,
+      "mean_completion_tokens": 263.625,
+      "reported_cost_usd": 0.0020624099999999998,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 0.0
+      }
+    },
+    "opus48_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 16.812934145582894,
+      "per_language_mean_chrf": {
+        "aii": 2.6183503320385624,
+        "gaq": 20.591408314111558,
+        "kgk": 9.998394641681282,
+        "lif": 13.367163200911698,
+        "mpj": 26.63154698141405,
+        "tzo": 19.599816218387133,
+        "usa": 15.074479575306047,
+        "wbi": 26.622313900812834
+      },
+      "mean_prompt_tokens": 159.625,
+      "mean_completion_tokens": 204.625,
+      "reported_cost_usd": 0.04731,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus48_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 32.29451928347606,
+      "per_language_mean_chrf": {
+        "aii": 37.21310352062223,
+        "gaq": 26.29206874529298,
+        "kgk": 15.99668913714318,
+        "lif": 46.706858848754216,
+        "mpj": 30.46961014492239,
+        "tzo": 39.10034022280977,
+        "usa": 22.644941531626685,
+        "wbi": 39.93254211663705
+      },
+      "mean_prompt_tokens": 793.625,
+      "mean_completion_tokens": 175.5,
+      "reported_cost_usd": 0.066845,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus48_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 30.985829763086468,
+      "per_language_mean_chrf": {
+        "aii": 46.864251641787064,
+        "gaq": 27.350886352132154,
+        "kgk": 18.25846326224336,
+        "lif": 42.04889076736891,
+        "mpj": 30.611302626015647,
+        "tzo": 29.633309329104684,
+        "usa": 23.825274509486324,
+        "wbi": 29.29425961655362
+      },
+      "mean_prompt_tokens": 2107.875,
+      "mean_completion_tokens": 175.625,
+      "reported_cost_usd": 0.11943999999999999,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "kimi_k3_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 9.777128136763082,
+      "per_language_mean_chrf": {
+        "aii": 9.702316971506232,
+        "gaq": 0.0,
+        "kgk": 10.988957283198769,
+        "lif": 6.668843842927834,
+        "mpj": 24.066490588559834,
+        "tzo": 0.0,
+        "usa": 12.677762214234647,
+        "wbi": 14.11265419367734
+      },
+      "mean_prompt_tokens": 196.625,
+      "mean_completion_tokens": 259.375,
+      "reported_cost_usd": 0.0708123,
+      "failures": 2,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "kimi_k3_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 23.227070224844415,
+      "per_language_mean_chrf": {
+        "aii": 34.44895241514301,
+        "gaq": 17.947203500896215,
+        "kgk": 11.38678587623409,
+        "lif": 26.98184861880758,
+        "mpj": 28.833416240827436,
+        "tzo": 26.55288597795099,
+        "usa": 17.29762396847788,
+        "wbi": 22.36784520041812
+      },
+      "mean_prompt_tokens": 664.75,
+      "mean_completion_tokens": 163.0,
+      "reported_cost_usd": 0.0454788,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "kimi_k3_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 28.032383443401784,
+      "per_language_mean_chrf": {
+        "aii": 39.66792951548324,
+        "gaq": 29.240957332042218,
+        "kgk": 13.836155764562333,
+        "lif": 33.79322776947688,
+        "mpj": 31.305984226191796,
+        "tzo": 31.223906031724987,
+        "usa": 21.4234931864497,
+        "wbi": 23.767413721283123
+      },
+      "mean_prompt_tokens": 1644.5,
+      "mean_completion_tokens": 205.5,
+      "reported_cost_usd": 0.0579072,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "terra56_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 15.95416941470111,
+      "per_language_mean_chrf": {
+        "aii": 30.097652638079076,
+        "gaq": 15.138401836512369,
+        "kgk": 9.846139431500237,
+        "lif": 8.093588977438277,
+        "mpj": 24.088552344025377,
+        "tzo": 14.832057537204028,
+        "usa": 8.32508431334312,
+        "wbi": 17.211878239506394
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 109.125,
+      "reported_cost_usd": 0.015264999999999999,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "terra56_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 30.152956546372188,
+      "per_language_mean_chrf": {
+        "aii": 42.07237490032257,
+        "gaq": 32.90233264036013,
+        "kgk": 13.252086868932334,
+        "lif": 32.58877233114911,
+        "mpj": 33.72005872469025,
+        "tzo": 43.90722905290644,
+        "usa": 18.322619277610737,
+        "wbi": 24.45817857500596
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 122.125,
+      "reported_cost_usd": 0.025525,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "terra56_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 33.49454447179116,
+      "per_language_mean_chrf": {
+        "aii": 46.96913648435925,
+        "gaq": 32.94163364241615,
+        "kgk": 15.781837504906532,
+        "lif": 39.07959585971926,
+        "mpj": 36.31728404732939,
+        "tzo": 45.47906983056577,
+        "usa": 24.407915329971125,
+        "wbi": 26.979883075061796
+      },
+      "mean_prompt_tokens": 1457.125,
+      "mean_completion_tokens": 125.125,
+      "reported_cost_usd": 0.042964125,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 14.75651500087428,
+      "per_language_mean_chrf": {
+        "aii": 33.06875757561417,
+        "gaq": 11.201407304818565,
+        "kgk": 11.4335664066713,
+        "lif": 7.818073591986191,
+        "mpj": 21.610003553217428,
+        "tzo": 11.85338741273925,
+        "usa": 6.054810896990545,
+        "wbi": 15.012113264956797
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 105.125,
+      "reported_cost_usd": 0.005914,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 29.375234823418268,
+      "per_language_mean_chrf": {
+        "aii": 40.347008153488495,
+        "gaq": 27.90849529361526,
+        "kgk": 14.759678815429272,
+        "lif": 37.90729331769302,
+        "mpj": 30.01452204432183,
+        "tzo": 42.44218679274264,
+        "usa": 20.438387732787568,
+        "wbi": 21.18430643726806
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 135.375,
+      "reported_cost_usd": 0.010846,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna56_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 34.600142541574634,
+      "per_language_mean_chrf": {
+        "aii": 47.90545735378921,
+        "gaq": 30.711159120998445,
+        "kgk": 19.952780715206696,
+        "lif": 43.63791939684134,
+        "mpj": 31.630192010907148,
+        "tzo": 36.69286088176704,
+        "usa": 28.78977004192398,
+        "wbi": 37.481000811163206
+      },
+      "mean_prompt_tokens": 1457.125,
+      "mean_completion_tokens": 132.875,
+      "reported_cost_usd": 0.0164222,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna6_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 15.252922532156933,
+      "per_language_mean_chrf": {
+        "aii": 35.23290047876802,
+        "gaq": 10.681101904479242,
+        "kgk": 11.963431576200266,
+        "lif": 6.025982743918841,
+        "mpj": 21.968570718803665,
+        "tzo": 15.243775301082552,
+        "usa": 5.546829873773841,
+        "wbi": 15.360787660229025
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 108.75,
+      "reported_cost_usd": 0.0005218,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna6_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 29.44737184835391,
+      "per_language_mean_chrf": {
+        "aii": 40.35949147891497,
+        "gaq": 29.076059304503122,
+        "kgk": 11.290886215380507,
+        "lif": 33.124131826737226,
+        "mpj": 29.843416447807954,
+        "tzo": 46.29973878934668,
+        "usa": 24.392174266165224,
+        "wbi": 21.19307645797561
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 125.625,
+      "reported_cost_usd": 0.0009373,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "luna6_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 36.709320836032596,
+      "per_language_mean_chrf": {
+        "aii": 45.59058653450496,
+        "gaq": 28.13323291986116,
+        "kgk": 13.900616058952037,
+        "lif": 46.413896706679395,
+        "mpj": 33.8713284608923,
+        "tzo": 55.783878040728894,
+        "usa": 29.121835843915132,
+        "wbi": 40.85919212272689
+      },
+      "mean_prompt_tokens": 1457.125,
+      "mean_completion_tokens": 128.875,
+      "reported_cost_usd": 0.001633465,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol6_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 19.889836857625106,
+      "per_language_mean_chrf": {
+        "aii": 42.70067953895473,
+        "gaq": 13.864350224470634,
+        "kgk": 14.791221522522841,
+        "lif": 18.283052483657585,
+        "mpj": 24.40500761666139,
+        "tzo": 21.992874884487897,
+        "usa": 10.441711769717054,
+        "wbi": 12.639796820528707
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 121.5,
+      "reported_cost_usd": 0.011456000000000001,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol6_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 34.69759573922268,
+      "per_language_mean_chrf": {
+        "aii": 48.582881442584885,
+        "gaq": 29.116083754395312,
+        "kgk": 16.234605982516964,
+        "lif": 48.70977691597588,
+        "mpj": 37.16490142580397,
+        "tzo": 46.88162420975279,
+        "usa": 22.166359356507844,
+        "wbi": 28.72453282624375
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 132.75,
+      "reported_cost_usd": 0.019316,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol6_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 36.67997363375673,
+      "per_language_mean_chrf": {
+        "aii": 43.633381646088445,
+        "gaq": 25.690053700849152,
+        "kgk": 21.423121899989937,
+        "lif": 58.73972693781856,
+        "mpj": 38.76374194333141,
+        "tzo": 51.073063417613675,
+        "usa": 22.97952267844948,
+        "wbi": 31.1371768459132
+      },
+      "mean_prompt_tokens": 1457.125,
+      "mean_completion_tokens": 127.625,
+      "reported_cost_usd": 0.0325693,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus55_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 11.143218779148295,
+      "per_language_mean_chrf": {
+        "aii": 30.458788689648603,
+        "gaq": 15.943737280265488,
+        "kgk": 11.615522962614392,
+        "lif": 13.150451782161129,
+        "mpj": 0.0,
+        "tzo": 17.977249518496752,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 138.875,
+      "mean_completion_tokens": 250.0,
+      "reported_cost_usd": 0.067836,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus55_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 32.81930138945651,
+      "per_language_mean_chrf": {
+        "aii": 39.808158073587066,
+        "gaq": 24.576977785988042,
+        "kgk": 21.853415272087105,
+        "lif": 35.54989752626601,
+        "mpj": 32.7247035071416,
+        "tzo": 48.56785047969166,
+        "usa": 24.37764741689116,
+        "wbi": 35.09576105399944
+      },
+      "mean_prompt_tokens": 795.625,
+      "mean_completion_tokens": 180.75,
+      "reported_cost_usd": 0.05438,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "opus55_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 33.351807486493044,
+      "per_language_mean_chrf": {
+        "aii": 43.667081494023115,
+        "gaq": 25.257313285993582,
+        "kgk": 22.878077392806826,
+        "lif": 37.24127896563743,
+        "mpj": 32.49313584791673,
+        "tzo": 49.80904488628313,
+        "usa": 26.022995198433595,
+        "wbi": 29.445532820849913
+      },
+      "mean_prompt_tokens": 2109.875,
+      "mean_completion_tokens": 183.125,
+      "reported_cost_usd": 0.096816,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet55_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 15.94912237490569,
+      "per_language_mean_chrf": {
+        "aii": 29.19388610685268,
+        "gaq": 15.363490880299754,
+        "kgk": 12.382496645923705,
+        "lif": 8.686106922257668,
+        "mpj": 19.03345205610172,
+        "tzo": 19.45428311864478,
+        "usa": 9.142535961220712,
+        "wbi": 14.336727307944486
+      },
+      "mean_prompt_tokens": 161.625,
+      "mean_completion_tokens": 179.625,
+      "reported_cost_usd": 0.016956,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet55_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 24.487942156722706,
+      "per_language_mean_chrf": {
+        "aii": 29.100338805292616,
+        "gaq": 18.67822185669451,
+        "kgk": 12.963497868973217,
+        "lif": 29.73937625236826,
+        "mpj": 30.28189976255441,
+        "tzo": 25.354479937686136,
+        "usa": 21.190087157265143,
+        "wbi": 28.59563561294735
+      },
+      "mean_prompt_tokens": 795.625,
+      "mean_completion_tokens": 183.5,
+      "reported_cost_usd": 0.02741,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sonnet55_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 29.57200262404971,
+      "per_language_mean_chrf": {
+        "aii": 38.80248583812951,
+        "gaq": 26.09913447787755,
+        "kgk": 21.341238788176955,
+        "lif": 38.356835543753284,
+        "mpj": 32.35056278787572,
+        "tzo": 36.44411939617865,
+        "usa": 20.168656122576316,
+        "wbi": 23.012988037829686
+      },
+      "mean_prompt_tokens": 2109.875,
+      "mean_completion_tokens": 177.875,
+      "reported_cost_usd": 0.047988,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol61_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 14.502216521231716,
+      "per_language_mean_chrf": {
+        "aii": 41.054780593173,
+        "gaq": 11.783467944239359,
+        "kgk": 18.113063780645867,
+        "lif": 26.074899657518678,
+        "mpj": 0.0,
+        "tzo": 18.991520194276827,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 108.5,
+      "mean_completion_tokens": 284.25,
+      "reported_cost_usd": 0.035674,
+      "failures": 3,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol61_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 32.24556442247025,
+      "per_language_mean_chrf": {
+        "aii": 44.54665531382723,
+        "gaq": 32.58149407469945,
+        "kgk": 19.481287107500506,
+        "lif": 51.44005549763547,
+        "mpj": 35.18347239203984,
+        "tzo": 50.30563561416734,
+        "usa": 24.425915379892206,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 543.5,
+      "mean_completion_tokens": 225.125,
+      "reported_cost_usd": 0.026706,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "sol61_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 38.105721363684744,
+      "per_language_mean_chrf": {
+        "aii": 43.746216029845954,
+        "gaq": 27.714115358544085,
+        "kgk": 20.9001756729415,
+        "lif": 53.41280023399661,
+        "mpj": 44.89670431487983,
+        "tzo": 51.50706367328554,
+        "usa": 30.352719702233138,
+        "wbi": 32.315975923751274
+      },
+      "mean_prompt_tokens": 1457.125,
+      "mean_completion_tokens": 132.0,
+      "reported_cost_usd": 0.0326659,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    },
+    "haiku55_k00": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 0.9475813903495311,
+      "per_language_mean_chrf": {
+        "aii": 0.0,
+        "gaq": 0.0,
+        "kgk": 0.0,
+        "lif": 7.580651122796249,
+        "mpj": 0.0,
+        "tzo": 0.0,
+        "usa": 0.0,
+        "wbi": 0.0
+      },
+      "mean_prompt_tokens": 60.0,
+      "mean_completion_tokens": 194.125,
+      "reported_cost_usd": 0.0052782,
+      "failures": 7,
+      "non_latin_script_compliance": {
+        "aii": 0.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "haiku55_k03": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 17.218400046910844,
+      "per_language_mean_chrf": {
+        "aii": 24.296758354514296,
+        "gaq": 0.0,
+        "kgk": 13.481470367290674,
+        "lif": 22.194044615258253,
+        "mpj": 27.88877949427085,
+        "tzo": 17.94622157649891,
+        "usa": 16.168829982767875,
+        "wbi": 15.771095984685903
+      },
+      "mean_prompt_tokens": 795.625,
+      "mean_completion_tokens": 232.5,
+      "reported_cost_usd": 0.0015665,
+      "failures": 1,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 0.0,
+        "lif": 1.0
+      }
+    },
+    "haiku55_k10": {
+      "languages": 8,
+      "verses": 8,
+      "macro_mean_chrf": 23.586838195793604,
+      "per_language_mean_chrf": {
+        "aii": 30.01572957887535,
+        "gaq": 22.65862564258975,
+        "kgk": 15.669389362514218,
+        "lif": 24.99422416190856,
+        "mpj": 29.540299385644726,
+        "tzo": 22.989081703025256,
+        "usa": 19.55511265119492,
+        "wbi": 23.272243080596052
+      },
+      "mean_prompt_tokens": 2109.875,
+      "mean_completion_tokens": 176.625,
+      "reported_cost_usd": 0.0023944,
+      "failures": 0,
+      "non_latin_script_compliance": {
+        "aii": 1.0,
+        "gaq": 1.0,
+        "lif": 1.0
+      }
+    }
+  },
+  "primary_screens": {
+    "minus_luna56": {
+      "treatment": "haiku55",
+      "baseline": "luna56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -22.82792829193146,
+        "gaq": -12.404240083320856,
+        "kgk": -4.138756130940135,
+        "lif": -18.149944193195275,
+        "mpj": -0.7063832578468752,
+        "tzo": -7.033739506747751,
+        "usa": -5.000371200529144,
+        "wbi": -10.745687311847917
+      },
+      "mean_difference": -10.125881247044926,
+      "sd_across_language_means": 7.480522013321551,
+      "standard_error_across_languages": 2.6447639212174567,
+      "ci_low": -15.421498037096043,
+      "ci_high": -5.263899511894615,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.0,
+      "observed_language_level_mde_80pct_power": 7.405338979408878
+    },
+    "minus_fable": {
+      "treatment": "haiku55",
+      "baseline": "fable",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -29.308164687674928,
+        "gaq": -16.59785735358323,
+        "kgk": -2.9508182139853294,
+        "lif": -21.23485596278879,
+        "mpj": 9.314544915319633,
+        "tzo": -12.20210105569202,
+        "usa": 6.58127302581356,
+        "wbi": -33.37744003258954
+      },
+      "mean_difference": -12.47192742064758,
+      "sd_across_language_means": 15.778424275017262,
+      "standard_error_across_languages": 5.57851540065157,
+      "ci_low": -22.684974292446675,
+      "ci_high": -1.676590348910539,
+      "bootstrap_two_sided_p": 0.02449877506124694,
+      "probability_mean_leq_zero": 0.9878,
+      "probability_within_practical_band": 0.02395,
+      "observed_language_level_mde_80pct_power": 15.619843121824395
+    },
+    "minus_terra": {
+      "treatment": "haiku55",
+      "baseline": "terra56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -17.20317490565093,
+        "gaq": -14.509330539046667,
+        "kgk": -2.4923400304637244,
+        "lif": -15.23132786625798,
+        "mpj": -1.46431119172284,
+        "tzo": -14.086666852049325,
+        "usa": -6.926983209634059,
+        "wbi": -7.32646117218493
+      },
+      "mean_difference": -9.905074470876308,
+      "sd_across_language_means": 6.1182341604502195,
+      "standard_error_across_languages": 2.1631224318707667,
+      "ci_low": -14.135611859897217,
+      "ci_high": -5.44774856973994,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.00025,
+      "observed_language_level_mde_80pct_power": 6.056742809238147
+    }
+  },
+  "screens_passed": {
+    "upgrade_superiority": false,
+    "upgrade_noninferiority": false,
+    "quality_superiority": false,
+    "economic_noninferiority": false
+  },
+  "context_effects": {
+    "three_minus_zero": {
+      "treatment": "k03",
+      "baseline": "k00",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 8,
+      "verses_per_language": {
+        "aii": 1,
+        "gaq": 1,
+        "kgk": 1,
+        "lif": 1,
+        "mpj": 1,
+        "tzo": 1,
+        "usa": 1,
+        "wbi": 1
+      },
+      "language_mean_differences": {
+        "aii": 24.296758354514296,
+        "gaq": 0.0,
+        "kgk": 13.481470367290674,
+        "lif": 14.613393492462004,
+        "mpj": 27.88877949427085,
+        "tzo": 17.94622157649891,
+        "usa": 16.168829982767875,
+        "wbi": 15.771095984685903
+      },
+      "mean_difference": 16.270818656561314,
+      "sd_across_language_means": 8.261155948623866,
+      "standard_error_across_languages": 2.9207596958557605,
+      "ci_low": 10.680286758935242,
+      "ci_high": 21.298601908999547,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_language_level_mde_80pct_power": 8.178127148396129
+    },
+    "ten_minus_three": {
+      "treatment": "k10",
+      "baseline": "k03",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 8,
+      "verses_per_language": {
+        "aii": 1,
+        "gaq": 1,
+        "kgk": 1,
+        "lif": 1,
+        "mpj": 1,
+        "tzo": 1,
+        "usa": 1,
+        "wbi": 1
+      },
+      "language_mean_differences": {
+        "aii": 5.718971224361056,
+        "gaq": 22.65862564258975,
+        "kgk": 2.1879189952235443,
+        "lif": 2.8001795466503054,
+        "mpj": 1.6515198913738764,
+        "tzo": 5.042860126526346,
+        "usa": 3.3862826684270466,
+        "wbi": 7.501147095910149
+      },
+      "mean_difference": 6.36843814888276,
+      "sd_across_language_means": 6.867979340204759,
+      "standard_error_across_languages": 2.4281973822539475,
+      "ci_low": 3.070415099093956,
+      "ci_high": 11.403369239555081,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 5e-05,
+      "observed_language_level_mde_80pct_power": 6.798952670311052
+    },
+    "ten_minus_zero": {
+      "treatment": "k10",
+      "baseline": "k00",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 8,
+      "verses_per_language": {
+        "aii": 1,
+        "gaq": 1,
+        "kgk": 1,
+        "lif": 1,
+        "mpj": 1,
+        "tzo": 1,
+        "usa": 1,
+        "wbi": 1
+      },
+      "language_mean_differences": {
+        "aii": 30.01572957887535,
+        "gaq": 22.65862564258975,
+        "kgk": 15.669389362514218,
+        "lif": 17.413573039112308,
+        "mpj": 29.540299385644726,
+        "tzo": 22.989081703025256,
+        "usa": 19.55511265119492,
+        "wbi": 23.272243080596052
+      },
+      "mean_difference": 22.639256805444074,
+      "sd_across_language_means": 5.181821682825071,
+      "standard_error_across_languages": 1.8320506254125475,
+      "ci_low": 19.37806028561578,
+      "ci_high": 25.989697133360206,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 0.0,
+      "probability_within_practical_band": 0.0,
+      "observed_language_level_mde_80pct_power": 5.129741751155133
+    }
+  },
+  "versus_existing_at_10": {
+    "fable": {
+      "treatment": "haiku55",
+      "baseline": "fable",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -29.308164687674928,
+        "gaq": -16.59785735358323,
+        "kgk": -2.9508182139853294,
+        "lif": -21.23485596278879,
+        "mpj": 9.314544915319633,
+        "tzo": -12.20210105569202,
+        "usa": 6.58127302581356,
+        "wbi": -33.37744003258954
+      },
+      "mean_difference": -12.47192742064758,
+      "sd_across_language_means": 15.778424275017262,
+      "standard_error_across_languages": 5.57851540065157,
+      "ci_low": -22.85080957872362,
+      "ci_high": -1.4572674764039886,
+      "bootstrap_two_sided_p": 0.024998750062496876,
+      "probability_mean_leq_zero": 0.98755,
+      "probability_within_practical_band": 0.0267,
+      "observed_language_level_mde_80pct_power": 15.619843121824395
+    },
+    "sonnet": {
+      "treatment": "haiku55",
+      "baseline": "sonnet",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -17.591758219253233,
+        "gaq": -4.164935359050614,
+        "kgk": 2.030853568279655,
+        "lif": -13.18006046854138,
+        "mpj": 11.997931235331313,
+        "tzo": -7.608973667611526,
+        "usa": 3.9005688928641375,
+        "wbi": -6.8259394205840564
+      },
+      "mean_difference": -3.9302891798207127,
+      "sd_across_language_means": 9.597115195481669,
+      "standard_error_across_languages": 3.393092617276773,
+      "ci_low": -10.669884110410575,
+      "ci_high": 3.59067278202817,
+      "bootstrap_two_sided_p": 0.28938553072346385,
+      "probability_mean_leq_zero": 0.85535,
+      "probability_within_practical_band": 0.22775,
+      "observed_language_level_mde_80pct_power": 9.500659328374963
+    },
+    "qwen": {
+      "treatment": "haiku55",
+      "baseline": "qwen",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": 11.7032860592734,
+        "gaq": -3.1867954264117806,
+        "kgk": 10.683609644417492,
+        "lif": 6.688718356427347,
+        "mpj": 14.085055627791485,
+        "tzo": -4.049485202760976,
+        "usa": 0.2209783638839641,
+        "wbi": 18.494557722878845
+      },
+      "mean_difference": 6.829990643187472,
+      "sd_across_language_means": 8.364000065930659,
+      "standard_error_across_languages": 2.95712058223215,
+      "ci_low": 0.037754852182191774,
+      "ci_high": 14.363718555759402,
+      "bootstrap_two_sided_p": 0.04869756512174391,
+      "probability_mean_leq_zero": 0.0243,
+      "probability_within_practical_band": 0.0836,
+      "observed_language_level_mde_80pct_power": 8.27993763025002
+    },
+    "opus48": {
+      "treatment": "haiku55",
+      "baseline": "opus48",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -23.93749513961831,
+        "gaq": -10.022115062024815,
+        "kgk": -2.427526502832212,
+        "lif": -18.940762444806428,
+        "mpj": -3.42284850705137,
+        "tzo": -5.859286412061041,
+        "usa": -2.0550441338944836,
+        "wbi": -11.137250542495941
+      },
+      "mean_difference": -9.725291093098075,
+      "sd_across_language_means": 8.068901688614508,
+      "standard_error_across_languages": 2.852787550373451,
+      "ci_low": -15.628252099795054,
+      "ci_high": -4.611722767365584,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 5e-05,
+      "observed_language_level_mde_80pct_power": 7.987805141045663
+    },
+    "kimi_k3": {
+      "treatment": "haiku55",
+      "baseline": "kimi_k3",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -20.222629667602963,
+        "gaq": -10.090138927121208,
+        "kgk": -7.3403734405256,
+        "lif": -11.530505745331398,
+        "mpj": 1.017058870378353,
+        "tzo": -6.547069050679892,
+        "usa": -1.0493536378688593,
+        "wbi": -3.3300847183998834
+      },
+      "mean_difference": -7.386637039643931,
+      "sd_across_language_means": 6.731473775978607,
+      "standard_error_across_languages": 2.3799353771869436,
+      "ci_low": -12.594599521436672,
+      "ci_high": -2.9783293271380864,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.00675,
+      "observed_language_level_mde_80pct_power": 6.663819056123442
+    },
+    "terra56": {
+      "treatment": "haiku55",
+      "baseline": "terra56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -17.20317490565093,
+        "gaq": -14.509330539046667,
+        "kgk": -2.4923400304637244,
+        "lif": -15.23132786625798,
+        "mpj": -1.46431119172284,
+        "tzo": -14.086666852049325,
+        "usa": -6.926983209634059,
+        "wbi": -7.32646117218493
+      },
+      "mean_difference": -9.905074470876308,
+      "sd_across_language_means": 6.1182341604502195,
+      "standard_error_across_languages": 2.1631224318707667,
+      "ci_low": -14.171572825296133,
+      "ci_high": -5.373645615041498,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.0003,
+      "observed_language_level_mde_80pct_power": 6.056742809238147
+    },
+    "luna56": {
+      "treatment": "haiku55",
+      "baseline": "luna56",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -22.82792829193146,
+        "gaq": -12.404240083320856,
+        "kgk": -4.138756130940135,
+        "lif": -18.149944193195275,
+        "mpj": -0.7063832578468752,
+        "tzo": -7.033739506747751,
+        "usa": -5.000371200529144,
+        "wbi": -10.745687311847917
+      },
+      "mean_difference": -10.125881247044926,
+      "sd_across_language_means": 7.480522013321551,
+      "standard_error_across_languages": 2.6447639212174567,
+      "ci_low": -15.434573518797897,
+      "ci_high": -5.281132199384335,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 5e-05,
+      "observed_language_level_mde_80pct_power": 7.405338979408878
+    },
+    "luna6": {
+      "treatment": "haiku55",
+      "baseline": "luna6",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -23.785258698087798,
+        "gaq": -13.96852294644683,
+        "kgk": 0.46088492208865856,
+        "lif": -14.94962417656775,
+        "mpj": 0.6227510464943323,
+        "tzo": -15.515588314477176,
+        "usa": -6.618141821343141,
+        "wbi": -11.005489759417623
+      },
+      "mean_difference": -10.594873718469666,
+      "sd_across_language_means": 8.388708016581017,
+      "standard_error_across_languages": 2.965856161959195,
+      "ci_low": -16.675936524393403,
+      "ci_high": -4.784409699924289,
+      "bootstrap_two_sided_p": 0.000199990000499975,
+      "probability_mean_leq_zero": 0.99995,
+      "probability_within_practical_band": 0.00165,
+      "observed_language_level_mde_80pct_power": 8.304397253485746
+    },
+    "sol6": {
+      "treatment": "haiku55",
+      "baseline": "sol6",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -31.67484874711109,
+        "gaq": -14.655191035993425,
+        "kgk": -4.748397594981017,
+        "lif": -27.798440931217808,
+        "mpj": -2.811946403107681,
+        "tzo": -16.769395321339868,
+        "usa": -9.663128254416076,
+        "wbi": -8.70037088217554
+      },
+      "mean_difference": -14.602714896292813,
+      "sd_across_language_means": 10.458415407200528,
+      "standard_error_across_languages": 3.69760822744868,
+      "ci_low": -22.48580238013767,
+      "ci_high": -7.749442719326927,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.0,
+      "observed_language_level_mde_80pct_power": 10.353303036856303
+    },
+    "opus55": {
+      "treatment": "haiku55",
+      "baseline": "opus55",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -21.944246932740214,
+        "gaq": -10.498690319671384,
+        "kgk": -7.793191274483072,
+        "lif": -20.27316803044854,
+        "mpj": -5.557090836266536,
+        "tzo": -15.296868652477634,
+        "usa": -6.411883420975806,
+        "wbi": -10.316368985442756
+      },
+      "mean_difference": -12.261438556563242,
+      "sd_across_language_means": 6.247054248381783,
+      "standard_error_across_languages": 2.2086672107354945,
+      "ci_low": -17.225281607399257,
+      "ci_high": -7.826371170164832,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.0,
+      "observed_language_level_mde_80pct_power": 6.1842681900593846
+    },
+    "sonnet55": {
+      "treatment": "haiku55",
+      "baseline": "sonnet55",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -15.78099533863761,
+        "gaq": -9.816227827814776,
+        "kgk": -5.90911235795775,
+        "lif": -16.02162351781079,
+        "mpj": -2.492363408157169,
+        "tzo": -7.3531337350349935,
+        "usa": -3.444364629761162,
+        "wbi": -0.983251131931476
+      },
+      "mean_difference": -7.725133993388216,
+      "sd_across_language_means": 5.765630822871379,
+      "standard_error_across_languages": 2.0384583263352627,
+      "ci_low": -12.254020816402349,
+      "ci_high": -3.823230808454868,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.00055,
+      "observed_language_level_mde_80pct_power": 5.707683313738737
+    },
+    "sol61": {
+      "treatment": "haiku55",
+      "baseline": "sol61",
+      "estimand": "equal-language-weighted mean paired chrF difference, with a hierarchical bootstrap over languages and verses",
+      "languages": 8,
+      "paired_verses": 24,
+      "verses_per_language": {
+        "aii": 3,
+        "gaq": 3,
+        "kgk": 3,
+        "lif": 3,
+        "mpj": 3,
+        "tzo": 3,
+        "usa": 3,
+        "wbi": 3
+      },
+      "language_mean_differences": {
+        "aii": -31.435799563907352,
+        "gaq": -14.919856688062858,
+        "kgk": -5.586728012927513,
+        "lif": -23.009354907324838,
+        "mpj": -10.106352565674781,
+        "tzo": -18.99597889862442,
+        "usa": -13.999721588921226,
+        "wbi": -9.040356534552185
+      },
+      "mean_difference": -15.886768594999396,
+      "sd_across_language_means": 8.392548201193675,
+      "standard_error_across_languages": 2.9672138722495043,
+      "ci_low": -22.452711506282483,
+      "ci_high": -10.449513295824994,
+      "bootstrap_two_sided_p": 9.99950002499875e-05,
+      "probability_mean_leq_zero": 1.0,
+      "probability_within_practical_band": 0.0,
+      "observed_language_level_mde_80pct_power": 8.308198842298612
+    }
+  },
+  "decision": "Claude Haiku 5.5 did not clear the upgrade screens. Keep GPT-5.6 Luna and the existing incumbents.",
+  "execution": {
+    "reported_cost_usd": 0.0141066,
+    "failures": 8,
+    "format_repairs": 0,
+    "actual_model_counts": {
+      "anthropic/claude-haiku-5.5": 35,
+      "<missing>": 5
+    },
+    "provider_counts": {
+      "Amazon Bedrock": 35,
+      "<missing>": 5
+    }
+  }
+}

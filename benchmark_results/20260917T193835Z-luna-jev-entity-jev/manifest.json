@@ -1,0 +1,8 @@
+{
+  "name": "luna-jev-entity",
+  "screen": "entity",
+  "model": "jev-1.13.0",
+  "smoke_units": null,
+  "planned_calls": 64,
+  "gold_used_for_selection": false
+}

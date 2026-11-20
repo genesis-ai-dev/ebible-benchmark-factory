@@ -32,6 +32,7 @@ class OpenRouterProvider:
         *,
         timeout: float = 120.0,
         provider_sort: str = "throughput",
+        provider_routing: dict | None = None,
         reasoning_enabled: bool = False,
         reasoning_effort: str | None = None,
     ):
@@ -52,6 +53,8 @@ class OpenRouterProvider:
             timeout=timeout,
         )
         self.provider_sort = provider_sort
+        # Extra OpenRouter provider preferences (e.g. ``only``), merged over sort.
+        self.provider_routing = dict(provider_routing or {})
         if reasoning_enabled and reasoning_effort is not None:
             raise ValueError(
                 "Use reasoning_enabled or reasoning_effort, not both"
@@ -90,7 +93,7 @@ class OpenRouterProvider:
             ],
             "max_tokens": max_tokens,
             "extra_body": {
-                "provider": {"sort": self.provider_sort},
+                "provider": {"sort": self.provider_sort, **self.provider_routing},
                 "reasoning": self.reasoning_config(effective_reasoning_effort),
             },
         }

@@ -1,0 +1,8 @@
+{
+  "name": "luna-jev-paraphrase",
+  "screen": "paraphrase",
+  "model": "jev-1.13.0",
+  "smoke_units": 4,
+  "planned_calls": 2,
+  "gold_used_for_selection": false
+}

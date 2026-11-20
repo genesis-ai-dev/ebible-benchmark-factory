@@ -22,4 +22,6 @@ Assyrian Neo-Aramaic +4.47, Gata' +4.02, Vwanji +3.72, Martu Wangka +3.59,
 Limbu +3.55.
 
 The smoke run is separate and unused. The promising rule passes. Gold selection
-is a ceiling only; a real picker is the next test.
+is a ceiling only. The drafts are frozen at
+[`../../benchmark-data/luna-sparse-panel-bon-v1`](../../benchmark-data/luna-sparse-panel-bon-v1)
+for selector iteration. Do not regenerate them.

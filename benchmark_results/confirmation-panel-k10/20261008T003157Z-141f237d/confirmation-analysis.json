@@ -1,0 +1,195 @@
+{
+  "summary": {
+    "fable51": {
+      "label": "Claude Fable 5.1",
+      "model": "anthropic/claude-fable-5.1",
+      "reasoning_effort": "low",
+      "temperature": 0.0,
+      "chrf": 56.04071578889602,
+      "ci": [
+        47.88327809780592,
+        64.63269163540049
+      ],
+      "failures": 0,
+      "cost_per_100_verses_usd": 2.44978,
+      "latency_median_ms": 5605.162207997637,
+      "latency_p90_ms": 9214.546729682479,
+      "reasoning_tokens": 306,
+      "providers": {
+        "Anthropic": 100
+      }
+    },
+    "gemini38": {
+      "label": "Gemini 3.8 Flash",
+      "model": "google/gemini-3.8-flash",
+      "reasoning_effort": "low",
+      "temperature": 0.0,
+      "chrf": 47.908554445704766,
+      "ci": [
+        41.62453096429593,
+        54.275778060141874
+      ],
+      "failures": 0,
+      "cost_per_100_verses_usd": 0.20365125,
+      "latency_median_ms": 2521.1460204736795,
+      "latency_p90_ms": 6666.570887796115,
+      "reasoning_tokens": 25659,
+      "providers": {
+        "Google AI Studio": 95,
+        "Google": 5
+      }
+    },
+    "luna56": {
+      "label": "GPT-5.6 Luna (Aquilla default)",
+      "model": "openai/gpt-5.6-luna",
+      "reasoning_effort": "none",
+      "temperature": 0.0,
+      "chrf": 44.48077807951104,
+      "ci": [
+        38.03705819995891,
+        51.273051531228155
+      ],
+      "failures": 0,
+      "cost_per_100_verses_usd": 0.0357827,
+      "latency_median_ms": 1426.5376664989162,
+      "latency_p90_ms": 2401.139103603782,
+      "reasoning_tokens": 0,
+      "providers": {
+        "Azure": 100
+      }
+    },
+    "luna6": {
+      "label": "GPT-6 Luna",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "none",
+      "temperature": 0.0,
+      "chrf": 44.16589196516382,
+      "ci": [
+        38.15319633462027,
+        50.363388265388686
+      ],
+      "failures": 0,
+      "cost_per_100_verses_usd": 0.01709685,
+      "latency_median_ms": 1533.5734789841808,
+      "latency_p90_ms": 3119.758400291903,
+      "reasoning_tokens": 0,
+      "providers": {
+        "Azure": 100
+      }
+    },
+    "sol61": {
+      "label": "GPT-6.1 Sol",
+      "model": "openai/gpt-6.1-sol",
+      "reasoning_effort": "low",
+      "temperature": 0.0,
+      "chrf": 50.90349392499971,
+      "ci": [
+        43.834262436668595,
+        58.46189859181806
+      ],
+      "failures": 0,
+      "cost_per_100_verses_usd": 0.35567,
+      "latency_median_ms": 2622.510687477188,
+      "latency_p90_ms": 4860.036042000866,
+      "reasoning_tokens": 1292,
+      "providers": {
+        "Azure": 100
+      }
+    }
+  },
+  "contrasts": {
+    "fable51 - sol61": {
+      "mean": 5.137221863896306,
+      "ci": [
+        2.4184607682499686,
+        8.392690483675144
+      ]
+    },
+    "fable51 - gemini38": {
+      "mean": 8.132161343191248,
+      "ci": [
+        4.812085312557597,
+        12.255620121625304
+      ]
+    },
+    "fable51 - luna56": {
+      "mean": 11.559937709384982,
+      "ci": [
+        8.154399578431233,
+        15.86544716564631
+      ]
+    },
+    "fable51 - luna6": {
+      "mean": 11.874823823732186,
+      "ci": [
+        7.761308140727692,
+        16.972703241818788
+      ]
+    },
+    "sol61 - gemini38": {
+      "mean": 2.994939479294943,
+      "ci": [
+        -0.040570235343199944,
+        6.212393765537551
+      ]
+    },
+    "sol61 - luna56": {
+      "mean": 6.422715845488677,
+      "ci": [
+        3.7850860435627154,
+        9.414676819399556
+      ]
+    },
+    "sol61 - luna6": {
+      "mean": 6.737601959835881,
+      "ci": [
+        3.82248852836627,
+        10.210795284461673
+      ]
+    },
+    "gemini38 - luna56": {
+      "mean": 3.427776366193735,
+      "ci": [
+        0.5048445257183367,
+        6.158434603773843
+      ]
+    },
+    "gemini38 - luna6": {
+      "mean": 3.7426624805409405,
+      "ci": [
+        1.0026750891539387,
+        6.749610578496207
+      ]
+    },
+    "luna56 - luna6": {
+      "mean": 0.3148861143472047,
+      "ci": [
+        -1.6408887059588575,
+        2.3494233638999518
+      ]
+    }
+  },
+  "tiers": {
+    "broad": {
+      "fable51": 68.68919994458348,
+      "gemini38": 54.731415130678535,
+      "luna56": 51.04830026744575,
+      "luna6": 50.36329547164385,
+      "sol61": 59.691652674487266
+    },
+    "sparse": {
+      "fable51": 41.10719954920422,
+      "gemini38": 37.72851966793391,
+      "luna56": 32.47499588066148,
+      "luna6": 33.12480755060731,
+      "sol61": 38.87388967487499
+    },
+    "moderate": {
+      "fable51": 63.303586619464284,
+      "gemini38": 54.65907346442547,
+      "luna56": 53.9209654900424,
+      "luna6": 52.68993434475916,
+      "sol61": 58.15480750901179
+    }
+  }
+}

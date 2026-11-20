@@ -1,0 +1,145 @@
+{
+  "run_id": "20260917T180043Z-luna-panel-jev-selector-jev",
+  "gold_used_for_selection": false,
+  "primary": "noul_argmax",
+  "noul_argmax": {
+    "units": 40,
+    "missing_or_invalid": 0,
+    "judge_minus_expected_single_draw": -0.04999139393857521,
+    "judge_minus_expected_single_draw_ci": [
+      -1.176136571517201,
+      1.1451710875859462
+    ],
+    "oracle_minus_expected_single_draw": 4.43808346419079,
+    "positive_languages": 5,
+    "promising": false,
+    "languages_detail": [
+      {
+        "language_code": "aii",
+        "language_name": "Assyrian Neo-Aramaic",
+        "gain": 0.7267701650861269,
+        "oracle_gain": 4.4697014667364146,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "gaq",
+        "language_name": "Gata'",
+        "gain": 0.5394956633348045,
+        "oracle_gain": 4.018795211862812,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "kgk",
+        "language_name": "Kaiwá",
+        "gain": 1.3595124119587532,
+        "oracle_gain": 6.690926529295669,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "lif",
+        "language_name": "Limbu",
+        "gain": 0.7201874940567834,
+        "oracle_gain": 3.547259881079236,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "mpj",
+        "language_name": "Martu Wangka",
+        "gain": 0.1368313569709599,
+        "oracle_gain": 3.5864535819613934,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "tzo",
+        "language_name": "Tzotzil",
+        "gain": -1.705612344500345,
+        "oracle_gain": 4.911193182777303,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "usa",
+        "language_name": "Usarufa",
+        "gain": -1.898683513247113,
+        "oracle_gain": 4.564539095035643,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "wbi",
+        "language_name": "Vwanji",
+        "gain": -0.2784323851685713,
+        "oracle_gain": 3.7157987647778468,
+        "parse_failures": 0
+      }
+    ]
+  },
+  "listwise_choice": {
+    "units": 40,
+    "missing_or_invalid": 0,
+    "judge_minus_expected_single_draw": 0.5210744063105299,
+    "judge_minus_expected_single_draw_ci": [
+      -0.5495438958553343,
+      1.6042960598301734
+    ],
+    "oracle_minus_expected_single_draw": 4.43808346419079,
+    "positive_languages": 6,
+    "promising": false,
+    "languages_detail": [
+      {
+        "language_code": "aii",
+        "language_name": "Assyrian Neo-Aramaic",
+        "gain": 1.589002987847195,
+        "oracle_gain": 4.4697014667364146,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "gaq",
+        "language_name": "Gata'",
+        "gain": -0.13846427411682924,
+        "oracle_gain": 4.018795211862812,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "kgk",
+        "language_name": "Kaiwá",
+        "gain": 1.8288309583606512,
+        "oracle_gain": 6.690926529295669,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "lif",
+        "language_name": "Limbu",
+        "gain": 0.7621963018395576,
+        "oracle_gain": 3.547259881079236,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "mpj",
+        "language_name": "Martu Wangka",
+        "gain": 0.1368313569709599,
+        "oracle_gain": 3.5864535819613934,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "tzo",
+        "language_name": "Tzotzil",
+        "gain": 1.2362100902635191,
+        "oracle_gain": 4.911193182777303,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "usa",
+        "language_name": "Usarufa",
+        "gain": -2.1269837677109122,
+        "oracle_gain": 4.564539095035643,
+        "parse_failures": 0
+      },
+      {
+        "language_code": "wbi",
+        "language_name": "Vwanji",
+        "gain": 0.8809715970300985,
+        "oracle_gain": 3.7157987647778468,
+        "parse_failures": 0
+      }
+    ]
+  }
+}

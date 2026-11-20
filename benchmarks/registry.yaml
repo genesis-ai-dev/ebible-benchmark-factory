@@ -1,0 +1,819 @@
+# Registry of every benchmark directory in this repository.
+#
+# One entry per directory under benchmarks/. `tests/test_registry.py` fails if
+# a directory is missing here or an entry points at nothing. The numbers are
+# copied from each benchmark's own research.md / result.md / README.md, which
+# remain the source of truth. `scripts/build_report.py` turns this file plus
+# the stored panel analyses into docs/data/results.json, docs/report.html and
+# the generated block of the top-level README.
+#
+# status vocabulary
+#   confirmed    preregistered rule passed
+#   promising    passed a screen, not yet confirmed on fresh data
+#   unresolved   interval too wide to decide either way
+#   rejected     preregistered rule failed, or a control explained the gain
+#   descriptive  measurement without a pass/fail rule
+#   template     reusable pattern, not executed as research here
+#   blocked      could not be run
+#
+# effect / ci are treatment minus comparator in chrF++ points unless `unit`
+# says otherwise. Leave them out when the benchmark has no single contrast.
+
+tracks:
+  - id: models
+    title: Model panel
+    summary: >-
+      Which model translates best into genuinely low-resource languages when
+      every model gets byte-identical prompts?
+  - id: context
+    title: Examples in the prompt
+    summary: >-
+      How many gold examples are worth paying for, and how much does their
+      quality matter?
+  - id: coverage
+    title: Language coverage and metrics
+    summary: >-
+      How far does one model reach across languages, and which metrics can be
+      trusted to say so?
+  - id: agents
+    title: Agent scaffolding
+    summary: >-
+      Does giving the model tools, a corpus and a workflow beat putting good
+      examples in a single prompt?
+  - id: aids
+    title: Prompt aids
+    summary: >-
+      Can glossaries, grammar notes, paraphrases or extra context improve on
+      plain few-shot examples for one sparse language?
+  - id: selection
+    title: Candidate selection
+    summary: >-
+      If we draw several translations, can anything short of the gold
+      reference pick the best one?
+  - id: checks
+    title: Automatic checks
+    summary: >-
+      Can a cheap model flag broken or mismatched verses without seeing the
+      reference?
+  - id: templates
+    title: Starter templates
+    summary: Patterns to copy with `ebiblebench new`. Not claims.
+
+benchmarks:
+  # ----------------------------------------------------------------- models
+  - id: low-resource-panel
+    track: models
+    date: 2026-07-20
+    title: Eight-language model screen
+    question: Fable 5 vs Sonnet 4.6 vs Qwen 3.5 9B across eight sparse languages.
+    design: 8 languages, 24 verses, 120 calls
+    finding: Fable led Sonnet by +8.54 and Qwen by +19.30, both resolved after Holm correction.
+    effect: 8.54
+    ci: [2.94, 15.02]
+    contrast: Fable 5 − Sonnet 4.6
+    status: confirmed
+    results: benchmark_results/low-resource-panel
+  - id: low-resource-panel-frontier
+    track: models
+    date: 2026-07-21
+    title: Panel extension, Opus 4.8, Kimi K3, GPT-5.6 Terra
+    question: Does any new frontier model beat Fable on the frozen panel?
+    design: same 40 prompts per model, 120 calls
+    finding: No challenger resolved above Fable. Terra was the best cost and quality trade among the three.
+    status: unresolved
+    results: benchmark_results/low-resource-panel-frontier
+  - id: low-resource-panel-luna
+    track: models
+    date: 2026-07-21
+    title: Panel extension, GPT-5.6 Luna
+    question: Is Luna a cheaper replacement for Terra or a challenger to Fable?
+    design: 40 calls replayed on stored prompts
+    finding: Runner-up at a fraction of the price, but missed the −2 noninferiority margin against Terra.
+    effect: 0.22
+    ci: [-2.87, 3.57]
+    contrast: GPT-5.6 Luna − GPT-5.6 Terra
+    status: unresolved
+    results: benchmark_results/low-resource-panel-luna
+  - id: low-resource-panel-gpt6-luna
+    track: models
+    date: 2026-09-29
+    title: Panel extension, GPT-6 Luna
+    question: Is GPT-6 Luna an upgrade over GPT-5.6 Luna?
+    design: 40 calls replayed on stored prompts
+    finding: Level with 5.6 Luna at roughly a tenth of the cost. Did not clear the upgrade screens.
+    effect: 0.47
+    ci: [-2.42, 3.77]
+    contrast: GPT-6 Luna − GPT-5.6 Luna
+    status: unresolved
+    results: benchmark_results/low-resource-panel-gpt6-luna
+  - id: low-resource-panel-gpt6-sol
+    track: models
+    date: 2026-09-29
+    title: Panel extension, GPT-6 Sol
+    question: Does GPT-6 Sol beat GPT-5.6 Luna?
+    design: 40 calls replayed on stored prompts
+    finding: First challenger to beat 5.6 Luna with an interval above zero. Not resolved against Fable.
+    effect: 4.48
+    ci: [0.83, 8.46]
+    contrast: GPT-6 Sol − GPT-5.6 Luna
+    status: promising
+    results: benchmark_results/low-resource-panel-gpt6-sol
+  - id: low-resource-panel-opus55
+    track: models
+    date: 2026-09-29
+    title: Panel extension, Claude Opus 5.5
+    question: Does Opus 5.5 beat GPT-5.6 Luna or Fable?
+    design: 40 calls replayed on stored prompts
+    finding: Within the −2 margin of Luna and level with Fable, at 40% of Fable's cost. Superiority not shown.
+    effect: 2.14
+    ci: [-0.69, 5.01]
+    contrast: Opus 5.5 − GPT-5.6 Luna
+    status: unresolved
+    results: benchmark_results/low-resource-panel-opus55
+  - id: low-resource-panel-sonnet55
+    track: models
+    date: 2026-09-29
+    title: Panel extension, Claude Sonnet 5.5
+    question: Does Sonnet 5.5 beat GPT-5.6 Luna?
+    design: 40 calls replayed on stored prompts
+    finding: Below Luna on average. Did not clear any upgrade screen.
+    effect: -2.40
+    ci: [-5.68, 0.55]
+    contrast: Sonnet 5.5 − GPT-5.6 Luna
+    status: unresolved
+    results: benchmark_results/low-resource-panel-sonnet55
+  - id: low-resource-panel-gpt61-sol
+    track: models
+    date: 2026-09-30
+    title: Panel extension, GPT-6.1 Sol
+    question: Does GPT-6.1 Sol beat GPT-5.6 Luna?
+    design: 40 calls replayed on stored prompts
+    finding: Highest mean on the panel so far and resolved above 5.6 Luna. Not resolved against Fable.
+    effect: 5.76
+    ci: [2.06, 9.48]
+    contrast: GPT-6.1 Sol − GPT-5.6 Luna
+    status: promising
+    results: benchmark_results/low-resource-panel-gpt61-sol
+  - id: low-resource-panel-mercury3
+    track: models
+    date: 2026-10-20
+    title: Panel extension, Mercury 3
+    question: Is Mercury 3 a viable cheap model?
+    design: 40 calls replayed on stored prompts
+    finding: Clearly below Luna. One Limbu output degenerated into a repeated token.
+    effect: -7.74
+    ci: [-14.13, -3.09]
+    contrast: Mercury 3 − GPT-5.6 Luna
+    status: rejected
+    results: benchmark_results/low-resource-panel-mercury3
+  - id: low-resource-panel-minimax-m31-flash
+    track: models
+    date: 2026-10-20
+    title: Panel extension, MiniMax M3.1 Flash
+    question: Is MiniMax M3.1 Flash a viable cheap model?
+    design: frozen, 3-call smoke attempted
+    finding: Never reached the model. The only endpoint is excluded by the account's zero-data-retention policy.
+    status: blocked
+  - id: low-resource-panel-gpt61-terra
+    track: models
+    date: 2026-10-28
+    title: Panel extension, GPT-6.1 Terra
+    question: Is GPT-6.1 Terra an upgrade over GPT-5.6 Luna and Terra?
+    design: 40 calls replayed on stored prompts, Azure EU only
+    finding: Within the −2 margin of both, level with Opus 5.5 and Fable at a quarter of Opus's cost.
+    effect: 2.14
+    ci: [-0.58, 5.23]
+    contrast: GPT-6.1 Terra − GPT-5.6 Luna
+    status: unresolved
+    results: benchmark_results/low-resource-panel-gpt61-terra
+  - id: low-resource-panel-haiku55
+    track: models
+    date: 2026-10-07
+    title: Panel extension, Claude Haiku 5.5
+    question: Is Claude Haiku 5.5 a cheap alternative to GPT-5.6 Luna?
+    design: 40 calls replayed on stored prompts, reasoning low; first run with per-call latency
+    finding: 25.62 at ten examples, fifteenth of sixteen; GPT-6 Luna costs about the same and scores 10.6 higher.
+    effect: -10.13
+    ci: [-15.42, -5.26]
+    contrast: Haiku 5.5 − GPT-5.6 Luna
+    status: rejected
+    results: benchmark_results/low-resource-panel-haiku55
+  - id: low-resource-panel-anchor-rerun
+    track: models
+    date: 2026-10-08
+    title: Anchor re-run with a separate reasoning budget
+    question: Were zero- and three-example scores depressed because reasoning used up the answer cap?
+    design: 64 anchor calls for Opus 5.5, GPT-6.1 Sol, Kimi K3 and Haiku 5.5 with 2,048 reasoning tokens of headroom
+    finding: Yes. Anchor failures fell from 17 to 0; Haiku 5.5 at zero examples rose from 0.95 to 12.59. Ten-example scores were unaffected.
+    status: descriptive
+    results: benchmark_results/low-resource-panel-anchor-rerun
+  - id: low-resource-panel-fable51
+    track: models
+    date: 2026-10-08
+    title: Panel extension, Claude Fable 5.1
+    question: Where does Claude Fable 5.1 place on the eight-language panel?
+    design: 40 calls replayed on stored prompts, reasoning low, reasoning headroom reserved
+    finding: 41.91 at ten examples, the highest panel mean, 0.4 above GPT-6.1 Sol at about six times the cost. No paired interval was computed.
+    status: descriptive
+    results: benchmark_results/low-resource-panel-fable51
+  - id: low-resource-panel-gemini38
+    track: models
+    date: 2026-10-08
+    title: Panel extension, Gemini 3.8 Flash
+    question: Where does Gemini 3.8 Flash place on the eight-language panel?
+    design: 40 calls replayed on stored prompts, reasoning low, temperature 0
+    finding: 36.00 at ten examples, level with the Luna models, and the strongest cheap model at zero examples (19.86).
+    status: descriptive
+    results: benchmark_results/low-resource-panel-gemini38
+  - id: low-resource-panel-luna6pro
+    track: models
+    date: 2026-10-08
+    title: Panel extension, GPT-6 Luna Pro
+    question: Does the Pro variant of GPT-6 Luna translate better than GPT-6 Luna?
+    design: 40 calls replayed on stored prompts, reasoning low, temperature 0
+    finding: 36.34 against 36.22 for GPT-6 Luna, at about four times the cost. No paired interval was computed.
+    status: descriptive
+    results: benchmark_results/low-resource-panel-luna6pro
+  - id: confirmation-panel-k10
+    track: models
+    date: 2026-10-08
+    title: Twenty-language confirmation panel
+    question: Does the eight-language ranking hold on 100 fresh verses across 20 languages?
+    design: 20 languages × 5 never-used verses, ten examples, four models, temperature 0, 400 calls with no failures
+    finding: GPT-6.1 Sol and Gemini 3.8 Flash are resolved above GPT-5.6 Luna; GPT-6 Luna is level with it (−0.31 [−2.35, +1.64]).
+    effect: 6.42
+    ci: [3.79, 9.41]
+    contrast: GPT-6.1 Sol − GPT-5.6 Luna
+    status: descriptive
+    results: benchmark_results/confirmation-panel-k10
+  - id: confirmation-panel-k10-fable51
+    track: models
+    date: 2026-10-08
+    title: Confirmation panel, Claude Fable 5.1
+    question: Is Claude Fable 5.1 better than GPT-6.1 Sol on the confirmation panel?
+    design: The same 100 byte-identical prompts, run separately so cost could be gated
+    finding: Yes overall (56.04 against 50.90), but on the eight sparse languages the lead is +2.23 [−0.74, +5.82]; most of it comes from well-resourced languages.
+    effect: 5.14
+    ci: [2.42, 8.39]
+    contrast: Fable 5.1 − GPT-6.1 Sol
+    status: descriptive
+    results: benchmark_results/confirmation-panel-k10-fable51
+  - id: low-resource-panel-gemini4neon
+    track: models
+    date: 2026-11-19
+    title: Panel extension, Gemini 4 Neon
+    question: Where does Gemini 4 Neon place on the eight-language panel?
+    design: 40 calls replayed on stored prompts, reasoning low, temperature 0
+    finding: Not run. A day after release, none of its endpoints met the account's zero-data-retention policy.
+    status: blocked
+  - id: fable-usarufa-hard-cases
+    track: models
+    date: 2026-07-21
+    title: Fable on two hard Usarufa verses
+    question: Can a stronger model translate two verses Luna keeps getting wrong?
+    design: 2 post-hoc qualitative calls
+    finding: Tied on Acts 10:12 and repaired Revelation 6:13 (32.07 vs Luna's best 22.70) at about 22× the cost.
+    status: descriptive
+    results: benchmark_results/20260721T210439Z-fable-usarufa-hard-cases-e399b52b
+  - id: luna-gata-reasoning-effort
+    track: models
+    date: 2026-07-21
+    title: Luna reasoning off vs low
+    question: Does hidden reasoning help Luna translate Gata'?
+    design: 15 verses, byte-identical prompts
+    finding: Low reasoning was worse on 10 of 15 verses and added tokens.
+    effect: -1.50
+    ci: [-3.10, 0.05]
+    contrast: reasoning low − off
+    status: rejected
+    results: benchmark_results/20260721T202822Z-luna-gata-reasoning-effort-7a086368
+
+  # ---------------------------------------------------------------- context
+  - id: context-corrigibility
+    track: context
+    date: 2026-07-20
+    title: Correcting draft examples
+    question: Does replacing raw model drafts with gold in the example bank improve later translation?
+    design: Swahili, Qwen 3.5 9B, 0/5/10/15 corrected of 15
+    finding: All-gold minus all-raw was small and unresolved. Neither a benefit nor equivalence is established.
+    effect: 0.74
+    ci: [-0.90, 2.31]
+    contrast: 15 corrected − 0 corrected
+    status: unresolved
+    results: benchmark_results/context-corrigibility
+  - id: context-cardinality
+    track: context
+    date: 2026-07-20
+    title: Example count curve, Qwen
+    question: How does quality change from 0 to 50 gold examples?
+    design: Swahili, Qwen 3.5 9B, 150 verses, 9 nested counts
+    finding: Large monotonic gain with sharply diminishing returns after ten examples.
+    effect: 9.48
+    ci: [7.83, 11.18]
+    contrast: 10 examples − 0
+    status: confirmed
+    results: benchmark_results/context-cardinality
+  - id: context-cardinality-claude
+    track: context
+    date: 2026-07-20
+    title: Example count curve, Sonnet 4.6
+    question: Does a stronger model need the same number of examples?
+    design: Swahili, Sonnet 4.6, 50 matched verses
+    finding: Examples help, but about a quarter as much as they help Qwen.
+    effect: 2.50
+    ci: [0.73, 4.33]
+    contrast: 10 examples − 0
+    status: confirmed
+    results: benchmark_results/context-cardinality-claude
+  - id: context-cardinality-fable
+    track: context
+    date: 2026-07-20
+    title: Example count curve, Fable 5
+    question: Does the curve hold for Fable?
+    design: Swahili, Fable 5, 25 matched verses
+    finding: Positive direction but too small a sample to resolve at ten. Only 50 examples cleared zero.
+    effect: 3.06
+    ci: [-1.44, 7.26]
+    contrast: 10 examples − 0
+    status: unresolved
+    results: benchmark_results/context-cardinality-fable
+  - id: low-resource-panel-luna-cardinality
+    track: context
+    date: 2026-07-21
+    title: Luna at 10, 15 and 20 examples
+    question: Does Luna keep improving past ten examples on sparse languages?
+    design: 8 languages, 24 verses, 72 calls
+    finding: Twenty beat ten. Neither five-example step resolved alone, so ten stays the conservative default.
+    effect: 3.46
+    ci: [0.31, 6.45]
+    contrast: 20 examples − 10
+    status: promising
+    results: benchmark_results/low-resource-panel-luna-cardinality
+
+  # --------------------------------------------------------------- coverage
+  - id: luna-language-profile
+    track: coverage
+    date: 2026-07-21
+    title: Luna across 20 languages
+    question: Where does Luna hold up across families, scripts and resource levels?
+    design: 20 languages, 13 families, 10 scripts, 5 shared verses, 20 examples
+    finding: 100 of 100 usable outputs. Sparse tier averaged 34.19 against 57.92 moderate and 55.79 broad.
+    status: descriptive
+    results: benchmark_results/luna-language-profile
+  - id: luna-self-assessment
+    track: coverage
+    date: 2026-07-21
+    title: Can Luna grade its own translations?
+    question: Does Luna's self-reported score predict reference agreement?
+    design: 8 sparse languages, 40 outputs
+    finding: Spearman 0.62 overall, but 0.36 with an interval through zero once centered within language.
+    effect: 0.36
+    ci: [-0.43, 0.79]
+    unit: Spearman ρ
+    contrast: within-language score vs chrF++
+    status: unresolved
+    results: benchmark_results/20260721T211432Z-luna-self-assessment-db6c270a
+
+  # ----------------------------------------------------------------- agents
+  - id: agentic-translation-harness
+    track: agents
+    date: 2026-07-22
+    title: Project agent vs static prompt
+    question: Does a Codex agent with corpus search beat fixed examples?
+    design: 8 languages, 24 verses, plus retrieval replay
+    finding: The apparent +8 gain was retrieval. Raw Luna given the same full-corpus examples recovered it.
+    effect: 0.94
+    ci: [-6.84, 6.49]
+    contrast: agent − raw Luna with the agent's examples
+    status: rejected
+    results: benchmark_results/agentic-translation-harness
+  - id: agentic-exploration-instruction
+    track: agents
+    date: 2026-07-22
+    title: Explore-before-translating instruction
+    question: Does a mandatory research protocol improve the agent?
+    design: 8 languages, reused panel, post-hoc diagnostic
+    finding: Tool use nearly doubled and the mean rose, but both intervals crossed zero on an exposed panel.
+    effect: 3.64
+    ci: [-0.11, 7.47]
+    contrast: deliberate agent − raw Luna, same retrieval
+    status: promising
+    results: benchmark_results/agentic-exploration-instruction
+  - id: luna-prompt-vs-agent-confirmation
+    track: agents
+    date: 2026-07-22
+    title: Fresh prompt vs agent confirmation
+    question: Does the exploration gain replicate on new verses and languages?
+    design: 12 languages, 36 fresh translations, language-clustered
+    finding: Did not replicate. Prompting won 9 of 12 languages. A staged follow-up was +1.80 [−1.72, +5.74].
+    effect: -1.78
+    ci: [-5.00, 1.54]
+    contrast: explore-first agent − prompted Luna
+    status: rejected
+    results: benchmark_results/luna-prompt-vs-agent-confirmation
+  - id: terra-conservative-postedit
+    track: agents
+    date: 2026-07-22
+    title: Terra post-editing agent
+    question: Can a corpus agent improve an existing draft?
+    design: 12 languages, 36 drafts, conservative and mandatory variants
+    finding: Told to be careful it kept all 36 drafts. Forced to edit, 22 of 36 edits made things worse.
+    effect: -0.49
+    ci: [-3.06, 2.06]
+    contrast: mandatory edit − original draft
+    status: rejected
+    results: benchmark_results/terra-conservative-postedit
+  - id: luna-gata-scene-brief
+    track: agents
+    date: 2026-08-26
+    title: Scene brief, Gata'
+    question: Does construe-then-perform beat one few-shot call over the same span?
+    design: 8 fresh Gata' spans
+    finding: Scene brief lost on 6 of 8 spans.
+    effect: -3.28
+    ci: [-5.19, -1.41]
+    contrast: scene brief − span few-shot
+    status: rejected
+    results: benchmark_results/20260826T043801Z-luna-gata-scene-brief-33eb3622
+  - id: luna-scene-brief-panel
+    track: agents
+    date: 2026-08-26
+    title: Scene brief, eight-language confirmation
+    question: Does the Gata' result hold across the sparse panel?
+    design: 8 languages, 5 fresh shared spans
+    finding: Confirmed the loss. Only two languages improved, each by under one point.
+    effect: -1.12
+    ci: [-2.56, -0.05]
+    contrast: scene brief − span few-shot
+    status: rejected
+    results: benchmark_results/20260826T044353Z-luna-scene-brief-panel-78744a9c
+
+  # ------------------------------------------------------------------- aids
+  - id: luna-usarufa-alignment-pilot
+    track: aids
+    date: 2026-07-21
+    title: Alignment hints
+    question: Do mined lexical alignments help Luna translate Usarufa?
+    design: 5 verses, 20 examples
+    finding: Luna copied an incomplete aligned stem as if it were a word.
+    effect: -1.84
+    ci: [-4.18, 0.18]
+    contrast: hints − baseline
+    status: rejected
+    results: benchmark_results/20260721T160241Z-luna-usarufa-alignment-pilot-e4763bd7
+  - id: luna-usarufa-structured-aids
+    track: aids
+    date: 2026-07-21
+    title: Concordance and semantic scaffold
+    question: Do full-form concordance, a source scaffold, or both help?
+    design: 5 reused verses, 4 arms
+    finding: No arm generalized. Motivated the coverage-gated follow-up.
+    status: rejected
+    results: benchmark_results/20260721T171042Z-luna-usarufa-structured-aids-b2f12135
+  - id: luna-usarufa-review-pass
+    track: aids
+    date: 2026-07-21
+    title: Second-pass review
+    question: Does a review call repair a first draft?
+    design: 5 reused verses, 3 arms
+    finding: The +1.3 headline was rerun noise. Four reviewed outputs were exact copies of the draft.
+    status: rejected
+    results: benchmark_results/20260721T171732Z-luna-usarufa-review-pass-9d2f6d5a
+  - id: luna-usarufa-coverage-gated-aids
+    track: aids
+    date: 2026-07-21
+    title: Coverage-gated aids
+    question: Do aids help when applied only to verses with vocabulary gaps?
+    design: 10 fresh gap verses
+    finding: Six of ten verses got worse. The post-hoc gate did not survive fresh data.
+    effect: -1.49
+    ci: [-4.20, 1.05]
+    contrast: gated aid − baseline
+    status: rejected
+    results: benchmark_results/20260721T172850Z-luna-usarufa-coverage-gated-aids-f16a1d46
+  - id: luna-usarufa-grammar-guide
+    track: aids
+    date: 2026-07-21
+    title: Grammar guide screen
+    question: Does a corpus-induced grammar guide help?
+    design: 10 verses against a stored baseline
+    finding: Looked promising but had no contemporaneous baseline.
+    effect: 1.78
+    ci: [0.23, 3.36]
+    contrast: guide − stored baseline
+    status: promising
+    results: benchmark_results/20260721T173946Z-luna-usarufa-grammar-guide-7fdb417d
+  - id: luna-usarufa-grammar-guide-confirmation
+    track: aids
+    date: 2026-07-21
+    title: Grammar guide confirmation
+    question: Does the guide survive a paired rerun?
+    design: 10 verses, paired contemporaneous arms
+    finding: The gain shrank to noise and 5 of 10 verses improved.
+    effect: 0.41
+    ci: [-1.87, 3.03]
+    contrast: guide − baseline
+    status: rejected
+    results: benchmark_results/20260721T182116Z-luna-usarufa-grammar-guide-confirmation-52d1c424
+  - id: luna-usarufa-semantic-scaffold-confirmation
+    track: aids
+    date: 2026-07-21
+    title: Source-only semantic scaffold
+    question: Is the scaffold a hidden positive component of the combined aid?
+    design: 10 verses, paired
+    finding: No. Two of ten verses improved.
+    effect: -1.27
+    ci: [-3.26, 0.74]
+    contrast: scaffold − baseline
+    status: rejected
+    results: benchmark_results/20260721T182549Z-luna-usarufa-semantic-scaffold-confirmation-bcdefe16
+  - id: luna-gata-masked-contrast
+    track: aids
+    date: 2026-07-21
+    title: Masked contrast evidence
+    question: Do WITH and WITHOUT example rows teach target terms?
+    design: 10 Gata' verses, equal-row control
+    finding: No gain over ordinary examples, and it introduced a number error.
+    effect: -0.17
+    ci: [-1.73, 1.38]
+    contrast: masked contrast − 26 gold examples
+    status: rejected
+    results: benchmark_results/20260721T191503Z-luna-gata-masked-contrast-ed73dcda
+  - id: luna-gata-contrast-glossary-induction
+    track: aids
+    date: 2026-07-21
+    title: Glossary induction stage
+    question: Builds the frozen glossary for the next screen.
+    design: 10 induction calls, 28 of 30 forms accepted
+    finding: Preparation stage with no quality claim.
+    status: descriptive
+    results: benchmark_results/20260721T192156Z-luna-gata-contrast-glossary-induction-76084efc
+  - id: luna-gata-attested-glossary
+    track: aids
+    date: 2026-07-21
+    title: Attested glossary
+    question: Do compact attested target spans help?
+    design: 10 Gata' verses, paired
+    finding: Cheap in tokens but worse. Wrong word senses and context-bound morphology remained.
+    effect: -1.92
+    ci: [-5.67, 1.66]
+    contrast: glossary − baseline
+    status: rejected
+    results: benchmark_results/20260721T192607Z-luna-gata-attested-glossary-fc7f7f21
+  - id: luna-gata-differential-lexicon
+    track: aids
+    date: 2026-07-21
+    title: Differential lexicon
+    question: Does a leave-one-focus-out lexicon fix the glossary's failures?
+    design: 10 fresh Gata' verses
+    finding: A correct generic "spirit" hint turned an unclean spirit into the Holy Spirit.
+    effect: -0.86
+    ci: [-4.82, 3.05]
+    contrast: lexicon − baseline
+    status: rejected
+    results: benchmark_results/20260721T194051Z-luna-gata-differential-lexicon-35685941
+  - id: luna-gata-bridge-context
+    track: aids
+    date: 2026-07-21
+    title: Bridge-language context
+    question: Does the same verse in Odia or Hindi help?
+    design: 10 fresh Gata' verses, 3 arms
+    finding: Same-script Odia was harmful. Hindi was neutral at −0.33.
+    effect: -3.26
+    ci: [-6.34, -0.49]
+    contrast: Odia bridge − baseline
+    status: rejected
+    results: benchmark_results/20260721T195456Z-luna-gata-bridge-context-c885fad5
+  - id: luna-gata-source-window
+    track: aids
+    date: 2026-07-21
+    title: Surrounding source verses
+    question: Do three English verses either side help?
+    design: 12 Gata' verses
+    finding: Neutral on average with large gains and losses on individual verses.
+    effect: -0.13
+    ci: [-2.43, 2.64]
+    contrast: source window − baseline
+    status: rejected
+    results: benchmark_results/20260721T200133Z-luna-gata-source-window-8faad4b7
+  - id: luna-gata-english-paraphrase
+    track: aids
+    date: 2026-07-21
+    title: English paraphrase screen
+    question: Does a second human English rendering help?
+    design: 10 new Gata' verses, 2 aids
+    finding: An explicit paraphrase won 7 of 10 verses. The conservative alternate lost.
+    effect: 2.72
+    ci: [-1.49, 6.44]
+    contrast: paraphrase − baseline
+    status: promising
+    results: benchmark_results/20260721T201030Z-luna-gata-english-paraphrase-f8d13eea
+  - id: luna-gata-english-paraphrase-confirmation
+    track: aids
+    date: 2026-07-21
+    title: English paraphrase confirmation
+    question: Does the paraphrase gain hold on 30 new verses?
+    design: 30 new Gata' verses
+    finding: No. 17 of 30 wins, worse TER, one paraphrase-cued addition.
+    effect: -0.19
+    ci: [-1.89, 1.45]
+    contrast: paraphrase − baseline
+    status: rejected
+    results: benchmark_results/20260721T201538Z-luna-gata-english-paraphrase-confirmation-0d59ad43
+  - id: luna-gata-moderate-pev-confirmation
+    track: aids
+    date: 2026-07-21
+    title: Paraphrase on moderate-expansion verses
+    question: Does the paraphrase help the post-hoc subgroup where it looked best?
+    design: 24 fresh verses selected by the gate
+    finding: No. The 14-verse subgroup was a false positive.
+    effect: -0.86
+    ci: [-2.58, 0.70]
+    contrast: gated paraphrase − baseline
+    status: rejected
+    results: benchmark_results/20260721T202211Z-luna-gata-moderate-pev-confirmation-f7ef5d8c
+
+  # -------------------------------------------------------------- selection
+  - id: luna-oracle-best-of-n
+    track: selection
+    date: 2026-08-20
+    title: Oracle best-of-N ceiling
+    question: How much is there to gain if a perfect selector picked among N drafts?
+    design: 8 languages, 8 draws per verse, 320 calls
+    finding: Picking the best of eight is worth +4.44 in every language. No selector can do better than this.
+    effect: 4.44
+    ci: [3.64, 5.44]
+    contrast: oracle of 8 − single draw
+    status: descriptive
+    results: benchmark_results/20260820T052720Z-luna-oracle-best-of-n-f7af0011
+  - id: luna-usarufa-mbr-screen
+    track: selection
+    date: 2026-07-21
+    title: chrF-MBR discovery screen
+    question: Does picking the draft most similar to the others help?
+    design: 10 Usarufa verses, 3 stored draws
+    finding: Improved all ten units, but discovered post hoc.
+    effect: 1.88
+    ci: [1.32, 2.45]
+    contrast: MBR − expected single draw
+    status: promising
+  - id: luna-usarufa-mbr-confirmation
+    track: selection
+    date: 2026-07-21
+    title: chrF-MBR confirmation
+    question: Does MBR hold on fresh verses?
+    design: 12 fresh Usarufa verses, 36 calls
+    finding: Passed numerically, but picking the longest draft did as well and a top gain was plain repetition.
+    effect: 1.51
+    ci: [0.90, 2.21]
+    contrast: MBR − expected single draw
+    status: rejected
+    results: benchmark_results/20260721T183730Z-luna-usarufa-mbr-confirmation-04ac7cf0
+  - id: luna-usarufa-source-judge-screen
+    track: selection
+    date: 2026-07-21
+    title: Source-grounded judge screen
+    question: Can Luna pick the best draft by reading the source?
+    design: 12 Usarufa verses, existing candidates
+    finding: Small gain and it rejected the repetitive MBR picks. Candidates were already seen.
+    effect: 1.04
+    ci: [0.14, 1.77]
+    contrast: judge − expected single draw
+    status: promising
+    results: benchmark_results/20260721T184234Z-luna-usarufa-source-judge-screen-bf9389dc
+  - id: luna-gata-source-judge-confirmation-candidates
+    track: selection
+    date: 2026-07-21
+    title: Gata' candidate generation
+    question: Freezes three drafts per verse for the judge confirmation.
+    design: 10 Gata' verses, 30 calls
+    finding: Preparation stage with no quality claim.
+    status: descriptive
+    results: benchmark_results/20260721T184703Z-luna-gata-source-judge-confirmation-candidates-b237fa4e
+  - id: luna-gata-source-judge-confirmation
+    track: selection
+    date: 2026-07-21
+    title: Source judge on a second language
+    question: Does the Luna judge work on unseen Gata' candidates?
+    design: 10 Gata' verses, outcome-blind
+    finding: Worse than choosing at random. Matched the oracle once in ten.
+    effect: -0.70
+    ci: [-1.79, 0.11]
+    contrast: judge − expected single draw
+    status: rejected
+    results: benchmark_results/20260721T185207Z-luna-gata-source-judge-confirmation-4f8a549b
+  - id: fable-gata-source-judge-screen
+    track: selection
+    date: 2026-07-21
+    title: Fable as the judge
+    question: Does a stronger judge solve selection?
+    design: same 10 Gata' verses and candidates
+    finding: No. 5 of 10 improved at 16× the judge cost.
+    effect: 0.27
+    ci: [-0.51, 1.08]
+    contrast: Fable judge − expected single draw
+    status: rejected
+    results: benchmark_results/20260721T185916Z-fable-gata-source-judge-screen-5328bfcc
+  - id: luna-gata-metricx-selection
+    track: selection
+    date: 2026-07-21
+    title: MetricX-QE as the selector
+    question: Can a reference-free neural metric pick the better of two drafts?
+    design: 10 stored Gata' pairs, offline
+    finding: Right on 5 of 10. Correlation with chrF++ was −0.20.
+    effect: 0.43
+    contrast: MetricX pick − random pair member
+    status: rejected
+  - id: luna-gata-cycle-selection-diagnostic
+    track: selection
+    date: 2026-07-21
+    title: Back-translation as the selector
+    question: Does round-trip reconstruction identify the adequate draft?
+    design: 10 Gata' pairs
+    finding: The back-translator normalized a serious error away and selected it.
+    effect: -0.74
+    ci: [-2.78, 1.02]
+    contrast: cycle pick − random
+    status: rejected
+    results: benchmark_results/20260721T194919Z-luna-gata-cycle-selection-diagnostic-287b2526
+  - id: luna-usarufa-charlm-selection
+    track: selection
+    date: 2026-07-21
+    title: Character language model selector
+    question: Does target-side fluency identify the better draft?
+    design: 12 fresh Usarufa candidate trios
+    finding: No. 5 of 12 wins and worse TER.
+    effect: -0.29
+    ci: [-1.55, 0.87]
+    contrast: char-LM pick − expected single draw
+    status: rejected
+    results: benchmark_results/20260721T203937Z-luna-usarufa-charlm-selection-5f9dd2fc
+  - id: luna-panel-source-judge
+    track: selection
+    date: 2026-08-28
+    title: Luna judge on the eight-draw pool
+    question: How much of the +4.44 ceiling can a few-shot Luna verifier recover?
+    design: 8 languages, frozen 8-draw pool
+    finding: About 9% of the ceiling. Rejected as a selector.
+    effect: 0.41
+    ci: [-0.63, 1.54]
+    contrast: judge − single draw
+    status: rejected
+    results: benchmark_results/20260828T172309Z-luna-panel-source-judge-2180fc0b
+  - id: luna-panel-jev-selector
+    track: selection
+    date: 2026-09-17
+    title: Jev as the selector
+    question: Can a small structured-judgment model pick among the eight drafts?
+    design: 8 languages, frozen 8-draw pool, 40 calls
+    finding: No gain. Offline chrF-MBR (+1.21) beat every model-based picker on this pool.
+    effect: -0.05
+    ci: [-1.18, 1.15]
+    contrast: Jev pick − single draw
+    status: rejected
+    results: benchmark_results/20260917T180043Z-luna-panel-jev-selector-jev
+
+  # ----------------------------------------------------------------- checks
+  - id: luna-jev-anomaly
+    track: checks
+    date: 2026-09-17
+    title: Jev damaged-verse detector
+    question: Can Jev flag omissions, typos and wrong-language verses without the reference?
+    design: 128 labeled units, gold never shown
+    finding: Scores 0.77 only because it flags nearly everything. It left 22% of real verses alone.
+    effect: 0.77
+    ci: [0.70, 0.83]
+    unit: balanced fitness
+    contrast: always-flag scores 0.75
+    status: rejected
+    results: benchmark_results/20260917T182353Z-luna-jev-anomaly-jev
+  - id: luna-jev-screens
+    track: checks
+    date: 2026-09-17
+    title: Jev identity checks
+    question: Which narrow yes-or-no checks does Jev get right?
+    design: 4 frozen slices
+    finding: Same-script wrong-language detection was 64 of 64. Mismatched-pair and clone detection failed.
+    effect: 1.00
+    ci: [0.94, 1.00]
+    unit: accuracy
+    contrast: wrong-language detection
+    status: confirmed
+    results: benchmark_results/20260917T193721Z-luna-jev-wrong_language-jev
+
+  # -------------------------------------------------------------- templates
+  - id: prompt-ab
+    track: templates
+    title: Prompt A/B
+    question: Change one instruction, hold examples and targets fixed.
+    status: template
+  - id: context-vs-retrieval
+    track: templates
+    title: Context vs retrieval budget
+    question: 15 retrieved examples vs 10 retrieved plus 5 immediate passage pairs.
+    status: template
+  - id: retrieval-strategies
+    track: templates
+    title: Retrieval strategies
+    question: Branching BM25 vs plain BM25 vs a random negative control.
+    status: template

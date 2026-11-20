@@ -1,0 +1,41 @@
+{
+  "baseline_arm": "terra61",
+  "primary_metric": "chrf",
+  "conditions": {
+    "terra61": {
+      "count": 3,
+      "failures": 3,
+      "format_contract_failures": 3,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 0.0,
+      "mean_sentence_bleu": 0.0,
+      "mean_sentence_ter": 200.0,
+      "mean_word_edits": 125.0,
+      "mean_capped_word_edits": 125.0,
+      "corpus_metrics": {
+        "chrf": 0.0,
+        "bleu": 0.0,
+        "ter": 100.0
+      },
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": null,
+      "provider_counts": {
+        "": 3
+      },
+      "actual_model_counts": {
+        "": 3
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {},
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}

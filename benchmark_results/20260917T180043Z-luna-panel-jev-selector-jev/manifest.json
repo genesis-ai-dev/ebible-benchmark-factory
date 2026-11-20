@@ -1,0 +1,7 @@
+{
+  "name": "luna-panel-jev-selector",
+  "model": "jev-1.13.0",
+  "smoke_units": null,
+  "planned_calls": 40,
+  "gold_used_for_selection": false
+}

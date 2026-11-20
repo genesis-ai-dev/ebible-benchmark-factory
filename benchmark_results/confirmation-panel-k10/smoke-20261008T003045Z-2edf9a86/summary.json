@@ -1,0 +1,302 @@
+{
+  "baseline_arm": "luna56",
+  "primary_metric": "chrf",
+  "conditions": {
+    "fable51": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 76.35488123514767,
+      "mean_sentence_bleu": 37.50799981311948,
+      "mean_sentence_ter": 41.66666666666667,
+      "mean_word_edits": 17.0,
+      "mean_capped_word_edits": 17.0,
+      "corpus_metrics": {
+        "chrf": 76.35488123514767,
+        "bleu": 37.50799981311948,
+        "ter": 41.66666666666667
+      },
+      "mean_prompt_tokens": 3752.0,
+      "mean_completion_tokens": 179.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.04647,
+      "provider_counts": {
+        "Anthropic": 1
+      },
+      "actual_model_counts": {
+        "anthropic/claude-fable-5.1": 1
+      }
+    },
+    "gemini38": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 70.91519687448458,
+      "mean_sentence_bleu": 26.776802959776298,
+      "mean_sentence_ter": 50.0,
+      "mean_word_edits": 19.0,
+      "mean_capped_word_edits": 19.0,
+      "corpus_metrics": {
+        "chrf": 70.91519687448458,
+        "bleu": 26.776802959776298,
+        "ter": 50.0
+      },
+      "mean_prompt_tokens": 2057.0,
+      "mean_completion_tokens": 355.0,
+      "mean_reasoning_tokens": 263.0,
+      "total_reported_cost": 0.002874,
+      "provider_counts": {
+        "Google AI Studio": 1
+      },
+      "actual_model_counts": {
+        "google/gemini-3.8-flash": 1
+      }
+    },
+    "luna56": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 75.03111284682508,
+      "mean_sentence_bleu": 24.973194725900534,
+      "mean_sentence_ter": 50.0,
+      "mean_word_edits": 19.0,
+      "mean_capped_word_edits": 19.0,
+      "corpus_metrics": {
+        "chrf": 75.03111284682508,
+        "bleu": 24.973194725900534,
+        "ter": 50.0
+      },
+      "mean_prompt_tokens": 3173.0,
+      "mean_completion_tokens": 159.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.0009839,
+      "provider_counts": {
+        "Azure": 1
+      },
+      "actual_model_counts": {
+        "openai/gpt-5.6-luna": 1
+      }
+    },
+    "luna6": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 56.743742264378206,
+      "mean_sentence_bleu": 8.93094818591774,
+      "mean_sentence_ter": 66.66666666666666,
+      "mean_word_edits": 26.0,
+      "mean_capped_word_edits": 26.0,
+      "corpus_metrics": {
+        "chrf": 56.743742264378206,
+        "bleu": 8.93094818591774,
+        "ter": 66.66666666666666
+      },
+      "mean_prompt_tokens": 3173.0,
+      "mean_completion_tokens": 150.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.00047155,
+      "provider_counts": {
+        "Azure": 1
+      },
+      "actual_model_counts": {
+        "openai/gpt-6-luna": 1
+      }
+    },
+    "sol61": {
+      "count": 1,
+      "failures": 0,
+      "format_contract_failures": 0,
+      "format_repairs": 0,
+      "truncated_failures": 0,
+      "mean_sentence_chrf": 72.43852483889236,
+      "mean_sentence_bleu": 27.824623288353134,
+      "mean_sentence_ter": 50.0,
+      "mean_word_edits": 22.0,
+      "mean_capped_word_edits": 22.0,
+      "corpus_metrics": {
+        "chrf": 72.43852483889236,
+        "bleu": 27.824623288353134,
+        "ter": 50.0
+      },
+      "mean_prompt_tokens": 3173.0,
+      "mean_completion_tokens": 169.0,
+      "mean_reasoning_tokens": 0.0,
+      "total_reported_cost": 0.009621,
+      "provider_counts": {
+        "Azure": 1
+      },
+      "actual_model_counts": {
+        "openai/gpt-6.1-sol": 1
+      }
+    }
+  },
+  "paired_effects_vs_baseline": {
+    "fable51": {
+      "chrf": {
+        "treatment": "fable51",
+        "baseline": "luna56",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "bleu": {
+        "treatment": "fable51",
+        "baseline": "luna56",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "ter": {
+        "treatment": "fable51",
+        "baseline": "luna56",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "capped_word_edits": {
+        "treatment": "fable51",
+        "baseline": "luna56",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      }
+    },
+    "gemini38": {
+      "chrf": {
+        "treatment": "gemini38",
+        "baseline": "luna56",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "bleu": {
+        "treatment": "gemini38",
+        "baseline": "luna56",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "ter": {
+        "treatment": "gemini38",
+        "baseline": "luna56",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "capped_word_edits": {
+        "treatment": "gemini38",
+        "baseline": "luna56",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      }
+    },
+    "luna6": {
+      "chrf": {
+        "treatment": "luna6",
+        "baseline": "luna56",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "bleu": {
+        "treatment": "luna6",
+        "baseline": "luna56",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "ter": {
+        "treatment": "luna6",
+        "baseline": "luna56",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "capped_word_edits": {
+        "treatment": "luna6",
+        "baseline": "luna56",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      }
+    },
+    "sol61": {
+      "chrf": {
+        "treatment": "sol61",
+        "baseline": "luna56",
+        "metric": "chrf",
+        "estimand": "mean paired chrf difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "bleu": {
+        "treatment": "sol61",
+        "baseline": "luna56",
+        "metric": "bleu",
+        "estimand": "mean paired bleu difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "ter": {
+        "treatment": "sol61",
+        "baseline": "luna56",
+        "metric": "ter",
+        "estimand": "mean paired ter difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      },
+      "capped_word_edits": {
+        "treatment": "sol61",
+        "baseline": "luna56",
+        "metric": "capped_word_edits",
+        "estimand": "mean paired capped_word_edits difference, treatment minus baseline",
+        "status": "inference_unavailable",
+        "reason": "At least two paired differences are required",
+        "n": 1
+      }
+    }
+  },
+  "guardrails": {
+    "intent_to_treat": true,
+    "paired_by_unit_id": true,
+    "randomized_call_order": true,
+    "provider_and_actual_model_recorded": true,
+    "failed_calls_scored_as_empty": true
+  }
+}
