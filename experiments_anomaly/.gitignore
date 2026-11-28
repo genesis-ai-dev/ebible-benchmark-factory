@@ -1,0 +1,10 @@
+# Private human post-edit text dumps & derived per-item feature caches (NEVER commit)
+real_user_postedit/*.json.gz
+real_user_postedit/*.npz
+
+# Large regenerable feature caches & GPU checkpoints
+*.npz
+*.pt
+qe_synth_37.jsonl
+models/ensemble_v3_artifacts.joblib
+baselines/traces_baselines.json

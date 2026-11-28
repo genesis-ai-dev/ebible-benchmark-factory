@@ -1,0 +1,877 @@
+{
+  "qe_synth_37_cv5": {
+    "RGT_AnchorOnly (48x8 only)": {
+      "all_37": {
+        "pooled_spearman": 0.9175534166431257,
+        "pooled_pearson": 0.9224152465820196,
+        "macro_lang_spearman": 0.9179503676171857,
+        "macro_lang_pearson": 0.9231831422903133,
+        "mae": 7.453116681460946
+      },
+      "high_10": {
+        "pooled_spearman": 0.9356302026573873,
+        "pooled_pearson": 0.937570019157344,
+        "macro_lang_spearman": 0.937231346186526,
+        "macro_lang_pearson": 0.9391345835970293,
+        "mae": 6.758605257612945
+      },
+      "sparse_27": {
+        "pooled_spearman": 0.9104506502318024,
+        "pooled_pearson": 0.916422382142961,
+        "macro_lang_spearman": 0.9108092644433561,
+        "macro_lang_pearson": 0.9172752010656039,
+        "mae": 7.710695029949701
+      }
+    },
+    "RGT_MultiTask (PyTorch, 483+48x8)": {
+      "all_37": {
+        "pooled_spearman": 0.9427225508191766,
+        "pooled_pearson": 0.9445573727184383,
+        "macro_lang_spearman": 0.9424806489120814,
+        "macro_lang_pearson": 0.9457414623666511,
+        "mae": 6.305002671204701
+      },
+      "high_10": {
+        "pooled_spearman": 0.9557246800636362,
+        "pooled_pearson": 0.9561709454096926,
+        "macro_lang_spearman": 0.9567146672081812,
+        "macro_lang_pearson": 0.9570535118307648,
+        "mae": 5.578464423776653
+      },
+      "sparse_27": {
+        "pooled_spearman": 0.9372862170934899,
+        "pooled_pearson": 0.9400608159315785,
+        "macro_lang_spearman": 0.9372087902838965,
+        "macro_lang_pearson": 0.9415518144169795,
+        "mae": 6.574459033563093
+      }
+    },
+    "LightGBM QE (Huber+L2, 483 Pure)": {
+      "all_37": {
+        "pooled_spearman": 0.9433769710776161,
+        "pooled_pearson": 0.9469905127903083,
+        "macro_lang_spearman": 0.9429305962364997,
+        "macro_lang_pearson": 0.947760356086776,
+        "mae": 6.102442472911376
+      },
+      "high_10": {
+        "pooled_spearman": 0.9558916770162225,
+        "pooled_pearson": 0.9589156518840422,
+        "macro_lang_spearman": 0.9573328684346896,
+        "macro_lang_pearson": 0.9603568852850491,
+        "mae": 5.413697933540615
+      },
+      "sparse_27": {
+        "pooled_spearman": 0.9380636383926947,
+        "pooled_pearson": 0.9422290049267031,
+        "macro_lang_spearman": 0.937596421348281,
+        "macro_lang_pearson": 0.9430949749022306,
+        "mae": 6.3578820162940275
+      }
+    },
+    "CatBoost QE (GPU, 483 Pure)": {
+      "all_37": {
+        "pooled_spearman": 0.9413453679725844,
+        "pooled_pearson": 0.9453330097710976,
+        "macro_lang_spearman": 0.9410901190186511,
+        "macro_lang_pearson": 0.9463880209124167,
+        "mae": 6.359589692306777
+      },
+      "high_10": {
+        "pooled_spearman": 0.9527172628519393,
+        "pooled_pearson": 0.9559965373783239,
+        "macro_lang_spearman": 0.9541929206272671,
+        "macro_lang_pearson": 0.9574437574716159,
+        "mae": 5.7559740000725785
+      },
+      "sparse_27": {
+        "pooled_spearman": 0.9365169797943677,
+        "pooled_pearson": 0.9410724314132526,
+        "macro_lang_spearman": 0.9362372295339781,
+        "macro_lang_pearson": 0.9422933036682688,
+        "mae": 6.583456899941951
+      }
+    },
+    "Calibrated Ridge QE (483 Pure)": {
+      "all_37": {
+        "pooled_spearman": 0.9177273088723606,
+        "pooled_pearson": 0.9185071225679444,
+        "macro_lang_spearman": 0.9189760190413231,
+        "macro_lang_pearson": 0.9212394957016701,
+        "mae": 8.321964643476296
+      },
+      "high_10": {
+        "pooled_spearman": 0.9305244917412755,
+        "pooled_pearson": 0.930023898111403,
+        "macro_lang_spearman": 0.933404309194577,
+        "macro_lang_pearson": 0.9335360936149559,
+        "mae": 7.933462704781928
+      },
+      "sparse_27": {
+        "pooled_spearman": 0.9124861128413412,
+        "pooled_pearson": 0.9139201728054271,
+        "macro_lang_spearman": 0.9136322078734511,
+        "macro_lang_pearson": 0.9166852001782305,
+        "mae": 8.466051096653885
+      }
+    },
+    "4-Family Universal QE Ensemble": {
+      "all_37": {
+        "pooled_spearman": 0.947279029262703,
+        "pooled_pearson": 0.9502393434612011,
+        "macro_lang_spearman": 0.9468862213606497,
+        "macro_lang_pearson": 0.9511433571005614,
+        "mae": 5.996678859836149
+      },
+      "high_10": {
+        "pooled_spearman": 0.9584935496450604,
+        "pooled_pearson": 0.960800071685143,
+        "macro_lang_spearman": 0.9596361180128398,
+        "macro_lang_pearson": 0.9619992008742912,
+        "mae": 5.372053108894928
+      },
+      "sparse_27": {
+        "pooled_spearman": 0.9425189187673261,
+        "pooled_pearson": 0.9460248306681321,
+        "macro_lang_spearman": 0.942164037415394,
+        "macro_lang_pearson": 0.947122674221402,
+        "mae": 6.228338216077639
+      }
+    }
+  },
+  "qe_blend_weights_oof": [
+    0.3181550080944768,
+    0.2785699171403584,
+    0.2552163212385003,
+    0.14805875352666456
+  ],
+  "qe34_inner_weights": [
+    0.2842298321651872,
+    0.2940948088639844,
+    0.2667362244553332,
+    0.15493913451549512
+  ],
+  "traces_3_zero_shot": {
+    "PF(0-ML): z_clip_rsa_sym (ref)": {
+      "macro": {
+        "spearman": 0.5147694779180604,
+        "pearson": 0.462096255423295,
+        "pairwise_acc": 0.5844279512673295,
+        "rerank_gain_over_rand": 1.4050665040810866,
+        "oracle_headroom_pct": 23.15425659930567,
+        "draft_vs_gold_auroc": 0.5344270833333333
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.4580415687607307,
+          "pearson": 0.45609723244480993,
+          "pairwise_acc": 0.5027027027027027,
+          "rerank_chrf": 52.13140456676483,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 0.5922486841678563,
+          "oracle_headroom_pct": 8.609603525498484,
+          "draft_vs_gold_auroc": 0.45015625000000004
+        },
+        "gun": {
+          "spearman": 0.566174165516716,
+          "pearson": 0.4958725186974351,
+          "pairwise_acc": 0.5803108808290155,
+          "rerank_chrf": 46.39342679977417,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 0.6944072961807208,
+          "oracle_headroom_pct": 12.46727722904268,
+          "draft_vs_gold_auroc": 0.51328125
+        },
+        "sus": {
+          "spearman": 0.5200926994767343,
+          "pearson": 0.4343190151276401,
+          "pairwise_acc": 0.6702702702702703,
+          "rerank_chrf": 36.5426962852478,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.9285435318946824,
+          "oracle_headroom_pct": 48.38588904337584,
+          "draft_vs_gold_auroc": 0.6398437499999999
+        }
+      }
+    },
+    "PF(0-ML): 7-Signal Internal-Consist Z-Fusion": {
+      "macro": {
+        "spearman": 0.6482446244136539,
+        "pearson": 0.7104720163344197,
+        "pairwise_acc": 0.6630350557811698,
+        "rerank_gain_over_rand": 2.412098032236097,
+        "oracle_headroom_pct": 39.18915338146391,
+        "draft_vs_gold_auroc": 0.5926041666666666
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.588481574151661,
+          "pearson": 0.6064093727854489,
+          "pairwise_acc": 0.6486486486486487,
+          "rerank_chrf": 53.97103509902954,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 2.43187921643257,
+          "oracle_headroom_pct": 35.35257474620272,
+          "draft_vs_gold_auroc": 0.5340625
+        },
+        "gun": {
+          "spearman": 0.6777794380037442,
+          "pearson": 0.7630458953245589,
+          "pairwise_acc": 0.6269430051813472,
+          "rerank_chrf": 47.67959575653076,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.9805762529373112,
+          "oracle_headroom_pct": 35.558948407422506,
+          "draft_vs_gold_auroc": 0.57109375
+        },
+        "sus": {
+          "spearman": 0.6784728610855566,
+          "pearson": 0.7619607808932511,
+          "pairwise_acc": 0.7135135135135136,
+          "rerank_chrf": 36.43799138069153,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.823838627338411,
+          "oracle_headroom_pct": 46.6559369907665,
+          "draft_vs_gold_auroc": 0.67265625
+        }
+      }
+    },
+    "PF(0-ML): 7-Signal Internal-Consist Rank-Fus": {
+      "macro": {
+        "spearman": 0.6440741875094701,
+        "pearson": 0.6438841775002241,
+        "pairwise_acc": 0.6559772207440601,
+        "rerank_gain_over_rand": 2.3076749543348947,
+        "oracle_headroom_pct": 37.10260452893672,
+        "draft_vs_gold_auroc": 0.5652083333333333
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.5875019684968853,
+          "pearson": 0.594948600057797,
+          "pairwise_acc": 0.6162162162162163,
+          "rerank_chrf": 53.98174614906311,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 2.4425902664661407,
+          "oracle_headroom_pct": 35.50828280701571,
+          "draft_vs_gold_auroc": 0.513046875
+        },
+        "gun": {
+          "spearman": 0.6562863479618772,
+          "pearson": 0.6512473642300902,
+          "pairwise_acc": 0.616580310880829,
+          "rerank_chrf": 46.93745765686035,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.2384381532669053,
+          "oracle_headroom_pct": 22.23471998742346,
+          "draft_vs_gold_auroc": 0.53390625
+        },
+        "sus": {
+          "spearman": 0.6884342460696476,
+          "pearson": 0.6854565682127851,
+          "pairwise_acc": 0.7351351351351352,
+          "rerank_chrf": 36.856149196624756,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 3.2419964432716384,
+          "oracle_headroom_pct": 53.564810792371006,
+          "draft_vs_gold_auroc": 0.648671875
+        }
+      }
+    },
+    "FS10(0-Corpus,0-ML): fs10_param_free_score": {
+      "macro": {
+        "spearman": 0.5407062355321788,
+        "pearson": 0.6570770705280308,
+        "pairwise_acc": 0.6266255893198899,
+        "rerank_gain_over_rand": 1.9072753647963196,
+        "oracle_headroom_pct": 31.466897473729503,
+        "draft_vs_gold_auroc": 0.4047135416666667
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.5931304330221465,
+          "pearson": 0.6257235135418027,
+          "pairwise_acc": 0.6216216216216216,
+          "rerank_chrf": 53.28242244720459,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.743266564607616,
+          "oracle_headroom_pct": 25.342114489655042,
+          "draft_vs_gold_auroc": 0.434375
+        },
+        "gun": {
+          "spearman": 0.5029056353363467,
+          "pearson": 0.6647183374087636,
+          "pairwise_acc": 0.6528497409326425,
+          "rerank_chrf": 48.02088470458985,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 2.321865200996399,
+          "oracle_headroom_pct": 41.68639544616105,
+          "draft_vs_gold_auroc": 0.44007812500000004
+        },
+        "sus": {
+          "spearman": 0.5260826382380431,
+          "pearson": 0.6807893606335258,
+          "pairwise_acc": 0.6054054054054054,
+          "rerank_chrf": 35.27084708213806,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 1.656694328784944,
+          "oracle_headroom_pct": 27.37218248537242,
+          "draft_vs_gold_auroc": 0.3396875
+        }
+      }
+    },
+    "FS10(0-Corpus,0-ML): 20-Signal Rank-Fusion": {
+      "macro": {
+        "spearman": 0.53868947555816,
+        "pearson": 0.6169217991128677,
+        "pairwise_acc": 0.6356345983288988,
+        "rerank_gain_over_rand": 1.8976663966973604,
+        "oracle_headroom_pct": 31.389237249763926,
+        "draft_vs_gold_auroc": 0.41888020833333334
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.593931443465871,
+          "pearson": 0.6208231863933866,
+          "pairwise_acc": 0.6270270270270271,
+          "rerank_chrf": 53.41763529777527,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.8784794151782975,
+          "oracle_headroom_pct": 27.307722968130104,
+          "draft_vs_gold_auroc": 0.45421874999999995
+        },
+        "gun": {
+          "spearman": 0.4761938245453666,
+          "pearson": 0.6175823422366205,
+          "pairwise_acc": 0.6528497409326425,
+          "rerank_chrf": 48.37830142974853,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 2.6792819261550846,
+          "oracle_headroom_pct": 48.10339800842993,
+          "draft_vs_gold_auroc": 0.438046875
+        },
+        "sus": {
+          "spearman": 0.5459431586632425,
+          "pearson": 0.612359868708596,
+          "pairwise_acc": 0.6270270270270271,
+          "rerank_chrf": 34.749390602111816,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 1.135237848758699,
+          "oracle_headroom_pct": 18.756590772731762,
+          "draft_vs_gold_auroc": 0.364375
+        }
+      }
+    },
+    "ZS-QE34: Multi-Task RGT (3-seed, 34 langs)": {
+      "macro": {
+        "spearman": 0.36165236623396657,
+        "pearson": 0.29036977718056206,
+        "pairwise_acc": 0.6281193110208654,
+        "rerank_gain_over_rand": 2.5861250142256416,
+        "oracle_headroom_pct": 42.47011836618875,
+        "draft_vs_gold_auroc": 0.76859375
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.32831178846466674,
+          "pearson": 0.2769512268014177,
+          "pairwise_acc": 0.6108108108108108,
+          "rerank_chrf": 53.34759397506714,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.808438092470169,
+          "oracle_headroom_pct": 26.28952227805045,
+          "draft_vs_gold_auroc": 0.7407812500000001
+        },
+        "gun": {
+          "spearman": 0.273025154053457,
+          "pearson": 0.1828471712194958,
+          "pairwise_acc": 0.5492227979274611,
+          "rerank_chrf": 47.66523423194885,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.9662147283554035,
+          "oracle_headroom_pct": 35.30110389832945,
+          "draft_vs_gold_auroc": 0.7590625
+        },
+        "sus": {
+          "spearman": 0.483620156183776,
+          "pearson": 0.41131093352077275,
+          "pairwise_acc": 0.7243243243243244,
+          "rerank_chrf": 37.59787497520447,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 3.9837222218513517,
+          "oracle_headroom_pct": 65.81972892218634,
+          "draft_vs_gold_auroc": 0.8059375
+        }
+      }
+    },
+    "ZS-QE34: LightGBM (Huber+L2, 34 langs)": {
+      "macro": {
+        "spearman": 0.42485111271426645,
+        "pearson": 0.3794819480572458,
+        "pairwise_acc": 0.6363814591793866,
+        "rerank_gain_over_rand": 2.7623324771722153,
+        "oracle_headroom_pct": 45.84482311979277,
+        "draft_vs_gold_auroc": 0.68953125
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.42312971822834844,
+          "pearson": 0.37578726515278726,
+          "pairwise_acc": 0.5783783783783784,
+          "rerank_chrf": 53.2907377243042,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.7515818417072282,
+          "oracle_headroom_pct": 25.462994857895804,
+          "draft_vs_gold_auroc": 0.6601562500000001
+        },
+        "gun": {
+          "spearman": 0.30326325333548354,
+          "pearson": 0.2217595786452679,
+          "pairwise_acc": 0.6010362694300518,
+          "rerank_chrf": 48.55738387107849,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 2.858364367485045,
+          "oracle_headroom_pct": 51.31861543945953,
+          "draft_vs_gold_auroc": 0.63453125
+        },
+        "sus": {
+          "spearman": 0.5481603665789674,
+          "pearson": 0.5408990003736822,
+          "pairwise_acc": 0.7297297297297297,
+          "rerank_chrf": 37.29120397567749,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 3.6770512223243728,
+          "oracle_headroom_pct": 60.75285906202297,
+          "draft_vs_gold_auroc": 0.77390625
+        }
+      }
+    },
+    "ZS-QE34: CatBoost (GPU, 34 langs)": {
+      "macro": {
+        "spearman": 0.4083256408941369,
+        "pearson": 0.3668179209190476,
+        "pairwise_acc": 0.6360827148391915,
+        "rerank_gain_over_rand": 2.3307774603366838,
+        "oracle_headroom_pct": 38.87403245476781,
+        "draft_vs_gold_auroc": 0.6967447916666667
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.4130315835672543,
+          "pearson": 0.3816412944770762,
+          "pairwise_acc": 0.572972972972973,
+          "rerank_chrf": 52.904508113861084,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.3653522312641115,
+          "oracle_headroom_pct": 19.84831996774357,
+          "draft_vs_gold_auroc": 0.665859375
+        },
+        "gun": {
+          "spearman": 0.2995902919157705,
+          "pearson": 0.23154432039179468,
+          "pairwise_acc": 0.6217616580310881,
+          "rerank_chrf": 48.355959224700925,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 2.6569397211074772,
+          "oracle_headroom_pct": 47.70226964216901,
+          "draft_vs_gold_auroc": 0.62640625
+        },
+        "sus": {
+          "spearman": 0.5123550471993858,
+          "pearson": 0.4872681478882718,
+          "pairwise_acc": 0.7135135135135136,
+          "rerank_chrf": 36.58419318199158,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.9700404286384625,
+          "oracle_headroom_pct": 49.07150775439085,
+          "draft_vs_gold_auroc": 0.79796875
+        }
+      }
+    },
+    "ZS-QE34: Calibrated Ridge (34 langs)": {
+      "macro": {
+        "spearman": 0.3407754793741591,
+        "pearson": 0.24206092783517544,
+        "pairwise_acc": 0.6155066984082528,
+        "rerank_gain_over_rand": 1.9394189178943624,
+        "oracle_headroom_pct": 30.87453764898537,
+        "draft_vs_gold_auroc": 0.6141927083333333
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.3294520071342868,
+          "pearson": 0.27360202849756576,
+          "pairwise_acc": 0.6270270270270271,
+          "rerank_chrf": 53.472365617752075,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.9332097351551027,
+          "oracle_headroom_pct": 28.10334542947172,
+          "draft_vs_gold_auroc": 0.55609375
+        },
+        "gun": {
+          "spearman": 0.22448244141236884,
+          "pearson": 0.06777233235644815,
+          "pairwise_acc": 0.5492227979274611,
+          "rerank_chrf": 45.930124855041505,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 0.23110535144805766,
+          "oracle_headroom_pct": 4.149228416039602,
+          "draft_vs_gold_auroc": 0.548984375
+        },
+        "sus": {
+          "spearman": 0.4683919895758216,
+          "pearson": 0.3848084226515125,
+          "pairwise_acc": 0.6702702702702703,
+          "rerank_chrf": 37.268094420433044,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 3.653941667079927,
+          "oracle_headroom_pct": 60.371039101444794,
+          "draft_vs_gold_auroc": 0.7375
+        }
+      }
+    },
+    "ZS-QE34: 4-Family Universal QE34 Ensemble": {
+      "macro": {
+        "spearman": 0.4203366824106098,
+        "pearson": 0.3613948636622462,
+        "pairwise_acc": 0.6363814591793866,
+        "rerank_gain_over_rand": 2.5937452534834526,
+        "oracle_headroom_pct": 42.586332039167836,
+        "draft_vs_gold_auroc": 0.7277083333333333
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.41362206062452755,
+          "pearson": 0.36467970898268487,
+          "pairwise_acc": 0.6,
+          "rerank_chrf": 53.45595026016235,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.916794377565381,
+          "oracle_headroom_pct": 27.86471303677107,
+          "draft_vs_gold_auroc": 0.7003125
+        },
+        "gun": {
+          "spearman": 0.30291626229156093,
+          "pearson": 0.21860846221697047,
+          "pairwise_acc": 0.6010362694300518,
+          "rerank_chrf": 47.795167970657346,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 2.096148467063898,
+          "oracle_headroom_pct": 37.63391340478834,
+          "draft_vs_gold_auroc": 0.6815625
+        },
+        "sus": {
+          "spearman": 0.5444717243157408,
+          "pearson": 0.5008964197870834,
+          "pairwise_acc": 0.7081081081081081,
+          "rerank_chrf": 37.382445669174196,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 3.7682929158210783,
+          "oracle_headroom_pct": 62.26036967594409,
+          "draft_vs_gold_auroc": 0.8012499999999999
+        }
+      }
+    },
+    "ZS-HYBRID: 50/50 Zero-ML + QE34 Rank-Fusion": {
+      "macro": {
+        "spearman": 0.573715876158893,
+        "pearson": 0.5416632713879823,
+        "pairwise_acc": 0.67579704056388,
+        "rerank_gain_over_rand": 2.867687851190567,
+        "oracle_headroom_pct": 47.050054796586345,
+        "draft_vs_gold_auroc": 0.6856249999999999
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.5484627058954512,
+          "pearson": 0.511178023474063,
+          "pairwise_acc": 0.6432432432432432,
+          "rerank_chrf": 53.78735203742981,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 2.24819615483284,
+          "oracle_headroom_pct": 32.682347902312976,
+          "draft_vs_gold_auroc": 0.6428125000000001
+        },
+        "gun": {
+          "spearman": 0.5275944204688281,
+          "pearson": 0.4664227569079809,
+          "pairwise_acc": 0.616580310880829,
+          "rerank_chrf": 48.12389721870422,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 2.4248777151107745,
+          "oracle_headroom_pct": 43.5358656037879,
+          "draft_vs_gold_auroc": 0.6506249999999999
+        },
+        "sus": {
+          "spearman": 0.6450905021123996,
+          "pearson": 0.647389033781903,
+          "pairwise_acc": 0.7675675675675676,
+          "rerank_chrf": 37.544142436981204,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 3.9299896836280865,
+          "oracle_headroom_pct": 64.93195088365816,
+          "draft_vs_gold_auroc": 0.7634375
+        }
+      }
+    },
+    "ZS-HYBRID: 50/50 z_clip_rsa + QE34 Rank-Fus": {
+      "macro": {
+        "spearman": 0.5380071658975649,
+        "pearson": 0.4937850062713038,
+        "pairwise_acc": 0.6450917238482006,
+        "rerank_gain_over_rand": 2.1322308441003153,
+        "oracle_headroom_pct": 34.99433269091922,
+        "draft_vs_gold_auroc": 0.656328125
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.5218654962878758,
+          "pearson": 0.4878050713502813,
+          "pairwise_acc": 0.6,
+          "rerank_chrf": 53.18928565979004,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.6501297771930652,
+          "oracle_headroom_pct": 23.988171737710232,
+          "draft_vs_gold_auroc": 0.6018749999999999
+        },
+        "gun": {
+          "spearman": 0.4979125099979783,
+          "pearson": 0.4163938545572531,
+          "pairwise_acc": 0.6217616580310881,
+          "rerank_chrf": 47.49504466056824,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.7960251569747925,
+          "oracle_headroom_pct": 32.24554762816344,
+          "draft_vs_gold_auroc": 0.6227343750000001
+        },
+        "sus": {
+          "spearman": 0.5942434914068405,
+          "pearson": 0.5771560929063769,
+          "pairwise_acc": 0.7135135135135136,
+          "rerank_chrf": 36.564690351486206,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.9505375981330886,
+          "oracle_headroom_pct": 48.74927870688399,
+          "draft_vs_gold_auroc": 0.744375
+        }
+      }
+    },
+    "ZS-V3-34: RGT Anomaly (-anom, 34 langs)": {
+      "macro": {
+        "spearman": 0.2019176127391058,
+        "pearson": 0.15258220910385725,
+        "pairwise_acc": 0.6033422023059328,
+        "rerank_gain_over_rand": 1.865811083714166,
+        "oracle_headroom_pct": 30.265952278209213,
+        "draft_vs_gold_auroc": 0.7746875000000001
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.1393174613405838,
+          "pearson": 0.19746364194845,
+          "pairwise_acc": 0.6,
+          "rerank_chrf": 53.36489772796631,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.8257418453693361,
+          "oracle_headroom_pct": 26.541069399973306,
+          "draft_vs_gold_auroc": 0.7821874999999999
+        },
+        "gun": {
+          "spearman": 0.2100351870244551,
+          "pearson": 0.12430678093529003,
+          "pairwise_acc": 0.5181347150259067,
+          "rerank_chrf": 47.054265832901,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.3552463293075547,
+          "oracle_headroom_pct": 24.331875246775166,
+          "draft_vs_gold_auroc": 0.7804687499999999
+        },
+        "sus": {
+          "spearman": 0.25640018985227847,
+          "pearson": 0.13597620442783176,
+          "pairwise_acc": 0.6918918918918919,
+          "rerank_chrf": 36.030597829818724,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.4164450764656067,
+          "oracle_headroom_pct": 39.924912187879166,
+          "draft_vs_gold_auroc": 0.7614062500000001
+        }
+      }
+    },
+    "ZS-V3-34: 4-Family Anomaly Ens (-anom, 34L)": {
+      "macro": {
+        "spearman": 0.1950032441025674,
+        "pearson": 0.13223489440436983,
+        "pairwise_acc": 0.601540400504131,
+        "rerank_gain_over_rand": 1.6896250466505667,
+        "oracle_headroom_pct": 27.613460057884495,
+        "draft_vs_gold_auroc": 0.783125
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.17658226735498692,
+          "pearson": 0.16383383865015588,
+          "pairwise_acc": 0.6378378378378379,
+          "rerank_chrf": 53.036734104156494,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 1.4975782215595217,
+          "oracle_headroom_pct": 21.770508032727502,
+          "draft_vs_gold_auroc": 0.7996874999999999
+        },
+        "gun": {
+          "spearman": 0.1927873924393309,
+          "pearson": 0.10760929395746673,
+          "pairwise_acc": 0.5181347150259067,
+          "rerank_chrf": 47.14090313911438,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.4418836355209308,
+          "oracle_headroom_pct": 25.887347547945396,
+          "draft_vs_gold_auroc": 0.7782812499999999
+        },
+        "sus": {
+          "spearman": 0.21564007251338432,
+          "pearson": 0.12526155060548688,
+          "pairwise_acc": 0.6486486486486487,
+          "rerank_chrf": 35.743566036224365,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.1294132828712478,
+          "oracle_headroom_pct": 35.182524592980585,
+          "draft_vs_gold_auroc": 0.77140625
+        }
+      }
+    },
+    "ZS-JOINT: 50/50 QE34 + (-V3-34 Anom) Rank": {
+      "macro": {
+        "spearman": 0.3371628510543712,
+        "pearson": 0.2716071509433813,
+        "pairwise_acc": 0.6212108481538533,
+        "rerank_gain_over_rand": 2.3034355223178857,
+        "oracle_headroom_pct": 37.41337477549732,
+        "draft_vs_gold_auroc": 0.7815625
+      },
+      "by_language": {
+        "aii": {
+          "spearman": 0.3183211559354943,
+          "pearson": 0.26588191517838544,
+          "pairwise_acc": 0.6270270270270271,
+          "rerank_chrf": 53.76060028076172,
+          "random_chrf": 51.53915588259697,
+          "keep100_chrf": 54.24952116012573,
+          "oracle_chrf": 58.41808686256409,
+          "rerank_gain_over_rand": 2.221444398164749,
+          "oracle_headroom_pct": 32.293453803128116,
+          "draft_vs_gold_auroc": 0.77390625
+        },
+        "gun": {
+          "spearman": 0.25894394668985676,
+          "pearson": 0.18597636163830514,
+          "pairwise_acc": 0.5284974093264249,
+          "rerank_chrf": 47.42881646156311,
+          "random_chrf": 45.69901950359345,
+          "keep100_chrf": 46.456373596191405,
+          "oracle_chrf": 51.26885871887207,
+          "rerank_gain_over_rand": 1.7297969579696613,
+          "oracle_headroom_pct": 31.056497164669622,
+          "draft_vs_gold_auroc": 0.7482031250000001
+        },
+        "sus": {
+          "spearman": 0.4342234505377626,
+          "pearson": 0.36296317601345324,
+          "pairwise_acc": 0.7081081081081081,
+          "rerank_chrf": 36.573217964172365,
+          "random_chrf": 33.61415275335312,
+          "keep100_chrf": 36.667348051071166,
+          "oracle_chrf": 39.66662712097168,
+          "rerank_gain_over_rand": 2.9590652108192472,
+          "oracle_headroom_pct": 48.890173358694206,
+          "draft_vs_gold_auroc": 0.8225781249999999
+        }
+      }
+    }
+  },
+  "elapsed_sec": 1169.5
+}
