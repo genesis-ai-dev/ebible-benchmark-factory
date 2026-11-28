@@ -12,3 +12,5 @@ baselines/traces_baselines.json
 # Regenerable raw LLM generation pools & prompt panels
 fast_iso/ladder/gens_*.jsonl
 fast_iso/ladder/panel_100.json
+fast_iso/shunt_chapters/panel_chapters_5x20.json
+fast_iso/shunt_chapters/*_chapters.json

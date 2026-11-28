@@ -1,0 +1,50 @@
+{
+  "Qwen2.5-1.5B": {
+    "greedy": 32.23536998464843,
+    "prod_iso_mbr": 35.42432200404263,
+    "stitch": 35.17498155562323,
+    "stitch_plus_glossary": 35.85178854796372,
+    "delta_stitch": -0.24934044841939595,
+    "wins": 7,
+    "ties": 80,
+    "losses": 13,
+    "total_edits": 25,
+    "ms_per_verse": 83.8816505583236
+  },
+  "Qwen3-4B": {
+    "greedy": 35.08894556619822,
+    "prod_iso_mbr": 37.43546730639023,
+    "stitch": 37.56528241057292,
+    "stitch_plus_glossary": 37.86571360019886,
+    "delta_stitch": 0.12981510418268982,
+    "wins": 14,
+    "ties": 76,
+    "losses": 10,
+    "total_edits": 32,
+    "ms_per_verse": 83.26003537222277
+  },
+  "Gemma-4-26B-A4B": {
+    "greedy": 40.434104029445734,
+    "prod_iso_mbr": 41.054991803959965,
+    "stitch": 40.88922897547495,
+    "stitch_plus_glossary": 40.89869218409591,
+    "delta_stitch": -0.16576282848501478,
+    "wins": 18,
+    "ties": 58,
+    "losses": 24,
+    "total_edits": 55,
+    "ms_per_verse": 38.657190331141464
+  },
+  "Qwen3.8-27B": {
+    "greedy": 40.04053302318336,
+    "prod_iso_mbr": 41.927707077545605,
+    "stitch": 41.973131014958724,
+    "stitch_plus_glossary": 41.94736044815077,
+    "delta_stitch": 0.04542393741311912,
+    "wins": 21,
+    "ties": 60,
+    "losses": 19,
+    "total_edits": 56,
+    "ms_per_verse": 36.67227924976032
+  }
+}
