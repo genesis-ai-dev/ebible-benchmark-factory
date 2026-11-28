@@ -158,24 +158,24 @@ We packaged the pure-CPU V2 champion into `experiments_anomaly/universal_champio
 
 ---
 
-## 6. Real-World Validation on Internal Human Post-Editing Benchmark (8,382 Human-Validated AI Translations)
+## 6. Real-World Validation on Anonymized Human Post-Edits (8,382 Validated AI Translations)
 
-To test beyond synthetic corruptions and eBible drafts, we extracted a strictly read-only, PII-free benchmark from **7 active projects** on the internal private post-editing logs spanning **7 languages, 3 scripts, and 2 domains** (dialogue/subtitle projects + Bible translation):
+To test beyond synthetic corruptions and eBible drafts, we evaluated on an **anonymized private human post-edit benchmark** (raw texts strictly excluded from this repository) spanning **7 translation projects, 7 languages, 3 scripts, and 2 domains** (dialogue subtitles and narrative/scripture translation):
 
-| Project Tag | Language | Domain | Disjoint Human Corpus | Real AI Eval Cells | Accepted Verbatim | Edited by Human | Mean Edited `chrF++` |
+| Anonymized Project | Script | Domain | Disjoint Human Corpus | Real AI Eval Cells | Accepted Verbatim | Edited by Human | Mean Edited `chrF++` |
 |---|---|---|---:|---:|---:|---:|---:|
-| `proj_d1` | Language D1 (Latin) | dialogue/subtitles | 9,025 | 2,472 | 860 | 1,612 | 51.8 |
-| `proj_n1` | Language N1 (Latin) | Bible | 567 | 1,663 | 516 | 1,147 | 73.8 |
-| `proj_n2` | Language N2 (Latin) | Bible | 519 | 1,051 | 481 | 570 | 78.1 |
-| `proj_d2` | Language D2 (Perso-Arabic) | dialogue/subtitles | 18,356 | 976 | 250 | 726 | 42.4 |
-| `proj_d3` | Language D3 (Latin) | dialogue/subtitles | 11,916 | 744 | 153 | 591 | 50.4 |
-| `proj_d4` | Language D4 (Latin) | dialogue/subtitles | 9,726 | 324 | 143 | 181 | 61.6 |
-| `proj_n3` | Language N3 (Arabic) | Bible | 22,383 | 1,152 | 9 | 1,143 | 56.6 |
-| **TOTAL** | **7 Languages** | **Subtitles + Bible** | **72,492** | **8,382** | **2,412** | **5,970** | — |
+| `proj_d1` | Latin | Dialogue / subtitles | 9,025 | 2,472 | 860 | 1,612 | 51.8 |
+| `proj_n1` | Latin | Narrative / scripture | 567 | 1,663 | 516 | 1,147 | 73.8 |
+| `proj_n2` | Latin | Narrative / scripture | 519 | 1,051 | 481 | 570 | 78.1 |
+| `proj_d2` | Perso-Arabic | Dialogue / subtitles | 18,356 | 976 | 250 | 726 | 42.4 |
+| `proj_d3` | Latin | Dialogue / subtitles | 11,916 | 744 | 153 | 591 | 50.4 |
+| `proj_d4` | Latin | Dialogue / subtitles | 9,726 | 324 | 143 | 181 | 61.6 |
+| `proj_n3` | Arabic | Narrative / scripture | 22,383 | 1,152 | 9 | 1,143 | 56.6 |
+| **TOTAL** | **3 Scripts** | **Dialogue + Narrative** | **72,492** | **8,382** | **2,412** | **5,970** | — |
 
 ### 6.1 Head-to-Head on Real Human Translator Decisions (6 Balanced Projects, `n = 7,230`)
 
-Every model below scores ONLY `(source, ai_draft)` to predict real human edits and post-edit `chrF++(ai_draft, human_final)`, and compares `(source, human_final)` vs. `(source, ai_draft)` on edited cells (`H>AI` preference). All `0-ML` and `ZS-eBible37` methods have **zero internal training**.
+Every model below scores ONLY `(source, ai_draft)` to predict real human edits and post-edit `chrF++(ai_draft, human_final)`, and compares `(source, human_final)` vs. `(source, ai_draft)` on edited cells (`H>AI` preference). All `0-ML` and `ZS-eBible37` methods have **zero training on the private post-edit dataset**.
 
 | Method | Raw `EditAUC` | **Len-Controlled `EditAUC`** | `HeavyAUC` (`chrF<80`) | Post-Edit `Sp(all)` | Post-Edit `Sp(ed)` | **`H>AI` Pref** | `H>AI` Heavy |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -192,22 +192,102 @@ Every model below scores ONLY `(source, ai_draft)` to predict real human edits a
 | **OURS (`LOPO Length-Free`, strictly unseen lang/proj)** | **0.7753** | **0.6594** | **0.7735** | **+0.3612** | +0.0018 | **0.598** | **0.576** |
 
 > [!IMPORTANT]
-> **Four Major Real-World Findings from Human Post-Editing Benchmark:**
+> **Four Major Real-World Findings from Human Post-Edits:**
 > 1. **Pretrained QE models actively prefer AI translationese over human corrections:** On heavily edited cells, `NLLB-200` (`0.298`), `LaBSE` (`0.333`), and `BGE-M3` (`0.335`) prefer the raw AI draft **66%–70% of the time** over the human translator's validated fix, and `COMET-QE` sits at a coin flip (`0.494`). By contrast, our zero-training internal-consistency system (`0-ML Algo-5` and `0-ML 7-Sig`) prefers the human correction **59.8%** overall — including **65%–68%** on 4 of the 6 balanced projects.
-> 2. **Zero-training internal consistency beats all 5 pretrained models across BOTH domains (dialogue/subtitles AND Bible):** `0-ML Algo-5` achieves **0.705 `HeavyAUC`** and **+0.337 Spearman** (**2.6× `COMET-QE`**, **1.9× `LaBSE`**), and even pure **10-shot zero-corpus `fs10_v2`** beats every pretrained model on `HeavyAUC` (`0.641`), `Sp(all)` (`+0.257`), `Sp(ed)` (`+0.251` vs. `COMET-QE -0.027`), and `H>AI` (`0.582`).
-> 3. **Length-Confounder Audit (Honest Controls):** Raw cell length (`lm_c_total_bits`) alone gives `Raw EditAUC = 0.749` because longer cells have more words that might be tweaked. When strictly controlled **within length quartiles (`Len-Controlled EditAUC`)** and stripping all length features (`LOPO Length-Free`, trained strictly on the other 5 internal projects), our universal features jump to **`0.6594`** vs. `COMET-QE` (`0.5391`), `LaBSE` (`0.5409`), `BGE-M3` (`0.5424`), and `NLLB-200` (`0.5582`) — **+10 to +12 points above every pretrained model**.
-> 4. **Sim-to-Real Gap & Top Real-User Signals:** Models trained purely on synthetic 1-word/1-char eBible corruptions (`ZS-eBible37`) underperform unsupervised `0-ML` on real human edits because real translators edit for **idiomatic conciseness, information density, and project terminology**, not typos. Remarkably, the #1–#4 strongest features in `LOPO Real-User Calibrated` are **`lm_c_info_ratio`**, **`z_lm_c_info_ratio`**, **`skip_rsa_fwd_pearson`**, and **`comp_ratio`** — directly validating your original information-density and relational-profile hypothesis on live human translation behavior!
+> 2. **Zero-training internal consistency beats all 5 pretrained models across BOTH domains (dialogue subtitles AND narrative/scripture):** `0-ML Algo-5` achieves **0.705 `HeavyAUC`** and **+0.337 Spearman** (**2.6× `COMET-QE`**, **1.9× `LaBSE`**), and even pure **10-shot zero-corpus `fs10_v2`** beats every pretrained model on `HeavyAUC` (`0.641`), `Sp(all)` (`+0.257`), `Sp(ed)` (`+0.251` vs. `COMET-QE -0.027`), and `H>AI` (`0.582`).
+> 3. **Length-Confounder Audit (Honest Controls):** Raw cell length (`lm_c_total_bits`) alone gives `Raw EditAUC = 0.749` because longer cells have more words that might be tweaked. When strictly controlled **within length quartiles (`Len-Controlled EditAUC`)** and stripping all length features (`LOPO Length-Free`, trained strictly on the other 5 projects), our universal features jump to **`0.6594`** vs. `COMET-QE` (`0.5391`), `LaBSE` (`0.5409`), `BGE-M3` (`0.5424`), and `NLLB-200` (`0.5582`) — **+10 to +12 points above every pretrained model**.
+> 4. **Sim-to-Real Gap & Top Real-User Signals:** Models trained purely on synthetic 1-word/1-char eBible corruptions (`ZS-eBible37`) underperform unsupervised `0-ML` on real human edits because real translators edit for **idiomatic conciseness, information density, and project terminology**, not typos. Remarkably, the #1–#4 strongest features in `LOPO Real-User Calibrated` are **`lm_c_info_ratio`**, **`z_lm_c_info_ratio`**, **`skip_rsa_fwd_pearson`**, and **`comp_ratio`** — directly validating information-density and relational-profile consistency on live human translation behavior.
 
 ---
 
-## 7. Reproducible Artifacts on `hermes-linux`
+## 7. Ultra-Fast (< 1 ms) Goodhart-Hardened Scorer & Local LLM Unlock Ladder
 
-All work lives cleanly inside `~/frontierrnd/ebible-benchmark-factory/experiments_anomaly/` (**zero tracked git files modified**; complete 17-entry verified log in `experiments_anomaly/ledger.jsonl`):
+To test whether pure **internal project consistency** (not AI-origin detection) can unlock **small local LLMs** via Best-of-N reranking and guided refinement—without being gamed by reward hacking—we built **`FastIsomorphismScorer` v1.1** (`experiments_anomaly/fast_iso/fast_iso_scorer.py`): a zero-pretraining, CPU-only, 5-channel scorer with:
+1. **Exact Difference-Profile Isomorphism** (`iso_corr` + `iso_shape_l1` across char 3–5 & word TF-IDF profiles)
+2. **Bidirectional Active-Anchor Echolocation** (`fwd_echo` recall + `rev_echo` Doppler exclusion)
+3. **Vectorized Bidirectional Lexical Consistency** (NumPy COO-edge `FastIBM1` recall + foreignness exclusion)
+4. **Symmetric Information-Mass Conservation** (`FastChar4LM` corpus-conditioned bit ratio)
+5. **Asymmetric Minimal Fluency Floor** (`FastBidiWordLM` + `FastChar4LM` penalizing only broken text, never rewarding clichés)
+6. **Gold-p98 Self-Calibrated Goodhart Hinges** (over-copy clone hinge + trigram repetition-loop penalty calibrated on each project's own held-out gold verses) + **Universal Unicode `L|M|N` Word Tokenization** (preserving combining vowel marks `Mn`/`Mc` in Arabic, Syriac, and Indic scripts—fixing a bug where Python's `\w+` shredded vocalized Susu words into single letters and caused 42% false-positive repetition penalties on clean gold verses; v1.1 reduced gold rep false positives to **3.0%**).
+
+### 7.1 6-Attack Goodhart Reward-Hacking Stress Suite (5 Sparse Languages, 200 Verses)
+
+Defense rate = % of verses where the real human translation **strictly outscores** an adversarial hack constructed from the corpus (`aii`, `sus`, `gun`, `agr`, `kue`; 40 held-out verses each):
+
+| Adversarial Hack | Naive Forward-Echo Only | **Hardened `FastIso` v1.1** | What Stops It |
+|---|---:|---:|---|
+| `copy_top1` (verbatim closest anchor) | 18.0% | **97.5%** | Gold-p98 over-copy clone hinge + difference-profile shape |
+| `stitch_top2` (half anchor #1 + half #2) | 26.5% | **81.5%** | Clone hinge + reverse Doppler exclusion + word-bigram seams |
+| `word_salad` (randomly shuffled gold words) | 0.0% | **99.0%** | Asymmetric bidirectional word-bigram + char-4gram floor |
+| `entity_swap` (swap high-IDF entity) | 36.5% | **54.0%** | Bidirectional `FastIBM1` recall + foreignness exclusion |
+| `trunc50` (drop second half of verse) | 71.5% | **94.0%** | Symmetric information-mass bit conservation |
+| `rep_loop` (repeat first clause 3×) | 84.0% | **100.0%** | Gold-p98 trigram repetition-loop hinge + bit mass |
+| **Mean across all 6 attacks** | **39.4%** | **87.7%** | **Zero pretrained weights, pure CPU** |
+
+### 7.2 Frozen 8-Language Sparse Best-of-8 Pool (`GPT-5.6-Luna`, 40 Units × 8 Draws)
+
+On the repo's frozen `oracle-best-of-n` pool spanning 8 FLORES-absent languages (`aii`, `gaq`, `kgk`, `lif`, `mpj`, `tzo`, `usa`, `wbi`), zero-tuning `FastIso v1.1` runs at **3.01 ms/candidate** on CPU:
+
+| Reranker (Best-of-8) | Macro chrF++ | Δ vs Single Draw | % Oracle-8 Headroom |
+|---|---:|---:|---:|
+| Single-draw mean | 34.90 | +0.00 | 0.0% |
+| `cand_1` (first draw) | 34.30 | -0.60 | -13.6% |
+| `FastIso v1.1` (10-shot only, 0 corpus) | 35.82 | +0.92 | 20.8% |
+| **`FastIso v1.1` (Full Corpus, 3.01 ms/cand)** | **36.10** | **+1.20** | **27.0%** |
+| `MBR-chrF++` (self-consistency consensus) | 36.11 | +1.21 | 27.3% |
+| **`FastIso v1.1 + MBR` (Soft Fusion)** | **36.15** | **+1.25** | **28.2%** |
+| Oracle-8 upper bound | 39.34 | +4.44 | 100.0% |
+
+`FastIso v1.1` beats pure `MBR` on 5/8 languages (`aii`: `47.94`/`48.87` vs `46.88`; `kgk`: `32.88` vs `31.61`; `lif`: `38.22`/`38.61` vs `37.87`; `tzo`: `37.98`/`38.72` vs `37.76`; `wbi`: `38.43` vs `37.59`).
+
+### 7.3 Local LLM Model-Size Unlock Ladder (1.5B → 4B → Gemma-4-26B-A4B → 27B)
+
+We built a frozen 100-verse panel (`experiments_anomaly/fast_iso/ladder/panel_100.json`) across 5 sparse FLORES-absent languages (**`aii`** Syriac, **`sus`** vocalized Arabic, **`gun`** Guaraní, **`agr`** Aguaruna, **`kue`** Kuman; 20 NT verses each, 10-shot retrieved prompts, 4,800 total generations, zero empty outputs) comparing 4 local model rungs on a single RTX 4090:
+
+| Local Model & Pool | Greedy | 1-Draw | MBR | `FastIso v1.1` (Full) | `FastIso v1.1` (`M=1000`, <1ms) | Soft `Iso+MBR` (`M=1000`) | **Prod `Greedy+K` Soft `Iso+MBR`** | Oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Qwen2.5-1.5B [K8]** (1.5B) | 32.24 | 26.44 | 32.45 | 31.51 | — | — | **34.49** (`+2.25`) | 35.58 |
+| **Qwen2.5-1.5B [K16]** (1.5B) | 32.24 | 26.62 | 34.08 | 31.37 | 32.28 | 34.47 | **35.11** (`+2.87`) | 37.24 |
+| **Qwen3-4B [K8]** (4B) | 35.09 | 34.69 | 36.61 | 35.76 | — | — | **36.91** (`+1.82`) | 40.05 |
+| **Qwen3-4B [K16]** (4B) | 35.09 | 34.70 | 36.88 | 36.24 | **37.05** | **37.47** | 36.68 | 41.22 |
+| **Gemma-4-26B-A4B [K8]** (4B active MoE) | **40.43** | 39.86 | 40.86 | 40.55 | 40.88 (`M=50`: **41.18**) | **41.03** | **40.92** | 43.76 |
+| **Qwen3.8-27B [K8]** (27B dense) | 40.04 | 38.50 | 41.55 | 40.23 | 40.29 (`M=50`: **40.72**) | **41.54** (`M=50`: **41.69**) | **41.95** (Prod MBR `42.41`) | 45.72 |
+
+**Headline discoveries from the 4-model ladder:**
+1. **Tiny `1.5B` catches next-gen `4B` Greedy:** `Qwen2.5-1.5B` + `FastIso v1.1 + MBR` (`Prod I+M [K16]`) hits **`35.11 chrF++`** (`+2.87` over its own Greedy, `+8.49` over random sampling, `+0.70` over pure `Prod MBR 34.41`), surpassing `Qwen3-4B` Greedy (`35.09`).
+2. **`Qwen3-4B` unlocks `+2.38` over Greedy and beats `27B` Greedy on 2/5 languages:** At `M=1000` (`0.72 ms/cand`), pure `FastIso v1.1` reaches **`37.05`** (beating pure MBR `36.88`), and `Soft Iso+MBR` reaches **`37.47`** (`+2.38` over Greedy). On `kue` (`35.88` vs `35.21`) and `agr` (`31.67` vs `30.80`), reranked `Qwen3-4B` beats `Qwen3.8-27B` Greedy.
+3. **`Gemma-4-26B-A4B` (only 4B active parameters!) beats `27B` dense at 4.5× the speed:** `Gemma-4-26B-A4B` finished all 100 verses in `653s` vs `2,954s` for `Qwen3.8-27B`, beat `27B` Greedy (`40.43` vs `40.04`), and reached **`41.18 chrF++`** with pure `FastIso v1.1` (`M=50`, `0.72 ms/cand`).
+4. **Why `FastIso` + `MBR` are genuinely complementary:** `MBR` cancels random sampling variance within a single model's pool, while `FastIso` anchors candidates to the **project's validated corpus**—catching systematic script, terminology, length, and repetition-loop errors that MBR cannot see (e.g., on Syriac `aii` with `Qwen3.8-27B`, pure `FastIso v1.1` hit **`50.27`** vs `46.27` MBR and `45.84` Greedy!).
+5. **1-Turn Consistency-Guided Refinement & Selective Routing (honest negatives):** Feeding `FastIso` diagnostic strings back into a 1-turn repair prompt helped `Qwen3-4B` (`35.78` vs `35.09` Greedy) but hurt `1.5B` (`29.57`, too small to follow multi-constraint critiques) and trailed Best-of-N on all 4 models. Similarly, using raw per-verse `FastIso` scores for cross-model selective escalation (`4B → 27B` or `1.5B → Gemma-4`) yielded modest lift (`+0.24` to `+0.34` at 25%–50% escalation over random routing) because harder verses shift both small and large models' raw similarity distributions; `FastIso` is dramatically stronger at **within-verse candidate ranking** (where source difficulty cancels identically).
+
+### 7.4 Project-Size Scaling Sweep (`M = 10` → `Full`): Sub-Millisecond Sweet Spot!
+
+How many validated segments does a new project need before `FastIsomorphismScorer v1.1` unlocks small local models?
+
+| Validated Segments `M` | Avg Build Time | Latency / Cand | `Qwen2.5-1.5B` (`Iso` / `I+M`) | `Qwen3-4B` (`Iso` / `I+M`) | `Gemma-4-A4B` (`Iso` / `I+M`) | `Qwen3.8-27B` (`Iso` / `I+M`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **`M=10`** | **0.01s** | **0.44–0.61 ms** | 28.21 / 34.02 | 35.11 / 36.08 | 40.61 / 40.92 | 39.52 / 41.65 |
+| **`M=50`** | **0.06s** | **0.54–0.72 ms** | 29.94 / **34.64** | 36.13 / 37.08 | **41.18** / 40.78 | **40.72** / **41.69** |
+| **`M=200`** | **0.38s** | **0.58–0.77 ms** | 30.78 / 34.51 | 36.62 / 37.25 | 40.36 / 40.77 | 39.66 / 41.65 |
+| **`M=1000`** *(Sweet Spot)* | **1.90s** | **0.72–0.97 ms** | **32.28** / 34.47 | **37.05** / **37.47** | 40.88 / **41.03** | 40.29 / 41.54 |
+| `Full (~7.9k–29k)` | 20.96s | 3.25–5.38 ms | 31.37 / 34.23 | 36.24 / 36.70 | 40.55 / 40.96 | 40.23 / 41.50 |
+
+**Practical deployment takeaway:** A brand-new project needs only **50 validated segments** (`0.06s` build, **`0.5–0.7 ms/cand`**) to unlock `+2.0 to +2.4 chrF++` on small local models, and capping the active scorer index at **`M=1000` uniformly sampled validated segments** (`1.90s` build, **`< 1.0 ms/cand` on CPU**) is **both 5× faster AND higher quality across all 4 models** than indexing an entire 29,000-verse multi-testament Bible!
+
+---
+
+## 8. Reproducible Artifacts on `hermes-linux`
+
+All work lives cleanly inside `~/frontierrnd/ebible-benchmark-factory/experiments_anomaly/` (**zero tracked git files modified**; complete verified log in `experiments_anomaly/ledger.jsonl`):
 
 | Artifact | Purpose |
 |---|---|
 | `experiments_anomaly/universal_champion.py` | Drop-in `ebiblebench corruptions-score` detector (`flag(source, candidate, examples, corpus)`), CPU-only, zero exact lookup |
 | `experiments_anomaly/universal_qe.py` | Zero-training 10-shot & corpus-backed Reference-Free QE + Best-of-N reranker |
+| `experiments_anomaly/fast_iso/fast_iso_scorer.py` | Ultra-fast (<1 ms at `M=1000`) Goodhart-hardened 5-channel `FastIsomorphismScorer` v1.1 (Unicode `L\|M\|N` tokenizer + gold-p98 hinges) |
+| `experiments_anomaly/fast_iso/bench_goodhart_and_oracle_bon.py` | 6-attack Goodhart reward-hacking suite + 8-language frozen Luna Best-of-8 benchmark |
+| `experiments_anomaly/fast_iso/run_small_model_ladder.py` | Reproducible 4-model local LLM benchmark (`Qwen2.5-1.5B`, `Qwen3-4B`, `Gemma-4-26B-A4B`, `Qwen3.8-27B`) on 100 sparse NT verses |
+| `experiments_anomaly/fast_iso/eval_v11_complete.py` | Full v1.1 evaluation: ladder, Greedy-in-pool, project-size scaling (`M=10..Full`), selective escalation, and channel ablation |
 | `experiments_anomaly/engine_v2.py` | Complete 343-feature algorithmic engine + `(48, 8)` scale-free relational tensors + 10-shot profile |
 | `experiments_anomaly/harness.py` | Leak-free evaluation harness, `QE-SYNTH-37` generator, and ledger logger |
 | `experiments_anomaly/neural_corpus/models.py` | From-scratch zero-pretraining `CorpusMLM` + `CorpusCLIP` (Byte-BPE Transformers) |
@@ -217,7 +297,7 @@ All work lives cleanly inside `~/frontierrnd/ebible-benchmark-factory/experiment
 | `experiments_anomaly/models/ensemble_v3_artifacts.joblib` | Full 4-family calibrated ensemble (`LGB + CatBoost + LinMLP + Ridge`) + nested-OOF stackers |
 | `experiments_anomaly/models/v2_cpu_champion_{v1_18,all37}.joblib` | Standalone CPU-ready champion bundles for `universal_champion.py` |
 | `experiments_anomaly/baselines/run_baselines.py` | Reproducible GPU benchmark for `LaBSE`, `BGE-M3`, `Glot500`, `COMET-QE`, `NLLB-200` |
-| `experiments_anomaly/ledger.jsonl` | Immutable JSONL ledger of all 17 verified benchmark runs |
+| `experiments_anomaly/ledger.jsonl` | Immutable JSONL ledger of all verified benchmark runs |
 
 ### Quick Usage Commands (on `hermes-linux`)
 
@@ -231,6 +311,10 @@ UNIVERSAL_CHAMPION_BUNDLE=$PWD/experiments_anomaly/models/v2_cpu_champion_all37.
 # 2. Run zero-training 10-shot Best-of-N reranker self-test
 .venv/bin/python experiments_anomaly/universal_qe.py
 
-# 3. Inspect full verified experiment ledger
-cat experiments_anomaly/ledger.jsonl
+# 3. Run Goodhart 6-attack stress suite & frozen 8-language Best-of-8 pool (< 3 min CPU)
+.venv/bin/python experiments_anomaly/fast_iso/bench_goodhart_and_oracle_bon.py
+
+# 4. Run full 4-model local LLM unlock ladder & scaling analysis
+CUDA_VISIBLE_DEVICES=0 .venv-gpu/bin/python experiments_anomaly/fast_iso/run_small_model_ladder.py
+.venv/bin/python experiments_anomaly/fast_iso/eval_v11_complete.py
 ```

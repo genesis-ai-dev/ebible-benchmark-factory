@@ -8,3 +8,7 @@ real_user_postedit/*.npz
 qe_synth_37.jsonl
 models/ensemble_v3_artifacts.joblib
 baselines/traces_baselines.json
+
+# Regenerable raw LLM generation pools & prompt panels
+fast_iso/ladder/gens_*.jsonl
+fast_iso/ladder/panel_100.json
