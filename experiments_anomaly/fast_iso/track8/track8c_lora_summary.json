@@ -1,0 +1,578 @@
+{
+  "Qwen2.5-1.5B (1.5B)": {
+    "base_m50": {
+      "greedy": 14.585119623894538,
+      "prod_bo8": 16.519915791036205,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 14.721830033746693,
+          "sample0": "\u0712\u071d\u073c\u0715\u0735\u0725\u0735\u0710 \u0710\u0735\u0721\u072a\u071d\u0718\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c",
+          "prod_bo8": 18.04498697372002
+        },
+        "sus": {
+          "greedy": 17.618187398740503,
+          "sample0": "\u0646\u064e \u062a\u0651\u0645\u064f\u064a \u0648\u064c \u0645\u064e\u0631\u0650\u0641\u0650 \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0648\u064c \u0631\u064e \u0645\u0650\u0646\u0650\u0645\u064e \u0646\u0651 \u0643\u064c\u0646\u064a\u0650\u064a\u064e \u0643\u064f\u064a\u060c \u0639\u064e \u0643\u0650\u0646\u0650\u0643\u0650\u0646\u0650 \u0648\u064c \u0645\u064e\u060c \u0639\u064e \u0648\u064c \u0628\u064e \u0633\u0650\u064a\u064d \u064a\u064e \u0645\u064e \u0639\u064e \u0648",
+          "prod_bo8": 17.710676660893462
+        },
+        "gun": {
+          "greedy": 12.110114872307408,
+          "sample0": "Xeayvuague Senhor, na'yekoye ne'mbouva, na'yekoye ne'mbouva, na'yekoye ne'mbouva. Na'yekoye ne'mbouv",
+          "prod_bo8": 12.706619621851896
+        },
+        "agr": {
+          "greedy": 14.154302604455136,
+          "sample0": "Tuke Pujuun akatsiak yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa",
+          "prod_bo8": 16.327617339207404
+        },
+        "kue": {
+          "greedy": 14.321163210222966,
+          "sample0": "Kwaiyakonkwa yegl dumga yusus yombe devit, yombe nasaret, yombe abraham.",
+          "prod_bo8": 17.809678359508233
+        }
+      }
+    },
+    "r1_rest_m50": {
+      "greedy": 14.016343539001578,
+      "prod_bo8": 15.551424866237019,
+      "avg_train_s": 21.4,
+      "per_lang": {
+        "aii": {
+          "greedy": 17.18659219035478,
+          "sample0": "\u0712\u071d\u073c\u0715\u0735\u0725\u0735\u0710 \u0710\u0736\u0720\u0735\u071d\u0717 \u0710\u0736\u0720\u0735\u071d\u0717 \u0710\u0736\u0720\u0735\u071d\u0717 \u0715\u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0710\u0736\u0720\u0735\u071d\u0717 \u0715\u0721\u0718\u073c\u0719\u071f\u0742 \u0720\u0739\u0717 \u0715\u0721\u0718\u073c\u0719\u071f\u0742 \u0720\u0739\u0717 \u0715\u0721\u0718\u073c\u0719\u071f\u0742 \u0720\u0739\u0717",
+          "prod_bo8": 18.907106955235058,
+          "n_pairs": 52,
+          "train_s": 21.5
+        },
+        "sus": {
+          "greedy": 12.78560814923114,
+          "sample0": "translation",
+          "prod_bo8": 15.283711202324131,
+          "n_pairs": 52,
+          "train_s": 21.5
+        },
+        "gun": {
+          "greedy": 11.3332168763854,
+          "sample0": "Mbwa yiyeva nekuyuva na kuma yaheviyeva na kuma yaheviyeva na kuma yaheviyeva na kuma yaheviyeva na ",
+          "prod_bo8": 11.933623072537744,
+          "n_pairs": 52,
+          "train_s": 21.2
+        },
+        "agr": {
+          "greedy": 14.16469110220996,
+          "sample0": "Tuke Pujuu aents aidauh Israel akayi Malachi.",
+          "prod_bo8": 15.580525860103915,
+          "n_pairs": 52,
+          "train_s": 21.5
+        },
+        "kue": {
+          "greedy": 14.611609376826626,
+          "sample0": "Ba mba ngwamyei yegyel, Yomba Yesus, Yomba Devit, Yomba Abraham.",
+          "prod_bo8": 16.052157240984243,
+          "n_pairs": 52,
+          "train_s": 21.3
+        }
+      }
+    },
+    "base_m200": {
+      "greedy": 16.263171275817626,
+      "prod_bo8": 17.687063955683517,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 17.343232240388723,
+          "sample0": "\u0712\u0735\u0712\u0732\u0722 \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721 \u071d\u073c\u0720\u0739\u0717 \u0710\u0738\u0720\u0735\u071d\u0717\u200c\u071d \u071d\u073c\u072b\u0718\u073f\u0725: \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721 \u0715\u0721\u0718\u073c\u0719 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721 \u0715\u0715\u0735\u0718\u071d\u073c\u0715.",
+          "prod_bo8": 19.401054347067827
+        },
+        "sus": {
+          "greedy": 16.59588840017605,
+          "sample0": "translation... \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0641\u064d\u0631\u064d \u062d\u0652\u0646\u0645\u064e \u062f\u064f\u0646\u0650\u062d\u064e \u0628\u0650\u0631\u0650\u0646 \u0645\u064e. \u0639\u064e \u0634\u064e\u0644\u0650 \u0641\u0650\u0631\u064e\u200a\u0645\u064e \u0646\u0651. \u0639\u064e \u062a\u064e\u0646\u0628\u0651 \u0643\u064e\u0646\u064e\u0645\u064e \u0646\u0651\u060c \u0639\u064e \u0645",
+          "prod_bo8": 17.452773882505504
+        },
+        "gun": {
+          "greedy": 14.010432947442515,
+          "sample0": "Senhor xee ma ndoroeja rivei 'r\u00e3, aju ju 'r\u00e3 pendereve aiko agu\u00e3. Ndeye ya xee na ndoye nguyu, huvix",
+          "prod_bo8": 14.563421633504962
+        },
+        "agr": {
+          "greedy": 17.972992858568972,
+          "sample0": "Tuke Pujuu aitsa aidaun apuji Israel aents aidaun apuji Malach\u00edi.",
+          "prod_bo8": 19.824812071791943
+        },
+        "kue": {
+          "greedy": 15.393309932511864,
+          "sample0": "Kuman: Bu bu nde ngi Yaglkande kaima mogl ana Holi Spirit mambuno du-wakai orkwa i ye yombuglomo min",
+          "prod_bo8": 17.193257843547336
+        }
+      }
+    },
+    "r2_sft_m200": {
+      "greedy": 18.167950977289355,
+      "prod_bo8": 20.660453403798737,
+      "avg_train_s": 82.22,
+      "per_lang": {
+        "aii": {
+          "greedy": 20.772059090655794,
+          "sample0": "\u0712\u0732\u072a\u0735\u0710 \u0720\u0735\u0710 \u0721\u0732\u072a\u071d\u073c \u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717.",
+          "prod_bo8": 22.110955933575646,
+          "train_s": 82.4
+        },
+        "sus": {
+          "greedy": 17.520022958245573,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646",
+          "prod_bo8": 18.85238090025304,
+          "train_s": 82.2
+        },
+        "gun": {
+          "greedy": 16.38665561153029,
+          "sample0": "Senhor xee ma ndoroeja rivei 'r\u00e3, Nhanderuete ova\u1ebd rai'i ma. Ovayvu Senhor ova\u1ebd rai'i ma, ojapo 'r\u00e3.",
+          "prod_bo8": 19.980876507105716,
+          "train_s": 82.1
+        },
+        "agr": {
+          "greedy": 17.04710145340031,
+          "sample0": "Tuja wainak tujashkam Malach\u00edi Israel aents aidaun tuke pujuunak.",
+          "prod_bo8": 20.828766677545563,
+          "train_s": 82.1
+        },
+        "kue": {
+          "greedy": 19.113915772614796,
+          "sample0": "Ana Yesus krais wakai, devit yene, ye Abraham yene.",
+          "prod_bo8": 21.529287000513733,
+          "train_s": 82.3
+        }
+      }
+    },
+    "r3_sft200_rest": {
+      "greedy": 18.12226915284425,
+      "prod_bo8": 20.022382781012773,
+      "avg_train_s": 20.880000000000003,
+      "per_lang": {
+        "aii": {
+          "greedy": 19.223759158724143,
+          "sample0": "\u201d\u0712\u0735\u0712\u0732\u0722 \u0710\u0738\u0720\u0739\u0717 \u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 22.273120399585686,
+          "n_pairs": 52,
+          "train_s": 20.7
+        },
+        "sus": {
+          "greedy": 18.481772436316437,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0633\u064f\u0641\u064e\u0646\u062f\u0650\u0634\u0650 \u0639\u0650\u0633\u0650\u0631\u064e\u064a\u0650\u0644\u064e \u0645\u064e\u0646\u0641\u0651 \u0631\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0634\u064e \u0645\u064e\u0633\u064d\u0646\u064a\u0650 \u064a\u064e\u062a\u0650 \u0646\u064e\u0646 \u0646\u064e \u0643\u0650.",
+          "prod_bo8": 19.30003250070199,
+          "n_pairs": 52,
+          "train_s": 21.1
+        },
+        "gun": {
+          "greedy": 16.59127079821044,
+          "sample0": "Senhor xee ma ndoroeja rivei 'r\u00e3, Nhanderuete ojapo 'r\u00e3. Ovajapo 'r\u00e3 Senhor ojapo 'r\u00e3, ojapo 'r\u00e3 nha",
+          "prod_bo8": 18.830009452491414,
+          "n_pairs": 52,
+          "train_s": 20.7
+        },
+        "agr": {
+          "greedy": 16.773287367846763,
+          "sample0": "Tuja tusa Min\u00e1 Malachiya Israel aents aidaun apuji, tuja atakea duka tusa.",
+          "prod_bo8": 18.636078058689993,
+          "n_pairs": 52,
+          "train_s": 21.0
+        },
+        "kue": {
+          "greedy": 19.541256003123458,
+          "sample0": "Ana Yesus krais wakai, devit yene Abraham yaglka.",
+          "prod_bo8": 21.07267349359478,
+          "n_pairs": 52,
+          "train_s": 20.9
+        }
+      }
+    },
+    "base_m1000": {
+      "greedy": 19.42187600780982,
+      "prod_bo8": 21.326577561601333,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 21.86650537502487,
+          "sample0": "\u0712\u071d\u0720\u0739\u0717 \u0715\u0710\u0735\u0717\u0735\u0710 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d",
+          "prod_bo8": 24.32408035002051
+        },
+        "sus": {
+          "greedy": 19.480901063390018,
+          "sample0": "translation... \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e \u0639\u064e \u0645\u064e\u0633\u064d\u0646 \u0639\u064e\u0646\u0646\u064e\u0628\u0650 \u0645\u064f\u0646\u0633\u064e \u0628\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e \u0639\u064e \u0645\u064e\u0633\u064d\u0646 \u0639\u064e\u0646\u0646\u064e\u0628\u0650 \u0645\u064f\u0646\u0633\u064e \u0628\u0651\u060c \u0639\u064e\u0644",
+          "prod_bo8": 20.96819133244862
+        },
+        "gun": {
+          "greedy": 17.427638423849395,
+          "sample0": "Mba'eta Senhor ae 'r\u00e3 nhandereruete oikuaa va'e. Ha'e rami vy nhanderuete aya, aya na Senhor, aya na",
+          "prod_bo8": 18.21661240587796
+        },
+        "agr": {
+          "greedy": 18.312491935973462,
+          "sample0": "Makichkish ishamkagtukaipa wi aminak kuitamkattagme, wi nunak dekas umiktinjun tajai\u201d, tujutmayi. Is",
+          "prod_bo8": 19.278179545093572
+        },
+        "kue": {
+          "greedy": 20.021843240811368,
+          "sample0": "Kuman: God Wam Yesus Krais, kamambuno wakai i mambuno Devit, kamambuno wakai i mambuno Abrahama.",
+          "prod_bo8": 23.845824174566015
+        }
+      }
+    },
+    "r4_sft_m1000": {
+      "greedy": 23.739233306542857,
+      "prod_bo8": 25.26147458031289,
+      "avg_train_s": 409.6,
+      "per_lang": {
+        "aii": {
+          "greedy": 27.122277884705074,
+          "sample0": "\u0723\u0735\u0718\u072a\u0735\u0710 \u0715\u0710\u0735\u0717\u0735\u0710 \u0715\u0712\u0732\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717.",
+          "prod_bo8": 32.186697809535566,
+          "train_s": 411.5
+        },
+        "sus": {
+          "greedy": 22.384729189494294,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e\u0646 \u0645\u064e\u0646\u0641\u0651 \u0631\u064e\u0628\u064e\u062f\u064d \u0642\u064d \u0628\u0650\u0631\u0650\u0646 \u0645\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e\u0646 \u0634\u0650\u0644\u0650 \u0645\u064e\u0646\u0641\u0651 \u0631\u064e\u0628\u064e\u062f\u064d.",
+          "prod_bo8": 22.077793976704147,
+          "train_s": 409.4
+        },
+        "gun": {
+          "greedy": 21.824938816684483,
+          "sample0": "Mba'eta Senhor ma yvy regua kuery ombovai agu\u00e3. Ha'e ramo Senhor Nhanderuete, ha'e ndojerure ikuai v",
+          "prod_bo8": 23.34018376669016,
+          "train_s": 410.9
+        },
+        "agr": {
+          "greedy": 19.45672146320587,
+          "sample0": "Tuja Malac\u00edas ayaak makichkish israel aents aidauwai.",
+          "prod_bo8": 21.202732630756483,
+          "train_s": 407.1
+        },
+        "kue": {
+          "greedy": 27.90749917862458,
+          "sample0": "Ana Yesus Krais yombamo bogltre, Devit yene, ana Abraham yene, ana Devit yene.",
+          "prod_bo8": 27.499964717878083,
+          "train_s": 409.1
+        }
+      }
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 32.30012765533239,
+      "prod_bo8": 33.822250632064744,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 41.69998419994017,
+          "sample0": "\u0723\u0735\u0712\u0735\u0712 \u071f\u0732\u0715 \u0712\u0732\u072a\u0308\u0718\u073f\u0722\u0735\u0710 \u0715\u0722\u0718\u073f\u0722\u0735\u0710 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 42.66119175195724
+        },
+        "sus": {
+          "greedy": 32.22984663602908,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0642\u064e\u0645\u064e \u0646\u064e\u0634\u064e\u0646 \u0645\u064e\u0646\u0641\u0651 \u0634\u064e \u062f\u064f\u0646\u0650\u062d\u064e \u0628\u0650\u0631\u0650\u0646 \u0645\u064e. \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0642\u064e\u0645\u064e \u0646\u064e\u0634\u064e\u0646 \u0634\u0650\u0644\u0650 \u0645\u064e\u0633\u064d\u0646\u064a\u0650 \u0631\u064e.",
+          "prod_bo8": 36.81089248203984
+        },
+        "gun": {
+          "greedy": 34.9055627756626,
+          "sample0": "Ha'e rami avi Senhor o\u0129 va'e reikoa yvy jave re. Ha'e rami vy Senhor Nderery va'e reikoa, ha'e nhand",
+          "prod_bo8": 33.84021916666318
+        },
+        "agr": {
+          "greedy": 21.76438591245901,
+          "sample0": "Tuja Mak\u00edas Chicham Malac\u00edas Tuke Pujuu Israel aents aidau asamtai.",
+          "prod_bo8": 24.05523630332636
+        },
+        "kue": {
+          "greedy": 30.90085875257109,
+          "sample0": "Ana Yesus Krais Wagle, Devit wam, Abraham wam.",
+          "prod_bo8": 31.743713456337098
+        }
+      }
+    }
+  },
+  "Qwen3-4B (4B)": {
+    "base_m50": {
+      "greedy": 16.35638663039947,
+      "prod_bo8": 18.98848268559834,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 14.262539140702444,
+          "sample0": "\u0710\u0718\u072a\u0715 \u0715\u0710\u071d\u072c\u071d\u0722 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0718\u071d\u0715\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0712\u072a\u0710\u0721.",
+          "prod_bo8": 16.489160435288255
+        },
+        "sus": {
+          "greedy": 17.397943939026153,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0648\u064c \u062a\u064e\u0646 \u0634\u0650\u0644\u0650 \u0642\u064e\u0644\u064e\u0645\u064e \u0646\u0651. \u0646\u064e \u062a\u0651\u0645\u064f\u064a \u0648\u064c \u0645\u064e\u0631\u0650\u0641\u0650 \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0648\u064c \u062a\u064e\u0646 \u0634\u0650\u0644\u0650 \u0642\u064e\u0644\u064e\u0645\u064e \u0646\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644",
+          "prod_bo8": 19.42074283198119
+        },
+        "gun": {
+          "greedy": 14.75613048518392,
+          "sample0": "Senhor oayvu rami r\u00e3 rivei 'r\u00e3. Ha'e rami agu\u00e3 Senhor, o r\u00e3 rivei 'r\u00e3, o r\u00e3 rivei 'r\u00e3, o r\u00e3 rivei 'r",
+          "prod_bo8": 19.372749193816848
+        },
+        "agr": {
+          "greedy": 17.775109764537046,
+          "sample0": "Tuke Pujuu ash\u00ed senchigtina nun\u00fa chichaak: \u201cWitjai nagkamtinish tuke pujuunuk, tuja atakea duish tuk",
+          "prod_bo8": 20.37482007446041
+        },
+        "kue": {
+          "greedy": 17.59020982254779,
+          "sample0": "Book ta yegl yesus, wam David, wam Abraham.",
+          "prod_bo8": 19.284940892444993
+        }
+      }
+    },
+    "r1_rest_m50": {
+      "greedy": 17.40654749107344,
+      "prod_bo8": 19.12797978337058,
+      "avg_train_s": 29.119999999999997,
+      "per_lang": {
+        "aii": {
+          "greedy": 14.71676051074904,
+          "sample0": "\u0712\u071d\u073c\u0715 \u0710\u0735\u072c\u0739\u071d\u0722 \u0720\u071f\u0738\u0723\u0720\u0735\u0718\u071f\u0742\u0718\u073f\u0722 \u0715\u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0715\u0710\u0735\u071d\u073c\u072a\u0710\u0712\u071d\u073c\u0721.",
+          "prod_bo8": 16.699060073861908,
+          "n_pairs": 52,
+          "train_s": 33.3
+        },
+        "sus": {
+          "greedy": 18.815432668750923,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0648\u064c \u062a\u064e\u0646 \u0634\u0650\u0644\u0650 \u0642\u064e\u0644\u064e\u0645\u064e \u0646\u0651. \u0646\u064e \u062a\u0651\u0645\u064f\u064a \u0648\u064c \u0645\u064e\u0631\u0650\u0641\u0650 \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0648\u064c \u062a\u064e\u0646 \u0634\u0650\u0644\u0650 \u0642\u064e\u0644\u064e\u0645\u064e \u0646\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644",
+          "prod_bo8": 20.038872083230906,
+          "n_pairs": 49,
+          "train_s": 29.1
+        },
+        "gun": {
+          "greedy": 17.80400021130282,
+          "sample0": "Senhor oayvu rami rivei 'r\u00e3 tata. Ha'e rami agu\u00e3 Senhor, o rupi ipor\u00e3, aju ju 'r\u00e3 pendereve aiko agu",
+          "prod_bo8": 20.903893178606644,
+          "n_pairs": 45,
+          "train_s": 26.3
+        },
+        "agr": {
+          "greedy": 18.254362367412206,
+          "sample0": "Tuke pujuun uwemtikin israel aents aidau yujumka yutsuk ijagmawag batsataig etsa akaikiuwai.",
+          "prod_bo8": 19.226053070592577,
+          "n_pairs": 49,
+          "train_s": 28.7
+        },
+        "kue": {
+          "greedy": 17.442181697152208,
+          "sample0": "Book yegl yesus, wam Devit, wam Abraham.",
+          "prod_bo8": 18.772020510560857,
+          "n_pairs": 48,
+          "train_s": 28.2
+        }
+      }
+    },
+    "base_m200": {
+      "greedy": 18.698242417460314,
+      "prod_bo8": 20.734294318713253,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 18.557182109587867,
+          "sample0": "\u0710\u0718\u072a\u0715 \u0715\u0710\u071d\u0722\u0718\u0722 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 22.258859320287105
+        },
+        "sus": {
+          "greedy": 20.04230970419169,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0645\u064e\u0646\u0641\u0651 \u0639\u064e\u0644\u064e\u064a\u0652 \u0634\u064e\u0631\u064e\u0646\u064e\u0646\u064e\u0645\u064e \u0646\u0651. \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0639\u064e\u0644\u064e \u0634\u064e \u0645\u064e\u0646\u0641\u0651\u064a\u064e \u0628\u064f\u0646 \u0645\u064e.\u00bb",
+          "prod_bo8": 21.431176088994526
+        },
+        "gun": {
+          "greedy": 16.136074833170834,
+          "sample0": "Senhor huvixa rai'i ma yvy. T\u00e1, senhor nhanderuete, huvixa rai'i ma yvy, aju ju 'r\u00e3 pendereve aiko a",
+          "prod_bo8": 17.842451100297854
+        },
+        "agr": {
+          "greedy": 18.742148327095578,
+          "sample0": "Tuke Pujuu ash\u00ed senchigtin muja Israel aents aidaun utugchatjin iwaintuktatus adaikamu ainaji, Malac",
+          "prod_bo8": 20.053639573660583
+        },
+        "kue": {
+          "greedy": 20.013497113255603,
+          "sample0": "Book mina yaglkande yesus krais, wam devit, wam abraham.",
+          "prod_bo8": 22.085345510326203
+        }
+      }
+    },
+    "r2_sft_m200": {
+      "greedy": 18.072040141707426,
+      "prod_bo8": 24.808027340883925,
+      "avg_train_s": 120.83999999999999,
+      "per_lang": {
+        "aii": {
+          "greedy": 20.40600757789982,
+          "sample0": "\u0721\u0732\u072c\u0712\u0735\u0710 \u0715\u0721\u0732\u072c\u0712\u0735\u0710 \u0715\u0721\u0732\u072c\u0712\u0735\u0710 \u0715\u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u071d\u073c\u072b\u0718\u073f\u0725 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 28.857491005931497,
+          "train_s": 132.6
+        },
+        "sus": {
+          "greedy": 16.09447587850957,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0645\u064e\u0646\u0641\u0651 \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 \u0646\u064e\u0646 ",
+          "prod_bo8": 23.102733154136043,
+          "train_s": 118.5
+        },
+        "gun": {
+          "greedy": 17.256223230728224,
+          "sample0": "Senhor huvixa yvy re, ha'e va'e kuery Senhor Nhanderuete, ha'e va'e kuery Senhor.",
+          "prod_bo8": 22.432248919209528,
+          "train_s": 117.6
+        },
+        "agr": {
+          "greedy": 17.40816022864212,
+          "sample0": "Tuke Pujuu Israel aents aidau Malak\u00ed aidaun aidaujai.",
+          "prod_bo8": 23.208742938438995,
+          "train_s": 117.7
+        },
+        "kue": {
+          "greedy": 19.195333792757374,
+          "sample0": "Yesus Krais, Devit yene, Abraham yene yagl kaima wakai yene yagl kaima wakai yene yagl kaima wakai y",
+          "prod_bo8": 26.43892068670355,
+          "train_s": 117.8
+        }
+      }
+    },
+    "r3_sft200_rest": {
+      "greedy": 18.922564266223798,
+      "prod_bo8": 24.751174949406522,
+      "avg_train_s": 30.78,
+      "per_lang": {
+        "aii": {
+          "greedy": 21.04262833389992,
+          "sample0": "\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712\u0738\u072c \u0715\u0721\u0732\u072c\u0712",
+          "prod_bo8": 28.941951200048027,
+          "n_pairs": 52,
+          "train_s": 33.6
+        },
+        "sus": {
+          "greedy": 18.296111690649255,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0645\u064e\u0646\u0641\u0651 \u0639\u064e \u0648\u064c \u0631\u064e \u0645\u0650\u0646\u0650\u0645\u064e \u0646\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0639\u064e \u0648\u064c \u0631\u064e \u0645\u0650\u0646\u0650\u0645\u064e \u0646\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0639\u064e \u0648\u064c \u0631\u064e \u0645\u0650\u0646\u0650\u0645\u064e \u0646\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644",
+          "prod_bo8": 23.829068127387906,
+          "n_pairs": 52,
+          "train_s": 30.2
+        },
+        "gun": {
+          "greedy": 17.56373573413137,
+          "sample0": "Senhor huvixa yvy re, Nhanderuete re, Nhanderuete re, Nhanderuete re.",
+          "prod_bo8": 22.912108304784404,
+          "n_pairs": 52,
+          "train_s": 30.0
+        },
+        "agr": {
+          "greedy": 18.008678094564697,
+          "sample0": "Tuke Pujuu Israel aents aidaun Malachi aidaun uwejen apu uwejen patainai.",
+          "prod_bo8": 22.243599251377216,
+          "n_pairs": 52,
+          "train_s": 30.0
+        },
+        "kue": {
+          "greedy": 19.701667477873762,
+          "sample0": "Yesus Krais yene Devit yene Abraham yene yagl wakai.",
+          "prod_bo8": 25.829147863435054,
+          "n_pairs": 52,
+          "train_s": 30.1
+        }
+      }
+    },
+    "base_m1000": {
+      "greedy": 21.416979233545156,
+      "prod_bo8": 24.426078401077778,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 22.453573481987526,
+          "sample0": "\u0710\u0735\u0717\u0735\u0710 \u0715\u0710\u0718\u073c\u072a\u071a\u071d\u073c\u0718\u073f\u0722 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 27.419566196669344
+        },
+        "sus": {
+          "greedy": 19.295758850422487,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0645\u064e\u0646\u0641\u0651 \u0628\u0650\u0631\u0650\u0646 \u062f\u064f\u0646\u0650\u062d\u064e \u0643\u064d\u0644\u0650\u0645\u064e. \u0644\u0652\u0634\u0652\u064a \u0643\u064d\u0631\u064d\u0646\u064a\u0650 \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e\u060c \u0639\u064e\u0644\u064e \u0634\u0650\u0644\u0650\u060c \u0648\u064e \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0634\u0650\u0644\u0650 \u0643\u064d\u0644\u0650\u0645\u064e.",
+          "prod_bo8": 21.733794943978772
+        },
+        "gun": {
+          "greedy": 21.425083048930222,
+          "sample0": "Mba'eta senhor ae 'r\u00e3 huvixa omoingo axy rei yvy. Ha'e rami vy senhor, nhanderuete, ha'e rami vy nha",
+          "prod_bo8": 23.061165050363726
+        },
+        "agr": {
+          "greedy": 19.30246642334239,
+          "sample0": "Nunak dekas tuke pujuu tajai israel, malachi aents aidaujai.",
+          "prod_bo8": 23.13869587732909
+        },
+        "kue": {
+          "greedy": 24.608014363043154,
+          "sample0": "Book yene genealogia Yesus Krais, wam Devit, wam Abraham.",
+          "prod_bo8": 26.77716993704796
+        }
+      }
+    },
+    "r4_sft_m1000": {
+      "greedy": 29.55201638291918,
+      "prod_bo8": 32.5091706894438,
+      "avg_train_s": 604.38,
+      "per_lang": {
+        "aii": {
+          "greedy": 33.79227646284845,
+          "sample0": "\u0713\u0735\u0718\u0735\u0710 \u0715\u0710\u0735\u0722\u0735\u072b\u0735\u0710 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 36.73236781431304,
+          "train_s": 669.6
+        },
+        "sus": {
+          "greedy": 28.589111062609184,
+          "sample0": "\u0646\u064e \u0644\u0652\u0634\u0652\u064a \u0643\u064d\u0631\u064d\u0646\u064a\u0650 \u0643\u064f\u064a\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e\u0646 \u0645\u064e\u0646\u0641\u0651 \u0641\u0628\u0651\u062a\u0651 \u062f\u064f\u0646\u0650\u062d\u064e \u0628\u0650\u0631\u0650\u0646 \u0645\u064e. \u0646\u064e \u0644\u0652\u0634\u0652\u064a \u0643\u064d\u0631\u064d\u0646\u064a\u0650 \u0643\u064f\u064a\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634",
+          "prod_bo8": 30.71125883472353,
+          "train_s": 588.3
+        },
+        "gun": {
+          "greedy": 29.048417686110707,
+          "sample0": "Ha'e rami vy Senhor ae 'r\u00e3 yvy regua kuery re ipo'aka va'e. Ha'e \u00e1ra re Senhor, Nhanderuete, ha'e Se",
+          "prod_bo8": 31.03556973101347,
+          "train_s": 586.8
+        },
+        "agr": {
+          "greedy": 23.19542969758357,
+          "sample0": "Tuke Pujuu Israel aents aidaujai Malakijai makichkish umiktinun tawai.",
+          "prod_bo8": 27.916537956048415,
+          "train_s": 588.6
+        },
+        "kue": {
+          "greedy": 33.134847005444,
+          "sample0": "Yesus Krais yene Devit wam, Devit yene Abraham wam. Ipre Yesus Krais yene genealogia i mambuno boglk",
+          "prod_bo8": 36.15011911112056,
+          "train_s": 588.6
+        }
+      }
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 39.407157096628495,
+      "prod_bo8": 40.86875203755275,
+      "avg_train_s": 0.0,
+      "per_lang": {
+        "aii": {
+          "greedy": 48.53597505247687,
+          "sample0": "\u0729\u0718\u073c\u072a\u0735\u0712\u0735\u0710 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+          "prod_bo8": 49.55663180508366
+        },
+        "sus": {
+          "greedy": 39.757622619674244,
+          "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0646\u064e \u0645\u064e\u0646\u0641\u0651 \u062f\u064f\u0646\u0650\u062d\u064e \u0628\u0650\u0631\u0650\u0646 \u0645\u064e. \u0639\u064e\u0644\u064e\u0643\u064c \u0639\u064e \u0634\u064e \u0644\u0652\u0634\u0652\u064a \u0646\u064e\u0646 \u0646\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0646\u064e \u0639\u064e\u0644\u064e \u0631\u064e\u060c \u0639\u064e \u0634\u0650\u0644\u0650 \u0646",
+          "prod_bo8": 41.84544537687849
+        },
+        "gun": {
+          "greedy": 43.52288054711135,
+          "sample0": "Ha'e gui yvy jave re oikuaa Senhor huvixa va'e. Ha'e \u00e1ra py Senhor oikuaa, ha'e va'e ma Nhanderuete,",
+          "prod_bo8": 45.51423547000793
+        },
+        "agr": {
+          "greedy": 30.43380086660601,
+          "sample0": "Malaca apujiya nuwi Tuke Pujuu Israel aents aidauk chichajak:",
+          "prod_bo8": 31.240597107688917
+        },
+        "kue": {
+          "greedy": 34.785506397273956,
+          "sample0": "Yesus Krais Devit wam, te Devit Abraham wam.",
+          "prod_bo8": 36.186850428104755
+        }
+      }
+    }
+  }
+}
