@@ -1,0 +1,242 @@
+{
+  "aii": {
+    "base_m50": {
+      "greedy": 14.721830033746693,
+      "sample0": "\u0712\u071d\u073c\u0715\u0735\u0725\u0735\u0710 \u0710\u0735\u0721\u072a\u071d\u0718\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c\u0710 \u0715\u0721\u0718\u073c\u072a\u071d\u073c\u072c\u0735\u200c",
+      "prod_bo8": 18.04498697372002
+    },
+    "r1_rest_m50": {
+      "greedy": 17.18659219035478,
+      "sample0": "\u0712\u071d\u073c\u0715\u0735\u0725\u0735\u0710 \u0710\u0736\u0720\u0735\u071d\u0717 \u0710\u0736\u0720\u0735\u071d\u0717 \u0710\u0736\u0720\u0735\u071d\u0717 \u0715\u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0710\u0736\u0720\u0735\u071d\u0717 \u0715\u0721\u0718\u073c\u0719\u071f\u0742 \u0720\u0739\u0717 \u0715\u0721\u0718\u073c\u0719\u071f\u0742 \u0720\u0739\u0717 \u0715\u0721\u0718\u073c\u0719\u071f\u0742 \u0720\u0739\u0717",
+      "prod_bo8": 18.907106955235058,
+      "n_pairs": 52,
+      "train_s": 21.5
+    },
+    "base_m200": {
+      "greedy": 17.343232240388723,
+      "sample0": "\u0712\u0735\u0712\u0732\u0722 \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721 \u071d\u073c\u0720\u0739\u0717 \u0710\u0738\u0720\u0735\u071d\u0717\u200c\u071d \u071d\u073c\u072b\u0718\u073f\u0725: \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721 \u0715\u0721\u0718\u073c\u0719 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721 \u0715\u0715\u0735\u0718\u071d\u073c\u0715.",
+      "prod_bo8": 19.401054347067827
+    },
+    "r2_sft_m200": {
+      "greedy": 20.772059090655794,
+      "sample0": "\u0712\u0732\u072a\u0735\u0710 \u0720\u0735\u0710 \u0721\u0732\u072a\u071d\u073c \u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717.",
+      "prod_bo8": 22.110955933575646,
+      "train_s": 82.4
+    },
+    "r3_sft200_rest": {
+      "greedy": 19.223759158724143,
+      "sample0": "\u201d\u0712\u0735\u0712\u0732\u0722 \u0710\u0738\u0720\u0739\u0717 \u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+      "prod_bo8": 22.273120399585686,
+      "n_pairs": 52,
+      "train_s": 20.7
+    },
+    "base_m1000": {
+      "greedy": 21.86650537502487,
+      "sample0": "\u0712\u071d\u0720\u0739\u0717 \u0715\u0710\u0735\u0717\u0735\u0710 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d\u073c\u0718\u073f\u0722 \u0715\u0710\u0739\u0718\u0732\u0722\u0713\u0732\u0720\u071d",
+      "prod_bo8": 24.32408035002051
+    },
+    "r4_sft_m1000": {
+      "greedy": 27.122277884705074,
+      "sample0": "\u0723\u0735\u0718\u072a\u0735\u0710 \u0715\u0710\u0735\u0717\u0735\u0710 \u0715\u0712\u0732\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710 \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717 \u071d\u073c\u0720\u0739\u0717.",
+      "prod_bo8": 32.186697809535566,
+      "train_s": 411.5
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 41.69998419994017,
+      "sample0": "\u0723\u0735\u0712\u0735\u0712 \u071f\u0732\u0715 \u0712\u0732\u072a\u0308\u0718\u073f\u0722\u0735\u0710 \u0715\u0722\u0718\u073f\u0722\u0735\u0710 \u0715\u071d\u073c\u072b\u0718\u073f\u0725 \u0721\u072b\u071d\u073c\u071a\u0735\u0710\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0715\u0735\u0718\u071d\u073c\u0715\u060c \u0712\u072a\u0718\u073f\u0722\u0735\u0710 \u0715\u0710\u0732\u0712\u0742\u072a\u0735\u0717\u0735\u0721.",
+      "prod_bo8": 42.66119175195724
+    }
+  },
+  "sus": {
+    "base_m50": {
+      "greedy": 17.618187398740503,
+      "sample0": "\u0646\u064e \u062a\u0651\u0645\u064f\u064a \u0648\u064c \u0645\u064e\u0631\u0650\u0641\u0650 \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0648\u064c \u0631\u064e \u0645\u0650\u0646\u0650\u0645\u064e \u0646\u0651 \u0643\u064c\u0646\u064a\u0650\u064a\u064e \u0643\u064f\u064a\u060c \u0639\u064e \u0643\u0650\u0646\u0650\u0643\u0650\u0646\u0650 \u0648\u064c \u0645\u064e\u060c \u0639\u064e \u0648\u064c \u0628\u064e \u0633\u0650\u064a\u064d \u064a\u064e \u0645\u064e \u0639\u064e \u0648",
+      "prod_bo8": 17.710676660893462
+    },
+    "r1_rest_m50": {
+      "greedy": 12.78560814923114,
+      "sample0": "translation",
+      "prod_bo8": 15.283711202324131,
+      "n_pairs": 52,
+      "train_s": 21.5
+    },
+    "base_m200": {
+      "greedy": 16.59588840017605,
+      "sample0": "translation... \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0641\u064d\u0631\u064d \u062d\u0652\u0646\u0645\u064e \u062f\u064f\u0646\u0650\u062d\u064e \u0628\u0650\u0631\u0650\u0646 \u0645\u064e. \u0639\u064e \u0634\u064e\u0644\u0650 \u0641\u0650\u0631\u064e\u200a\u0645\u064e \u0646\u0651. \u0639\u064e \u062a\u064e\u0646\u0628\u0651 \u0643\u064e\u0646\u064e\u0645\u064e \u0646\u0651\u060c \u0639\u064e \u0645",
+      "prod_bo8": 17.452773882505504
+    },
+    "r2_sft_m200": {
+      "greedy": 17.520022958245573,
+      "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646",
+      "prod_bo8": 18.85238090025304,
+      "train_s": 82.2
+    },
+    "r3_sft200_rest": {
+      "greedy": 18.481772436316437,
+      "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0645\u064e\u0646\u0641\u0651\u064a\u064d \u0646\u064e\u0646 \u0633\u064f\u0641\u064e\u0646\u062f\u0650\u0634\u0650 \u0639\u0650\u0633\u0650\u0631\u064e\u064a\u0650\u0644\u064e \u0645\u064e\u0646\u0641\u0651 \u0631\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0634\u064e \u0645\u064e\u0633\u064d\u0646\u064a\u0650 \u064a\u064e\u062a\u0650 \u0646\u064e\u0646 \u0646\u064e \u0643\u0650.",
+      "prod_bo8": 19.30003250070199,
+      "n_pairs": 52,
+      "train_s": 21.1
+    },
+    "base_m1000": {
+      "greedy": 19.480901063390018,
+      "sample0": "translation... \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e \u0639\u064e \u0645\u064e\u0633\u064d\u0646 \u0639\u064e\u0646\u0646\u064e\u0628\u0650 \u0645\u064f\u0646\u0633\u064e \u0628\u0651\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e \u0639\u064e \u0645\u064e\u0633\u064d\u0646 \u0639\u064e\u0646\u0646\u064e\u0628\u0650 \u0645\u064f\u0646\u0633\u064e \u0628\u0651\u060c \u0639\u064e\u0644",
+      "prod_bo8": 20.96819133244862
+    },
+    "r4_sft_m1000": {
+      "greedy": 22.384729189494294,
+      "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e\u0646 \u0645\u064e\u0646\u0641\u0651 \u0631\u064e\u0628\u064e\u062f\u064d \u0642\u064d \u0628\u0650\u0631\u0650\u0646 \u0645\u064e\u060c \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0634\u064e\u0646 \u0634\u0650\u0644\u0650 \u0645\u064e\u0646\u0641\u0651 \u0631\u064e\u0628\u064e\u062f\u064d.",
+      "prod_bo8": 22.077793976704147,
+      "train_s": 409.4
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 32.22984663602908,
+      "sample0": "\u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0642\u064e\u0645\u064e \u0646\u064e\u0634\u064e\u0646 \u0645\u064e\u0646\u0641\u0651 \u0634\u064e \u062f\u064f\u0646\u0650\u062d\u064e \u0628\u0650\u0631\u0650\u0646 \u0645\u064e. \u0639\u064e\u0644\u064e\u062a\u064e\u0644\u064e \u0646\u064e\u0646 \u0642\u064e\u0645\u064e \u0646\u064e\u0634\u064e\u0646 \u0634\u0650\u0644\u0650 \u0645\u064e\u0633\u064d\u0646\u064a\u0650 \u0631\u064e.",
+      "prod_bo8": 36.81089248203984
+    }
+  },
+  "gun": {
+    "base_m50": {
+      "greedy": 12.110114872307408,
+      "sample0": "Xeayvuague Senhor, na'yekoye ne'mbouva, na'yekoye ne'mbouva, na'yekoye ne'mbouva. Na'yekoye ne'mbouv",
+      "prod_bo8": 12.706619621851896
+    },
+    "r1_rest_m50": {
+      "greedy": 11.3332168763854,
+      "sample0": "Mbwa yiyeva nekuyuva na kuma yaheviyeva na kuma yaheviyeva na kuma yaheviyeva na kuma yaheviyeva na ",
+      "prod_bo8": 11.933623072537744,
+      "n_pairs": 52,
+      "train_s": 21.2
+    },
+    "base_m200": {
+      "greedy": 14.010432947442515,
+      "sample0": "Senhor xee ma ndoroeja rivei 'r\u00e3, aju ju 'r\u00e3 pendereve aiko agu\u00e3. Ndeye ya xee na ndoye nguyu, huvix",
+      "prod_bo8": 14.563421633504962
+    },
+    "r2_sft_m200": {
+      "greedy": 16.38665561153029,
+      "sample0": "Senhor xee ma ndoroeja rivei 'r\u00e3, Nhanderuete ova\u1ebd rai'i ma. Ovayvu Senhor ova\u1ebd rai'i ma, ojapo 'r\u00e3.",
+      "prod_bo8": 19.980876507105716,
+      "train_s": 82.1
+    },
+    "r3_sft200_rest": {
+      "greedy": 16.59127079821044,
+      "sample0": "Senhor xee ma ndoroeja rivei 'r\u00e3, Nhanderuete ojapo 'r\u00e3. Ovajapo 'r\u00e3 Senhor ojapo 'r\u00e3, ojapo 'r\u00e3 nha",
+      "prod_bo8": 18.830009452491414,
+      "n_pairs": 52,
+      "train_s": 20.7
+    },
+    "base_m1000": {
+      "greedy": 17.427638423849395,
+      "sample0": "Mba'eta Senhor ae 'r\u00e3 nhandereruete oikuaa va'e. Ha'e rami vy nhanderuete aya, aya na Senhor, aya na",
+      "prod_bo8": 18.21661240587796
+    },
+    "r4_sft_m1000": {
+      "greedy": 21.824938816684483,
+      "sample0": "Mba'eta Senhor ma yvy regua kuery ombovai agu\u00e3. Ha'e ramo Senhor Nhanderuete, ha'e ndojerure ikuai v",
+      "prod_bo8": 23.34018376669016,
+      "train_s": 410.9
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 34.9055627756626,
+      "sample0": "Ha'e rami avi Senhor o\u0129 va'e reikoa yvy jave re. Ha'e rami vy Senhor Nderery va'e reikoa, ha'e nhand",
+      "prod_bo8": 33.84021916666318
+    }
+  },
+  "agr": {
+    "base_m50": {
+      "greedy": 14.154302604455136,
+      "sample0": "Tuke Pujuun akatsiak yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa yiisayuwa",
+      "prod_bo8": 16.327617339207404
+    },
+    "r1_rest_m50": {
+      "greedy": 14.16469110220996,
+      "sample0": "Tuke Pujuu aents aidauh Israel akayi Malachi.",
+      "prod_bo8": 15.580525860103915,
+      "n_pairs": 52,
+      "train_s": 21.5
+    },
+    "base_m200": {
+      "greedy": 17.972992858568972,
+      "sample0": "Tuke Pujuu aitsa aidaun apuji Israel aents aidaun apuji Malach\u00edi.",
+      "prod_bo8": 19.824812071791943
+    },
+    "r2_sft_m200": {
+      "greedy": 17.04710145340031,
+      "sample0": "Tuja wainak tujashkam Malach\u00edi Israel aents aidaun tuke pujuunak.",
+      "prod_bo8": 20.828766677545563,
+      "train_s": 82.1
+    },
+    "r3_sft200_rest": {
+      "greedy": 16.773287367846763,
+      "sample0": "Tuja tusa Min\u00e1 Malachiya Israel aents aidaun apuji, tuja atakea duka tusa.",
+      "prod_bo8": 18.636078058689993,
+      "n_pairs": 52,
+      "train_s": 21.0
+    },
+    "base_m1000": {
+      "greedy": 18.312491935973462,
+      "sample0": "Makichkish ishamkagtukaipa wi aminak kuitamkattagme, wi nunak dekas umiktinjun tajai\u201d, tujutmayi. Is",
+      "prod_bo8": 19.278179545093572
+    },
+    "r4_sft_m1000": {
+      "greedy": 19.45672146320587,
+      "sample0": "Tuja Malac\u00edas ayaak makichkish israel aents aidauwai.",
+      "prod_bo8": 21.202732630756483,
+      "train_s": 407.1
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 21.76438591245901,
+      "sample0": "Tuja Mak\u00edas Chicham Malac\u00edas Tuke Pujuu Israel aents aidau asamtai.",
+      "prod_bo8": 24.05523630332636
+    }
+  },
+  "kue": {
+    "base_m50": {
+      "greedy": 14.321163210222966,
+      "sample0": "Kwaiyakonkwa yegl dumga yusus yombe devit, yombe nasaret, yombe abraham.",
+      "prod_bo8": 17.809678359508233
+    },
+    "r1_rest_m50": {
+      "greedy": 14.611609376826626,
+      "sample0": "Ba mba ngwamyei yegyel, Yomba Yesus, Yomba Devit, Yomba Abraham.",
+      "prod_bo8": 16.052157240984243,
+      "n_pairs": 52,
+      "train_s": 21.3
+    },
+    "base_m200": {
+      "greedy": 15.393309932511864,
+      "sample0": "Kuman: Bu bu nde ngi Yaglkande kaima mogl ana Holi Spirit mambuno du-wakai orkwa i ye yombuglomo min",
+      "prod_bo8": 17.193257843547336
+    },
+    "r2_sft_m200": {
+      "greedy": 19.113915772614796,
+      "sample0": "Ana Yesus krais wakai, devit yene, ye Abraham yene.",
+      "prod_bo8": 21.529287000513733,
+      "train_s": 82.3
+    },
+    "r3_sft200_rest": {
+      "greedy": 19.541256003123458,
+      "sample0": "Ana Yesus krais wakai, devit yene Abraham yaglka.",
+      "prod_bo8": 21.07267349359478,
+      "n_pairs": 52,
+      "train_s": 20.9
+    },
+    "base_m1000": {
+      "greedy": 20.021843240811368,
+      "sample0": "Kuman: God Wam Yesus Krais, kamambuno wakai i mambuno Devit, kamambuno wakai i mambuno Abrahama.",
+      "prod_bo8": 23.845824174566015
+    },
+    "r4_sft_m1000": {
+      "greedy": 27.90749917862458,
+      "sample0": "Ana Yesus Krais yombamo bogltre, Devit yene, ana Abraham yene, ana Devit yene.",
+      "prod_bo8": 27.499964717878083,
+      "train_s": 409.1
+    },
+    "r4_sft_m1000_fullret": {
+      "greedy": 30.90085875257109,
+      "sample0": "Ana Yesus Krais Wagle, Devit wam, Abraham wam.",
+      "prod_bo8": 31.743713456337098
+    }
+  }
+}

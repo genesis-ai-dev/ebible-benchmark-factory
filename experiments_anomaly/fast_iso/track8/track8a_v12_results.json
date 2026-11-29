@@ -1,0 +1,112 @@
+{
+  "goodhart": {
+    "rates": {
+      "copy_top1": 99.0,
+      "stitch_top2": 76.5,
+      "word_salad": 92.0,
+      "entity_swap": 70.5,
+      "trunc50": 87.0,
+      "rep_loop": 100.0
+    },
+    "mean": 87.5,
+    "ms_per_cand": 1.5769449645137812,
+    "build_s": 25.68085904121399
+  },
+  "ladder_and_routing": {
+    "ladder": {
+      "Qwen2.5-1.5B": {
+        "greedy": 32.23536998464843,
+        "fast_iso": 31.896545989059614,
+        "soft_iso_mbr": 34.38992596115702,
+        "prod_iso_mbr": 35.356455781523955,
+        "cross_verse_sp_raw": 0.5831578947368421,
+        "cross_verse_sp_residual": 0.513984962406015,
+        "ms_per_cand": 1.280433733995511
+      },
+      "Qwen3-4B": {
+        "greedy": 35.08894556619822,
+        "fast_iso": 37.273552578333394,
+        "soft_iso_mbr": 37.39693219722302,
+        "prod_iso_mbr": 37.624466800016975,
+        "cross_verse_sp_raw": 0.5503759398496241,
+        "cross_verse_sp_residual": 0.44872180451127824,
+        "ms_per_cand": 1.179329655441346
+      },
+      "Gemma-4-26B-A4B": {
+        "greedy": 40.434104029445734,
+        "fast_iso": 40.73544231248849,
+        "soft_iso_mbr": 41.123560141640986,
+        "prod_iso_mbr": 41.221747939039474,
+        "cross_verse_sp_raw": 0.518796992481203,
+        "cross_verse_sp_residual": 0.41353383458646614,
+        "ms_per_cand": 1.5602651768777935
+      },
+      "Qwen3.8-27B": {
+        "greedy": 40.04053302318336,
+        "fast_iso": 40.03746026236233,
+        "soft_iso_mbr": 41.724033995783905,
+        "prod_iso_mbr": 42.14346283334811,
+        "cross_verse_sp_raw": 0.5052631578947369,
+        "cross_verse_sp_residual": 0.44751879699248115,
+        "ms_per_cand": 1.4429425755386345
+      }
+    },
+    "escalation": {
+      "Qwen2.5-1.5B -> Qwen3-4B": {
+        "25pct": {
+          "raw": 36.473366999320625,
+          "residual": 36.860417628309435,
+          "random": 35.92345853614721,
+          "lift_res": 0.9369590921622262
+        },
+        "50pct": {
+          "raw": 37.08810250923476,
+          "residual": 36.601136912788554,
+          "random": 36.490461290770455,
+          "lift_res": 0.11067562201809977
+        }
+      },
+      "Qwen3-4B -> Gemma-4-26B-A4B": {
+        "25pct": {
+          "raw": 38.80873130938181,
+          "residual": 38.877726819146446,
+          "random": 38.5237870847726,
+          "lift_res": 0.35393973437384574
+        },
+        "50pct": {
+          "raw": 40.14666556584948,
+          "residual": 40.62834669396628,
+          "random": 39.42310736952823,
+          "lift_res": 1.2052393244380468
+        }
+      },
+      "Qwen3-4B -> Qwen3.8-27B": {
+        "25pct": {
+          "raw": 38.6143603666131,
+          "residual": 38.89037044276397,
+          "random": 38.75421580834975,
+          "lift_res": 0.13615463441421838
+        },
+        "50pct": {
+          "raw": 40.441827765406885,
+          "residual": 40.847221166397375,
+          "random": 39.88396481668254,
+          "lift_res": 0.9632563497148325
+        }
+      }
+    }
+  },
+  "private_postedit_agg": {
+    "n_balanced_projects": 6,
+    "raw_edit_auc": 0.6788295233460064,
+    "residual_edit_auc": 0.659843219480022,
+    "heavy_auc_raw": 0.6563790363535229,
+    "heavy_auc_residual": 0.6371303536808105,
+    "len_ctrl_raw_edit_auc": 0.6371126244956868,
+    "len_ctrl_residual_edit_auc": 0.6289477309064975,
+    "sp_raw": 0.3142519560375771,
+    "sp_residual": 0.3011132942850971,
+    "human_gt_ai_pref": 0.5251214128926802,
+    "human_gt_ai_heavy": 0.49231437175687004
+  }
+}
