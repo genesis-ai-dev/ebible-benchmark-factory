@@ -15,6 +15,9 @@ dependencies = [
   "python-dotenv>=1.0",
   "PyYAML>=6.0",
   "sacrebleu>=2.4",
+  "pyopenssl>=26.5.1",
+  "cryptography>=51.0.1,<52",
+  "certifi>=2024.8.30",
 ]
 
 [project.optional-dependencies]

@@ -13,6 +13,29 @@ from openai import OpenAI
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def _install_hybrid_tls() -> None:
+    import importlib.util
+    import sys
+
+    name = "_ebible_hybrid_tls"
+    existing = sys.modules.get(name)
+    if existing is not None:
+        existing.install()
+        return
+    path = ROOT / "src" / "ebiblebench" / "hybrid_tls.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    module.install()
+
+
+_install_hybrid_tls()
+
 DATA = Path(__file__).parent / "data"
 INDICES = DATA / "evaluation_indices.json"
 MODEL = "openai/gpt-5.6-luna"
