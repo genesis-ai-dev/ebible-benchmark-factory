@@ -14,6 +14,29 @@ from openai import OpenAI
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def _install_hybrid_tls() -> None:
+    import importlib.util
+    import sys
+
+    name = "_ebible_hybrid_tls"
+    existing = sys.modules.get(name)
+    if existing is not None:
+        existing.install()
+        return
+    path = ROOT / "src" / "ebiblebench" / "hybrid_tls.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    module.install()
+
+
+_install_hybrid_tls()
+
 DATA = Path(__file__).parent / "data"
 APPROVED = Path(__file__).parents[1] / "luna-language-profile/data/approved_indices.json"
 MODEL = "anthropic/claude-sonnet-4.6"
